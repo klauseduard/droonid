@@ -55,7 +55,7 @@ function statsHtml() {
       + cell(s.crashed, 'kukkus alla või sukeldus mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
       + `<p class="ui">Läbimäng nr ${state.seed}. Nupp «Uus läbimäng» annab teistsuguse tulemuse; sageli ei jõua Eestisse ükski droon.</p>`;
   }
-  return '<div class="stats">' + cell(s.minutesInEE, 'minutit Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
+  return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
 }
 
 function showReadout() {
@@ -68,8 +68,8 @@ function showReadout() {
       : `<span class="no">tulistada ei tohi</span>: ${s.fire === 'vene' ? 'droon on Venemaa suunas' : 'drooni taga on küla'}`;
   const fall = s.fire === 'kaugel' ? '' : ` Mürsk, mis drooni ei taba, lendab edasi ${s.fire === 'kula' ? 'küla poole' : s.fire === 'vene' ? 'Venemaa poole' : 'ja kukub alale, kus ei ole asustust'}.`;
   el.innerHTML = '<div class="readout">'
-    + `<div><b>Droon</b><span>${s.inEstonia ? 'Eesti kohal' : 'Venemaa kohal'}, ${s.altM} m kõrgusel, lennu ${Math.round(s.minute)}. minut</span></div>`
-    + `<div><b>Radar</b><span>${radar}. Kaugus ${km(s.radarKm)}, antenn ${s.antennaM} m.</span></div>`
+    + `<div><b>Droon</b><span>${s.inEstonia ? 'Eesti kohal' : 'Venemaa kohal'}, ${s.altM} m kõrgusel, lennu ${Math.round(s.minute)}. minutil</span></div>`
+    + `<div><b>Radar</b><span>${radar}. Kaugus ${km(s.radarKm)}, antenni kõrgus ${s.antennaM} m.</span></div>`
     + `<div><b>Kahur</b><span>${fire}.${fall}</span></div></div>`;
 }
 
@@ -80,7 +80,7 @@ function dayOfSeason(date) { return (Date.parse(date + 'T00:00:00Z') - Date.pars
 
 function drawCalendar() {
   const W = 1000, x0 = 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
-  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="Juhtumid ajajoonel, märts kuni november 2026"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
+  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="Juhtumid ajajoonel, märtsist novembrini 2026"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
   let d = 0;
   [31, 30, 31, 30, 31, 31, 30, 31, 30].forEach((len, i) => {
     h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/><text x="${X(d + len / 2)}" y="70" text-anchor="middle">${MONTHS[i]}</text>`;
@@ -127,7 +127,7 @@ function drawRunTimeline() {
 function drawSceneControls() {
   const s = border.get();
   $('track').innerHTML = '<div class="sliders">'
-    + `<label for="sc-u">Drooni asukoht teel <output id="sc-u-out"></output><input type="range" id="sc-u" min="0" max="1000" step="1" value="${Math.round(s.u * 1000)}"></label>`
+    + `<label for="sc-u">Drooni asukoht teekonnal <output id="sc-u-out"></output><input type="range" id="sc-u" min="0" max="1000" step="1" value="${Math.round(s.u * 1000)}"></label>`
     + `<label for="sc-alt">Drooni lennukõrgus <output id="sc-alt-out"></output><input type="range" id="sc-alt" min="20" max="600" step="10" value="${s.altM}"></label>`
     + `<label for="sc-ant">Radari antenni kõrgus <output id="sc-ant-out"></output><input type="range" id="sc-ant" min="10" max="60" step="5" value="${s.antennaM}"></label>`
     + `<label class="check" for="sc-deb"><input type="checkbox" id="sc-deb"${s.debris ? ' checked' : ''}> Näita rusude langemisala</label></div>`;
@@ -196,7 +196,7 @@ function setView(view, keepCamera) {
         border.onStop = () => { $('scene-play').setAttribute('aria-pressed', 'false'); $('scene-play').textContent = 'Esita'; };
       }
       border.show(true);
-    } catch (err) { fail('Ruumilist vaadet ei saanud avada: brauser ei luba WebGL-i kasutada.'); }
+    } catch (err) { fail('Ruumilist vaadet ei õnnestunud avada: brauser ei luba WebGL-i kasutada.'); }
   } else {
     if (border) { border.play(false); border.show(false); }
     mapView.resize();
@@ -289,7 +289,7 @@ function start() {
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onReady: () => { if (state.run) render(); } });
   } catch (err) {
-    fail('Kaarti ei saanud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
+    fail('Kaarti ei õnnestunud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
     showFallback();
     return;
   }

@@ -30,7 +30,7 @@ export function createPanel(handlers) {
   // ---------- rules and sources: written once ----------
   (function rules() {
     let h = '<p class="eyebrow">Mudeli reeglid</p><h2>Mida mudel eeldab</h2>'
-      + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
+      + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
     for (const g of ['droon', 'eesti', 'tuli']) {
       h += `<h3>${GROUP_TITLE[g]}</h3>`;
       for (const r of RULES.filter((x) => x.group === g)) {
@@ -51,7 +51,7 @@ export function createPanel(handlers) {
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele mudel toetub</h2>'
       + `<p>Mudel täiendab lehte ${PAGE_NAME} ja kasutab selle teksti, juhtumite loetelu ja allikaid. Kaks ametlikku selgitust on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest ning õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026.</p>`
       + '<p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
-      + '<p>Droonide tegelikke teekondi, radarite asukohti ja õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei ole tõend ühegi väite kohta.</p><ul class="srclist">';
+      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
     for (const k of Object.keys(SOURCES)) {
       if (!used.has(k)) continue;
       const s = SOURCES[k];
