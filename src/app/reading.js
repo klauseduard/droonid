@@ -56,7 +56,7 @@ export function createReading(nav, body, handlers) {
       const cards = CLAIMS.map((c) => `<li class="${c.actor}${c.id === claim ? ' sel' : ''}" data-claim="${c.id}" tabindex="0"><i></i><div><time>${c.when}</time>${c.text}</div></li>`).join('');
       setHtml(body, head('Süüdistused · märts–detsember 2026', 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.')
         + `<div class="prose">${CLAIM_OPENING}</div>`
-        + '<figure class="fig"><div class="fig-scroll" id="claim-line"></div><figcaption>Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste ning ring Ukraina vastust. Klõpsa märgil, et näha selle sisu. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</figcaption></figure>'
+        + '<figure class="fig"><div class="fig-scroll" id="claim-line"></div><figcaption>Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste ning ring Ukraina vastust. Klõpsa märgil, et näha vastavat kirjet loendis. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</figcaption></figure>'
         + `<ul class="claims wide">${cards}</ul>`
         + `<div class="prose">${CLAIM_AFTER}<h3>Mida saab Venemaa väite kohta kontrollida</h3>${CLAIM_CHECK}`
         + '<p class="ui"><button type="button" class="btn" data-view="regioon">Ava Regiooni kaart</button> Kaardil on mõõdetud lühim tee lähimast Ukraina alast Ust-Lugani.</p>'
@@ -84,7 +84,7 @@ export function createReading(nav, body, handlers) {
       list += '</ul>';
       const src = uniq([...GULF_FINLAND_SRC, ...fi.flatMap((p) => (p.group ? GULF_GROUPS[p.group].src : p.src) || [])]);
       setHtml(body, head('Soome · 2026', 'Soome seisukoht ja see, mida Soome ei ole öelnud')
-        + '<div class="prose"><p>Soome asub Ukraina droonide teekonnale sama lähedal kui Eesti: Primorsk ja Võssotsk on Soome lahe põhjakaldal. 2026. aastal kukkus Soomes alla neli Ukraina drooni ja Soome lahel rünnati kahte Vene laeva.</p>'
+        + '<div class="prose"><p>Ka Soome asub Ukraina droonide sihtmärkide lähedal: Primorsk ja Võssotsk on Soome lahe põhjakaldal. 2026. aastal kukkus Soomes alla neli Ukraina drooni ja Soome lahel rünnati kahte Vene laeva.</p>'
         + '<p class="ui"><button type="button" class="btn" data-scenario="laht">Ava Soome lahe kaart</button> Kaardil on sihtmärgid ja Soome juhtumid.</p>'
         + '<h3>Juhtumid Soomes</h3>' + list + GULF_FINLAND + '</div>' + srcLine(src));
     }

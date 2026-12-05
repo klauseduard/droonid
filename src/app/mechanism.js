@@ -41,7 +41,7 @@ function chainSvg() {
   const mark = (n, x, y) => `<g class="num"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
   const plane = (x, y, cls = '', rot = 0) => `<path class="plane ${cls}" d="${PLANE}" transform="translate(${x} ${y}) rotate(${rot})"/>`;
   const sat = (x, y) => `<path class="sat" d="${SAT}" transform="translate(${x} ${y})"/>`;
-  return `<svg class="chain" viewBox="0 0 1000 330" role="img" aria-label="Skeem: teekond sisestatakse enne starti; lennu ajal annavad asukoha satelliidid ja inertsiaalandur; side puudub; Venemaa kohal segamine ja õhutõrje; sihtmärk Soome lahe ääres; Eesti asub teekonna lõpuosa kõrval, kuhu eksinud droon võib sattuda.">
+  return `<svg class="chain" viewBox="0 0 1000 330" role="img" aria-label="Skeem: teekond sisestatakse enne starti; lennu ajal annavad asukoha satelliidid ja inertsiaalandur; side üldjuhul puudub; Venemaa kohal segamine ja õhutõrje; sihtmärk Soome lahe ääres; Eesti asub teekonna lõpuosa kõrval, kuhu eksinud droon võib sattuda.">
   <rect class="band ua" x="20" y="236" width="170" height="26"/><rect class="band ru" x="190" y="236" width="690" height="26"/><rect class="band sea" x="880" y="236" width="100" height="26"/>
   <text class="bl" x="30" y="253">${L.ukraina}</text><text class="bl" x="200" y="253">${L.venemaa}</text><text class="bl" x="890" y="253">${L.laht}</text>
   <path class="border" d="M600 268H880"/>
@@ -69,7 +69,7 @@ function chainSvg() {
   <path class="mast" d="M200 236L206 200L212 236M206 200V194"/>
   <path class="wave" d="M214 192q8 8 0 16M222 186q14 14 0 28M232 180q20 20 0 40"/>
   <g class="nolink"><circle cx="268" cy="200" r="11"/><path d="M260 192L276 208"/></g>
-  <text class="sm" x="268" y="224" text-anchor="middle">${L.noLink}</text>
+  <text class="sm" x="272" y="226" text-anchor="middle">${L.noLink}</text>
   ${mark(3, 268, 170)}
 
   <path class="tower" d="M590 236L598 196L606 236M598 196V188"/>
@@ -169,7 +169,7 @@ function insideSvg() {
   <g id="in-spoof" class="ru" hidden><path class="sat fake" d="${SAT}" transform="translate(360 40)"/><path class="sigf" d="M344 54L262 104"/><text class="ps ru" x="360" y="72" text-anchor="middle">${I.spoofer}</text></g>
   ${box('in-rx', 20, 84, 240, 50, I.receiver)}
   ${box('in-ins', 20, 160, 240, 50, I.ins, I.insNote)}
-  <g id="in-mem" class="part"><rect x="276" y="160" width="124" height="50" rx="5"/><text class="pt" x="286" y="180">${I.memory}</text><g id="in-mem-wp"></g></g>
+  <g id="in-mem" class="part"><rect x="268" y="160" width="132" height="50" rx="5"/><text class="pt" x="278" y="180">${I.memory}</text><g id="in-mem-wp"></g></g>
   ${box('in-ap', 20, 244, 380, 50, I.autopilot)}
   ${box('in-ctl', 20, 336, 240, 44, I.controls)}
   <g class="part none"><rect x="280" y="336" width="120" height="44" rx="5"/><text class="pt" x="290" y="356">${I.radio}</text><text class="ps" x="290" y="372">${I.radioNone}</text></g>
@@ -236,12 +236,12 @@ export function createMechanism(body, handlers) {
     setHtml($('#mm-flight'), flightMap(spec));
     setHtml($('#in-mem-wp'), d.route.slice(0, -1).map((w, i) => {
       const wrong = d.configError && d.configError.waypoint === i;
-      return `<g class="mwp${wrong ? ' wrong' : ''}" data-i="${i}"><circle cx="${294 + i * 22}" cy="196" r="7"/><text x="${294 + i * 22}" y="199.5" text-anchor="middle">${i + 1}</text></g>`;
+      return `<g class="mwp${wrong ? ' wrong' : ''}" data-i="${i}"><circle cx="${288 + i * 22}" cy="196" r="7"/><text x="${288 + i * 22}" y="199.5" text-anchor="middle">${i + 1}</text></g>`;
     }).join(''));
     const slider = $('#mx-t');
     slider.max = String(cur.end); slider.value = String(Math.round(t));
     for (const b of body.querySelectorAll('[data-state]')) b.setAttribute('aria-pressed', b.dataset.state === st.id ? 'true' : 'false');
-    setHtml($('#mx-text'), `<h3>${st.label}</h3>${st.html}<p class="basis"><b>Mis on oletus</b> ${st.basis}</p>`
+    setHtml($('#mx-text'), `<h3>${st.label}</h3>${st.html}<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
       + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>`);
     for (const b of $('#mx-text').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => { stop(); handlers.onScenario(b.dataset.scenario); });
     draw();

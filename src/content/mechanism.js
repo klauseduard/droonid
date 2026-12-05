@@ -5,26 +5,26 @@
 
 import { NAV_ANTENNA, NAV_LINK, NAV_PLAN, NAV_POSITION } from './navigation.js';
 
-export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta ainult seni, kuni seda ei segata.';
+export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata.';
 
-export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole lennu ajal pilooti. Kõik otsused on tehtud enne starti, ja lennu ajal sõltub droon sellest, kas ta teab, kus ta on. Alljärgnev skeem näitab lennu ahelat stardist sihtmärgini; selle all on viis näidislendu drooni seest vaadatuna.</p>';
+export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole lennu ajal pilooti. Kõik otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on. Alljärgnev skeem näitab lennu kulgu stardist sihtmärgini; veel allpool on viis näidislendu drooni seest vaadatuna.</p>';
 
 /** The numbered parts of the chain. n: the number in the drawing. */
 export const CHAIN = [
   { n: 1, title: 'Enne starti', html: `<p>${NAV_PLAN} Kaitseministri sõnul võib droon eksida ka inimliku või tehnilise vea tõttu drooni seadistustes.</p>`, src: ['herem'] },
-  { n: 2, title: 'Asukoht lennu ajal', html: `<p>${NAV_POSITION}</p><p>Transpordiameti lennutegevuse osakonna juhataja selgitas sama lennukite kohta: inertsiaalsüsteemides tekivad aja jooksul vead, mida tavaliselt parandatakse satelliitnavigatsiooni andmetega. Ukraina droonitootja Fire Point teatas 2026. aasta märtsis, et katsetab navigeerimist, mis võrdleb kaamerapilti kaardiga ega vaja satelliitnavigatsiooni.</p>`, src: ['errNewsGNSS', 'armyFP'] },
-  { n: 3, title: 'Side', html: `<p>${NAV_LINK}</p><p>Fire Pointi juhi sõnul on ettevõtte süsteemid ehitatud nii, et need suudavad ülesande täita ka ilma satelliitsideta. Kas eksinud drooni saab lennu ajal ümber suunata või tagasi kutsuda, ei ütle ükski allikas, mida selle mudeli jaoks loeti.</p><p>Võrdluseks: Ukraina õhuväe teatel on Venemaa droone Shahed ja Gerbera juhitud ka reaalajas ning nende rusudest on leitud SIM-kaardiga modemeid.</p>`, src: ['upFP', 'rbcShahed'] },
+  { n: 2, title: 'Asukoht lennu ajal', html: `<p>${NAV_POSITION}</p><p>Transpordiameti lennutegevuse osakonna juhataja selgitas sama lennukite kohta: inertsiaalsüsteemides tekivad aja jooksul vead, mida tavaliselt parandatakse satelliitnavigatsiooni andmetega. Ukraina droonitootja Fire Point teatas 2026. aasta märtsis, et katsetab navigeerimisviisi, mis võrdleb kaamerapilti kaardiga ega vaja satelliitnavigatsiooni.</p>`, src: ['errNewsGNSS', 'armyFP'] },
+  { n: 3, title: 'Side', html: `<p>${NAV_LINK}</p><p>Fire Pointi juhi sõnul on ettevõtte süsteemid ehitatud nii, et need suudavad ülesande täita ka ilma satelliitsideta. Ükski allikas, mida selle mudeli jaoks loeti, ei kirjelda juhtumit, kus eksinud droon oleks lennu ajal ümber suunatud või tagasi kutsutud.</p><p>Võrdluseks: Ukraina õhuväe teatel on Venemaa droone Shahed ja Gerbera juhitud ka reaalajas ning nende rusudest on leitud SIM-kaardiga modemeid.</p>`, src: ['upFP', 'rbcShahed'] },
   { n: 4, title: 'Segamine ja võltsimine', html: `<p>Kaitseväe hinnangul eksitab droone peamiselt Venemaa elektrooniline segamine. Segatud droon kaotab satelliitsignaali ja lendab edasi inertsiaalanduri järgi. Võltsitud signaal annab droonile vale asukoha. Segamise ja võltsimise eristus on selle mudeli lisatud selgitus.</p><p>Segamine on Eesti idapiiri taga igapäevane. Tarbijakaitse ja Tehnilise Järelevalve Ameti juhi sõnul on 2024. aasta oktoobrist lisandunud võltsimine ning Narva ja Peterburi vahel asub neli segajat. Soome transpordi- ja sideameti Traficom sõnul lähtuvad häired Venemaa territooriumilt ja on seotud sellega, et Venemaa kaitseb segamisega oma olulisi objekte. Läti kaitseministeeriumi sõnul võib Venemaa elektrooniline sõjapidamine muuta Ukraina droonide lennutrajektoori.</p><p>${NAV_ANTENNA}</p><p class="ui"><button type="button" class="btn" data-goto="suudistused">Süüdistused</button> Kas Venemaa suunab droone sihilikult.</p>`, src: ['kv0412', 'errTTJA', 'traficomGNSS', 'modLV'] },
-  { n: 5, title: 'Õhutõrje', html: '<p>Kaitseministri sõnul võib Venemaa õhutõrje mõju olla elektrooniline või kineetiline ehk tabamus. Mudelis hävitab tabamus drooni enamasti kohe; mõnikord saab droon ainult kahjustada ja kaldub kursilt kõrvale. Kahjustatud drooni käitumine on mudeli oletus.</p>', src: ['herem'] },
+  { n: 5, title: 'Õhutõrje', html: '<p>Kaitseministri sõnul võib Venemaa õhutõrje mõjutada drooni elektrooniliselt või kineetiliselt ehk tabamusega. Mudelis hävitab tabamus drooni enamasti kohe; mõnikord saab droon ainult kahjustada ja kaldub kursilt kõrvale. Kahjustatud drooni käitumine on mudeli oletus.</p>', src: ['herem'] },
   { n: 6, title: 'Eesti lähedal', html: '<p>Kaitseväe hinnangul võib segajast eemale jõudnud droon hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna. Eesti ja liitlased avastavad drooni, hoiatavad elanikke ja võivad drooni teatud tingimustel alla tulistada.</p><p class="ui"><button type="button" class="btn" data-view="piiriala">Ava Piiriala</button> Miks radar ei näe ja miks ei tulistata.</p>', src: ['kv0412', 'herem'] }
 ];
 
 /** Labels inside the drawing of the chain. */
 export const CHAIN_LABELS = {
   ukraina: 'Ukraina', venemaa: 'Venemaa ja Valgevene', eesti: 'Eesti', laht: 'Soome laht',
-  start: 'Start', route: 'teekonnapunktid', sats: 'Satelliidid', ins: 'inertsiaalandur', noLink: 'side puudub',
+  start: 'Start', route: 'teekonnapunktid', sats: 'Satelliidid', ins: 'inertsiaalandur', noLink: 'side üldjuhul puudub',
   jam: 'segamine', ad: 'õhutõrje', target: 'Sihtmärk', stray: 'eksinud droon',
-  note: 'Skeem, mitte kaart. Eesti asub teekonna lõpuosa kõrval, Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel.'
+  note: 'Skeem, mitte kaart. Eesti asub teekonna lõpuosa kõrval: Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel.'
 };
 
 /** The five states of the inside view. id: a demo flight in scenarios.js; the label is taken from the menu. */
@@ -36,10 +36,10 @@ export const STATES = [
     html: '<p>Navigatsioon töötab laitmatult, kuid üks teekonnapunkt on sisestatud valesti. Droon lendab täpselt sinna, kuhu kästi, ja jõuab Eesti õhuruumi. Viga ei ole drooni navigatsioonis, vaid selles, mis droonile enne starti anti.</p>',
     basis: 'Seadistusviga on kaitseministri nimetatud võimalik põhjus. Vale teekonnapunkti asukoht on näite jaoks valitud; ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.' },
   { id: 'segamine',
-    html: '<p>Segamisalas kaob satelliitsignaal. Droon lendab edasi inertsiaalanduri järgi ja usub, et on teekonnal (katkendjoon), kuigi suunaviga viib teda kõrvale (täisjoon). Kui signaal taastub, avastab droon, et ta on kursist kõrval. Selles näites võtab ta seejärel ettearvamatu suuna.</p>',
+    html: '<p>Segamisalas kaob satelliitsignaal. Droon lendab edasi inertsiaalanduri järgi ja usub, et on teekonnal (katkendjoon), kuigi suunaviga viib teda kõrvale (täisjoon). Kui signaal taastub, avastab droon, et ta on teekonnast kõrval. Selles näites võtab ta seejärel ettearvamatu suuna.</p>',
     basis: 'Segamine kui peamine põhjus ja ettearvamatu suund pärast segamist: kaitseväe hinnang. Segamisala asukoht, suunavea suurus ja ettearvamatu suuna kestus on näite jaoks valitud.' },
   { id: 'voltsimine',
-    html: '<p>Võltsitud signaal ütleb droonile, et ta on mujal, kui ta tegelikult on. Droon usaldab signaali, parandab kurssi ja lendab tegelikult kõrvale. Seal, kus droon arvab olevat sihtmärgi, sukeldub ta.</p>',
+    html: '<p>Võltsitud signaal ütleb droonile, et ta on mujal, kui ta tegelikult on. Droon usaldab signaali, parandab kurssi ja lendab tegelikult kõrvale. Seal, kus droon arvab sihtmärgi olevat, sukeldub ta.</p>',
     basis: 'Venemaa elektrooniline mõju: kaitseministri postitus ja kaitseväe hinnang. Segamise ja võltsimise eristus on lisatud selgitus; võltsimisala ja nihke suurus on näite jaoks valitud.' },
   { id: 'tabamus',
     html: '<p>Venemaa õhutõrje tabab drooni, kuid ei hävita seda. Navigatsioon võib edasi töötada, kuid kahjustatud droon ei suuda teekonda hoida: ta kaldub kõrvale, kaotab kõrgust ja kukub mõne aja pärast alla.</p>',
@@ -54,7 +54,7 @@ export const INSIDE = {
   rx: { 0: 'asukoht on täpne', 1: 'signaal on kadunud', 2: 'asukoht on vale' },
   insNote: 'mõõdab pöördeid ja kiirendusi',
   insDrift: (km) => `viga ${km} km`,
-  pilot: { route: (n) => `lendab teekonnapunkti ${n} poole`, target: 'lendab sihtmärgi poole', wander: 'ettearvamatu suund', damaged: 'kahjustatud, ei hoia kurssi', ended: 'lend on lõppenud' },
+  pilot: { route: (n) => `lendab teekonnapunkti ${n} poole`, target: 'lendab sihtmärgi poole', wander: 'lendab ettearvamatus suunas', damaged: 'droon on kahjustatud ega hoia kurssi', ended: 'lend on lõppenud' },
   mapNote: 'Lihtsustatud kaart. Täisjoon on drooni tegelik teekond, katkendjoonega kujutis näitab kohta, kus droon enda arvates on.',
   readout: { time: 'Lennu algusest', gnss: 'Satelliitsignaal', error: 'Asukohaviga', ee: 'Eesti õhuruumis', last: 'Viimane sündmus' },
   gnss: { 0: 'olemas', 1: 'kadunud', 2: 'võltsitud' },
@@ -66,18 +66,18 @@ export const INSIDE = {
 export const DRIFT = {
   title: 'Kui kaugele viib väike suunaviga',
   slider: 'Suunaviga',
-  result: (deg, a, b) => `Kui suunaviga on ${deg}°, on droon 100 kilomeetri järel ${a} km ja 300 kilomeetri järel ${b} km kõrval sealt, kus ta enda arvates on.`,
-  note: (sigma, demo, kmh) => `Arvutus eeldab, et suunaviga püsib kogu aeg ühesugune; tegelik viga sõltub andurist ja ilmast. Mudel kasutab segamise ajal suunaviga, mille tüüpiline suurus on ${sigma}°, ja näidislennus «Segamine» on see ${demo}°. Kiirusel ${kmh} km/h läbib droon 100 kilomeetrit ${Math.round(100 / kmh * 60)} minutiga. Mõlemad suunavea suurused on mudeli oletused.`
+  result: (deg, a, b) => `Kui suunaviga on ${deg}°, on droon 100 kilomeetri järel ${a} km ja 300 kilomeetri järel ${b} km eemal kohast, kus ta enda arvates on.`,
+  note: (sigma, demo, kmh) => `Arvutus eeldab, et suunaviga on kogu aeg sama suur; tegelik viga sõltub andurist ja ilmast. Mudel kasutab segamise ajal suunaviga, mille tüüpiline suurus on ${sigma}°, ja näidislennus «Segamine» on see ${demo}°. Kiirusel ${kmh} km/h läbib droon 100 kilomeetrit ${Math.round(100 / kmh * 60)} minutiga. Mõlemad suunavea suurused on mudeli oletused.`
 };
 
 /** What can affect a drone, and who does it. who: 'ru' (Russia), 'ee' (Estonia and allies), 'x' (neither). */
 export const MEANS = [
-  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Segamine', html: 'Satelliitsignaal kaob ja droon lendab edasi inertsiaalanduri järgi. Kaitseväe hinnangul eksimise peamine põhjus; Läti kaitseministeerium ütleb sama.', src: ['kv0412', 'modLV'] },
+  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Segamine', html: 'Satelliitsignaal kaob ja droon lendab edasi inertsiaalanduri järgi. Kaitseväe hinnangul eksimise peamine põhjus. Läti kaitseministeeriumi sõnul võib see muuta Ukraina droonide lennutrajektoori.', src: ['kv0412', 'modLV'] },
   { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Võltsimine', html: 'Droon saab vale asukoha ja parandab kurssi vales suunas. Eristus segamisest on lisatud selgitus.', src: [] },
-  { who: 'ru', kind: 'Venemaa · füüsiline', title: 'Õhutõrje', html: 'Tabamus hävitab drooni või kahjustab seda. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
+  { who: 'ru', kind: 'Venemaa · kineetiline', title: 'Õhutõrje', html: 'Tabamus hävitab drooni või kahjustab seda. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
   { who: 'x', kind: 'Viga', title: 'Seadistus', html: 'Inimlik või tehniline viga drooni seadistustes, näiteks vale teekonnapunkt. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
-  { who: 'x', kind: 'Ilm', title: 'Ilm', html: 'Soome keskkriminaalpolitsei ja piirivalve järgi mõjutasid Soome kukkunud droonide eksimist satelliitnavigatsiooni segamine ja ilm. Mudel ilma ei arvesta.', src: ['mtvKRP'] },
-  { who: 'ee', kind: 'Eesti ja liitlased', title: 'Avastamine ja tõrje', html: 'Radarid ja muud sensorid avastavad drooni, õhuvägi hoiatab elanikke, liitlaste hävitajad võivad drooni teatud tingimustel alla tulistada. Kaitseministri sõnul on Eestis olemas ka püüdurdroonid.', src: ['kv0412', 'herem'] }
+  { who: 'x', kind: 'Muu', title: 'Ilm', html: 'Soome keskkriminaalpolitsei ja piirivalve järgi mõjutasid Soomes alla kukkunud droonide eksimist satelliitnavigatsiooni segamine ja ilm. Mudel ilma ei arvesta.', src: ['mtvKRP'] },
+  { who: 'ee', kind: 'Eesti ja liitlased', title: 'Avastamine ja tõrje', html: 'Radarid ja muud sensorid avastavad drooni, õhuvägi hoiatab elanikke ja liitlaste hävitajad võivad drooni teatud tingimustel alla tulistada. Kaitseministri sõnul on Eestis olemas ka püüdurdroonid.', src: ['kv0412', 'herem'] }
 ];
 
 export const MEANS_TITLE = 'Mis drooni mõjutab ja kes seda teeb';

@@ -72,7 +72,7 @@ function showGulf() {
   list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome alal tähistavad sinna kukkunud droone.</p>';
   const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src)])];
   panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Droonid on teel Venemaa naftasadamate ja tehaste poole.',
-    html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-topic="soome">Soome seisukoht</button> Mida Soome valitsus on öelnud ja mida mitte.</p>', src });
+    html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-topic="soome">Soome seisukoht</button> Mida Soome ametivõimud on öelnud ja mida mitte.</p>', src });
   for (const li of document.getElementById('pane-selgitus').querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
 }
 
