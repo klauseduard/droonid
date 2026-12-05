@@ -455,6 +455,7 @@ function start() {
     onScenario: (id) => setScenario(id),
     /** A map view from the reading view: without a flight, so that the map shows the scheme and the incidents. */
     onView: (view) => { if (state.run && view !== 'piiriala') setScenario('juhtumid'); setView(view); },
+    onShow: (id) => { state.topic = id; },
     runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; }
   });
   panel = createPanel({
@@ -494,8 +495,6 @@ function start() {
   buildLegend();
   select.addEventListener('change', () => setScenario(select.value));
   for (const b of document.querySelectorAll('.views .btn')) b.addEventListener('click', () => setView(b.dataset.view));
-  // the reading view remembers its topic; the topic list inside it sets state.topic through the page
-  $('doc-nav').addEventListener('click', (ev) => { const b = ev.target.closest('[data-topic]'); if (b) state.topic = b.dataset.topic; });
   $('play').addEventListener('click', () => setPlaying(!state.playing));
   $('sound').addEventListener('click', () => {
     if (!sound) sound = createSound();

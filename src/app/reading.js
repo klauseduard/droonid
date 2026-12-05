@@ -17,7 +17,7 @@ const uniq = (a) => [...new Set(a)];
 
 /**
  * nav, body: the elements of the topic list and of the page.
- * handlers: { onScenario(id), onView(view), runDemo(id) -> { spec, run } }
+ * handlers: { onScenario(id), onView(view), onShow(id), runDemo(id) -> { spec, run } }
  */
 export function createReading(nav, body, handlers) {
   let current = null, claim = null, mechanism = null;
@@ -140,6 +140,7 @@ export function createReading(nav, body, handlers) {
     if (id === current && body.firstChild) { if (mechanism) mechanism.start(); return; }
     if (mechanism) { mechanism.stop(); mechanism = null; }
     current = id;
+    if (handlers.onShow) handlers.onShow(id);
     for (const b of nav.querySelectorAll('[data-topic]')) b.setAttribute('aria-pressed', b.dataset.topic === id ? 'true' : 'false');
     write[id]();
     bindLinks();

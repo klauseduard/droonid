@@ -22,11 +22,23 @@ more reconstructions follow their sources step by step: the shoot-down of
 19 May 2026 over Põltsamaa, and two Russian-type drones over Lithuania
 (28 July 2025, and the shoot-down of 15 September 2026).
 
-**Soome laht** marks what the drones aim at (ports, a refinery, naval and
-industrial sites, ships struck at sea) and sets out Finland's position with
-six claims about it that the sources do not support. **Droonitüübid** shows
-six drone types by task and three drones at one scale. The border scene's
-commentary also explains which other sensors detect drones.
+**Soome laht** marks what the drones aim at: ports, a refinery, naval and
+industrial sites, and ships struck at sea. The border scene's commentary also
+explains which other sensors detect drones.
+
+A fifth button, **Selgitused**, set apart from the four map views, opens a
+wide reading page in place of the map, the bar and the panel. It holds the
+topics that have nothing to show on the map:
+
+- **Kuidas droon teab, kus ta on**: a drawing of one flight from the route
+  that is loaded before launch to the target, the five demo flights played
+  back from inside the drone (from the same simulation runs as the map), the
+  arithmetic of a heading error, and what affects a drone and who does it.
+- **Droonitüübid**: six drone types by task, and three drones at one scale.
+- **Süüdistused**: Russia's claim that Estonia opened its airspace, the
+  answers to it, and the claims about Russia checked by the same standard.
+- **Soome seisukoht**: the incidents in Finland, Finland's position, and six
+  claims about it that the sources do not support.
 
 A button «Heli» turns on a synthesised engine sound as a listener on the
 ground would hear it; the listener's place is marked on the map.
@@ -54,7 +66,9 @@ Estonia in a run is not an estimate and must not be quoted as one.
   `sim.js` runs a scenario to its end and returns a recording; the page plays
   the recording back.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
-  draws the border scene with three.js. A second renderer (CesiumJS, for
+  draws the border scene with three.js, `reading.js` and `mechanism.js` write
+  the reading view. New code writes HTML only through `html.js`; all HTML
+  comes from the fixed text in `src/content/`. A second renderer (CesiumJS, for
   example) would replace these two files and reuse everything else.
 - `src/content/`: Estonian text. `incidents.js`, `abroad.js`, `alert.js`,
   `claims.js`, `navigation.js`, `sensors.js`, `dronetypes.js` and `sources.js`
@@ -73,7 +87,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 44` and `fail 0`.
+Success ends with `pass 47` and `fail 0`.
 
 Build the page:
 
