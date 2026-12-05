@@ -69,7 +69,7 @@ function chainSvg() {
   <path class="mast" d="M200 236L206 200L212 236M206 200V194"/>
   <path class="wave" d="M214 192q8 8 0 16M222 186q14 14 0 28M232 180q20 20 0 40"/>
   <g class="nolink"><circle cx="268" cy="200" r="11"/><path d="M260 192L276 208"/></g>
-  <text class="sm" x="272" y="226" text-anchor="middle">${L.noLink}</text>
+  <text class="sm" x="252" y="226">${L.noLink}</text>
   ${mark(3, 268, 170)}
 
   <path class="tower" d="M590 236L598 196L606 236M598 196V188"/>

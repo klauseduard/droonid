@@ -7,17 +7,14 @@ page. It started from the author's earlier page «Ukraina droonid Eesti
 õhuruumis», which is kept as `reference/page.html` for development only; the
 incident lists and the source list were copied from it by a script.
 
-The model has four views, from wide to narrow. **Euroopa** shows drone
+The model has four map views, from wide to narrow, and a reading view. **Euroopa** shows drone
 incidents in countries that are not at war, 2022–2026. **Regioon** shows the
 route from Ukraine to the targets on the Gulf of Finland on a globe. **Eesti**
 shows the eight named incidents and the timeline of 2026. **Piiriala** is an
 invented piece of border in three dimensions, which shows what a radar sees
 from its antenna and why a gun may not fire in some directions. On the Regioon
 and Eesti views a simulation flies drones: single flights that each show one
-fault, a reconstruction of 11 November, and a free run of 40 drones. Two
-**Süüdistused** shows Russia's claim that Estonia opened its airspace and the
-answers to it as a timeline of 14 entries, and then examines the claims that
-Estonia, its allies and Ukraine make about Russia by the same standard. Three
+fault, a reconstruction of 11 November, and a free run of 40 drones. Three
 more reconstructions follow their sources step by step: the shoot-down of
 19 May 2026 over Põltsamaa, and two Russian-type drones over Lithuania
 (28 July 2025, and the shoot-down of 15 September 2026).
