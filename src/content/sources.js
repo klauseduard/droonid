@@ -1,0 +1,267 @@
+// The source list of the source page (reference/page.html, the object SRC), copied by tools/extract-content.cjs,
+// plus the two map sources. s: short name, t: full reference, u: address.
+
+export const SOURCES = {
+  "herem": {
+    "s": "Kaitseministri postitus",
+    "t": "Kaitseminister Martin Heremi postitus Ukraina droonidest Eesti õhuruumis, november–detsember 2026 (tekst edastatud lehe koostajale)"
+  },
+  "kv0412": {
+    "s": "Kaitsevägi, Postimees 04.12.2026",
+    "t": "Postimees, 04.12.2026: Riivo Valge ja Uku Arold. Õhuohtudest avatult: kuidas droonid Eestisse eksivad ja mida see meile tähendab (koos kaitseväe strateegilise kommunikatsiooni keskuse skeemiga «Drooniintsidendid 2026»)",
+    "u": "https://arvamus.postimees.ee/8595385/riivo-valge-uku-arold-ohuohtudest-avatult-kuidas-droonid-eestisse-eksivad-ja-mida-see-meile-tahendab"
+  },
+  "errRK": {
+    "t": "ERR, 25.11.2026: Herem riigikogu infotunnis Ukraina droonidest",
+    "u": "https://www.err.ee/1610206222/herem-vooglaiule-ukraina-ei-kasuta-eesti-ohuruumi-venemaa-rundamiseks"
+  },
+  "err1111": {
+    "t": "ERR, 11.11.2026: Herem: droonid sisenesid Eesti õhuruumi nii kagust kui ka kirdest",
+    "u": "https://www.err.ee/1610192935/herem-droonid-sisenesid-eesti-ohuruumi-nii-kagust-kui-ka-kirdest"
+  },
+  "errHoiatus": {
+    "t": "ERR, 12.11.2026: Herem: õhuhoiatus tuleb detailsemaks saada",
+    "u": "https://www.err.ee/1610193130/herem-ohuhoiatus-tuleb-detailsemaks-saada"
+  },
+  "errVene": {
+    "t": "ERR, 24.11.2026: Venemaa välisministeeriumi süüdistused ja Eesti vastus",
+    "u": "https://www.err.ee/1610204641/kaimo-kuusk-venemaa-ahvardustest-vagivallatseja-mangib-ohvrit"
+  },
+  "reb": {
+    "s": "Re:Baltica, 04.2026",
+    "t": "Re:Baltica (EDMO vahendusel), aprill 2026: How Russian propaganda created the tale of Baltic’s opening the skies to Ukrainian drones",
+    "u": "https://edmo.eu/?p=20069"
+  },
+  "meduzaProp": {
+    "s": "Meduza, 30.03.2026",
+    "t": "Meduza, 30.03.2026: Last week, Ukrainian drones reportedly landed in Latvia, Estonia, and Lithuania. Russian propaganda was quick to react",
+    "u": "https://meduza.io/en/feature/2026/03/30/last-week-ukrainian-drones-reportedly-landed-in-latvia-estonia-and-lithuania-russian-propaganda-was-quick-to-react"
+  },
+  "vmBalt": {
+    "s": "Välisministeerium, 10.04.2026",
+    "t": "Välisministeerium, 10.04.2026: Eesti, Läti ja Leedu välisministrite ühisavaldus Venemaa desinformatsioonikampaania kohta",
+    "u": "https://www.vm.ee/en/news/joint-statement-ministers-foreign-affairs-estonia-latvia-and-lithuania-regarding-ongoing"
+  },
+  "errAbi": {
+    "t": "ERR, 14.04.2026: Moskva süüdistas Balti riike ja Soomet kaasosaluses Vene naftasadamaid tabanud rünnakutes",
+    "u": "https://www.err.ee/1609995136/moskva-suudistas-balti-riike-ja-soomet-kaasosaluses-vene-naftasadamaid-tabanud-runnakutes"
+  },
+  "errUA": {
+    "s": "ERR, 19.05.2026 (Ukraina välisministeerium)",
+    "t": "ERR, 19.05.2026: Ukraina välisministeerium palus Balti riikidelt droonide tõttu vabandust",
+    "u": "https://www.err.ee/1610028289/ukraina-valisministeerium-vabandas-droonide-tottu-balti-riikide-ees"
+  },
+  "errNoot": {
+    "t": "ERR, 21.05.2026: Välisministeerium andis Vene saatkonnale üle noodi valeinfokampaania kohta",
+    "u": "https://www.err.ee/1610030398/valisministeerium-andis-vene-saatkonnale-ule-noodi-valeinfokampaania-kohta"
+  },
+  "errNoot2": {
+    "t": "ERR, 08.07.2026: Välisministeerium andis Vene saatkonnale noodi Eesti-vastase valeinfo levitamise kohta",
+    "u": "https://www.err.ee/1610073013/valisministeerium-andis-vene-saatkonnale-noodi-eesti-vastase-valeinfo-levitamise-kohta"
+  },
+  "errEmor": {
+    "s": "ERR, juuli 2026 (Emori küsitlus)",
+    "t": "ERR, juuli 2026: Uuring: kõige sagedamini peetakse droonijuhtumite eest vastutavaks Venemaad (riigikantselei tellitud Emori küsitlus, 9.–15.06.2026, 1319 vastajat)",
+    "u": "https://www.err.ee/1610068162/uuring-eesti-ohuruumi-joudnud-droonid-on-suurendanud-arevust-turvalisuse-parast"
+  },
+  "kas": {
+    "s": "Konrad Adenaueri Fond, 12.06.2026",
+    "t": "Konrad-Adenauer-Stiftung, International Reports, 12.06.2026: Marek Kohv. Baltic Drone incidents and Russian Narratives – What does that mean?",
+    "u": "https://www.kas.de/en/web/auslandsinformationen/artikel/detail/-/content/baltic-drone-incidents-and-russian-narratives-what-does-that-mean"
+  },
+  "errArold": {
+    "s": "ERR, 31.03.2026 (kaitseväe pressikonverents)",
+    "t": "ERR, 31.03.2026: Eesti õhuruumis viibis alla 10 drooni, PPA kontrollib kolme asukohta",
+    "u": "https://www.err.ee/1609982697/eesti-ohuruumis-viibis-alla-10-drooni-ppa-kontrollib-kolme-asukohta"
+  },
+  "errTarien": {
+    "t": "ERR, 26.05.2026: Tarien: üksikute ekslevate droonide pärast terve õhuruum sulgemist ei vääri",
+    "u": "https://www.err.ee/1610038099/tarien-uksikute-ekslevate-droonide-parast-terve-ohuruum-sulgemist-ei-vaari"
+  },
+  "err1905": {
+    "t": "ERR, 19.05.2026: Hävitajad tulistasid Põltsamaal alla Eesti õhuruumi tunginud drooni",
+    "u": "https://www.err.ee/1610028344/havitajad-tulistasid-keskpaeval-poltsamaal-alla-eesti-ohuruumi-tunginud-drooni"
+  },
+  "err3103": {
+    "t": "ERR, 31.03.2026: Öösel sattus Eesti õhuruumi mitu drooni, üks kukkus Tartumaal põllule",
+    "u": "https://www.err.ee/1609982355/oosel-sattus-eesti-ohuruumi-mitu-drooni-uks-kukkus-tartumaal-pollule"
+  },
+  "pm3103": {
+    "t": "Postimees, 31.03.2026: Järjekordne drooniöö",
+    "u": "https://www.postimees.ee/8443710/jarjekordne-droonioo-tekitab-kusimusi-mehitamata-soidukite-alla-toomises"
+  },
+  "tv3": {
+    "t": "TV3 uudised, 22.06.2026: Rõugest leitud droon",
+    "u": "https://www.tv3.ee/tv3telekanal/tv3-uudised/tv3-uudised-moodakaija-leidis-rouges-muru-seest-drooni-mille-kuljes-oli-viis-kilo-lohkeainet/"
+  },
+  "vt": {
+    "t": "Võrumaa Teataja, 18.06.2026: Plaani külast leitud droon",
+    "u": "https://www.vorumaateataja.ee/koik-uudised/elu-ja-kultuur/36877-vorumaal-jai-parast-ametnike-lahkumist-puu-otsa-veel-pool-drooni"
+  },
+  "errAakre": {
+    "t": "ERR, 26.08.2025: Põllumees leidis Eesti territooriumilt ründedrooni tükid",
+    "u": "https://www.err.ee/1609779048/pollumees-leidis-eesti-territooriumilt-rundedrooni-tukid"
+  },
+  "errAakre2": {
+    "t": "ERR, 23.12.2025: Kaitsepolitsei lõpetas Tartumaale kukkunud drooni uurimise",
+    "u": "https://www.err.ee/1609893841/kaitsepolitsei-lopetas-tartumaale-kukkunud-drooni-uurimise"
+  },
+  "errMichal": {
+    "t": "ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks",
+    "u": "https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks"
+  },
+  "kmin": {
+    "s": "Kaitseministeerium, 06.02.2026",
+    "t": "Kaitseministeerium, 06.02.2026: Sõjaline riigikaitse 2026. aastal (PDF)",
+    "u": "https://kaitseministeerium.ee/sites/default/files/documents/2026-06/20260206_2026_aasta_riigikaitses.pdf"
+  },
+  "wBalt": {
+    "s": "Wikipedia, Balti riikide koondartikkel",
+    "t": "Wikipedia: 2026 drone incursions into the Baltic states and Finland (koondartikkel, vaadatud 01.12.2026)",
+    "u": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland"
+  },
+  "wList": {
+    "s": "Wikipedia, koondloend",
+    "t": "Wikipedia: Violations of non-combatant airspace during the Russo-Ukrainian war (koondloend, vaadatud 01.12.2026)",
+    "u": "https://en.wikipedia.org/wiki/Violations_of_non-combatant_airspace_during_the_Russo-Ukrainian_war_(2022%E2%80%93present)"
+  },
+  "upUL": {
+    "t": "Ukrainska Pravda, 31.03.2026: Drones attack Russia’s Leningrad Oblast again, damage at port of Ust-Luga recorded",
+    "u": "https://www.pravda.com.ua/eng/news/2026/03/31/8027936/"
+  },
+  "tassQ1": {
+    "s": "TASS, 15.04.2026",
+    "t": "TASS (Venemaa riiklik uudisteagentuur), 15.04.2026: kuberneri ettekanne, 343 alla tulistatud drooni esimeses kvartalis",
+    "u": "https://tass.com/politics/2117537"
+  },
+  "meduzaQ1": {
+    "s": "Meduza, 15.04.2026",
+    "t": "Meduza, 15.04.2026: sama ettekanne arvuga 243",
+    "u": "https://meduza.io/en/news/2026/04/15/russia-s-leningrad-region-shot-down-243-ukrainian-drones-in-the-first-3-months-of-2026-governor-says"
+  },
+  "tass1111": {
+    "s": "TASS, 11.11.2026",
+    "t": "TASS (Venemaa riiklik uudisteagentuur), 11.11.2026: kuberneri teade 141 alla tulistatud droonist",
+    "u": "https://tass.com/emergencies/2215815"
+  },
+  "lsm": {
+    "t": "LSM, 25.03.2026: Drone that crashed in Latvia confirmed as Ukrainian",
+    "u": "https://eng.lsm.lv/article/society/defence/25.03.2026-drone-that-crashed-in-latvia-confirmed-as-ukrainian.a640380/"
+  },
+  "meduzaLV": {
+    "t": "Meduza, 12.05.2026: Ukrainian drones crashing in Latvia trigger a government crisis",
+    "u": "https://meduza.io/en/feature/2026/05/12/ukrainian-drones-crashing-in-latvia-trigger-a-government-crisis-as-the-nation-s-defense-minister-resigns"
+  },
+  "meduzaLT": {
+    "t": "Meduza, 18.05.2026: Crashed Ukrainian drone found in Lithuania",
+    "u": "https://meduza.io/en/news/2026/05/18/crashed-ukrainian-drone-found-in-lithuania"
+  },
+  "lrt": {
+    "t": "LRT, 19.10.2026: Sunday drone crash was part of Ukrainian attack on St Petersburg",
+    "u": "https://www.lrt.lt/en/news-in-english/19/3087078/lithuanian-minister-says-sunday-drone-crash-was-part-of-ukrainian-attack-on-st-petersburg"
+  },
+  "kiFI": {
+    "t": "Kyiv Independent, 29.03.2026: Ukrainian drone crashes in Finland",
+    "u": "https://kyivindependent.com/downed-ukrainian-drone-identified-in-finland/"
+  },
+  "reutersFI": {
+    "s": "Reuters, 30.03.2026",
+    "t": "Reuters (US News), 30.03.2026: Stray Ukrainian drone that fell in Finland had a warhead",
+    "u": "https://www.usnews.com/news/world/articles/2026-03-30/ukrainian-stray-drone-that-fell-in-finland-carried-a-warhead-police-say"
+  },
+  "nbcPL": {
+    "t": "NBC News, 10.09.2025: Poland shoots down Russian drones",
+    "u": "https://www.nbcnews.com/world/rcna230251"
+  },
+  "acaPL": {
+    "t": "Arms Control Association, 10.2025: NATO downs Russian drones over Poland",
+    "u": "https://www.armscontrol.org/act/2025-10/news/nato-downs-russian-drones-over-poland"
+  },
+  "reutersRO": {
+    "s": "Reuters, 24.07.2026",
+    "t": "Reuters (US News), 24.07.2026: Romania shoots down drone in airspace incursion for first time",
+    "u": "https://www.usnews.com/news/world/articles/2026-07-24/romania-shoots-down-drone-breaching-its-airspace-president-says"
+  },
+  "cnnRO": {
+    "t": "CNN, 15.08.2026: NATO fighter jet shoots down drone breaching Romania’s airspace",
+    "u": "https://us.cnn.com/2026/08/15/europe/drone-romania-airspace-nato-hnk-intl"
+  },
+  "kiMD": {
+    "t": "Kyiv Independent, 08.09.2026: Russian drone violates Moldovan and Romanian airspace",
+    "u": "https://kyivindependent.com/russian-drone-violates-moldovan-and-romanian-airspace-crashes-in-moldova/"
+  },
+  "kpMD": {
+    "t": "Kyiv Post, 03.10.2026: Russian drones breach Moldovan airspace, crash in 4 districts",
+    "u": "https://www.kyivpost.com/post/86022"
+  },
+  "euMD": {
+    "t": "Euronews, 17.11.2026: Moldova closes airspace after Shahed-type drone detected",
+    "u": "https://www.euronews.com/2026/11/17/moldova-closes-airspace-after-shahed-type-drone-detected-heading-towards-chisinau"
+  },
+  "bbBG": {
+    "t": "Bloomberg, 08.08.2026: Bulgaria says crashed drone near Romania border likely Ukrainian",
+    "u": "https://www.bloomberg.com/news/articles/2026-08-08/bulgaria-says-drone-crashes-near-gas-pipeline-after-entering-from-romania"
+  },
+  "liutyi": {
+    "s": "Militarnyi",
+    "t": "Militarnyi: An-196 Liutyi (mõõtmed, lõhkepea)",
+    "u": "https://militarnyi.com/en/news/an-196-liutyi-armed-with-compact-air-to-surface-missiles/"
+  },
+  "liutyi2": {
+    "s": "GlobalMilitary.net",
+    "t": "GlobalMilitary.net: An-196 Liutyi (kiirus, lennukaugus)",
+    "u": "https://www.globalmilitary.net/aircraft/liutyi/"
+  },
+  "fp1": {
+    "s": "Wikipedia, FP-1",
+    "t": "Wikipedia: Fire Point FP-1",
+    "u": "https://en.wikipedia.org/wiki/Fire_Point_FP-1"
+  },
+  "csis": {
+    "s": "CSIS Missile Threat",
+    "t": "CSIS Missile Threat: Shahed-131 and 136",
+    "u": "https://missilethreat.csis.org/missile/shahed-131-and-136/"
+  },
+  "gerbera": {
+    "s": "Wikipedia, Gerbera",
+    "t": "Wikipedia: Gerbera (drone)",
+    "u": "https://en.wikipedia.org/wiki/Gerbera_(drone)"
+  },
+  "gerbera2": {
+    "t": "Ukrainska Pravda, 02.11.2026: Defence Intelligence reveals upgraded Gerbera drone",
+    "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060813/"
+  },
+  "geran5": {
+    "s": "GlobalMilitary.net, Geran-5",
+    "t": "GlobalMilitary.net: Geran-5 ja An-196 võrdlus",
+    "u": "https://www.globalmilitary.net/compare/aircraft/geran-5-vs-liutyi/"
+  },
+  "sting": {
+    "t": "NV, 13.03.2026: Inside Ukrainian STING interceptor",
+    "u": "https://english.nv.ua/nation/the-drone-killer-inside-the-sting-fpv-interceptor-50591418.html"
+  },
+  "sting2": {
+    "t": "DroneXL, 01.03.2026: Ukraine is scaling up interceptor drones",
+    "u": "https://dronexl.co/2026/03/01/ukraine-is-scaling-up-interceptor-drones-as-russias-shahed-threat-outpaces-every-defense"
+  },
+  "p4p": {
+    "t": "Postimees, 27.05.2026: Eesti ettevõte lõi drooni ja raketi hübriidi",
+    "u": "https://tehnika.postimees.ee/8478910/eesti-ettevote-loi-drooni-ja-raketi-hubriidi-ukraina-katsetab-seda-juba-lahinguvaljal"
+  },
+  "osm": {
+    "s": "OpenStreetMap",
+    "t": "Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL",
+    "u": "https://www.openstreetmap.org/copyright"
+  },
+  "ne": {
+    "s": "Natural Earth",
+    "t": "Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand",
+    "u": "https://www.naturalearthdata.com"
+  }
+};
+
+export function sourceShort(key) {
+  const s = SOURCES[key];
+  if (!s) throw new Error('unknown source: ' + key);
+  return s.s || s.t.split(':')[0].replace(/\s*\(.*$/, '');
+}

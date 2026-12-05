@@ -1,0 +1,374 @@
+// The map: static geography, the scheme of the Defence Forces, incidents, and one frame of a recorded run.
+// MapLibre draws everything except text. Text labels are DOM elements, because map text would need glyph files
+// from a server, and this page loads nothing but itself.
+
+import { palette } from './theme.js';
+import { makeIcons, hatch, imageData, ICON_PIXEL_RATIO } from './icons.js';
+import { BANDS, BASES, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
+import { angDiff, bearingDeg, densify, destination, distKm, interpolate } from '../sim/geo.js';
+import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
+import { INCIDENTS } from '../content/incidents.js';
+
+const maplibregl = window.maplibregl;
+const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m data
+const NOV11_TRACK = [[24.15, 53.5], [23.97, 54.02], [24.75, 56.2], [26.834, 57.609], [28.2, 57.95]];
+
+/** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
+export const CAMERAS = {
+  regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
+  eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
+};
+const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
+
+const fc = (features) => ({ type: 'FeatureCollection', features });
+const feat = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties });
+const point = (p, properties) => feat({ type: 'Point', coordinates: p }, properties);
+const line = (coords, properties) => feat({ type: 'LineString', coordinates: coords }, properties);
+const EMPTY = fc([]);
+
+function circle(c, rKm, n = 72) {
+  const ring = [];
+  for (let i = 0; i <= n; i++) ring.push(destination(c, i * 360 / n, rKm));
+  return ring;
+}
+
+/** A band as a ribbon with an arrow head. The last point of the band is the tip of the arrow. */
+function ribbon(band, halfKm) {
+  const body = band.slice(0, -1), tip = band[band.length - 1], left = [], right = [];
+  body.forEach((p, i) => {
+    const brg = bearingDeg(body[Math.max(0, i - 1)], i < body.length - 1 ? body[i + 1] : tip);
+    left.push(destination(p, brg - 90, halfKm)); right.push(destination(p, brg + 90, halfKm));
+  });
+  const last = body[body.length - 1], brg = bearingDeg(last, tip);
+  const ring = [...left, destination(last, brg - 90, halfKm * 2.1), tip, destination(last, brg + 90, halfKm * 2.1), ...right.reverse()];
+  ring.push(ring[0]);
+  return ring;
+}
+
+function staticData(geo) {
+  const measure = densify(NEAREST_UA, TARGETS.ustluga.p, 20);
+  const total = distKm(NEAREST_UA, TARGETS.ustluga.p), ticks = [];
+  for (let d = 200; d < total; d += 200) ticks.push(point(interpolate(NEAREST_UA, TARGETS.ustluga.p, d / total), { icon: 'tick' }));
+  const b = geo.detailBox;
+  const places = [
+    ...Object.values(TARGETS).map((t) => point(t.p, { icon: 'target' })),
+    ...Object.values(BASES).map((t) => point(t.p, { icon: 'base' }))
+  ];
+  return {
+    'region-countries': geo.region.countries,
+    'region-lakes': geo.region.lakes,
+    'region-lines': fc([feat({ type: 'MultiLineString', coordinates: geo.region.lines })]),
+    'detail-sea': fc([feat({ type: 'Polygon', coordinates: [[[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]]] })]),
+    'detail-countries': geo.detail.countries,
+    'detail-lakes': geo.detail.lakes,
+    'detail-lines': fc([feat({ type: 'MultiLineString', coordinates: geo.detail.lines })]),
+    'ee-land': fc([feat(geo.detail.eeLand)]),
+    'counties': geo.detail.counties,
+    'border-ru': fc([feat({ type: 'MultiLineString', coordinates: geo.detail.borderRU })]),
+    'border-lv': fc([feat({ type: 'MultiLineString', coordinates: geo.detail.borderLV })]),
+    'limit': fc([feat({ type: 'MultiLineString', coordinates: geo.airspace.limit })]),
+    'bands': fc(Object.values(BANDS).map((band) => feat({ type: 'Polygon', coordinates: [ribbon(band, 24)] }))),
+    'measure': fc([line(measure)]),
+    'ticks': fc(ticks),
+    'nov11': fc([line(NOV11_TRACK)]),
+    'places': fc(places)
+  };
+}
+
+function buildStyle(c, data) {
+  const sources = {};
+  for (const [id, d] of Object.entries(data)) sources[id] = { type: 'geojson', data: d, tolerance: 0.2 };
+  const landBy = ['match', ['get', 'a2'], 'RU', c.landRU, 'UA', c.landUA, c.land];
+  const sym = (id, source, extra = {}, layout = {}) => Object.assign({
+    id, type: 'symbol', source,
+    layout: Object.assign({ 'icon-image': ['get', 'icon'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': 1 }, layout)
+  }, extra);
+  // symbols shrink at the scale of the whole region, where forty drones share a few hundred pixels
+  const byZoom = (small, full) => ['interpolate', ['linear'], ['zoom'], 4.2, small, 6.6, full];
+  const rotated = { 'icon-rotate': ['get', 'hdg'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-size': byZoom(0.5, 1) };
+  return {
+    version: 8,
+    projection: { type: 'globe' },
+    sources,
+    layers: [
+      { id: 'water', type: 'background', paint: { 'background-color': c.water } },
+      { id: 'region-land', type: 'fill', source: 'region-countries', paint: { 'fill-color': ['match', ['get', 'a2'], 'EE', c.landEE, 'RU', c.landRU, 'UA', c.landUA, c.land], 'fill-antialias': false } },
+      { id: 'region-lakes', type: 'fill', source: 'region-lakes', maxzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
+      { id: 'region-lines', type: 'line', source: 'region-lines', maxzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.8 } },
+      { id: 'detail-sea', type: 'fill', source: 'detail-sea', minzoom: DETAIL_Z, paint: { 'fill-color': c.water, 'fill-antialias': false } },
+      { id: 'detail-land', type: 'fill', source: 'detail-countries', minzoom: DETAIL_Z, paint: { 'fill-color': landBy, 'fill-antialias': false } },
+      { id: 'ee-land', type: 'fill', source: 'ee-land', minzoom: DETAIL_Z, paint: { 'fill-color': c.landEE, 'fill-antialias': false } },
+      { id: 'detail-lakes', type: 'fill', source: 'detail-lakes', minzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
+      { id: 'county-alert', type: 'fill', source: 'counties', filter: ['in', ['get', 'name'], ['literal', []]], paint: { 'fill-color': c.alertFill, 'fill-opacity': 0.75 } },
+      { id: 'county-alert-hatch', type: 'fill', source: 'counties', filter: ['in', ['get', 'name'], ['literal', []]], paint: { 'fill-pattern': 'hatch-alert' } },
+      { id: 'county-lines', type: 'line', source: 'counties', minzoom: 6.2, paint: { 'line-color': c.faint, 'line-width': 0.7 } },
+      { id: 'detail-lines', type: 'line', source: 'detail-lines', minzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.9 } },
+      { id: 'border-lv', type: 'line', source: 'border-lv', minzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 1.1 } },
+      { id: 'limit', type: 'line', source: 'limit', minzoom: DETAIL_Z, paint: { 'line-color': c.teal, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
+      { id: 'border-ru', type: 'line', source: 'border-ru', minzoom: DETAIL_Z, paint: { 'line-color': c.ink, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
+      { id: 'bands', type: 'fill', source: 'bands', paint: { 'fill-color': c.violet, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.17, 6.4, 0.07] } },
+      { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': 0.09 } },
+      { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': 1.4, 'line-dasharray': [4, 3] } },
+      { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
+      sym('ticks', 'ticks', { maxzoom: 6.4 }),
+      { id: 'nov11', type: 'line', source: 'nov11', paint: { 'line-color': c.muted, 'line-width': 1.6, 'line-dasharray': [3, 3] } },
+      { id: 'plan', type: 'line', source: 'plan', paint: { 'line-color': c.violet, 'line-width': 1.2, 'line-dasharray': [0.6, 3], 'line-opacity': 0.9 }, layout: { 'line-cap': 'round' } },
+      { id: 'trails', type: 'line', source: 'trails', paint: { 'line-color': c.violet, 'line-width': ['case', ['get', 'ee'], 2.2, 1.1], 'line-opacity': ['case', ['get', 'ee'], 0.95, 0.5] }, layout: { 'line-join': 'round' } },
+      { id: 'links', type: 'line', source: 'links', paint: { 'line-color': c.violet, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
+      { id: 'tracklinks', type: 'line', source: 'tracklinks', paint: { 'line-color': c.teal, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
+      sym('marks', 'marks', {}, { 'icon-size': byZoom(0.5, 0.85) }),
+      sym('places', 'places'),
+      sym('incidents', 'incidents', {}, { 'symbol-sort-key': ['get', 'order'] }),
+      sym('ghosts', 'ghosts', {}, rotated),
+      sym('tracks', 'tracks', {}, { 'icon-size': byZoom(0.55, 1.05) }),
+      sym('drones', 'drones', {}, rotated),
+      sym('fighters', 'fighters', {}, rotated)
+    ]
+  };
+}
+
+/** Towns that sit too close to a larger neighbour or to an incident mark to be named at the scale of all Estonia. */
+const CROWDED = new Set(['Jõhvi', 'Sillamäe', 'Kohtla-Järve', 'Valga']);
+
+/** Labels: [text, lon, lat, class, minZoom, maxZoom, anchor]. */
+function labelList() {
+  const L = [
+    ['Eesti', 25.6, 58.8, 'country home', 0, 6.2], ['Läti', 25.4, 56.9, 'country', 0, 7.5], ['Leedu', 23.9, 55.35, 'country', 0, 7.5],
+    ['Valgevene', 28.0, 53.5, 'country', 0, 7.5], ['Ukraina', 31.5, 49.7, 'country', 0, 7.5], ['Venemaa', 33.6, 57.0, 'country', 0, 6.2],
+    ['Venemaa', 28.75, 58.3, 'country', 6.2, 20], ['Soome', 26.2, 62.2, 'country', 0, 7.5], ['Poola', 20.5, 52.3, 'country', 0, 7.5],
+    ['Rootsi', 15.6, 60.2, 'country', 0, 7.5], ['Läti', 25.6, 57.2, 'country', 6.2, 20],
+    ['Kiiev', 30.52, 50.45, 'town big', 3.8, 20, 'left'], ['Minsk', 27.56, 53.9, 'town big', 3.8, 20, 'left'], ['Riia', 24.11, 56.95, 'town big', 3.8, 20, 'right'],
+    ['Vilnius', 25.28, 54.69, 'town big', 4.2, 20, 'left'], ['Helsingi', 24.94, 60.17, 'town big', 4.2, 20, 'right'], ['Moskva', 37.62, 55.75, 'town big', 3.8, 20, 'left'],
+    ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['857 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
+    ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
+    ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
+  ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center' }));
+  for (const t of TOWNS) {
+    if (t.name === 'Narva-Jõesuu' || t.name === 'Maardu' || t.name === 'Keila') continue;
+    L.push({ text: t.name, p: t.p, cls: t.size >= 2 ? 'town big' : 'town', z0: t.size >= 3 ? 5.4 : t.size === 2 && !CROWDED.has(t.name) ? 6.3 : 7.7, z1: 20, anchor: 'top' });
+  }
+  return L;
+}
+
+export function createMapView(container, geo, handlers = {}) {
+  if (!maplibregl) throw new Error('MapLibre GL JS did not load');
+  let colors = palette();
+  let icons = makeIcons(colors);
+  let patterns = { 'hatch-alert': hatch(colors.alert) };
+  const data = staticData(geo);
+  // sources that change while the page runs
+  const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
+  let alerted = '';
+  let showNov11 = true, showScheme = true;
+  let selectedIncident = null;
+
+  // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.
+  dyn.incidents = incidentFeatures();
+  dyn.zones = zoneFeatures(ZONES.filter((z) => z.basis === 'skeem'));
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const b0 = CAMERAS.eesti.box;
+  const map = new maplibregl.Map({
+    container, style: buildStyle(colors, Object.assign({}, data, dyn)),
+    bounds: [[b0[0], b0[1]], [b0[2], b0[3]]], fitBoundsOptions: { padding: PADDING }, pitch: 0, bearing: 0,
+    minZoom: 3.5, maxZoom: 10.5, maxPitch: 62, attributionControl: false, renderWorldCopies: false,
+    maxBounds: [[-4, 38], [62, 73]]
+  });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
+  map.on('styleimagemissing', (e) => {
+    const c = icons[e.id] || patterns[e.id];
+    if (c && !map.hasImage(e.id)) map.addImage(e.id, imageData(c), { pixelRatio: ICON_PIXEL_RATIO });
+  });
+
+  // ---------- labels ----------
+  const labels = labelList().map((l) => {
+    const el = document.createElement('div');
+    el.className = 'lbl ' + l.cls; el.textContent = l.text;
+    const offset = l.anchor === 'left' ? [9, 0] : l.anchor === 'right' ? [-9, 0] : l.anchor === 'top' ? [0, 5] : l.anchor === 'bottom' ? [0, -9] : [0, 0];
+    const marker = new maplibregl.Marker({ element: el, anchor: l.anchor, offset }).setLngLat(l.p).addTo(map);
+    return Object.assign({ el, marker }, l);
+  });
+  const incidentLabels = INCIDENTS.map((inc) => {
+    const el = document.createElement('div');
+    el.className = 'lbl inc'; el.textContent = inc.label + ' ' + inc.name;
+    const p = inc.pins[0].p;
+    const side = inc.id === 'i0331' || inc.id === 'i0603' || inc.id === 'i0325' ? 'left' : inc.id === 'i0718' ? 'bottom' : 'right';
+    const offset = side === 'left' ? [12, 0] : side === 'right' ? [-12, 0] : side === 'top' ? [0, 12] : [0, -12];
+    const marker = new maplibregl.Marker({ element: el, anchor: side, offset }).setLngLat(p).addTo(map);
+    return { el, marker, id: inc.id, z0: 6.1, z1: 20 };
+  });
+  let incidentsVisible = true;
+  function refreshLabels() {
+    const z = map.getZoom();
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme);
+    for (const l of incidentLabels) {
+      l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
+      l.el.classList.toggle('sel', l.id === selectedIncident);
+    }
+  }
+  map.on('zoom', refreshLabels);
+
+  // ---------- helpers ----------
+  const whenReady = (fn) => (map.isStyleLoaded() ? fn() : map.once('idle', fn));
+  function setData(id, d) {
+    dyn[id] = d;
+    const s = map.getSource(id);
+    if (s) s.setData(d);
+  }
+  function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
+  function applyToggles() {
+    for (const id of ['bands', 'measure', 'ticks']) vis(id, showScheme);
+    vis('nov11', showNov11);
+    vis('incidents', incidentsVisible);
+    if (map.getLayer('county-alert')) {
+      const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
+      map.setFilter('county-alert', f); map.setFilter('county-alert-hatch', f);
+    }
+  }
+
+  function incidentFeatures() {
+    const out = [];
+    for (const inc of INCIDENTS) for (const pin of inc.pins) {
+      const sel = inc.id === selectedIncident;
+      out.push(point(pin.p, { id: inc.id, icon: 'inc-' + pin.kind + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
+    }
+    return fc(out);
+  }
+
+  map.on('load', () => { applyToggles(); refreshLabels(); });
+  map.on('click', 'incidents', (e) => { if (e.features && e.features[0] && handlers.onIncident) handlers.onIncident(e.features[0].properties.id); });
+  map.on('mouseenter', 'incidents', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'incidents', () => { map.getCanvas().style.cursor = ''; });
+
+  function zoneFeatures(zones) {
+    return fc(zones.map((z) => feat({ type: 'Polygon', coordinates: [circle(z.c, z.rKm)] }, { basis: z.basis })));
+  }
+
+  // ---------- a recorded run ----------
+  let run = null, trailKey = -1, markKey = -1;
+
+  function lerpPoint(a0, a1, o, w) { return [a0[o] + (a1[o] - a0[o]) * w, a0[o + 1] + (a1[o + 1] - a0[o + 1]) * w]; }
+
+  function renderFrame(t) {
+    if (!run) return;
+    const frames = run.frames, x = Math.max(0, Math.min(frames.length - 1, t / run.dtS));
+    const i0 = Math.floor(x), i1 = Math.min(frames.length - 1, i0 + 1), w = x - i0;
+    const f0 = frames[i0], f1 = frames[i1], n = run.drones.length;
+    const drones = [], ghosts = [], links = [], tracks = [], tracklinks = [], fighters = [];
+    const pos = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const o = i * FRAME_STRIDE, s0 = f0.s[i], s1 = f1.s[i];
+      if (s0 !== STATUS.FLYING) continue;
+      const flying = s1 === STATUS.FLYING;
+      const p = flying ? lerpPoint(f0.d, f1.d, o, w) : [f0.d[o], f0.d[o + 1]];
+      const hdg = f0.d[o + 2] + angDiff(f0.d[o + 2], f1.d[o + 2]) * (flying ? w : 0);
+      pos[i] = p;
+      const m = f0.m[i], nav = m & 3, inEE = (m & 32) !== 0, jet = run.drones[i].jet;
+      drones.push(point(p, { icon: (jet ? 'jet' : 'drone') + (inEE ? '-in' : ''), hdg, id: i }));
+      if (nav !== NAV.GNSS) {
+        const e = flying ? lerpPoint(f0.d, f1.d, o + 4, w) : [f0.d[o + 4], f0.d[o + 5]];
+        ghosts.push(point(e, { icon: 'drone-ghost', hdg }));
+        links.push(line([p, e]));
+      }
+    }
+    const next = new Map(f1.tracks.map((tr) => [tr[0], tr]));
+    for (const tr of f0.tracks) {
+      const b = next.get(tr[0]);
+      const p = b ? [tr[1] + (b[1] - tr[1]) * w, tr[2] + (b[2] - tr[2]) * w] : [tr[1], tr[2]];
+      tracks.push(point(p, { icon: tr[4] ? 'track' : 'track-coast' }));
+      // where the predicted track has drifted away from the drone, a dotted line shows the gap
+      if (!tr[4] && pos[tr[0]] && distKm(p, pos[tr[0]]) > 1.5) tracklinks.push(line([p, pos[tr[0]]]));
+    }
+    f0.fighters.forEach((g, k) => {
+      if (g[3] === 'ground' || g[3] === 'scramble') return;
+      const b = f1.fighters[k];
+      fighters.push(point([g[0] + (b[0] - g[0]) * w, g[1] + (b[1] - g[1]) * w], { icon: 'fighter', hdg: g[2] + angDiff(g[2], b[2]) * w }));
+    });
+    setData('drones', fc(drones)); setData('ghosts', fc(ghosts)); setData('links', fc(links));
+    setData('tracks', fc(tracks)); setData('tracklinks', fc(tracklinks)); setData('fighters', fc(fighters));
+
+    // trails: rebuilt when the frame index passes a multiple of the trail step
+    const step = run.trailStep, key = Math.floor(i0 / step);
+    if (key !== trailKey) {
+      trailKey = key;
+      const trails = [];
+      for (let i = 0; i < n; i++) {
+        const d = run.drones[i], path = run.paths[i];
+        const first = Math.ceil(d.launchT / run.dtS), lastFrame = d.endT != null ? Math.min(i0, Math.round(d.endT / run.dtS)) : i0;
+        if (lastFrame <= first) continue;
+        const done = d.endT != null && d.endT <= f0.t;
+        if (done && !d.eeEntries && n > 1) continue;      // in a wave, only the drones that reached Estonia keep their trail
+        const coords = [];
+        for (let k = first; k < lastFrame; k += step) coords.push([path[2 * k], path[2 * k + 1]]);
+        coords.push([path[2 * lastFrame], path[2 * lastFrame + 1]]);
+        if (coords.length > 1) trails.push(line(coords, { ee: d.eeEntries > 0 || n === 1 }));
+      }
+      setData('trails', fc(trails));
+    }
+    // marks of finished drones
+    let count = 0;
+    while (count < run.finals.length && run.finals[count].t <= f0.t) count++;
+    if (count !== markKey) {
+      markKey = count;
+      setData('marks', fc(run.finals.slice(0, count).map((e) => point(e.p, { icon: e.icon }))));
+    }
+    const a = f0.alerts.join('|');
+    if (a !== alerted) { alerted = a; applyToggles(); }
+  }
+
+  function setRun(r, scenario) {
+    run = r; trailKey = -1; markKey = -1;
+    if (!r) {
+      for (const id of ['plan', 'trails', 'links', 'tracklinks', 'marks', 'ghosts', 'tracks', 'drones', 'fighters']) setData(id, EMPTY);
+      setData('zones', zoneFeatures(ZONES.filter((z) => z.basis === 'skeem')));
+      if (alerted) { alerted = ''; applyToggles(); }
+      return;
+    }
+    const n = r.drones.length, frames = r.frames;
+    r.paths = r.drones.map((_, i) => {
+      const a = new Float32Array(frames.length * 2);
+      for (let k = 0; k < frames.length; k++) { a[2 * k] = frames[k].d[i * FRAME_STRIDE]; a[2 * k + 1] = frames[k].d[i * FRAME_STRIDE + 1]; }
+      return a;
+    });
+    r.trailStep = n > 1 ? 12 : 3;
+    const iconOf = (e) => (e.type === 'hit-target' ? 'hit' : e.type === 'destroyed' ? 'gone' : e.where && e.where !== 'outside' ? 'wreck-ee' : 'wreck');
+    r.finals = r.events.filter((e) => ['crash', 'destroyed', 'hit-target', 'shot-down'].includes(e.type)).map((e) => ({ t: e.t, p: e.p, icon: iconOf(e) }));
+    setData('zones', zoneFeatures(scenario.zones || []));
+    const plans = [];
+    if (n === 1) {
+      const spec = scenario.drones[0];
+      plans.push(line(spec.script ? spec.script.path : [spec.start, ...spec.route]));
+    }
+    setData('plan', fc(plans));
+  }
+
+  return {
+    map,
+    setRun, renderFrame,
+    resize() { map.resize(); },
+    /** Move the camera so that the box [west, south, east, north] is visible. */
+    fly({ box, pitch }) {
+      const cam = map.cameraForBounds([[box[0], box[1]], [box[2], box[3]]], { padding: PADDING, bearing: 0 });
+      if (!cam) return;
+      const to = { center: cam.center, zoom: Math.min(cam.zoom, 9), pitch: pitch || 0, bearing: 0 };
+      if (reduced) map.jumpTo(to); else map.flyTo(Object.assign(to, { duration: 1400, essential: true }));
+    },
+    /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
+    setLayers({ scheme, nov11, incidents }) {
+      showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
+      whenReady(() => { applyToggles(); refreshLabels(); });
+    },
+    selectIncident(id) {
+      selectedIncident = id;
+      whenReady(() => { setData('incidents', incidentFeatures()); refreshLabels(); });
+    },
+    /** Redraw everything in the colours of the current theme. */
+    retheme() {
+      colors = palette(); icons = makeIcons(colors); patterns = { 'hatch-alert': hatch(colors.alert) };
+      map.setStyle(buildStyle(colors, Object.assign({}, data, dyn)));
+      map.once('styledata', applyToggles);
+    },
+    icons: () => icons,
+    colors: () => colors
+  };
+}

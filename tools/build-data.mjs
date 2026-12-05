@@ -19,14 +19,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { feature } from 'topojson-client';
+import { feature, mesh } from 'topojson-client';
 import polygonClipping from 'polygon-clipping';
 import { COUNTIES } from './county-names.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
-const REGION_BOX = [4, 42, 52, 71];        // lon0, lat0, lon1, lat1
+const REGION_BOX = [-12, 34, 70, 76];      // lon0, lat0, lon1, lat1; wider than any view, so that its edge never shows
 const DETAIL_BOX = [19.5, 53, 35.5, 62];
 const NEAR_BOX = [20.5, 56.8, 29.6, 60.7];   // where Natural Earth land is needed for cutting Estonia's outline
 
@@ -176,6 +176,15 @@ function countries(topoPath, box, digits) {
   return { topo, raw: fc.features, features: out };
 }
 
+/**
+ * Coastlines and borders as lines, for drawing outlines. A polygon outline would also draw the edge of the clip box.
+ * skip(a, b) leaves out the border between two countries, given their numeric ids.
+ */
+function outlines(topo, box, digits, skip = () => false) {
+  const m = mesh(topo, topo.objects.countries, (a, b) => !skip(Number(a.id), Number(b.id)));
+  return m.coordinates.flatMap((l) => clipLine(l, box, digits));
+}
+
 const region = countries('node_modules/world-atlas/countries-50m.json', REGION_BOX, 2);
 const detail = countries('node_modules/world-atlas/countries-10m.json', DETAIL_BOX, 3);
 
@@ -260,9 +269,11 @@ const out = {
   note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL.',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
-  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)) },
+  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: outlines(region.topo, REGION_BOX, 2) },
   detail: {
     countries: fc(detail.features),
+    // without Estonia's borders with Russia and Latvia, which come from OpenStreetMap below
+    lines: outlines(detail.topo, DETAIL_BOX, 3, (a, b) => a !== b && (a === 233 || b === 233)),
     lakes: fc(lakes(DETAIL_BOX, 3, 8)),
     eeLand: { type: 'MultiPolygon', coordinates: eeLand },
     counties: fc(counties),
@@ -279,7 +290,7 @@ fs.writeFileSync(file, JSON.stringify(out));
 const kb = (o) => (JSON.stringify(o).length / 1024).toFixed(0) + ' KB';
 const pts = (lines) => lines.map((l) => l.length).join('+');
 console.log(`wrote ${file}: ${kb(out)}`);
-console.log(`  region countries ${region.features.length} (${kb(out.region.countries)}), lakes ${out.region.lakes.features.length}`);
-console.log(`  detail countries ${detail.features.length} (${kb(out.detail.countries)}), lakes ${out.detail.lakes.features.length} (${kb(out.detail.lakes)})`);
+console.log(`  region countries ${region.features.length} (${kb(out.region.countries)}), lakes ${out.region.lakes.features.length}, lines ${kb(out.region.lines)}`);
+console.log(`  detail countries ${detail.features.length} (${kb(out.detail.countries)}), lakes ${out.detail.lakes.features.length} (${kb(out.detail.lakes)}), lines ${kb(out.detail.lines)}`);
 console.log(`  Estonia: boundary ${eeRing.length} points, land ${eeLand.length} polygon(s) (${kb(eeLand)}), counties ${counties.length} (${kb(out.detail.counties)})`);
 console.log(`  boundary parts by points: Russia ${pts(boundary.RU)}; Latvia ${pts(boundary.LV)}; sea ${pts(boundary.sea)}`);

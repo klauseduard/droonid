@@ -1,0 +1,147 @@
+// Map symbols, drawn on a canvas in the colours of the current theme. Every symbol points north (up).
+// The map rotates drone, track and fighter symbols to their heading.
+
+const S = 32;   // logical size in CSS pixels
+const R = 2;    // pixel ratio of the bitmap
+
+function canvas(draw) {
+  const c = document.createElement('canvas');
+  c.width = c.height = S * R;
+  const g = c.getContext('2d');
+  g.scale(R, R);
+  g.translate(S / 2, S / 2);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  draw(g);
+  return c;
+}
+
+function dronePath(g) {            // straight wing, slim fuselage, V tail: a long-range piston drone seen from above
+  g.beginPath();
+  g.moveTo(0, -11); g.lineTo(1.8, -7); g.lineTo(1.8, -2.5); g.lineTo(11, -0.5); g.lineTo(11, 2); g.lineTo(1.8, 2.2);
+  g.lineTo(1.4, 8); g.lineTo(5, 10.5); g.lineTo(5, 12); g.lineTo(0, 11); g.lineTo(-5, 12); g.lineTo(-5, 10.5); g.lineTo(-1.4, 8);
+  g.lineTo(-1.8, 2.2); g.lineTo(-11, 2); g.lineTo(-11, -0.5); g.lineTo(-1.8, -2.5); g.lineTo(-1.8, -7);
+  g.closePath();
+}
+function jetPath(g) {              // delta wing
+  g.beginPath();
+  g.moveTo(0, -12); g.lineTo(2, -5); g.lineTo(10, 8); g.lineTo(10, 10); g.lineTo(2, 9); g.lineTo(0, 12); g.lineTo(-2, 9);
+  g.lineTo(-10, 10); g.lineTo(-10, 8); g.lineTo(-2, -5);
+  g.closePath();
+}
+function fighterPath(g) {          // swept wing with tailplane
+  g.beginPath();
+  g.moveTo(0, -13); g.lineTo(1.8, -8); g.lineTo(2.2, -2); g.lineTo(11, 5); g.lineTo(11, 7.5); g.lineTo(2.4, 5.5); g.lineTo(2, 9);
+  g.lineTo(6, 12); g.lineTo(6, 13.5); g.lineTo(0, 12.5); g.lineTo(-6, 13.5); g.lineTo(-6, 12); g.lineTo(-2, 9); g.lineTo(-2.4, 5.5);
+  g.lineTo(-11, 7.5); g.lineTo(-11, 5); g.lineTo(-2.2, -2); g.lineTo(-1.8, -8);
+  g.closePath();
+}
+
+function shape(path, fill, stroke, halo, dash) {
+  return canvas((g) => {
+    if (halo) { path(g); g.strokeStyle = halo; g.lineWidth = 4.5; g.stroke(); }
+    path(g);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { if (dash) g.setLineDash(dash); g.strokeStyle = stroke; g.lineWidth = 1.5; g.stroke(); }
+  });
+}
+
+function disc(r, fill, stroke, width, dash, halo) {
+  return canvas((g) => {
+    if (halo) { g.beginPath(); g.arc(0, 0, r + width / 2 + 1.2, 0, 7); g.fillStyle = halo; g.fill(); }
+    g.beginPath(); g.arc(0, 0, r, 0, 7);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { if (dash) g.setLineDash(dash); g.strokeStyle = stroke; g.lineWidth = width; g.stroke(); }
+  });
+}
+
+function incident(kind, c, selected) {
+  const main = selected ? c.pick : c.violet;
+  return canvas((g) => {
+    const ring = (r, col, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.arc(0, 0, r, 0, 7); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
+    const dot = (r, col) => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = col; g.fill(); };
+    dot(selected ? 13 : 11.5, c.plate);
+    if (kind === 'crash') dot(6.5, main);
+    else if (kind === 'nowarn') { dot(6, c.plate); ring(6, main, 2.4); }
+    else if (kind === 'pass') { dot(6, c.plate); ring(6, main, 2.2, [3.4, 2.8]); }
+    else if (kind === 'shot') { dot(5.5, main); ring(10, c.teal, 2.4); }
+    else if (kind === 'query') { dot(5.5, main); ring(10, c.muted, 1.8, [4.5, 3.5]); }
+    if (selected && kind !== 'shot' && kind !== 'query') ring(11, c.pick, 1.6);
+  });
+}
+
+function cross(col, halo) {
+  return canvas((g) => {
+    const p = () => { g.beginPath(); g.moveTo(-6, -6); g.lineTo(6, 6); g.moveTo(-6, 6); g.lineTo(6, -6); };
+    p(); g.strokeStyle = halo; g.lineWidth = 6; g.stroke();
+    p(); g.strokeStyle = col; g.lineWidth = 2.6; g.stroke();
+  });
+}
+
+function square(col, halo, size) {
+  return canvas((g) => {
+    g.fillStyle = halo; g.fillRect(-size - 2, -size - 2, 2 * size + 4, 2 * size + 4);
+    g.fillStyle = col; g.fillRect(-size, -size, 2 * size, 2 * size);
+  });
+}
+
+function triangle(col, halo) {
+  return canvas((g) => {
+    const p = () => { g.beginPath(); g.moveTo(0, -8); g.lineTo(8, 7); g.lineTo(-8, 7); g.closePath(); };
+    p(); g.strokeStyle = halo; g.lineWidth = 4; g.stroke();
+    p(); g.fillStyle = col; g.fill();
+  });
+}
+
+function diamond(fill, stroke, halo, dash) {
+  return canvas((g) => {
+    const p = () => { g.beginPath(); g.moveTo(0, -11); g.lineTo(11, 0); g.lineTo(0, 11); g.lineTo(-11, 0); g.closePath(); };
+    p(); g.strokeStyle = halo; g.lineWidth = 5; g.stroke();
+    p(); if (fill) { g.fillStyle = fill; g.fill(); }
+    if (dash) g.setLineDash(dash);
+    g.strokeStyle = stroke; g.lineWidth = 2; g.stroke();
+  });
+}
+
+function burst(col, halo) {
+  return canvas((g) => {
+    const p = () => { g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.moveTo(3.5 * Math.cos(a), 3.5 * Math.sin(a)); g.lineTo(10 * Math.cos(a), 10 * Math.sin(a)); } };
+    p(); g.strokeStyle = halo; g.lineWidth = 5.5; g.stroke();
+    p(); g.strokeStyle = col; g.lineWidth = 2.2; g.stroke();
+  });
+}
+
+/** All symbols as canvases, keyed by the image name that the map layers use. c: palette(). */
+export function makeIcons(c) {
+  const icons = {
+    'drone': shape(dronePath, c.violet, null, c.plate),
+    'drone-in': shape(dronePath, c.violet, c.ink, c.plate),          // inside Estonia's airspace: dark outline
+    'drone-ghost': shape(dronePath, null, c.violet, null, [2.2, 2.2]),
+    'jet': shape(jetPath, c.violet, null, c.plate),
+    'jet-in': shape(jetPath, c.violet, c.ink, c.plate),
+    'fighter': shape(fighterPath, c.teal, null, c.plate),
+    'track': diamond(null, c.teal, c.plate),
+    'track-coast': diamond(null, c.teal, null, [3, 3]),
+    'target': square(c.amber, c.plate, 5),
+    'base': triangle(c.teal, c.plate),
+    'wreck': cross(c.violet, c.plate),
+    'wreck-ee': cross(c.alert, c.plate),
+    'gone': cross(c.amber, c.plate),
+    'hit': burst(c.amber, c.plate),
+    'tick': disc(3.2, c.plate, c.violet, 1.6)
+  };
+  for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }
+  return icons;
+}
+
+/** Diagonal stripes for areas under a prohibition or an alert. */
+export function hatch(col) {
+  const n = 16, c = document.createElement('canvas');
+  c.width = c.height = n * R;
+  const g = c.getContext('2d');
+  g.scale(R, R); g.strokeStyle = col; g.lineWidth = 1.6; g.globalAlpha = 0.55;
+  for (let k = -n; k <= 2 * n; k += 8) { g.beginPath(); g.moveTo(k, n); g.lineTo(k + n, 0); g.stroke(); }
+  return c;
+}
+
+export const ICON_PIXEL_RATIO = R;
+export function imageData(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height); }

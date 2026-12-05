@@ -1,0 +1,188 @@
+// Estonian text of the model: view descriptions, scenario descriptions, the wording of events.
+// New public text needs the author's approval before a public release. The incident notes are in incidents.js.
+
+export const PAGE_NAME = '«Ukraina droonid Eesti õhuruumis»';
+
+/** hh:mm from seconds. */
+export function hm(t) {
+  const m = Math.floor(t / 60);
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+}
+
+const box = (yes, no, noLabel = 'Oletus') =>
+  `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;
+
+export const VIEWS = {
+  eesti: {
+    title: 'Kaheksa nimeliselt teada juhtumit',
+    html: `<p>Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval ja kuus on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida ta oma postituses nimetab. Kõiki kahtteist päeva ja iga päeva droonide arvu ta ei nimeta, seega ei ole kaardil 39 drooni.</p>
+<p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>`
+      + box('Kohad, kuupäevad ja juhtumite liigid: kaitseministri postitus. Juhtumite kirjeldused: lehe ' + PAGE_NAME + ' tekst ja selle allikad.',
+        'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
+    src: ['herem', 'kv0412', 'osm', 'ne']
+  },
+  regioon: {
+    title: 'Sihtmärgid on Eesti külje all',
+    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani 857 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
+<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi: otse Ukrainast ja üle Valgevene territooriumi. Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Mõlemad on tinglikud, sest täpseid teekondi ja seadmete asukohti ei avaldata.</p>
+<p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
+      + box('Lähenemissuunad ja kolm katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Kaugused on mõõdetud mööda kera pinda.',
+        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärgi lähikaitse on mudeli oletus.'),
+    src: ['kv0412', 'herem', 'ne']
+  },
+  piiriala: {
+    title: 'Miks radar ei näe ja miks ei tulistata',
+    html: `<p>See maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti, paremal Venemaa; droon põikab mõneks minutiks üle piiri.</p>
+<p>Kõrgused on 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha. Sama palju on suurendatud maakera kumerus: maapind vajub radarist eemaldudes allapoole, 40 kilomeetri kaugusel 94 meetrit.</p>
+<p>Drooni lennujoon on pidev seal, kus radaril on otsenähtavus, ja katkendlik seal, kus mets või maakera kumerus jääb vahele. Muuda lennukõrgust ja antenni kõrgust ning vaata, kuidas nähtavad lõigud muutuvad. Radari vaade näitab sama antenni kõrguselt.</p>
+<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Laskuri vaade näitab, mis jääb drooni taha.</p>`,
+    after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti ei lase Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestav 4/3 Maa raadiuse mudel on radaritehnikas tavaline.',
+      'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Rusude langemisala on tingmärk.', 'Välja mõeldud'),
+    src: ['herem']
+  }
+};
+
+/**
+ * What the menu «Näita» offers. camera: the area to show and a pitch. start: where playback begins, in seconds.
+ * The texts of the demos state what is forced, because a forced fault must not read as a finding.
+ */
+export const SCENARIOS = [
+  { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
+  { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
+    title: 'Plaanitud lend',
+    html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
+<p>Sinakasroheline romb on jälg Eesti õhupildis. Droon lendab 80 meetri kõrgusel, seetõttu on ta nähtav ainult lõiguti. Vahepeal liigub romb edasi ennustuse järgi.</p>`
+      + box('Lähenemissuund: kaitseväe skeem. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseministri postitus.',
+        'Teekonnapunktid, lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
+    src: ['kv0412', 'herem'] },
+  { id: 'seadistus', group: 'Näidislend', label: 'Vale teekonnapunkt', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
+    title: 'Vale teekonnapunkt',
+    html: `<p>Ühte teekonnapunkti on sisestatud vale asukoht. Navigatsioon töötab laitmatult ja droon lendab täpselt sinna, kuhu kästi: Peipsi järve kohale Eesti õhuruumi. Sealt jätkab ta järgmise teekonnapunkti suunas.</p>
+<p>Droon on Eesti õhuruumis vee kohal ega liigu maismaa poole. Sellisel juhul ohuteavitust üldjuhul ei anta.</p>`
+      + box('Inimlik või tehniline viga drooni seadistustes on üks võimalikest põhjustest: kaitseministri postitus. Teavituse reegel vee kohal: kaitseväe artikkel.',
+        'Vale teekonnapunkti asukoht on valitud nii, et mehhanism oleks näha. Ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.'),
+    src: ['herem', 'kv0412'] },
+  { id: 'segamine', group: 'Näidislend', label: 'Segamine', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1200,
+    title: 'Segamine',
+    html: `<p>Segamisalas kaotab droon satelliitnavigatsiooni ja lendab edasi inertsiaalanduri järgi. Anduri väike suunaviga viib ta kursilt kõrvale. Katkendjoonega drooni kujutis näitab kohta, kus droon enda arvates on.</p>
+<p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
+<p>Hävitajad jõuavad drooni juurde, kuid ei tulista: droon lendab madalal, lennusuunas on Venemaa ja lõpuks ka linn.</p>`
+      + box('Venemaa elektrooniline segamine on kaitseväe hinnangul eksimise peamine põhjus. Segajast eemale jõudnud droon võib hakata uuesti otsima oma sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
+        'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
+    src: ['kv0412', 'herem'] },
+  { id: 'voltsimine', group: 'Näidislend', label: 'Võltsitud signaal', view: 'eesti', camera: { box: [26.7, 58.75, 29.5, 60.0], pitch: 20 }, speed: 300, start: 4200,
+    title: 'Võltsitud signaal',
+    html: `<p>Sihtmärgi lähedal saab droon võltsitud asukoha: ta usub, et on tegelikust kohast 41 kilomeetrit kirde pool. Kurssi parandades lendab ta tegelikult läände, Narva lahe kohale.</p>
+<p>Seal, kus droon enda arvates on sihtmärgi kohal, sukeldub ta merre. Katkendjoonega kujutis näitab kogu aeg kohta, kus droon enda arvates on.</p>`
+      + box('Venemaa õhutõrje elektrooniline mõju on üks põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
+        'Segamise ja võltsimise eristus on selgitus, mida allikad eraldi ei nimeta. Võltsimisala asukoht ja nihke suurus on ette antud.'),
+    src: ['herem', 'kv0412'] },
+  { id: 'tabamus', group: 'Näidislend', label: 'Õhutõrje tabamus', view: 'eesti', camera: { box: [26.6, 58.6, 29.5, 59.95], pitch: 20 }, speed: 300, start: 4200,
+    title: 'Õhutõrje tabamus',
+    html: `<p>Venemaa õhutõrje tabab drooni, kuid ei hävita seda. Vigastatud droon pöördub kursilt ja kaotab kõrgust. Selles näites lendab ta veel 28 minutit ja kukub alla Ida-Virumaa lõunaosas.</p>
+<p>Jälg ennustab, et droon jõuab maismaa kohale, seetõttu saab Ida-Virumaa ohuteavituse enne, kui droon piiri ületab.</p>`
+      + box('Venemaa õhutõrje kineetiline mõju on üks põhjustest: kaitseministri postitus.',
+        'Tabamuse koht, drooni uus suund ja lennuaeg pärast tabamust on ette antud.'),
+    src: ['herem'] },
+  { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [23.6, 56.5, 29.4, 58.9], pitch: 20 }, speed: 300, start: 9300,
+    title: '11. november, Krabi',
+    html: `<p>Droon lendas üle Leedu ja Läti ning sisenes Eesti õhuruumi Krabi piirkonnast. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
+<p>Teekond on joonistatud avalike teadete põhjal ja on ligikaudne. Drooni kõrgust ja kiirust ei ole avaldatud; mudel kasutab 80 meetrit ja 150 km/h. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h, sellise kiirusega oleks droon Eesti kohal olnud mõne minuti.</p>
+<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. See on mudeli käik, mitte toimunu kirjeldus.</p>`
+      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud nad ohutult tulistada: kaitseminister, ERR 11.11.2026.',
+        'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate ooteala Lõuna-Eesti kohal ja nende õhkutõusu aeg.'),
+    src: ['herem', 'err1111'] },
+  { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Ust-Lugale', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
+    title: 'Vaba läbimäng',
+    html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga sadama suunas. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng on erinev.</p>
+<p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
+      + box('Põhjused, miks droon eksib; kuni 80 protsenti droonidest peatab õhutõrje; Eesti ohuteavituse ja tulistamise piirangud: kaitseministri postitus ja kaitseväe artikkel.',
+        'Kõik tõenäosused ja suurused. Need on loetletud vahekaardil «Reeglid».'),
+    src: ['herem', 'kv0412'] }
+];
+
+const REASON = {
+  vene: 'drooni lennusuunas on Venemaa',
+  asustus: 'lähedal on linn',
+  madal: 'droon lendab kuni 100 meetri kõrgusel'
+};
+
+const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ja ' + a[a.length - 1]);
+
+function place(e) {
+  if (e.where === 'ee-land') return e.county ? ` Eestis, ${e.county}l` : ' Eesti maismaale';
+  if (e.where === 'ee-water') return ' Eesti õhuruumis vee kohal';
+  return '';
+}
+
+/**
+ * The wording of one event. Returns { html, cls } or null when the event is not shown in the log.
+ * many: the run has more than one drone, so drones are named by number.
+ */
+export function eventText(e, many) {
+  const d = many && e.drone != null ? `Droon ${e.drone + 1}` : 'Droon';
+  const dGen = many && e.drone != null ? `drooni ${e.drone + 1}` : 'drooni';
+  switch (e.type) {
+    case 'launch': return many ? null : { html: e.configError ? `${d} startis. Ühes teekonnapunktis on viga.` : `${d} startis.` };
+    case 'jam': return { html: `${d} jõudis segamisalasse ja kaotas satelliitnavigatsiooni.`, cls: 'ru' };
+    case 'spoof': return { html: `${d} sai võltsitud asukoha, nihe ${e.offsetKm} km.`, cls: 'ru' };
+    case 'reseek': return { html: e.afterWander ? `${d} pöördus uuesti sihtmärgi poole.` : `${d} sai signaali tagasi, asukohaviga oli ${e.errKm} km. Ta otsib sihtmärgi uuesti.` };
+    case 'wander': return { html: `${d} sai signaali tagasi, asukohaviga oli ${e.errKm} km. Ta võttis ettearvamatu suuna.` };
+    case 'damaged': return { html: `Venemaa õhutõrje vigastas ${dGen}.`, cls: 'ru' };
+    case 'destroyed': return { html: `Venemaa õhutõrje hävitas ${dGen}.`, cls: 'ru' };
+    case 'hit-target': return { html: `${d} jõudis sihtmärgini.` };
+    case 'crash':
+      if (e.missKm != null) return { html: `${d} sukeldus ${e.missKm} km sihtmärgist mööda${place(e)}.`, cls: e.where !== 'outside' ? 'al' : '' };
+      return { html: `${d} kukkus alla${place(e)}.`, cls: e.where !== 'outside' ? 'al' : '' };
+    case 'left': return { html: `${d} lahkus kaardilt.` };
+    case 'enter-ee': return { html: `${d} sisenes Eesti õhuruumi${e.over === 'water' ? ' vee kohal' : ''}.`, cls: 'al' };
+    case 'exit-ee': return { html: `${d} lahkus Eesti õhuruumist. Ta oli seal ${Math.max(1, Math.round(e.seconds / 60))} min.` };
+    case 'detected': return { html: `Eesti õhupilti ilmus jälg${many ? ` (droon ${e.drone + 1})` : ''}.`, cls: 'ee' };
+    case 'track-lost': return { html: `Jälg kustus õhupildist${many ? ` (droon ${e.drone + 1})` : ''}: drooni ei ole viis minutit nähtud.`, cls: 'ee' };
+    case 'alert': return { html: `Ohuteavitus: ${list(e.counties)}.`, cls: 'al' };
+    case 'alert-end': return { html: `Ohuteavitus lõppes: ${list(e.counties)}.` };
+    case 'no-alert-water': return { html: `${d} on Eesti õhuruumis vee kohal ega liigu maismaa poole. Ohuteavitust ei anta.`, cls: 'ee' };
+    case 'scramble': return { html: `Hävitajapaar sai käsu õhku tõusta (${e.base}).`, cls: 'ee' };
+    case 'airborne': return { html: `Hävitajad tõusid õhku (${e.base}).`, cls: 'ee' };
+    case 'intercept': return { html: `Hävitajad jõudsid ${dGen} juurde.`, cls: 'ee' };
+    case 'no-fire': return { html: `Hävitaja ei tulista: ${list(e.reasons.map((r) => REASON[r]))}.`, cls: 'ee' };
+    case 'fire-missed': return { html: 'Hävitaja tulistas ja ei tabanud.', cls: 'ee' };
+    case 'shot-down': return { html: `Hävitaja tulistas ${dGen} alla${place(e)}.`, cls: 'ee' };
+    case 'escort-ended': return { html: `${d} lahkus Eestist ja hävitajad pöördusid tagasi.`, cls: 'ee' };
+    case 'search-ended': return { html: 'Hävitajad lõpetasid otsimise.', cls: 'ee' };
+    default: return null;
+  }
+}
+
+/** Events that get a mark on the timeline, with the class that colours the mark. */
+export const TIMELINE_MARKS = {
+  'enter-ee': 'al', 'alert': 'al', 'crash': 'cr', 'shot-down': 'ee', 'intercept': 'ee', 'no-fire': 'ee', 'jam': 'ru', 'spoof': 'ru',
+  'damaged': 'ru', 'wander': 'vi', 'reseek': 'vi', 'hit-target': 'vi'
+};
+
+export const LEGEND = [
+  ['drone', 'Ukraina droon, tegelik asukoht'],
+  ['drone-ghost', 'koht, kus droon enda arvates on'],
+  ['track', 'jälg Eesti õhupildis'],
+  ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav'],
+  ['fighter', 'liitlaste hävitajapaar'],
+  ['target', 'sihtmärk'],
+  ['zone', 'Venemaa õhutõrje ja segamine, tinglik'],
+  ['band', 'lähenemissuund kaitseväe skeemil'],
+  ['limit', 'territoriaalmere piir'],
+  ['alert', 'maakond, kus kehtib ohuteavitus'],
+  ['wreck-ee', 'droon kukkus Eestis alla'],
+  ['wreck', 'droon kukkus alla väljaspool Eestit'],
+  ['gone', 'Venemaa õhutõrje hävitas drooni'],
+  ['hit', 'droon jõudis sihtmärgini'],
+  ['inc-crash', 'juhtum: kukkus Eesti pinnale'],
+  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta'],
+  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus'],
+  ['inc-shot', 'juhtum: hävitaja tabamus'],
+  ['inc-query', 'juhtum: aastaarv kontrollimata']
+];
+
+export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };
+
+export const GROUP_TITLE = { droon: 'Droon', eesti: 'Eesti õhupilt ja ohuteavitus', tuli: 'Tulistamise piirangud' };

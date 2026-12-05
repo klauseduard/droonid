@@ -1,0 +1,325 @@
+// Wiring: one state object, and functions that move the page from one state to the next.
+//
+// state.view      regioon | eesti | piiriala      what the stage shows
+// state.scenario  juhtumid | a scenario id        what the menu «Näita» selects
+// state.run       the recording of the scenario, or null
+// state.t         playback time in seconds
+
+import geo from '../../data/geo.json';
+import { makeWorld } from '../sim/world.js';
+import { runScenario } from '../sim/sim.js';
+import { buildScenario } from '../sim/scenarios.js';
+import { INCIDENTS } from '../content/incidents.js';
+import { LEGEND, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { CAMERAS, createMapView } from './mapview.js';
+import { createBorderScene, EXAGGERATION } from './border.js';
+import { createPanel } from './panel.js';
+import { onThemeChange } from './theme.js';
+
+const $ = (id) => document.getElementById(id);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 37, border: null };
+const world = makeWorld(geo);
+let mapView = null, border = null, panel = null;
+
+function fail(message) { const el = $('fail'); el.textContent = message; el.hidden = false; }
+
+// ---------- commentary ----------
+
+function showCommentary() {
+  if (state.view === 'piiriala') {
+    const v = VIEWS.piiriala;
+    panel.show({ eyebrow: 'Piiriala · väljamõeldud maastik', title: v.title, html: v.html + '<div id="readout"></div>' + v.after, src: v.src });
+    showReadout();
+    return;
+  }
+  const sc = SCENARIOS.find((s) => s.id === state.scenario);
+  if (state.run && sc) {
+    panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
+    return;
+  }
+  const inc = INCIDENTS.find((i) => i.id === state.incident);
+  if (inc) {
+    const more = inc.id === 'i1111' ? '<p class="ui"><button type="button" class="btn pri" data-scenario="nov11">Vaata rekonstruktsiooni</button></p>' : '';
+    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
+    return;
+  }
+  const v = VIEWS[state.view];
+  panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+function statsHtml() {
+  const s = state.run.stats, cell = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
+  if (s.drones > 1) {
+    return '<div class="stats">' + cell(s.drones, 'drooni startis') + cell(s.hitTarget, 'jõudis sihtmärgini') + cell(s.destroyedByRussia, 'hävitas Venemaa õhutõrje')
+      + cell(s.crashed, 'kukkus alla või sukeldus mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
+      + `<p class="ui">Läbimäng nr ${state.seed}. Nupp «Uus läbimäng» annab teistsuguse tulemuse; sageli ei jõua Eestisse ükski droon.</p>`;
+  }
+  return '<div class="stats">' + cell(s.minutesInEE, 'minutit Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
+}
+
+function showReadout() {
+  const el = document.getElementById('readout'), s = state.border;
+  if (!el || !s) return;
+  const km = (v) => v.toFixed(1).replace('.', ',') + ' km';
+  const radar = s.seen ? '<span class="ok">näeb drooni</span>' : `<span class="no">ei näe drooni</span>: ${s.hiddenBy === 'mets' ? 'mets jääb vahele' : 'droon on maakera kumeruse taga'}`;
+  const fire = s.fire === 'kaugel' ? `droon on laskeulatusest väljas (${km(s.gunKm)})`
+    : s.fire === 'lubatud' ? '<span class="ok">suund on lubatud</span>'
+      : `<span class="no">tulistada ei tohi</span>: ${s.fire === 'vene' ? 'droon on Venemaa suunas' : 'drooni taga on küla'}`;
+  el.innerHTML = '<div class="readout">'
+    + `<div><b>Droon</b><span>${s.inEstonia ? 'Eesti kohal' : 'Venemaa kohal'}, ${s.altM} m kõrgusel, lennu ${Math.round(s.minute)}. minut</span></div>`
+    + `<div><b>Radar</b><span>${radar}. Kaugus ${km(s.radarKm)}, antenn ${s.antennaM} m.</span></div>`
+    + `<div><b>Kahur</b><span>${fire}.</span></div></div>`;
+}
+
+// ---------- the bar: timeline, scrubber, sliders ----------
+
+const MONTHS = ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov'];
+function dayOfSeason(date) { return (Date.parse(date + 'T00:00:00Z') - Date.parse('2026-03-01T00:00:00Z')) / 864e5; }
+
+function drawCalendar() {
+  const W = 1000, x0 = 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
+  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="Juhtumid ajajoonel, märts kuni november 2026"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
+  let d = 0;
+  [31, 30, 31, 30, 31, 31, 30, 31, 30].forEach((len, i) => {
+    h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/><text x="${X(d + len / 2)}" y="70" text-anchor="middle">${MONTHS[i]}</text>`;
+    d += len;
+  });
+  h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/>`;
+  let lastX = -99, row = 0;
+  for (const inc of INCIDENTS) {
+    const x = X(dayOfSeason(inc.date));
+    row = x - lastX < 46 ? row + 1 : 0; lastX = x;
+    const y = 30 - row * 13, sel = inc.id === state.incident;
+    h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
+      + `<line x1="${x}" y1="${y + 3}" x2="${x}" y2="52" stroke="var(${sel ? '--pick' : '--violet'})" stroke-width="1.2"/>`
+      + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="var(${sel ? '--pick' : '--violet'})" stroke="var(--paper)" stroke-width="1.5"/>`
+      + `<text x="${x}" y="${y}" text-anchor="middle">${inc.label}</text></g>`;
+  }
+  $('track').innerHTML = h + '</svg>';
+  for (const g of $('track').querySelectorAll('.ev')) {
+    g.addEventListener('click', () => selectIncident(g.dataset.id));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIncident(g.dataset.id); } });
+  }
+}
+
+const MARK_COLOR = { al: '--alert', cr: '--alert', ee: '--teal', ru: '--amber', vi: '--violet' };
+function drawRunTimeline() {
+  const run = state.run, end = run.stats.endT, W = 1000, x0 = 8, x1 = 992, X = (t) => x0 + (x1 - x0) * t / end;
+  const entered = new Set(run.drones.filter((d) => d.eeEntries > 0).map((d) => d.id)), many = run.drones.length > 1;
+  let h = `<svg viewBox="0 0 ${W} 40" aria-hidden="true"><line class="axis" x1="${x0}" y1="22" x2="${x1}" y2="22"/>`;
+  const stepH = end > 5 * 3600 ? 3600 : 1800;
+  for (let t = 0; t <= end; t += stepH) h += `<line class="tick" x1="${X(t)}" y1="17" x2="${X(t)}" y2="27"/><text x="${X(t)}" y="38" text-anchor="${t === 0 ? 'start' : 'middle'}">${hm(t)}</text>`;
+  for (const e of run.events) {
+    const cls = TIMELINE_MARKS[e.type];
+    if (!cls) continue;
+    if (many && e.drone != null && !entered.has(e.drone) && e.type !== 'crash') continue;   // a wave marks only what concerns Estonia
+    if (e.type === 'crash' && e.where === 'outside') continue;
+    const tall = cls === 'al' || cls === 'cr';
+    h += `<line x1="${X(e.t)}" y1="${tall ? 4 : 10}" x2="${X(e.t)}" y2="22" stroke="var(${MARK_COLOR[cls]})" stroke-width="${tall ? 2.2 : 1.4}"/>`;
+  }
+  h += '</svg><label class="scrub"><input type="range" id="scrub" min="0" max="' + end + '" step="10" value="' + Math.round(state.t) + '" aria-label="Lennu aeg"></label>';
+  $('track').innerHTML = h;
+  $('scrub').addEventListener('input', (e) => { state.t = Number(e.target.value); render(); });
+}
+
+function drawSceneControls() {
+  const s = border.get();
+  $('track').innerHTML = '<div class="sliders">'
+    + `<label for="sc-u">Drooni asukoht teel <output id="sc-u-out"></output><input type="range" id="sc-u" min="0" max="1000" step="1" value="${Math.round(s.u * 1000)}"></label>`
+    + `<label for="sc-alt">Drooni lennukõrgus <output id="sc-alt-out"></output><input type="range" id="sc-alt" min="20" max="600" step="10" value="${s.altM}"></label>`
+    + `<label for="sc-ant">Radari antenni kõrgus <output id="sc-ant-out"></output><input type="range" id="sc-ant" min="10" max="60" step="5" value="${s.antennaM}"></label>`
+    + `<label class="check" for="sc-deb"><input type="checkbox" id="sc-deb"${s.debris ? ' checked' : ''}> Näita rusude langemisala</label></div>`;
+  const out = () => { const v = border.get(); $('sc-alt-out').textContent = v.altM + ' m'; $('sc-ant-out').textContent = v.antennaM + ' m'; $('sc-u-out').textContent = state.border ? Math.round(state.border.minute) + '. minut' : ''; };
+  $('sc-u').addEventListener('input', (e) => { border.set({ u: Number(e.target.value) / 1000 }); out(); });
+  $('sc-alt').addEventListener('input', (e) => { border.set({ altM: Number(e.target.value) }); out(); });
+  $('sc-ant').addEventListener('input', (e) => { border.set({ antennaM: Number(e.target.value) }); out(); });
+  $('sc-deb').addEventListener('change', (e) => border.set({ debris: e.target.checked }));
+  out();
+}
+
+function drawBar() {
+  const scene = state.view === 'piiriala';
+  $('transport').hidden = scene || !state.run;
+  $('scene-ctl').hidden = !scene;
+  $('again').hidden = state.scenario !== 'wave';
+  if (scene) drawSceneControls();
+  else if (state.run) drawRunTimeline();
+  else drawCalendar();
+}
+
+// ---------- playback ----------
+
+let lastNow = 0, rafId = 0;
+function render() {
+  if (!state.run) return;
+  mapView.renderFrame(state.t);
+  $('clock').textContent = 'Lennu algusest ' + hm(state.t);
+  const scrub = $('scrub');
+  if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);
+  panel.setTime(state.t);
+}
+function tick(now) {
+  rafId = 0;
+  if (!state.playing || !state.run) return;
+  const dt = Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
+  state.t += dt * state.speed;
+  if (state.t >= state.run.stats.endT) { state.t = state.run.stats.endT; setPlaying(false); }
+  render();
+  if (state.playing) rafId = requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  if (on && state.run && state.t >= state.run.stats.endT) state.t = 0;
+  state.playing = on && !!state.run;
+  $('play').setAttribute('aria-pressed', state.playing ? 'true' : 'false');
+  $('play').textContent = state.playing ? 'Peata' : 'Esita';
+  if (state.playing && !rafId) { lastNow = performance.now(); rafId = requestAnimationFrame(tick); }
+}
+
+// ---------- state changes ----------
+
+function setView(view, keepCamera) {
+  state.view = view;
+  $('app').dataset.view = view;
+  for (const b of document.querySelectorAll('.views .btn')) b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
+  const scene = view === 'piiriala';
+  $('map').hidden = scene; $('border').hidden = !scene;
+  $('legend').hidden = scene; $('credit').hidden = scene;
+  $('clock').hidden = scene || !state.run;
+  if (scene) {
+    setPlaying(false);
+    try {
+      if (!border) {
+        border = createBorderScene($('border'), $('border-canvas'), $('border-labels'), (s) => { state.border = s; showReadout(); const o = $('sc-u-out'); if (o) o.textContent = Math.round(s.minute) + '. minut'; });
+        border.onMove = (u) => { const el = $('sc-u'); if (el) el.value = Math.round(u * 1000); };
+        border.onStop = () => { $('scene-play').setAttribute('aria-pressed', 'false'); $('scene-play').textContent = 'Esita'; };
+      }
+      border.show(true);
+    } catch (err) { fail('Ruumilist vaadet ei saanud avada: brauser ei luba WebGL-i kasutada.'); }
+  } else {
+    if (border) { border.play(false); border.show(false); }
+    mapView.resize();
+    if (!keepCamera) mapView.fly(CAMERAS[view]);
+    mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
+  }
+  drawBar();
+  showCommentary();
+}
+
+function selectIncident(id) {
+  state.incident = state.incident === id ? null : id;
+  mapView.selectIncident(state.incident);
+  const inc = INCIDENTS.find((i) => i.id === state.incident);
+  if (state.view === 'piiriala' || state.scenario !== 'juhtumid') return;
+  if (inc) {
+    if (state.view !== 'eesti') setView('eesti', true);
+    const p = inc.pins[0].p;
+    mapView.fly({ box: [p[0] - 1.5, p[1] - 0.55, p[0] + 1.1, p[1] + 0.55], pitch: 20 });
+  }
+  drawCalendar();
+  showCommentary();
+  panel.select('selgitus');
+}
+
+function setScenario(id) {
+  setPlaying(false);
+  state.scenario = id;
+  $('scenario').value = id;
+  if (id === 'juhtumid') {
+    state.run = null; state.spec = null;
+    mapView.setRun(null);
+    panel.setRun(null);
+    setView(state.view === 'piiriala' ? 'eesti' : state.view);
+    return;
+  }
+  const sc = SCENARIOS.find((s) => s.id === id);
+  state.incident = null; mapView.selectIncident(null);
+  state.spec = buildScenario(id, { seed: state.seed, count: 40 });
+  state.run = runScenario(world, state.spec);
+  state.t = Math.min(sc.start, state.run.stats.endT);
+  state.speed = sc.speed; $('speed').value = String(sc.speed);
+  mapView.setRun(state.run, state.spec);
+  panel.setRun(state.run);
+  setView(sc.view, true);
+  mapView.fly(sc.camera);
+  panel.select('selgitus');
+  render();
+  if (!reduced) setPlaying(true);
+}
+
+// ---------- start ----------
+
+function buildLegend() {
+  const icons = mapView.icons(), ul = $('legend-list');
+  ul.textContent = '';
+  const swatch = {
+    zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="color-mix(in srgb,var(--amber) 12%,transparent)" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
+    band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
+    limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
+    alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>'
+  };
+  for (const [key, text] of LEGEND) {
+    const li = document.createElement('li');
+    if (swatch[key]) li.innerHTML = swatch[key];
+    else {
+      const c = document.createElement('canvas'); c.width = c.height = 48;
+      c.getContext('2d').drawImage(icons[key], 8, 8, 48, 48, 0, 0, 48, 48);
+      li.appendChild(c);
+    }
+    const span = document.createElement('span'); span.textContent = text;
+    li.appendChild(span);
+    ul.appendChild(li);
+  }
+}
+
+function start() {
+  const select = $('scenario');
+  let group = null, og = null;
+  for (const sc of SCENARIOS) {
+    const o = document.createElement('option'); o.value = sc.id; o.textContent = sc.label;
+    if (sc.group !== group) { group = sc.group; og = group ? document.createElement('optgroup') : null; if (og) { og.label = group; select.appendChild(og); } }
+    (og || select).appendChild(o);
+  }
+  panel = createPanel({
+    onJump: (t) => { state.t = t; render(); },
+    onScenario: (id) => setScenario(id),
+    sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || [])]
+  });
+  try {
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident });
+  } catch (err) {
+    fail('Kaarti ei saanud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
+    showFallback();
+    return;
+  }
+  buildLegend();
+  select.addEventListener('change', () => setScenario(select.value));
+  for (const b of document.querySelectorAll('.views .btn')) b.addEventListener('click', () => setView(b.dataset.view));
+  $('play').addEventListener('click', () => setPlaying(!state.playing));
+  $('speed').addEventListener('change', (e) => { state.speed = Number(e.target.value); });
+  $('again').addEventListener('click', () => { state.seed++; setScenario('wave'); });
+  $('scene-play').addEventListener('click', () => {
+    const on = $('scene-play').getAttribute('aria-pressed') !== 'true';
+    border.play(on);
+    $('scene-play').setAttribute('aria-pressed', on ? 'true' : 'false'); $('scene-play').textContent = on ? 'Peata' : 'Esita';
+  });
+  for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => {
+    border.camera(b.dataset.cam);
+    for (const x of document.querySelectorAll('[data-cam]')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  });
+  onThemeChange(() => { mapView.retheme(); buildLegend(); if (border) border.retheme(); if (state.run) render(); });
+  window.addEventListener('resize', () => mapView.resize());
+  panel.setRun(null);
+  drawBar();
+  showCommentary();
+}
+
+/** Without WebGL the commentary still works; say so instead of leaving an empty stage. */
+function showFallback() {
+  const v = VIEWS.eesti;
+  panel.show({ eyebrow: 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+// exported for tests in the browser console
+window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText };
+start();

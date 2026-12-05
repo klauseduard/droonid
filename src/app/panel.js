@@ -1,0 +1,128 @@
+// The panel beside the map: commentary, the event log of a run, the rules of the model, and the sources.
+
+import { RULES, PARAMS } from '../sim/rules.js';
+import { SOURCES, sourceShort } from '../content/sources.js';
+import { BASIS_LABEL, GROUP_TITLE, PAGE_NAME, eventText, hm } from '../content/text.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function srcLine(keys) {
+  if (!keys || !keys.length) return '';
+  const items = keys.map((k) => { const s = SOURCES[k]; return s.u ? `<a href="${esc(s.u)}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)); });
+  return `<p class="src">Allikad: ${items.join(' · ')}</p>`;
+}
+
+/** Events of a wave that concern Estonia: these stay in the log when the reader has not asked for everything. */
+const ESTONIAN = new Set(['enter-ee', 'exit-ee', 'alert', 'alert-end', 'no-alert-water', 'scramble', 'airborne', 'intercept', 'no-fire', 'fire-missed', 'shot-down', 'escort-ended', 'search-ended']);
+
+export function createPanel(handlers) {
+  const tabs = ['selgitus', 'sundmused', 'reeglid', 'allikad'];
+  function select(name) {
+    for (const t of tabs) {
+      const on = t === name;
+      $('tab-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
+      $('pane-' + t).hidden = !on;
+    }
+  }
+  for (const t of tabs) $('tab-' + t).addEventListener('click', () => select(t));
+
+  // ---------- rules and sources: written once ----------
+  (function rules() {
+    let h = '<p class="eyebrow">Mudeli reeglid</p><h2>Mida mudel eeldab</h2>'
+      + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
+    for (const g of ['droon', 'eesti', 'tuli']) {
+      h += `<h3>${GROUP_TITLE[g]}</h3>`;
+      for (const r of RULES.filter((x) => x.group === g)) {
+        h += `<div class="rule"><h3>${esc(r.title)} <span class="chip ${r.basis}">${BASIS_LABEL[r.basis]}</span>${r.numbers ? ` <span class="chip oletus">arvud: oletus</span>` : ''}</h3><p>${esc(r.text)}</p>${srcLine(r.src)}</div>`;
+      }
+    }
+    h += '<h3>Arvud</h3><p class="ui">Kõik suurused, mida mudel kasutab. Oletused on valitud nii, et mehhanismid oleksid näha; need ei ole mõõdetud.</p><ul class="srclist">';
+    for (const k of Object.keys(PARAMS)) {
+      const p = PARAMS[k];
+      h += `<li>${esc(p.label)}: <b>${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}</b> <span class="chip ${p.basis}">${BASIS_LABEL[p.basis]}</span></li>`;
+    }
+    $('pane-reeglid').innerHTML = h + '</ul>';
+  })();
+  (function sources() {
+    const used = new Set(['herem', 'kv0412', 'osm', 'ne']);
+    for (const r of RULES) for (const k of r.src) used.add(k);
+    for (const k of handlers.sourceKeys || []) used.add(k);
+    let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele mudel toetub</h2>'
+      + `<p>Mudel täiendab lehte ${PAGE_NAME} ja kasutab selle teksti, juhtumite loetelu ja allikaid. Kaks ametlikku selgitust on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest ning õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026.</p>`
+      + '<p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
+      + '<p>Droonide tegelikke teekondi, radarite asukohti ja õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei ole tõend ühegi väite kohta.</p><ul class="srclist">';
+    for (const k of Object.keys(SOURCES)) {
+      if (!used.has(k)) continue;
+      const s = SOURCES[k];
+      h += `<li>${s.u ? `<a href="${esc(s.u)}" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`;
+    }
+    $('pane-allikad').innerHTML = h + '</ul>';
+  })();
+
+  // ---------- event log ----------
+  let logItems = [], logRun = null, showAll = false, lastNow = -1;
+  function renderLog() {
+    const pane = $('pane-sundmused');
+    if (!logRun) {
+      pane.innerHTML = '<p class="eyebrow">Sündmused</p><h2>Lennu sündmused</h2><p class="ui">Sündmused ilmuvad siia, kui valid menüüst «Näita» näidislennu, rekonstruktsiooni või läbimängu.</p>';
+      logItems = [];
+      return;
+    }
+    const many = logRun.drones.length > 1;
+    const entered = new Set(logRun.drones.filter((d) => d.eeEntries > 0).map((d) => d.id));
+    let h = '<p class="eyebrow">Sündmused</p><h2>Lennu sündmused</h2>';
+    if (many) h += `<p class="ui"><label><input type="checkbox" id="log-all"${showAll ? ' checked' : ''}> Näita ka sündmusi, mis Eestit ei puuduta</label></p>`;
+    h += '<p class="ui">Klõpsa sündmusel, et liikuda selle hetkeni.</p><ul class="log">';
+    logItems = [];
+    for (const e of logRun.events) {
+      if (many && !showAll) {
+        const estonian = ESTONIAN.has(e.type) || (e.where && e.where !== 'outside') || (entered.has(e.drone) && e.type !== 'launch');
+        if (!estonian) continue;
+      }
+      if (many && !showAll && (e.type === 'detected' || e.type === 'track-lost') && !entered.has(e.drone)) continue;
+      const x = eventText(e, many);
+      if (!x) continue;
+      logItems.push(e.t);
+      h += `<li data-t="${e.t}"><time>${hm(e.t)}</time><span class="${x.cls || ''}">${x.html}</span></li>`;
+    }
+    if (!logItems.length) h += '<li><time></time><span>Selles läbimängus ei jõudnud ükski droon Eesti lähedale.</span></li>';
+    pane.innerHTML = h + '</ul>';
+    lastNow = -1;
+    const all = $('log-all');
+    if (all) all.addEventListener('change', () => { showAll = all.checked; renderLog(); });
+    pane.querySelector('.log').addEventListener('click', (ev) => {
+      const li = ev.target.closest('li[data-t]');
+      if (li && handlers.onJump) handlers.onJump(Number(li.dataset.t));
+    });
+  }
+
+  return {
+    select,
+    /** Commentary: { eyebrow, title, html, src }. */
+    show(c) {
+      $('pane-selgitus').innerHTML = `<p class="eyebrow">${esc(c.eyebrow || '')}</p><h2>${esc(c.title)}</h2>${c.html}${srcLine(c.src)}`;
+      $('pane-selgitus').scrollTop = 0;
+      for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
+    },
+    setRun(run) { logRun = run; renderLog(); },
+    /** Mark what has happened by time t. */
+    setTime(t) {
+      if (!logItems.length) return;
+      let now = -1;
+      for (let i = 0; i < logItems.length; i++) if (logItems[i] <= t) now = i; else break;
+      if (now === lastNow) return;
+      lastNow = now;
+      const lis = $('pane-sundmused').querySelectorAll('.log li');
+      lis.forEach((li, i) => { li.classList.toggle('future', i > now); li.classList.toggle('now', i === now); });
+      // Keep the current event in view by scrolling the pane itself. On a phone the pane does not scroll, the page
+      // does, and the page must not move under the reader's finger during playback.
+      const pane = $('pane-sundmused'), li = lis[now];
+      if (now >= 0 && li && !pane.hidden && pane.scrollHeight > pane.clientHeight + 4) {
+        const top = li.offsetTop - pane.offsetTop;
+        if (top < pane.scrollTop + 40) pane.scrollTop = Math.max(0, top - 40);
+        else if (top + li.offsetHeight > pane.scrollTop + pane.clientHeight - 20) pane.scrollTop = top + li.offsetHeight - pane.clientHeight + 20;
+      }
+    }
+  };
+}

@@ -1,0 +1,79 @@
+<title>Droonide lennumudel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--FONTS-->
+<style>
+/*STYLE*/
+</style>
+
+<div class="app" id="app" data-view="eesti">
+  <header class="head">
+    <div class="head-title">
+      <p class="kicker">Mudel · detsember 2026</p>
+      <h1>Droonid Eesti <em>õhuruumis</em></h1>
+    </div>
+    <nav class="views" aria-label="Vaade">
+      <button type="button" class="btn" data-view="regioon" aria-pressed="false">Regioon</button>
+      <button type="button" class="btn" data-view="eesti" aria-pressed="true">Eesti</button>
+      <button type="button" class="btn" data-view="piiriala" aria-pressed="false">Piiriala</button>
+    </nav>
+  </header>
+
+  <section class="stage" aria-label="Kaart">
+    <div id="map" class="map"></div>
+    <div id="border" class="border" hidden>
+      <canvas id="border-canvas"></canvas>
+      <div id="border-labels" class="border-labels" aria-hidden="true"></div>
+    </div>
+    <div class="clock" id="clock" hidden></div>
+    <details class="legend" id="legend">
+      <summary>Tingmärgid</summary>
+      <ul id="legend-list"></ul>
+    </details>
+    <p class="credit" id="credit">Kaart: Natural Earth · © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
+    <p class="fail" id="fail" hidden></p>
+  </section>
+
+  <section class="bar" aria-label="Ajajoon ja juhtimine">
+    <div class="bar-row">
+      <label class="pick" for="scenario">Näita
+        <select id="scenario"></select>
+      </label>
+      <div class="transport" id="transport" hidden>
+        <button type="button" class="btn pri" id="play" aria-pressed="false">Esita</button>
+        <label class="pick" for="speed">Kiirus
+          <select id="speed">
+            <option value="60">1 min sekundis</option>
+            <option value="300">5 min sekundis</option>
+            <option value="900">15 min sekundis</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="again" hidden>Uus läbimäng</button>
+      </div>
+      <div class="scene-ctl" id="scene-ctl" hidden>
+        <button type="button" class="btn pri" id="scene-play" aria-pressed="false">Esita</button>
+        <button type="button" class="btn" data-cam="kald" aria-pressed="true">Kaldvaade</button>
+        <button type="button" class="btn" data-cam="pealt" aria-pressed="false">Pealtvaade</button>
+        <button type="button" class="btn" data-cam="radar" aria-pressed="false">Radari vaade</button>
+        <button type="button" class="btn" data-cam="laskur" aria-pressed="false">Laskuri vaade</button>
+      </div>
+    </div>
+    <div class="track" id="track"></div>
+  </section>
+
+  <aside class="panel" aria-label="Selgitus">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-selgitus" aria-controls="pane-selgitus" aria-selected="true">Selgitus</button>
+      <button type="button" class="tab" role="tab" id="tab-sundmused" aria-controls="pane-sundmused" aria-selected="false">Sündmused</button>
+      <button type="button" class="tab" role="tab" id="tab-reeglid" aria-controls="pane-reeglid" aria-selected="false">Reeglid</button>
+      <button type="button" class="tab" role="tab" id="tab-allikad" aria-controls="pane-allikad" aria-selected="false">Allikad</button>
+    </div>
+    <div class="pane" role="tabpanel" id="pane-selgitus" aria-labelledby="tab-selgitus"></div>
+    <div class="pane" role="tabpanel" id="pane-sundmused" aria-labelledby="tab-sundmused" hidden></div>
+    <div class="pane" role="tabpanel" id="pane-reeglid" aria-labelledby="tab-reeglid" hidden></div>
+    <div class="pane" role="tabpanel" id="pane-allikad" aria-labelledby="tab-allikad" hidden></div>
+  </aside>
+</div>
+<!--LIBS-->
+<script>
+/*SCRIPT*/
+</script>
