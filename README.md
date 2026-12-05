@@ -66,7 +66,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 42` and `fail 0`.
+Success ends with `pass 43` and `fail 0`.
 
 Build the page:
 
@@ -131,8 +131,10 @@ the Russian side of the border.
 - For 19 May 2026 the sources disagree about the time of entry ("around noon"
   against the pilot's 33 minutes before 12:14). The model follows the pilot,
   because 14 minutes for 130 km would need 560 km/h.
-- Beside a slow drone a fighter flies a racetrack that travels with the
-  drone. The speed, the leg length and the turn radius are assumptions; no
+- A fighter is modelled as a vehicle with a speed and a smallest turn radius.
+  Beside a slow drone, and wherever it has to wait, it flies a long oval, and
+  it keeps a set distance from the Russian border. The speed, the size of the
+  oval, the turn radius and the distance from the border are assumptions; no
   source describes the pattern that the pilots flew.
 - The sound is synthesised in the browser (`src/app/sound.js`) and is off until
   the reader turns it on. It is no recording of any drone. Pitch, timbre and

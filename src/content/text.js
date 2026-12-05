@@ -174,7 +174,8 @@ const NOTES = {
 const REASON = {
   vene: 'drooni lennusuunas on Venemaa',
   asustus: 'lähedal on linn',
-  madal: 'droon lendab kuni 100 meetri kõrgusel'
+  madal: 'droon lendab kuni 100 meetri kõrgusel',
+  piir: 'droon lendab Venemaa piirile nii lähedal, et piirist eemale hoidev hävitaja ei saa selle juurde minna'
 };
 
 const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ja ' + a[a.length - 1]);

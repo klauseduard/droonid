@@ -5,7 +5,7 @@ import { runScenario, STATUS } from '../src/sim/sim.js';
 import { buildScenario, waveScenario } from '../src/sim/scenarios.js';
 import { fireBlockers } from '../src/sim/defence.js';
 import { params } from '../src/sim/rules.js';
-import { distKm } from '../src/sim/geo.js';
+import { angDiff, bearingDeg, distKm } from '../src/sim/geo.js';
 import { TARGETS } from '../src/sim/world.js';
 
 const run = (name, opts) => runScenario(world, buildScenario(name, opts));
@@ -42,7 +42,8 @@ test('jamming: the believed position separates from the true one, and the drone 
   assert.ok(types(r).includes('alert'));
   assert.ok(!types(r).includes('shot-down'), 'a drone at 80 m is not fired at');
   const noFire = r.events.filter((e) => e.type === 'no-fire');
-  assert.ok(noFire.length > 0 && noFire.every((e) => e.reasons.includes('madal')));
+  assert.ok(noFire.length > 0 && noFire.every((e) => e.reasons.includes('madal') || e.reasons.includes('piir')));
+  assert.ok(noFire.some((e) => e.reasons.includes('madal')));
 });
 
 test('spoofing: the drone dives where it believes the target is, 41 km away, into Estonian waters', () => {
@@ -146,8 +147,7 @@ test('frames record every step', () => {
   assert.equal(r.frames[0].d.length, r.drones.length * 6);
 });
 
-test('beside a slow drone a fighter makes passes and does not orbit it', () => {
-  // Over the whole time beside the drone the fighter comes close at each pass and is several km away in between.
+test('beside a slow drone a fighter flies long ovals: close at a pass, far away in between', () => {
   const r = run('segamine');
   const gaps = [];
   for (const f of r.frames) {
@@ -155,9 +155,33 @@ test('beside a slow drone a fighter makes passes and does not orbit it', () => {
     if (g) gaps.push(distKm([g[0], g[1]], [f.d[0], f.d[1]]));
   }
   assert.ok(gaps.length > 30, `only ${gaps.length} frames beside the drone`);
-  assert.ok(Math.min(...gaps) < 1.5, `closest approach ${Math.min(...gaps).toFixed(1)} km`);
-  assert.ok(Math.max(...gaps) > 8, `farthest point ${Math.max(...gaps).toFixed(1)} km`);
+  assert.ok(Math.min(...gaps) < 4, `closest approach ${Math.min(...gaps).toFixed(1)} km`);
+  assert.ok(Math.max(...gaps) > 10, `farthest point ${Math.max(...gaps).toFixed(1)} km`);
   assert.equal(types(r).filter((t) => t === 'intercept').length, 1);
+});
+
+test('a fighter never turns tighter than its turn radius and keeps its distance from Russia', () => {
+  // Between two frames 10 s apart the direction of flight may change by no more than the turn radius allows.
+  const P = params();
+  for (const [name, opts] of [['segamine'], ['plaan'], ['tabamus'], ['nov11'], ['wave', { seed: 127, count: 40 }], ['wave', { seed: 3, count: 40 }]]) {
+    const r = run(name, opts);
+    for (let i = 0; i < r.frames[0].fighters.length; i++) {
+      let a = null, b = null, nearest = Infinity;
+      for (const f of r.frames) {
+        const g = f.fighters[i];
+        if (g[3] === 'ground' || g[3] === 'scramble') { a = b = null; continue; }
+        const c = [g[0], g[1]];
+        nearest = Math.min(nearest, world.distToRussiaKm(c));
+        if (a && b) {
+          const step = distKm(b, c), turn = Math.abs(angDiff(bearingDeg(a, b), bearingDeg(b, c)));
+          const landing = g[3] === 'return' && step < 0.2 * P.loiterKmh / 360;
+          if (!landing) assert.ok(turn <= step / P.turnKm * 57.3 * 1.25 + 1, `${name}: fighter ${i} turns ${turn.toFixed(0)}° in ${step.toFixed(1)} km at t=${f.t} (${g[3]})`);
+        }
+        a = b; b = c;
+      }
+      assert.ok(nearest > 1.5, `${name}: fighter ${i} came within ${nearest.toFixed(1)} km of the Russian border`);
+    }
+  }
 });
 
 test('28 July 2025: the script passes Vilnius at about 05:00 and ends at Gaižiūnai', () => {
