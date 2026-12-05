@@ -43,11 +43,11 @@ export const VIEWS = {
   },
   ukraina: {
     title: 'Ukraina kaardil',
-    html: `<p>Värviline ala näitab asulaid, mis on VIINA andmebaasi järgi Venemaa kontrolli all; see on umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Märgid näitavad paiku, mida Venemaa droonid ja raketid on korduvalt rünnanud. Klõpsa alal või märgil, et lugeda lähemalt.</p>
+    html: `<p>Värviline ala on okupeeritud ala: asulad, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle mudeli arvutuse järgi moodustab see umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Märgid näitavad õhusõjaga seotud paiku. Klõpsa alal või märgil, et lugeda lähemalt.</p>
 <h3>Õhusõja paigad väljaspool kaarti</h3>
-<p><b>Jelabuga, Tatarstan.</b> USA uurimiskeskuse CSIS andmetel on Alabuga eritsoonis avatud allikate järgi suur Geran-1 ja Geran-2 droonide tootmiskoht, mis teadete järgi toodab üle 5500 drooni kuus.</p>
-<p><b>Engelsi-2 lennubaas, Saraatovi oblast.</b> Strateegiliste pommitajate baas. Kyiv Independenti andmetel teatasid Vene Telegrami kanalid 16. juulil 2026, et baasi tabasid Ukraina droonid; Ukraina sõjavägi seda ei kommenteerinud.</p>
-<p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid kaugel asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
+<p><b>Jelabuga, Tatarstan.</b> USA uurimiskeskuse CSIS andmetel on avatud allikate järgi Alabuga erimajandustsoonis suur Geran-1 ja Geran-2 droonide tootmiskoht; teadete järgi toodab see üle 5500 drooni kuus.</p>
+<p><b>Engels-2 lennubaas, Saratovi oblast.</b> Strateegiliste pommitajate baas. Kyiv Independenti andmetel teatasid Vene Telegrami kanalid 16. juulil 2026, et baasi tabasid Ukraina droonid; Ukraina sõjavägi seda ei kommenteerinud.</p>
+<p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
 <p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
     src: ['viina', 'pbs1012', 'csisYelabuga', 'kiEngels', 'kiSpider', 'meduzaSpider']
   },
@@ -253,7 +253,7 @@ export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'pärit
 export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maapinnalt', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
 /** What an incident abroad was, when it was not a drone: the origin is that of the missile, or of the drones that hit a ship. */
 /** The bar under the map «Ukraina». */
-export const UA_KEY = 'Värviline ala: asulad, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all (ümbrused, mitte rindejoon). Katkendjoon: Krimm, annekteeritud 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda.';
+export const UA_KEY = 'Värviline ala: okupeeritud ala ehk asulad, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all (asulate ümbrus, mitte rindejoon). Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
@@ -270,10 +270,10 @@ export const LEGEND = [
   ['abk-missile-ru', 'rakett', 'euroopa'],
   ['abk-ship-unk', 'laev, mida tabasid droonid', 'euroopa'],
   ['ab-ru-sel', 'valitud märk', 'euroopa'],
-  ['uaOccupied', 'Venemaa kontrolli all olevad asulad (VIINA)', 'ukraina'],
+  ['uaOccupied', 'okupeeritud ala: asulad Venemaa kontrolli all (VIINA)', 'ukraina'],
   ['uaCrimea', 'Krimm, mille Venemaa annekteeris 2014', 'ukraina'],
   ['uaClaimed', 'neli oblastit, mille annekteerimisest Venemaa teatas 2022 (halduspiirid, mitte rindejoon)', 'ukraina'],
-  ['poi', 'korduvalt rünnatud paik', 'ukraina'],
+  ['poi', 'õhusõjaga seotud paik', 'ukraina'],
   ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
   ['track', 'jälg Eesti õhupildis', 'lend'],

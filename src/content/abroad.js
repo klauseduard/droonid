@@ -898,7 +898,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Peaminister Martini sõnul nähti pärast president Zelenskõi lennuki maandumist Dublini ranniku lähedal patrullinud mereväelaeva juures mõnda tundmatut drooni. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli maandunud tükk aega varem; asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. Ametlikes avaldustes, mida selle mudeli jaoks loeti, ei nimetatud seda mõrvakatseks. 2026. aasta märtsis ütles justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.",
+    "text": "Iirimaa peaministri Micheál Martini sõnul nähti pärast president Zelenskõi lennuki maandumist Dublini ranniku lähedal patrullinud mereväelaeva juures mõnda tundmatut drooni. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli maandunud märksa varem; asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. 2026. aasta märtsis ütles Iirimaa justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.",
     "src": [
       "journalIE",
       "it1210",
