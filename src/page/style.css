@@ -469,8 +469,14 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
   .panel{border-left:0;border-top:1px solid var(--line)}
   .pane{overflow:visible;padding-left:var(--gutter-l)}
   .tabs{padding-left:calc(var(--gutter-l) - 9px)}
-  .menu-list{left:0;right:auto}
-  .topic{position:relative;inset:auto;min-height:56vh}
+  /* on a phone the open list spans the header below the buttons, so that it never reaches past the screen */
+  .head{position:relative}
+  .menu{position:static}
+  .menu-list{left:var(--gutter-l);right:var(--gutter-r);top:calc(100% - 2px);min-width:0;max-width:none}
+  /* a topic is as tall as its content; the stage does not clip it */
+  .app[data-view="teema"]{grid-template-rows:auto auto auto auto}
+  .app[data-view="teema"] .stage{min-height:0}
+  .topic{position:relative;inset:auto}
   .sees{grid-template-columns:minmax(0,1fr)}
   .sees-main{grid-template-columns:minmax(0,1fr)}
   .sees-main .partlist,.sees-main .readout{grid-column:1;grid-row:auto}
