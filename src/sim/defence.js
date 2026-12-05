@@ -65,6 +65,7 @@ export function makeDefence(world, P, rng, opts = {}) {
     if (scripted.fighter) {
       const g = fighters.find((x) => x.id === scripted.fighter.base);
       g.script = Object.assign({ lenKm: lineLengthKm(scripted.fighter.path) }, scripted.fighter);
+      g.forced = true;   // it does not keep the run going after the drone's flight has ended
     }
   }
   let now = 0;

@@ -170,7 +170,7 @@ function labelList() {
     ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['umbes 860 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
     ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5, 'left'],
-    ['1400 km Ust-Lugast', 30.9, 47.25, 'claim', 0, 7.5],
+    ['väites nimetatud 1400 km', 30.9, 47.25, 'claim', 0, 7.5],
     ['Gaižiūnai', 24.33, 55.07, 'note', 6.4, 20, 'left'],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
   ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center', only: cls === 'target' || cls === 'base' || cls === 'note' || cls === 'measure' ? 'kodu' : null }));

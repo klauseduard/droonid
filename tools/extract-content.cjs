@@ -90,6 +90,11 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
     .replace(' (joonis 3)', ' (peen violetne joon kaardil)').replace(' (joonis 1)', '').replace(' (joonis 2)', '')
     .replace('<ol class="x-list">', '<ol class="checks">').replace(/<li><b>\d<\/b><span>/g, '<li>').replace(/<\/span><\/li>/g, '</li>');
   if (/joonis|lehe/i.test(check + opening + after.join(''))) throw new Error('the accusation text still refers to the page');
+  // the last paragraph is about the opposite claim; the page shows it among the claims about Russia
+  const cut = check.indexOf('<p>Ettevaatust vajab ka vastupidine väide');
+  if (cut < 0) throw new Error('the paragraph on the opposite claim was not found');
+  const caution = check.slice(cut).replace(/^<p>/, '').replace(/<\/p>\s*$/, '').trim();
+  check = check.slice(0, cut).trim();
   fs.writeFileSync(path.join(ROOT, 'src/content/claims.js'),
 `// Russia's accusation that the Baltic states opened their airspace, and the answers to it. The author's text,
 // copied from reference/page.html by tools/extract-content.cjs. Channels, programmes and persons are not named
@@ -102,6 +107,8 @@ export const CLAIM_OPENING = ${js(opening)};
 export const CLAIM_AFTER = ${js(after.join('\n'))};
 
 export const CLAIM_CHECK = ${js(check)};
+
+export const CLAIM_CAUTION = ${js(caution)};
 
 export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
 `);

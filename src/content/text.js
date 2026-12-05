@@ -60,7 +60,7 @@ export const VIEWS = {
  */
 export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
-  { id: 'suudistused', group: null, label: 'Süüdistused: väide ja vastused' },
+  { id: 'suudistused', group: null, label: 'Süüdistused: väited ja nende kontroll' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
@@ -264,3 +264,24 @@ export const LEGEND = [
 export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };
 
 export const GROUP_TITLE = { droon: 'Droon', eesti: 'Eesti õhupilt ja ohuteavitus', tuli: 'Tulistamise piirangud' };
+
+// ---------- the accusations view: text of this model, beside the author's text in claims.js ----------
+
+/** The distance in Russia's claim, beside the measured one. The bars are to scale: 860 / 1400 = 61%. */
+export const CLAIM_DISTANCE = `<figure class="dist">
+<div class="row"><span>Väites: üle 1400 km</span><i class="ru" style="width:100%"></i></div>
+<div class="row"><span>Mõõdetud: umbes 860 km</span><i class="ua" style="width:61%"></i></div>
+<figcaption>Kaugus Ukraina alast Ust-Luga sadamani. Violetne joon kaardil on mõõdetud kaugus lähimast Ukraina alast. Katkendkaar näitab, kus on kohad, mis asuvad Ust-Lugast 1400 kilomeetri kaugusel: Moldovas ja Ukraina lõunaosas, Odessast umbes 75 kilomeetrit põhja pool. Väites nimetatud kaugus vastab seega teekonnale Ukraina lõunaosast, mitte põhjapiirilt.</figcaption>
+</figure>`;
+
+/** caution: the author's sentences on the claim that Russia steers drones on purpose. */
+export const CLAIMS_ABOUT_RUSSIA = (caution) => `<p>Sama mõõdupuuga tuleb vaadata väiteid, mida Eesti, tema liitlased ja Ukraina esitavad Venemaa kohta. Neid on kolm ja need ei ole ühtviisi tõendatud.</p>
+<ol class="checks">
+<li><b>Droone eksitab Venemaa elektrooniline segamine.</b> Nii hindab kaitsevägi. Hinnangut toetab see, et sisenemised on koondunud idapiiri äärde, ja kaitsepolitsei järeldus 2025. aasta augustis Eestisse kukkunud drooni kohta: see oli Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Ühegi üksiku drooni kohta ei ole avaldatud andmeid, mis segamist tõendaksid. Kaitseminister nimetab võimalike põhjustena ka seadistusviga ja õhutõrje tabamust ning 11. novembri juhtumile ei ole tema sõnul kellelgi tõestatud selgitust.</li>
+<li><b>Venemaa suunab droone Balti riikidesse sihilikult.</b> ${caution}</li>
+<li><b>Vene droonid naaberriikide kohal on tahtlik proovilepanek.</b> Leedus on seda väidetud kahel korral. 2025. aasta juulis kirjutas sellest meedia nimetamata allikatele viidates. 2026. aasta septembris ütles president, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult. Mõlemal korral oli ametlik hinnang siiski, et droon oli teel Ukrainasse ja sattus Leetu kogemata. Allikates, mida selle mudeli jaoks loeti, tahtlikkuse kohta tõendeid ei esitata.</li>
+</ol>`;
+
+export const CLAIM_WEIGHT = `<p>Väidete kaal ei ole võrdne. Venemaa väidet, et Eesti avas õhuruumi, saab kontrollida kauguse, arvude ja kohtade järgi ning need räägivad selle vastu. Segamise hinnang sobib sellega, kus droonid Eestisse satuvad, kuid toetub andmetele, mida ei avaldata. Sihilikku suunamist ja tahtlikku proovilepanekut ei ole seni tõendatud.</p>`;
+
+export const CLAIMS_RU_SRC = ['errAakre', 'lrtLT', 'lrtPres26', 'tv3Pres26', 'lrtKaunas26'];
