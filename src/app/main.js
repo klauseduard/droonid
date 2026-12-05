@@ -61,7 +61,7 @@ function showCommentary() {
 function showClaims(keepScroll) {
   let list = '<ul class="claims">';
   for (const c of CLAIMS) list += `<li class="${c.actor}${c.id === state.claim ? ' sel' : ''}" data-claim="${c.id}"><i></i><div><time>${c.when}</time>${c.text}</div></li>`;
-  list += '</ul><p class="ui">Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste vastust, ring Ukrainat. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</p>';
+  list += '</ul><p class="ui">Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste ning ring Ukraina vastust. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</p>';
   const arc = '<p class="ui">Katkendkaar kaardil ühendab kohad, mis on Ust-Lugast 1400 kilomeetri kaugusel: see kulgeb läbi Moldova ja Ukraina lõunaosa.</p>';
   panel.show({ eyebrow: 'Süüdistused · märts–detsember 2026', title: 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.',
     html: CLAIM_OPENING + list + CLAIM_AFTER + '<h3>Mida saab väite kohta kontrollida</h3>' + CLAIM_CHECK + arc, src: CLAIM_SRC, keepScroll });

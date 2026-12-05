@@ -105,12 +105,12 @@ export const SCENARIOS = [
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
         'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
     src: ['herem', 'err1111', 'wBalt', 'wList'] },
-  { id: 'lt2507', group: 'Rekonstruktsioon', label: '28. juuli 2025, Vilnius: Vene droon', view: 'regioon', camera: { box: [22.4, 53.7, 27.4, 55.9], pitch: 20 }, speed: 60, start: 0,
+  { id: 'lt2507', group: 'Rekonstruktsioon', label: '28. juuli 2025, Vilnius: Vene tüüpi droon', view: 'regioon', camera: { box: [22.4, 53.7, 27.4, 55.9], pitch: 20 }, speed: 60, start: 0,
     title: '28. juuli 2025, Vilnius',
     html: `<p>Selle juhtumi droon ei olnud Ukraina oma. 28. juuli hommikul sisenes Valgevenest Leetu Vene tüüpi droon Gerbera ja lendas üle Vilniuse, kus elanikud kuulsid umbes kell 5 madalalt lendava drooni heli. Droon lendas Leedu kohal üle 100 kilomeetri ja kukkus Jonava rajoonis Gaižiūnai sõjaväe harjutusväljale.</p>
 <p>Rusud leiti alles 1. augustil. Leedu peaprokuröri sõnul oli droonis umbes kaks kilo lõhkeainet; see ei plahvatanud ja tehti kahjutuks. Leedu õhuväe staabiülem ütles, et radarid ei suuda alati tuvastada madalal ja väga madalal lendavaid sihtmärke.</p>
-<p>Leedu riikliku kriisijuhtimiskeskuse järgi lasi drooni välja Venemaa Ukraina suunas ja Leetu sattus see kogemata. Leedu meedias väideti nimetamata allikatele viidates, et lend oli õhukaitse tahtlik proovimine. Pärast juhtumit palus Leedu NATO-lt täiendavat õhutõrjet.</p>
-<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad. See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selle pardal võib olla lõhkeaine.</p>`
+<p>Leedu riikliku kriisijuhtimiskeskuse sõnul saatis Venemaa drooni teele Ukraina suunas ja Leetu sattus see kogemata. Leedu meedias väideti nimetamata allikatele viidates, et lend oli õhukaitse tahtlik proovilepanek. Pärast juhtumit palus Leedu NATO-lt täiendavat õhutõrjet.</p>
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad. See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selles võib olla lõhkeainet.</p>`
       + box('Sisenemine Valgevenest, lend üle Vilniuse, kellaaeg, leiukoht ja leidmise aeg, lõhkeaine, drooni tüüp, peaprokuröri ja õhuväe staabiülema sõnad, pöördumine NATO poole: AeroTime 06.08.2025. Kriisijuhtimiskeskuse hinnang ja meedias esitatud vastupidine väide: LRT 17.09.2025.',
         'Piiriületuse koht ja teekonna täpne kulg. Kiirus 160 km/h on Gerbera kohta avalikes andmetes nimetatud suurim kiirus; lennukõrgust allikad ei anna.'),
     src: ['aerotimeLT', 'lrtLT'] },
@@ -211,7 +211,7 @@ export const LEGEND = [
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
   ['track', 'jälg Eesti õhupildis', 'lend'],
   ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav', 'lend'],
-  ['drone-ru', 'Vene droon', 'lend'],
+  ['drone-ru', 'Vene tüüpi droon', 'lend'],
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
   ['target', 'sihtmärk', 'kaart lend'],
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend'],
@@ -222,7 +222,7 @@ export const LEGEND = [
   ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
   ['gone', 'Venemaa õhutõrje hävitas drooni', 'lend'],
   ['hit', 'droon jõudis sihtmärgini', 'lend'],
-  ['ab-ru', 'Vene droon kukkus alla', 'lend'],
+  ['ab-ru', 'Vene tüüpi droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
   ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart'],
   ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart'],
