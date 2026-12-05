@@ -10,13 +10,13 @@
 export const RULES = [
   { id: 'kiirus', group: 'droon', basis: 'allikas', src: ['herem', 'kv0412'],
     title: 'Kiirus',
-    text: 'Kolbmootoriga droon lendab mudelis kiirusega 150 km/h, nagu kaitseministri näites. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h; seda vahemikku kasutab mudel reaktiivmootoriga drooni jaoks.' },
+    text: 'Droon lendab mudelis kiirusega 150 km/h, nagu kaitseministri näites. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h. Selle vahemikuga mudeli lennud praegu ei lenda; 11. novembri rekonstruktsiooni selgitus näitab, mida see ülelennu kestusele tähendaks.' },
   { id: 'teekond', group: 'droon', basis: 'taust', src: [],
     title: 'Ette antud teekond',
     text: 'Teekond sisestatakse enne starti teekonnapunktidena ja droon lendab need ise läbi. Raadiosidet nii kaugele üldjuhul ei peeta, seega ei saa eksinud drooni tagasi kutsuda.' },
   { id: 'segamine', group: 'droon', basis: 'allikas', src: ['kv0412', 'herem'], numbers: 'oletus',
     title: 'Segamine',
-    text: 'Segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi. Väike suunaviga kasvab iga kilomeetriga suuremaks asukohaveaks. Kaitseväe hinnangul on Venemaa elektrooniline segamine eksimise peamine põhjus. Suunavea suurus on mudeli oletus.' },
+    text: 'Kaitseväe hinnangul on Venemaa elektrooniline segamine eksimise peamine põhjus. Kuidas segamine drooni mõjutab, on lisatud selgitus: segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi, mille väike suunaviga kasvab iga kilomeetriga suuremaks asukohaveaks. Suunavea suurus on mudeli oletus.' },
   { id: 'voltsimine', group: 'droon', basis: 'taust', src: [], numbers: 'oletus',
     title: 'Võltsitud signaal',
     text: 'Võltsitud signaal nihutab asukohta, mida droon enda omaks peab. Droon parandab kurssi ja lendab tegelikult mujale. Segamise ja võltsimise eristus on lisatud selgitus: allikad neid eraldi ei nimeta. Nihke suurus on mudeli oletus.' },
@@ -25,10 +25,10 @@ export const RULES = [
     text: 'Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna. Kui sageli kumbki juhtub, on mudeli oletus.' },
   { id: 'seadistus', group: 'droon', basis: 'allikas', src: ['herem', 'kv0412'], numbers: 'oletus',
     title: 'Viga seadistuses',
-    text: 'Inimlik või tehniline viga võib anda droonile vale teekonnapunkti. Mudelis nihkub sel juhul üks teekonnapunkt kõrvale; vea sagedus ja suurus on oletused.' },
+    text: 'Kaitseministri sõnul võib põhjus olla inimlik või tehniline viga drooni seadistustes. Mudel kujutab seda vale teekonnapunktina: üks teekonnapunkt nihkub kõrvale. Vea liik, sagedus ja suurus on oletused.' },
   { id: 'kineetiline', group: 'droon', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Venemaa õhutõrje tabamus',
-    text: 'Osa droone Venemaa õhutõrje hävitab, osa kahjustab. Kahjustatud droon kaldub kursilt kõrvale ja kukub mõne aja pärast alla. Kaitseministri sõnul peatavad nii Venemaa kui ka Ukraina kuni 80 protsenti bensiinimootoriga droonidest; mudeli tabamissagedus on häälestatud selle järgi.' },
+    text: 'Kaitseministri sõnul võib Venemaa õhutõrje mõju olla ka kineetiline. Mudelis hävitab tabamus drooni enamasti kohe; mõnikord droon ainult kahjustub, kaldub kursilt kõrvale ja kukub mõne aja pärast alla. Kahjustatud drooni käitumine on oletus. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudeli tabamissagedus on valitud nii, et Venemaa õhutõrje peatab keskmiselt umbes 70 protsenti.' },
 
   { id: 'ohuruum', group: 'eesti', basis: 'taust', src: ['osm'],
     title: 'Eesti õhuruum',
@@ -49,17 +49,17 @@ export const RULES = [
     title: 'Venemaa suunas ei tulistata',
     text: 'Eesti hoidub laskmast Venemaa suunas ja Venemaa Eesti suunas. Mudelis ei tulista hävitaja, kui Venemaa territoorium jääb drooni lennusuunas mööda lennanud raketi ohualasse; ohuala pikkus on oletus.' },
   { id: 'asustus', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
-    title: 'Asustuse kohal ei tulistata',
-    text: 'Hävitatud drooni osad kukuvad alla ja võivad tabada inimesi ja hooneid. Mudelis ei tulista hävitaja, kui droon on linna lähedal; ohutu kaugus on oletus ja mudel tunneb ainult suuremaid linnu.' },
+    title: 'Asustus',
+    text: 'Kaitseministri sõnul on suur oht, et hävitatud drooni osad tabavad alla kukkudes inimesi ja maapealseid objekte. Mudel teeb sellest reegli: hävitaja ei tulista, kui droon on linna lähedal. Reegel on lihtsustus: ohutu kaugus on oletus ja mudel tunneb ainult suuremaid linnu.' },
   { id: 'korgus', group: 'tuli', basis: 'allikas', src: ['herem'],
     title: 'Kõrgus',
-    text: 'Üle 500 meetri kõrgusel lendavat drooni on raketiga suhteliselt turvaline hävitada. 100 meetri kõrgusel või madalamal lõhkev rakett saadab oma hävitava toime ka maapinna suunas, seega mudelis nii madalal ei tulistata.' },
+    text: 'Üle 500 meetri kõrgusel lendavat drooni on raketiga suhteliselt turvaline, kuigi mitte lihtne hävitada. 100 meetri kõrgusel või madalamal lõhkev rakett saadab oma hävitava toime ka maapinna suunas. Mudel teeb sellest reegli: nii madalal ei tulistata. Keeld on mudeli lihtsustus; kaitseminister nimetab drooni hävitamist sel kõrgusel veel keerulisemaks.' },
   { id: 'kiirusevahe', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Kiiruste vahe',
-    text: 'Hävitaja väikseim kiirus on kaitseministri näites 220 km/h ja drooni kiirus 150 km/h. Hävitaja ei saa drooni kannul püsida, vaid möödub sellest ja peab tegema uue ringi. Mudelis lendab hävitaja drooni ümber ringe ja iga ring on üks võimalus tulistada. Ka oodates lendab hävitaja ringe, sest õhus paigal seista ta ei saa. Ringi kestus ja kiirus on oletused.' },
+    text: 'Hävitaja väikseim kiirus on kaitseministri näites 220 km/h ja drooni kiirus 150 km/h. Hävitaja ei saa drooni kannul püsida, vaid möödub sellest. Mudelis lendab hävitaja seetõttu drooni ümber ringe ja iga ring on üks võimalus tulistada. Ka oodates lendab hävitaja ringe, sest õhus paigal seista ta ei saa. Ringi kestus ja kiirus on oletused.' },
   { id: 'soojus', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Soojusjälg',
-    text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Mudelis on kolbmootoriga drooni tabamise tõenäosus seetõttu väike; arv on oletus.' },
+    text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Mudelis on kolbmootoriga drooni tabamise tõenäosus seetõttu väiksem kui reaktiivmootoriga drooni puhul; arvud on oletused.' },
   { id: 'maapealne', group: 'tuli', basis: 'allikas', src: ['herem'],
     title: 'Maapealne õhutõrje',
     text: 'Maapealne õhutõrje ei ole rahuajal kogu riigis pidevas valmiduses: see nõuaks üle tuhande inimese teenistust aasta ringi. Eesti kaardil mudel seda ei kujuta. Piiriala vaade näitab, miks tulistamine on piiratud ka valmiduse korral.' }
@@ -71,8 +71,8 @@ export const RULES = [
  */
 export const PARAMS = {
   dtS:             { value: 10,   unit: 's',     basis: 'oletus',  label: 'Ajasamm' },
-  speedKmh:        { value: 150,  unit: 'km/h',  basis: 'allikas', label: 'Kolbmootoriga drooni kiirus' },
-  jetSpeedKmh:     { value: 450,  unit: 'km/h',  basis: 'allikas', label: 'Reaktiivmootoriga drooni kiirus' },
+  speedKmh:        { value: 150,  unit: 'km/h',  basis: 'allikas', label: 'Drooni kiirus' },
+  jetSpeedKmh:     { value: 450,  unit: 'km/h',  basis: 'oletus',  label: 'Reaktiivmootoriga drooni kiirus (lendudes praegu kasutamata)' },
   cruiseAltM:      { value: 80,   unit: 'm',     basis: 'oletus',  label: 'Lennukõrgus' },
   turnRateDegS:    { value: 3,    unit: '°/s',   basis: 'oletus',  label: 'Pöördekiirus' },
   rangeKm:         { value: 1300, unit: 'km',    basis: 'oletus',  label: 'Lennukaugus' },
@@ -110,9 +110,8 @@ export const PARAMS = {
   passS:           { value: 120,  unit: 's',     basis: 'oletus',  label: 'Ringi kestus uue möödalennuni' },
   fireSafetyKm:    { value: 40,   unit: 'km',    basis: 'oletus',  label: 'Mööda lennanud raketi ohuala pikkus' },
   debrisKm:        { value: 6,    unit: 'km',    basis: 'oletus',  label: 'Ohutu kaugus linnast' },
-  safeAltM:        { value: 500,  unit: 'm',     basis: 'allikas', label: 'Kõrgus, millest ülalpool on drooni raketiga suhteliselt turvaline hävitada' },
   pKillPiston:     { value: 0.35, unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, kolbmootor' },
-  pKillJet:        { value: 0.6,  unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, reaktiivmootor' }
+  pKillJet:        { value: 0.6,  unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, reaktiivmootor (lendudes praegu kasutamata)' }
 };
 
 /** Plain values of the default parameters, with optional overrides. */

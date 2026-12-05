@@ -19,18 +19,18 @@ export const VIEWS = {
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
-      + box('Kohad, kuupäevad ja juhtumite liigid: kaitseministri postitus. Juhtumite kirjeldused: lehe ' + PAGE_NAME + ' tekst ja selle allikad.',
+      + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused ja märkus Aakre aastaarvu kohta: lehe ' + PAGE_NAME + ' tekst ja selle allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'osm', 'ne']
   },
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
-    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani 857 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. Muud kinnitust sellele, et droonid lendavad üle Valgevene, mudeli koostamisel ei leidunud.</p>
+    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
+<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang selle kohta, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Skeemi idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Lähenemissuunad ja kolm suurt katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Valdai õhutõrje: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
-        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus.'),
+      + box('Skeemil näidatud lähenemissuunad ja kolm suurt katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Skeemi läänepoolseim ring asub Valgevenes; seal mudel droone ainult segab, mitte ei taba.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
@@ -39,7 +39,7 @@ export const VIEWS = {
 <p>Kõrgused on 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha. Sama palju on suurendatud maakera kumerus: radarist kaugemal jääb maapind allapoole, 40 kilomeetri kaugusel 94 meetrit.</p>
 <p>Drooni lennujoon on pidev seal, kus radaril on otsenähtavus, ja katkendlik seal, kus mets või maakera kumerus jääb vahele. Muuda lennukõrgust ja antenni kõrgust ning vaata, kuidas nähtavad lõigud muutuvad. Radari vaade näitab sama pilti antenni kõrguselt.</p>
 <p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Kaar näitab, kuhu kukuks mürsk, mis drooni ei taba. Laskuri vaade näitab sama pilti kahuri tagant.</p>`,
-    after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti ei lase Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
+    after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
       'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
     src: ['herem']
   }
@@ -77,29 +77,29 @@ export const SCENARIOS = [
     title: 'Võltsitud signaal',
     html: `<p>Sihtmärgi lähedal saab droon võltsitud asukoha: ta usub, et on tegelikust asukohast 41 kilomeetrit kirde pool. Kurssi parandades lendab ta tegelikult läände, Narva lahe kohale.</p>
 <p>Seal, kus droon enda arvates on sihtmärgi kohal, sukeldub ta merre. Katkendjoonega kujutis näitab kogu aeg kohta, kus droon enda arvates on.</p>`
-      + box('Venemaa õhutõrje elektrooniline mõju on üks põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
+      + box('Venemaa õhutõrje elektrooniline mõju on üks võimalikest põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
         'Segamise ja võltsimise eristus on lisatud selgitus: allikad neid eraldi ei nimeta. Võltsimisala asukoht ja nihke suurus on ette antud.'),
     src: ['herem', 'kv0412'] },
   { id: 'tabamus', group: 'Näidislend', label: 'Õhutõrje tabamus', view: 'eesti', camera: { box: [26.6, 58.6, 29.5, 59.95], pitch: 20 }, speed: 300, start: 4200,
     title: 'Õhutõrje tabamus',
     html: `<p>Venemaa õhutõrje tabab drooni, kuid ei hävita seda. Kahjustatud droon kaldub kursilt kõrvale ja kaotab kõrgust. Selles näites lendab ta veel 28 minutit ja kukub alla Ida-Virumaa lõunaosas.</p>
 <p>Ennustuse järgi jõuab jälg maismaa kohale, seetõttu saab Ida-Virumaa ohuteavituse enne, kui droon piiri ületab.</p>`
-      + box('Venemaa õhutõrje kineetiline mõju on üks põhjustest: kaitseministri postitus.',
+      + box('Venemaa õhutõrje kineetiline mõju on üks võimalikest põhjustest: kaitseministri postitus.',
         'Tabamuse koht, drooni uus suund ja lennuaeg pärast tabamust on ette antud.'),
     src: ['herem'] },
   { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [23.6, 56.5, 29.4, 58.9], pitch: 20 }, speed: 300, start: 9300,
     title: '11. november, Krabi',
     html: `<p>Droon lendas üle Leedu ja Läti ning sisenes Eesti õhuruumi Krabi piirkonnast. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
-<p>Teekond on joonistatud avalike teadete põhjal ja on ligikaudne. Drooni lennukõrgust ja kiirust ei ole avaldatud; mudel kasutab 80 meetrit ja 150 km/h. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h; sellisel kiirusel oleks droon olnud Eesti kohal mõne minuti.</p>
-<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. See on mudeli arvutus, mitte toimunu kirjeldus.</p>`
-      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud nad ohutult tulistada: kaitseminister, ERR 11.11.2026.',
-        'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate ooteala Lõuna-Eesti kohal ja nende õhkutõusu aeg.'),
+<p>Teekond on joonistatud avalike teadete põhjal ja on ligikaudne. Drooni lennukõrgust ja kiirust ei ole avaldatud; mudel kasutab 80 meetrit ja 150 km/h. Nii kestab ülelend mudelis 19 minutit, kuigi kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h; sellisel kiirusel kestaks sama ülelend 5–12 minutit.</p>
+<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. Esimene põhjus, madal lennukõrgus, tuleneb oletatud 80 meetrist. See on mudeli arvutus, mitte toimunu kirjeldus.</p>`
+      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Sama öö droonide kohta ütles kaitseminister, et liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud neid ohutult alla tulistada (ERR, 11.11.2026). Allikast ei selgu, kas see käib ka Krabi drooni kohta.',
+        'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate baas (Ämari), ooteala Lõuna-Eesti kohal ja õhkutõusu aeg.'),
     src: ['herem', 'err1111'] },
   { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Soome lahe äärde', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
-      + box('Põhjused, miks droon eksib; kuni 80 protsenti droonidest peatab õhutõrje; Eesti ohuteavituse reegel ja tulistamise piirangud: kaitseministri postitus ja kaitseväe artikkel.',
+      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab Venemaa ja Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudelis peatab Venemaa õhutõrje keskmiselt umbes 70 protsenti.',
         'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Reeglid». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }
 ];
@@ -148,8 +148,8 @@ export function eventText(e, many) {
     case 'scramble': return { html: `Hävitajapaar sai käsu õhku tõusta (${e.base}).`, cls: 'ee' };
     case 'airborne': return { html: `Hävitajad tõusid õhku (${e.base}).`, cls: 'ee' };
     case 'intercept': return { html: `Hävitajad jõudsid ${dGen} juurde.`, cls: 'ee' };
-    case 'no-fire': return { html: `Hävitaja ei tulista: ${list(e.reasons.map((r) => REASON[r]))}.`, cls: 'ee' };
-    case 'fire-missed': return { html: 'Hävitaja tulistas, kuid ei tabanud.', cls: 'ee' };
+    case 'no-fire': return { html: `Hävitaja ei tulista ${dGen} pihta: ${list(e.reasons.map((r) => REASON[r]))}.`, cls: 'ee' };
+    case 'fire-missed': return { html: `Hävitaja tulistas ${dGen} pihta, kuid ei tabanud.`, cls: 'ee' };
     case 'shot-down': return { html: `Hävitaja tulistas ${dGen} alla${place(e)}.`, cls: 'ee' };
     case 'escort-ended': return { html: `${d} lahkus Eestist ja hävitajad pöördusid tagasi.`, cls: 'ee' };
     case 'search-ended': return { html: 'Hävitajad lõpetasid otsimise.', cls: 'ee' };

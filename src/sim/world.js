@@ -10,7 +10,7 @@ export const TARGETS = {
   peterburi: { name: 'Peterburi', p: [30.31, 59.94] }
 };
 
-/** The point of Ukrainian territory nearest to Ust-Luga; the source page measures its 860 km line from here. */
+/** The point of Ukrainian territory nearest to Ust-Luga. The source page measures 857 km from here and writes "about 860 km". */
 export const NEAREST_UA = [32.43, 52.31];
 
 /**
@@ -31,15 +31,19 @@ export const LAUNCH = { west: [29.3, 51.3], east: [34.0, 51.85] };
  * Valdai is background from public reports: RFE/RL counted about 50 air defence towers within 50 km of the
  * presidential residence there (Meduza, 26.10.2026). It lies beside the eastern approach and is drawn small, because
  * it protects a residence and says little about the routes.
- * adPerMin is the chance per minute that a drone inside is hit; see the rule 'kineetiline'.
+ * adPerMin is the chance per minute that a drone inside is hit; see the rule 'kineetiline'. Every rate is an
+ * assumption. They are set so that Russian air defence stops about two thirds of a wave: the minister gives
+ * "up to 80 per cent" as the upper bound for petrol-engine drones, so the average of the model stays below it.
  */
 export const ZONES = [
-  { id: 'z-polotsk', c: [29.1, 55.2], rKm: 70, jam: true, spoof: true, adPerMin: 0.007, basis: 'skeem' },
-  { id: 'z-smolensk', c: [33.7, 55.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.007, basis: 'skeem' },
-  { id: 'z-peterburi', c: [30.3, 59.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.012, basis: 'skeem' },
+  // This ring lies in Belarus on the scheme. No source says that drones are shot down there, so it only jams.
+  { id: 'z-polotsk', c: [29.1, 55.2], rKm: 70, jam: true, spoof: true, adPerMin: 0, basis: 'skeem' },
+  { id: 'z-smolensk', c: [33.7, 55.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.006, basis: 'skeem' },
+  { id: 'z-peterburi', c: [30.3, 59.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.01, basis: 'skeem' },
   { id: 'z-ustluga', c: [28.39, 59.68], rKm: 35, jam: true, spoof: true, adPerMin: 0.075, basis: 'oletus' },
   { id: 'z-primorsk', c: [28.61, 60.37], rKm: 35, jam: true, spoof: true, adPerMin: 0.075, basis: 'oletus' },
-  { id: 'z-valdai', c: [33.3, 57.98], rKm: 50, jam: true, spoof: false, adPerMin: 0.12, basis: 'taust', name: 'Valdai' }
+  // The report supports air defence towers here, not jamming; the hit rate is an assumption like all the others.
+  { id: 'z-valdai', c: [33.3, 57.98], rKm: 50, jam: false, spoof: false, adPerMin: 0.03, basis: 'taust', name: 'Valdai' }
 ];
 
 /** Baltic Air Policing bases. */

@@ -19,7 +19,8 @@ function predicted(tr, seconds) {
  *   'vene'     Russian territory lies ahead within the danger area of a missile that misses (rule 'venesuund')
  *   'asustus'  a listed town is near (rule 'asustus')
  *   'madal'    the drone is at or below lowAltM, where the blast reaches the ground (rule 'korgus')
- * Between lowAltM and safeAltM the sources state no rule; the model allows fire there if the other rules pass.
+ * Between 100 m and 500 m the sources state no rule; the model allows fire there if the other rules pass. Below 100 m
+ * the source calls destruction "even more difficult"; the outright ban is the model's simplification.
  */
 export function fireBlockers(world, P, drone) {
   const reasons = [];

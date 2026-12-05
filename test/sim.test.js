@@ -123,7 +123,8 @@ test('free run: outcome shares stay in a plausible band', () => {
     assert.equal(r.stats.hitTarget + r.stats.destroyedByRussia + r.stats.crashed + r.stats.shotDown + r.stats.left, r.stats.drones);
   }
   // The minister: Russia and Ukraine stop up to 80 per cent of piston drones.
-  assert.ok(stopped / n > 0.6 && stopped / n < 0.85, 'stopped share ' + (stopped / n).toFixed(2));
+  // "Up to 80 per cent" is an upper bound, so the average of the model has to stay below it.
+  assert.ok(stopped / n > 0.55 && stopped / n < 0.8, 'stopped share ' + (stopped / n).toFixed(2));
   assert.ok(entered / n < 0.1, 'share entering Estonia ' + (entered / n).toFixed(3));
 });
 

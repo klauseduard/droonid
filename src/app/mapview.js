@@ -139,7 +139,7 @@ function labelList() {
     ['Rootsi', 15.6, 60.2, 'country', 0, 7.5], ['Läti', 25.6, 57.2, 'country', 6.2, 20],
     ['Kiiev', 30.52, 50.45, 'town big', 3.8, 20, 'left'], ['Minsk', 27.56, 53.9, 'town big', 3.8, 20, 'left'], ['Riia', 24.11, 56.95, 'town big', 3.8, 20, 'right'],
     ['Vilnius', 25.28, 54.69, 'town big', 4.2, 20, 'left'], ['Helsingi', 24.94, 60.17, 'town big', 4.2, 20, 'right'], ['Moskva', 37.62, 55.75, 'town big', 3.8, 20, 'left'],
-    ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['857 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
+    ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['umbes 860 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
     ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']

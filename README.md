@@ -52,7 +52,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 36` and `fail 0`.
+Success ends with `pass 37` and `fail 0`.
 
 Build the page:
 
