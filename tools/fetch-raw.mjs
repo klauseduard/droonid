@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Download the raw inputs of tools/build-data.mjs into data/raw/ (not committed). Run with: node tools/fetch-raw.mjs
+//
+//   Natural Earth 1:10m lakes                    public domain, https://www.naturalearthdata.com
+//   OpenStreetMap boundary of Estonia (relation 79510) and of the 15 counties, through Nominatim
+//                                                © OpenStreetMap contributors, ODbL 1.0
+// Nominatim allows one request per second; this script waits 1.5 s between requests. Existing files are kept.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COUNTIES } from './county-names.mjs';
+
+const RAW = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../data/raw');
+const UA = 'droonid-data-build/0.1 (educational map model)';
+const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search?format=jsonv2&polygon_geojson=1&limit=1';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url, file) {
+  const out = path.join(RAW, file);
+  if (fs.existsSync(out) && fs.statSync(out).size > 100) { console.log('have', file); return false; }
+  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`${res.status} for ${url}`);
+  fs.writeFileSync(out, Buffer.from(await res.arrayBuffer()));
+  console.log('got ', file, fs.statSync(out).size, 'bytes');
+  return true;
+}
+
+fs.mkdirSync(RAW, { recursive: true });
+await get(NE + 'ne_10m_lakes.geojson', 'ne_10m_lakes.geojson');
+if (await get(NOMINATIM + '&country=Estonia&featureType=country&polygon_threshold=0.0003', 'osm-ee.json')) await sleep(1500);
+for (const c of COUNTIES) {
+  const q = encodeURIComponent(c + ' maakond');
+  if (await get(`${NOMINATIM}&county=${q}&country=Estonia&polygon_threshold=0.001`, `osm-county-${c}.json`)) await sleep(1500);
+}

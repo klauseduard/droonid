@@ -1,0 +1,9 @@
+node_modules/
+# Build output: tools/build.mjs writes both from src/
+dist/
+site/
+# Raw downloads that tools/build-data.mjs reads; the derived files in data/ are committed
+data/raw/
+# Screenshots from test runs
+.playwright-mcp/
+shots/

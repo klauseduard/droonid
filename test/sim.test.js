@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { world } from './helpers.js';
+import { runScenario, STATUS } from '../src/sim/sim.js';
+import { buildScenario, waveScenario } from '../src/sim/scenarios.js';
+import { fireBlockers } from '../src/sim/defence.js';
+import { params } from '../src/sim/rules.js';
+import { distKm } from '../src/sim/geo.js';
+import { TARGETS } from '../src/sim/world.js';
+
+const run = (name, opts) => runScenario(world, buildScenario(name, opts));
+const types = (r) => r.events.map((e) => e.type);
+const last = (r, type) => r.events.filter((e) => e.type === type).pop();
+
+test('the same seed gives the same run', () => {
+  const a = run('wave', { seed: 5, count: 25 }), b = run('wave', { seed: 5, count: 25 });
+  assert.deepEqual(a.events, b.events);
+  assert.deepEqual(a.stats, b.stats);
+  const c = run('wave', { seed: 6, count: 25 });
+  assert.notDeepEqual(a.events, c.events);
+});
+
+test('without a fault the drone reaches the target and never enters Estonia', () => {
+  const r = run('plaan');
+  assert.equal(r.drones[0].status, STATUS.HIT);
+  assert.equal(r.stats.enteredEE, 0);
+  assert.ok(distKm(r.drones[0].pos, TARGETS.ustluga.p) < 0.5);
+});
+
+test('a wrong waypoint leads the drone through Estonia although its navigation works', () => {
+  const r = run('seadistus');
+  assert.equal(r.stats.enteredEE, 1);
+  assert.ok(!types(r).includes('jam') && !types(r).includes('spoof'));
+  assert.equal(r.drones[0].status, STATUS.HIT, 'it still reaches the target');
+});
+
+test('jamming: the believed position separates from the true one, and the drone crosses Estonia', () => {
+  const r = run('segamine');
+  const wander = last(r, 'wander');
+  assert.ok(wander && wander.errKm > 10, 'navigation error at the end of jamming');
+  assert.equal(r.stats.enteredEE, 1);
+  assert.ok(types(r).includes('alert'));
+  assert.ok(!types(r).includes('shot-down'), 'a drone at 80 m is not fired at');
+  const noFire = r.events.filter((e) => e.type === 'no-fire');
+  assert.ok(noFire.length > 0 && noFire.every((e) => e.reasons.includes('madal')));
+});
+
+test('spoofing: the drone dives where it believes the target is, 41 km away, into Estonian waters', () => {
+  const r = run('voltsimine');
+  const end = last(r, 'crash');
+  assert.equal(end.missKm, 41);
+  assert.equal(end.where, 'ee-water');
+});
+
+test('a damaged drone comes down on Estonian land', () => {
+  const r = run('tabamus');
+  const end = last(r, 'crash');
+  assert.equal(end.where, 'ee-land');
+  assert.equal(end.county, 'Ida-Virumaa');
+});
+
+test('11 November: entry near Krabi, fighters in the air, no fire', () => {
+  const r = run('nov11');
+  const enter = r.events.find((e) => e.type === 'enter-ee');
+  assert.ok(distKm(enter.p, [26.834, 57.609]) < 10, 'entry near Krabi');
+  assert.ok(types(r).includes('intercept'));
+  assert.ok(!types(r).includes('shot-down') && !types(r).includes('fire-missed'));
+  assert.equal(r.drones[0].status, STATUS.LEFT);
+});
+
+test('fighters never enter Russia', () => {
+  for (const name of ['segamine', 'voltsimine', 'tabamus', 'nov11', 'seadistus']) {
+    const r = run(name);
+    for (const f of r.frames) for (const g of f.fighters) assert.ok(!world.inRussia([g[0], g[1]]), `${name}: fighter in Russia at t=${f.t}`);
+  }
+});
+
+test('rules of fire', () => {
+  const P = params();
+  const d = (pos, heading, alt) => ({ pos, heading, alt });
+  assert.deepEqual(fireBlockers(world, P, d([25.6, 58.75], 270, 800)), [], 'high over central Estonia, flying west');
+  assert.deepEqual(fireBlockers(world, P, d([25.6, 58.75], 270, 80)), ['madal']);
+  assert.deepEqual(fireBlockers(world, P, d([27.6, 59.2], 90, 800)), ['vene'], 'flying east, 35 km from the border');
+  assert.deepEqual(fireBlockers(world, P, d([26.72, 58.40], 270, 800)), ['asustus'], 'over Tartu');
+  assert.ok(fireBlockers(world, P, d([28.39, 59.68], 0, 800)).includes('valjas'));
+});
+
+test('no drone is hit by Russian air defence inside Estonia', () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const r = run('wave', { seed, count: 40 });
+    for (const e of r.events) if (e.type === 'destroyed' || e.type === 'damaged') assert.ok(!world.inAirspace(e.p), `seed ${seed}: ${e.type} inside Estonia`);
+  }
+});
+
+test('free run: outcome shares stay in a plausible band', () => {
+  let n = 0, stopped = 0, entered = 0;
+  for (let seed = 1; seed <= 12; seed++) {
+    const r = run('wave', { seed, count: 40 });
+    n += r.stats.drones; entered += r.stats.enteredEE;
+    stopped += r.stats.destroyedByRussia + r.drones.filter((d) => d.cause === 'damage').length;
+    assert.equal(r.stats.stillFlying, 0);
+    assert.equal(r.stats.hitTarget + r.stats.destroyedByRussia + r.stats.crashed + r.stats.shotDown + r.stats.left, r.stats.drones);
+  }
+  // The minister: Russia and Ukraine stop up to 80 per cent of piston drones.
+  assert.ok(stopped / n > 0.6 && stopped / n < 0.85, 'stopped share ' + (stopped / n).toFixed(2));
+  assert.ok(entered / n < 0.1, 'share entering Estonia ' + (entered / n).toFixed(3));
+});
+
+test('without jamming zones nothing strays', () => {
+  const r = runScenario(world, waveScenario({ seed: 2, count: 30, jamming: 0, params: { pConfigError: 0 } }));
+  assert.equal(r.stats.enteredEE, 0);
+  assert.equal(r.stats.hitTarget, 30);
+});
+
+test('frames record every step', () => {
+  const r = run('voltsimine');
+  assert.equal(r.frames[0].t, 0);
+  assert.equal(r.frames[1].t - r.frames[0].t, r.dtS);
+  assert.equal(r.frames[0].d.length, r.drones.length * 6);
+});
