@@ -90,6 +90,9 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
   if (!after || after.length !== 2) throw new Error('expected two paragraphs after the accusation timeline');
   a = html.indexOf('<summary>Lisateave: mida saab väite kohta kontrollida</summary>'); b = html.indexOf('<p class="x-src"', a);
   let check = html.slice(html.indexOf('<div class="x-body">', a) + 20, b).replace(/ style="[^"]*"/g, '').replace(/\n\s+/g, '\n').trim();
+  const lineOld = 'lühim tee kulgeb üle Valgevene idaosa ja Venemaa ega läbi ühegi NATO riigi õhuruumi.';
+  if (!check.includes(lineOld)) throw new Error('the distance line of the accusation check has changed');
+  check = check.replace(lineOld, lineOld + ' Kui lennata ainult üle Ukraina ja Venemaa, on lühim sirge tee umbes 880 kilomeetrit.');
   check = check.replace('Osa väitest saab võrrelda selle lehe joonistega.', 'Osa väitest saab võrrelda kaardi ja arvudega.')
     .replace(' (joonis 3)', '').replace(' (joonis 1)', '').replace(' (joonis 2)', '')
     .replace('<ol class="x-list">', '<ol class="checks">').replace(/<li><b>\d<\/b><span>/g, '<li>').replace(/<\/span><\/li>/g, '</li>');
@@ -134,6 +137,15 @@ export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'err
   const more = [...sec.matchAll(/<details class="x-more">\s*<summary>Lisateave: ([\s\S]*?)<\/summary>\s*<div class="x-body">([\s\S]*?)<p class="x-src" data-src="([^"]*)"><\/p>/g)]
     .map((m) => ({ title: m[1].trim(), html: m[2].replace(/\n\s+/g, '\n').trim(), src: m[3].split(' ') }));
   if (more.length !== 2) throw new Error('expected two background texts on drone types');
+  // The author asked (5 December 2026) that the figures here agree with the drone cards in src/content/models.js.
+  // Each change asserts the original sentence, so that a new reference page cannot be altered silently.
+  const fix = (obj, key, from, to) => { if (!obj[key].includes(from)) throw new Error('drone type text has changed: ' + from); obj[key] = obj[key].replace(from, to); };
+  const longRange = cards.find((c) => c.name === 'Kaugmaa ründedroon');
+  fix(longRange, 'text', 'kiirus 150 kuni 185 km/h', 'kiirus umbes 140 kuni üle 185 km/h');
+  fix(longRange, 'examples', 'Soomes tuvastati alla kukkunud droon kui An-196', 'Soomes tuvastati üks alla kukkunud droonidest kui An-196');
+  const price = more.find((x) => x.title.startsWith('hinnavahe'));
+  fix(price, 'html', 'Ukraina An-196 Ljutõi umbes 200 000 dollarit', 'Ukraina An-196 Ljutõi olenevalt sihtmärgist ja lennukaugusest 40 000 kuni 200 000 dollarit');
+  price.src = [...price.src, 'yleCost', 'kp0608'];
   const all = JSON.stringify([intro, cards, caption(figs[0]), caption(figs[1]), more]);
   if (/joonis|Joon\.|lehe/i.test(all.replace(/joonistatud|joonised/g, ''))) throw new Error('the drone type text refers to the page');
   fs.writeFileSync(path.join(ROOT, 'src/content/dronetypes.js'),

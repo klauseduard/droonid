@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { distKm, interpolate } from '../src/sim/geo.js';
-import { CLAIMS } from '../src/content/claims.js';
+import { CLAIMS, CLAIM_CHECK } from '../src/content/claims.js';
 
 const geo = JSON.parse(readFileSync(new URL('../data/geo.json', import.meta.url), 'utf8'));
 const country = (a2) => geo.region.countries.features.find((f) => f.properties.a2 === a2);
@@ -47,4 +47,9 @@ test('the distances in the comment on claim v09 follow from the map data', () =>
   assert.deepEqual(got, [700, 860, 710, 880]);
   const note = CLAIMS.find((c) => c.id === 'v09').note;
   for (const km of got) assert.ok(note.includes(`umbes ${km} kilomeetrit`) || note.includes(`umbes ${km} `) || note.includes(` ${km} kilomeetrit`), `the comment does not give ${km} km`);
+});
+
+test('the checklist line on distance names both shortest lines', () => {
+  assert.ok(CLAIM_CHECK.includes('umbes 860 kilomeetrit'));
+  assert.ok(CLAIM_CHECK.includes('umbes 880 kilomeetrit'));
 });

@@ -8,8 +8,8 @@ export const TYPES = [
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Pika sirge tiivaga propellerdrooni pealtvaade.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M100 6h12v84h-12z\"/><path d=\"M46 31v34h8v-34z\"/><path d=\"M54 36h46M54 60h46\" fill=\"none\"/><path d=\"M92 43h52q16 5 0 10h-52z\"/><path d=\"M88 38v20\" fill=\"none\" stroke-width=\"2\"/></g></svg>",
     "task": "Tabab kaugeid paikseid sihtmärke",
     "name": "Kaugmaa ründedroon",
-    "text": "Lendab ette antud teekonda sadamate, naftatehaste, lennuväljade ja elektrijaamadeni ning hävib tabamusel. Lennukaugus on 1000 kuni üle 2000 km, kiirus 150 kuni 185 km/h, lõhkepea 50 kuni 120 kg.",
-    "examples": "Ukraina An-196 Ljutõi ja FP-1, Venemaa Geran-2 ehk Shahed-136. Soomes tuvastati alla kukkunud droon kui An-196, Leedus kui FP-1."
+    "text": "Lendab ette antud teekonda sadamate, naftatehaste, lennuväljade ja elektrijaamadeni ning hävib tabamusel. Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.",
+    "examples": "Ukraina An-196 Ljutõi ja FP-1, Venemaa Geran-2 ehk Shahed-136. Soomes tuvastati üks alla kukkunud droonidest kui An-196, Leedus kui FP-1."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Noolekujulise reaktiivdrooni pealtvaade.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M100 43L74 14h14l34 29z\"/><path d=\"M100 53L74 82h14l34 -29z\"/><path d=\"M42 43L32 29h9l15 14z\"/><path d=\"M42 53L32 67h9l15 -14z\"/><path d=\"M30 43h112q20 0 30 5q-10 5 -30 5h-112z\"/></g></svg>",
@@ -88,11 +88,13 @@ export const TYPES_MORE = [
   },
   {
     "title": "hinnavahe ründaja ja kaitsja vahel",
-    "html": "<p>Kaugmaa ründedroon maksab kümneid kuni paarsada tuhat dollarit: Ukraina FP-1 tootja sõnul 55 000 kuni 75 000 dollarit, Vene Geran-2 hinnangute järgi 20 000 kuni 80 000 dollarit ja Ukraina An-196 Ljutõi umbes 200 000 dollarit. Hävitajalt lastav õhk-õhk-rakett maksab suurusjärgus sadu tuhandeid dollareid. Püüdurdroon Sting maksab umbes 2000 kuni 2500 dollarit. Seepärast peab kaitseminister püüdurdroone ja teisi odavamaid vahendeid õhutõrje täienduseks.</p>",
+    "html": "<p>Kaugmaa ründedroon maksab kümneid kuni paarsada tuhat dollarit: Ukraina FP-1 tootja sõnul 55 000 kuni 75 000 dollarit, Vene Geran-2 hinnangute järgi 20 000 kuni 80 000 dollarit ja Ukraina An-196 Ljutõi olenevalt sihtmärgist ja lennukaugusest 40 000 kuni 200 000 dollarit. Hävitajalt lastav õhk-õhk-rakett maksab suurusjärgus sadu tuhandeid dollareid. Püüdurdroon Sting maksab umbes 2000 kuni 2500 dollarit. Seepärast peab kaitseminister püüdurdroone ja teisi odavamaid vahendeid õhutõrje täienduseks.</p>",
     "src": [
       "fp1",
       "csis",
-      "sting2"
+      "sting2",
+      "yleCost",
+      "kp0608"
     ]
   }
 ];
