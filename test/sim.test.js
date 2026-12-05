@@ -145,3 +145,28 @@ test('frames record every step', () => {
   assert.equal(r.frames[1].t - r.frames[0].t, r.dtS);
   assert.equal(r.frames[0].d.length, r.drones.length * 6);
 });
+
+test('beside a slow drone a fighter makes passes and does not orbit it', () => {
+  // Over the whole time beside the drone the fighter comes close at each pass and is several km away in between.
+  const r = run('segamine');
+  const gaps = [];
+  for (const f of r.frames) {
+    const g = f.fighters.find((x) => x[3] === 'shadow');
+    if (g) gaps.push(distKm([g[0], g[1]], [f.d[0], f.d[1]]));
+  }
+  assert.ok(gaps.length > 30, `only ${gaps.length} frames beside the drone`);
+  assert.ok(Math.min(...gaps) < 1.5, `closest approach ${Math.min(...gaps).toFixed(1)} km`);
+  assert.ok(Math.max(...gaps) > 8, `farthest point ${Math.max(...gaps).toFixed(1)} km`);
+  assert.equal(types(r).filter((t) => t === 'intercept').length, 1);
+});
+
+test('28 July 2025: the script passes Vilnius at about 05:00 and ends at Gaižiūnai', () => {
+  const spec = buildScenario('lt2507'), r = runScenario(world, spec);
+  const note = r.events.find((e) => e.type === 'note' && e.key === 'lt2507-vilnius');
+  assert.ok(Math.abs(spec.clock0S + note.t - 5 * 3600) <= 10);
+  const crash = last(r, 'crash');
+  assert.ok(distKm(crash.p, [24.33, 55.07]) < 2);
+  assert.equal(r.drones[0].origin, 'ru');
+  assert.equal(r.stats.enteredEE, 0);
+  assert.equal(types(r).filter((t) => ['scramble', 'alert', 'intercept', 'shot-down'].includes(t)).length, 0);
+});
