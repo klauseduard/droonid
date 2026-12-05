@@ -26,8 +26,11 @@ drones.
 **Teemad** holds views that draw on the stage instead of the map and show their
 text in the panel when the reader clicks something: **Lennu kulg** (one flight
 from the route that is loaded before launch to the target), **Drooni sees**
-(the five demo flights played back from inside the drone, from the same
-simulation runs as the map), **Droonitüübid**, and **Süüdistused** (Russia's
+(a blueprint of a generic long-range drone whose parts change state as the
+five demo flights play, from the same simulation runs as the map),
+**Droonitüübid** (eight models at one scale and as bars of speed, range,
+warhead and price, with an interceptor and two air-to-air missiles for
+comparison; every figure names who states it), and **Süüdistused** (Russia's
 claim that Estonia opened its airspace, the answers, and the claims about
 Russia checked by the same standard).
 
@@ -57,13 +60,15 @@ Estonia in a run is not an estimate and must not be quoted as one.
   `sim.js` runs a scenario to its end and returns a recording; the page plays
   the recording back.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
-  draws the border scene with three.js, `topics.js` and `mechanism.js` draw
-  the views of the menu «Teemad». New code writes HTML only through `html.js`; all HTML
-  comes from the fixed text in `src/content/`. A second renderer (CesiumJS, for
-  example) would replace these two files and reuse everything else.
+  draws the border scene with three.js, `topics.js`, `mechanism.js` and
+  `compare.js` draw the views of the menu «Teemad». New code writes HTML only
+  through `html.js`; all HTML comes from the fixed text in `src/content/`. A
+  second map renderer (CesiumJS, for example) would replace `mapview.js` and
+  `border.js` and reuse everything else.
 - `src/content/`: Estonian text. `incidents.js`, `abroad.js`, `alert.js`,
   `claims.js`, `navigation.js`, `sensors.js`, `dronetypes.js` and `sources.js`
-  are copied from the reference page by `tools/extract-content.cjs`. `text.js`,
+  are copied from the reference page by `tools/extract-content.cjs`. `models.js`
+  holds the figures of the drone comparison, each with its source. `text.js`,
   `places.js` and `gulf.js` are text of this model. The script also adds the sources that
   only the model uses and corrects one entry of the list of incidents abroad.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
@@ -78,7 +83,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 47` and `fail 0`.
+Success ends with `pass 49` and `fail 0`.
 
 Build the page:
 

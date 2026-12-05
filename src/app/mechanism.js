@@ -164,7 +164,7 @@ function flightMap(spec) {
 function blueprintSvg() {
   const call = (n, x, y, tx, ty) => `<path class="lead" d="M${x} ${y}L${tx} ${ty}"/><g class="num"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4}" text-anchor="middle">${n}</text></g>`;
   const part = (id, n, body, cx, cy, tx, ty) => `<g class="part" id="bp-${id}" data-part="${id}" tabindex="0" role="button" aria-label="${n}. ${PARTS.find((x) => x.id === id).title}">${body}${call(n, cx, cy, tx, ty)}</g>`;
-  return `<svg class="blueprint" viewBox="70 6 630 394" role="img" aria-label="Kaugmaa ründedrooni üldistatud pealtvaade: lõhkepea, antenn, satelliitvastuvõtja, lennuarvuti, inertsiaalandur, kütusepaak, raadiomodem, mootor ja propeller, tüürid ja kaamera.">
+  return `<svg class="blueprint" viewBox="70 6 630 394" role="img" aria-label="Kaugmaa ründedrooni üldistatud pealtvaade: lõhkepea, antenn, satelliitvastuvõtja, lennuarvuti, inertsiaalandur, kütusepaak, side, mootor ja propeller, tüürid ja kaamera.">
   <g id="bp-sats"><path class="sat" d="${SAT}" transform="translate(630 22)"/><path class="sat" d="${SAT}" transform="translate(676 40)"/><path class="sig" d="M630 30L548 188M676 48L552 190"/></g>
   <g id="bp-jam" class="ru" hidden><path class="jamw" d="M700 330m-70 0a70 70 0 0 1 70 -70M700 330m-110 0a110 110 0 0 1 110 -110M700 330m-150 0a150 150 0 0 1 150 -150"/><text class="lbl ru" x="690" y="392" text-anchor="end">segaja</text></g>
   <g id="bp-spoof" class="ru" hidden><path class="sat fake" d="${SAT}" transform="translate(668 110)"/><path class="sigf" d="M656 116L556 194"/><text class="lbl ru" x="690" y="142" text-anchor="end">võltssignaal</text></g>
