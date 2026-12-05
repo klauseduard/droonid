@@ -24,7 +24,7 @@ export const MONTH_NOTES = {
   '2026-03': { html: '<p>23. märtsi õhtust 24. märtsi õhtuni 2026 teatas Ukraina õhuvägi 948 droonist; neist hävitati 906. Ukraina kaitseministeeriumi andmetel oli märtsis Shahed-tüüpi droone ja muid droone 6463 ning neist peatati 90 protsenti.</p>', src: ['mil948', 'modMar26'] },
   '2026-04': { html: '<p>AFP andmetel tulistas Ukraina aprillis alla 88 protsenti kõigist droonidest ja rakettidest.</p>', src: ['afpApr26'] },
   '2026-05': { html: '<p>Suurim kuu arv selles reas. Alates maist ei kata õhuväe igapäevased aruanded ISIS-e sõnul alati tervet ööpäeva, nii et sellest kuust alates on rea arvud tegelikust väiksemad.</p>', src: ['isisSep26'] },
-  '2026-10': { html: '<p>Ametlikud kuu kogusummad on suuremad kui igapäevaste aruannete summa. Ukraina kindralstaabi andmetel oli oktoobris Shahed-tüüpi ründedroone 6473 ja neist hävitati 4859. Õhuväe kõneisiku Juri Ihnati sõnul oli tavalisi droone, peibutised kaasa arvatud, 4740 ja reaktiivmootoriga droone üle 4000. Arvud loevad eri asju: kindralstaabi arv hõlmab ainult Shahed-tüüpi ründedroone, õhuväe kõneisiku arv ka peibutisi Gerbera ja Parodija.</p><p>Kindralstaabi andmetel peatati 89 protsenti tavalistest ja 66 protsenti reaktiivmootoriga droonidest.</p>', src: ['isisOct26', 'u24Oct26', 'upIhnat'] }
+  '2026-10': { html: '<p>Ametlikud kuu kogusummad on suuremad kui igapäevaste aruannete summa. Ukraina kindralstaabi andmetel oli oktoobris Shahed-tüüpi ründedroone 6473 ja neist hävitati 4859. Õhuväe kõneisiku Juri Ihnati sõnul oli tavalisi droone, peibutised kaasa arvatud, 4740 ja reaktiivmootoriga droone üle 4000. Allikad loevad eri asju: kindralstaabi arv hõlmab ainult Shahed-tüüpi ründedroone, õhuväe kõneisiku arv ka peibutisi Gerbera ja Parodija.</p><p>Kindralstaabi andmetel peatati 89 protsenti tavalistest ja 66 protsenti reaktiivmootoriga droonidest.</p>', src: ['isisOct26', 'u24Oct26', 'upIhnat'] }
 };
 
 /** Ukraine's strikes on the Russian oil ports on the Gulf of Finland, as their sources describe them. */
@@ -55,7 +55,7 @@ export const UKRAINE = {
   },
   note: {
     rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et viimaste kuude arvud on tegelikust väiksemad.',
-    loogid: 'Iga kaardi juures on kirjas, kes teatab: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.'
+    loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.'
   },
   axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024–2026',
   strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025–2026',
@@ -66,7 +66,7 @@ export const UKRAINE = {
       html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. 2. märtsil 2022 mõistis ÜRO Peaassamblee resolutsioonis ES-11/1 selle hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki, vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. 35 riiki jäi erapooletuks.</p>'
         + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP andmetel on Venemaa alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist ning 2026. aasta jaanuarist septembrini 53 335.</p>'
         + '<h3>Tsiviilohvrid ja energiataristu</h3>'
-        + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. Missiooni sõnul suurendas tsiviilohvrite arvu Venemaa relvajõudude kaugrelvade kasutamise järsk kasv alates 2025. aasta juunist. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
+        + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. Missiooni sõnul kasvas tsiviilohvrite arv, sest Venemaa relvajõud hakkasid alates 2025. aasta juunist kaugrelvi järsult rohkem kasutama. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
         + '<p>2026. aasta jaanuaris kahjustasid Venemaa rünnakud missiooni andmetel energiataristut vähemalt 17 piirkonnas ja Kiievis. Kiievis jäi pärast elektrijaamade tabamist korduvalt ilma keskkütteta ligi 6000 kortermaja.</p>'
         + '<p>Sama missioon toob ära ka Venemaa ametivõimude teated: nende sõnul hukkus 2026. aasta oktoobris Venemaal vähemalt 59 ja sai viga 402 inimest. Missioon ei ole saanud enamikku neist väidetest kontrollida.</p>',
       src: ['unRes', 'unVote', 'afpSep25', 'isisSep26', 'hrmmu2025', 'hrmmuJan26', 'hrmmuOct26'] },
@@ -80,7 +80,7 @@ export const UKRAINE = {
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
-    html: '<p>Oma sõjas Ukraina vastu ründab Venemaa Ukrainat kaugdroonidega AFP andmetel igal ööl; 2025. aastal oli neid Ukraina õhuväe aruannetes USA uurimisinstituudi ISIS kokkuarvutuse järgi 54 538. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
+    html: '<p>AFP andmetel ründab Venemaa oma sõjas Ukraina vastu Ukrainat kaugdroonidega igal ööl; 2025. aastal oli neid Ukraina õhuväe aruannetes USA uurimisinstituudi ISIS kokkuarvutuse järgi 54 538. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
     src: ['unRes', 'afpSep25', 'isisSep26'] }
 };
 

@@ -245,7 +245,7 @@ const abroad = INC.map((m, k) => {
   const e = abroad.find((x) => x.when === '07.05.2026' && x.country === 'LV');
   const old = 'Kaitseminister astus kolm päeva hiljem tagasi, peaminister nädal hiljem.';
   if (!e || !e.text.includes(old)) throw new Error('the entry of 07.05.2026 in Latvia has changed; check the correction');
-  e.text = e.text.replace(old, 'Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds lahkus 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talle toetuse võttis. 28. mail kinnitas Saeima uue valitsuse.');
+  e.text = e.text.replace(old, 'Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, võttis talt toetuse. 28. mail kinnitas Saeima uue valitsuse.');
   e.src = [...e.src, 'bnnSpruds', 'aj0528', 'mk0528'];
 }
 // Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
@@ -256,29 +256,29 @@ abroad.push(
   { id: 'b02', when: '31.10.2022', date: '2022-10-31', country: 'MD', place: 'Naslavcea', p: [27.58, 48.47], kind: 'missile', origin: 'ru', result: 'crash',
     text: 'Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid; viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.', src: ['mt2022md'] },
   { id: 'b03', when: '29.12.2023', date: '2023-12-29', country: 'PL', place: 'Hrubieszówi lähedal', p: [23.89, 50.81], kind: 'missile', origin: 'ru', result: 'pass',
-    text: 'Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola kaitsejõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.', src: ['pbs1229'] },
+    text: 'Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola relvajõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.', src: ['pbs1229'] },
   { id: 'b04', when: '24.03.2024', date: '2024-03-24', country: 'PL', place: 'Oserdów', p: [23.95, 50.55], kind: 'missile', origin: 'ru', result: 'pass',
-    text: 'Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-rünnaku ajal Poola õhuruumis 39 sekundit.', src: ['pbs0324'] },
+    text: 'Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-vastase rünnaku ajal 39 sekundit Poola õhuruumis.', src: ['pbs0324'] },
   { id: 'b05', when: '30.07.2026', date: '2026-07-30', country: 'PL', place: 'Tarnawa-Kolonia', p: [22.85, 50.85], kind: 'missile', origin: 'ru', result: 'crash',
     text: 'Venemaa tiibrakett Kh-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla; ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.', src: ['aj0731', 'kprm0730'] },
   { id: 'b06', when: '20.11.2026', date: '2026-11-20', country: 'PL', place: 'Kagu-Poola', p: [22.5, 50.3], kind: 'missile', origin: 'ru', result: 'crash',
-    text: 'Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks.', src: ['star1120'] },
+    text: 'Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks. Politsei teatel leiti Mołodyczi küla lähedalt põllult rususid.', src: ['star1120'] },
   { id: 'b07', when: '19.07.2026', date: '2026-07-19', country: 'RO', place: 'Must meri, Rumeenia ranniku lähedal', p: [29.1, 44.25], kind: 'ship', origin: 'unk', result: 'hit',
     text: 'Ukrainasse teel olnud gaasitanker Gas Lisbon süttis umbes 20 meremiili kaugusel Rumeenia rannikust. Rumeenia ametivõimude teatel suri üks meremees saadud vigastustesse. The Maritime Executive’i andmetel tabasid laeva tõenäoliselt Venemaa droonid.', src: ['mexGas'] },
   { id: 'b08', when: '15.10.2026', date: '2026-10-15', country: 'RO', place: 'Sulina lähedal', p: [29.85, 45.0], kind: 'ship', origin: 'unk', result: 'hit',
-    text: 'Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäid kadunuks.', src: ['aj1015'] },
+    text: 'Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.', src: ['aj1015'] },
   { id: 'b09', when: '23.10.2026', date: '2026-10-23', country: 'RO', place: 'Constanța lähedal', p: [28.95, 44.12], kind: 'ship', origin: 'ru', result: 'sunk',
-    text: 'Kaubalaev Khoryv uppus 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.', src: ['aj1023'] },
+    text: 'Kaubalaev Khoryv uppus pärast droonirünnakut 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia ja Euroopa ametnikud süüdistasid rünnakus Venemaad; Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.', src: ['aj1023'] },
   { id: 'b10', when: '14.11.2026', date: '2026-11-14', country: 'RO', place: 'Sulina kanali lähedal', p: [29.73, 45.1], kind: 'ship', origin: 'unk', result: 'hit',
-    text: 'Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagus. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.', src: ['gcap1114'] },
+    text: 'Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagu pool. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.', src: ['gcap1114'] },
   { id: 'b11', when: '06.10.2026', date: '2026-10-06', country: 'BG', place: 'Must meri, Bulgaaria majandusvöönd', p: [29.5, 43.2], kind: 'ship', origin: 'unk', result: 'sunk',
     text: 'Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Alfa Watan uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.', src: ['aj1006'] },
   { id: 'b12', when: '13.10.2026', date: '2026-10-13', country: 'BG', place: 'Krapetsi lähedal', p: [28.75, 43.63], kind: 'ship', origin: 'unk', result: 'sunk',
-    text: 'Kaubalaev HS Dignity uppus Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.', src: ['aj1013'] },
+    text: 'Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.', src: ['aj1013'] },
   { id: 'b13', when: '02.10.2025', date: '2025-10-02', country: 'DE', place: 'Müncheni lennujaam', p: [11.79, 48.35], origin: 'unk', result: 'seen',
     text: 'Lennujaama juures ja territooriumil nähti droone; lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.', src: ['munichAp'] },
   { id: 'b14', when: '04.08.2026', date: '2026-08-04', country: 'DE', place: 'Leipzigi-Halle lennujaam', p: [12.24, 51.43], origin: 'ru', result: 'found',
-    text: 'Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad katses rünnata lennujaama ja teatas Venemaa konsulaadi sulgemisest.', src: ['zdfLeipzig', 'pbsLeipzig'] }
+    text: 'Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad lennujaama ründamise katses ja teatas Venemaa konsulaadi sulgemisest.', src: ['zdfLeipzig', 'pbsLeipzig'] }
 );
 
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);

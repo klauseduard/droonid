@@ -9,7 +9,8 @@ incident lists and the source list were copied from it by a script.
 
 The header has three menus. **Kaardid** holds the map views, from wide to
 narrow. **Euroopa** shows drone incidents in countries that are not at war,
-2022–2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
+2022–2026, and some missiles and ships hit by drones; a chosen incident opens
+in a box over the map that the reader can drag aside. **Regioon** shows the route from Ukraine to the targets on the Gulf
 of Finland on a globe, and **Soome laht** the targets themselves and the
 incidents in Finland; a click on a Finnish mark shows Finland's position in
 the panel. **Eesti** shows the eight named incidents and the timeline of 2026.
@@ -24,17 +25,25 @@ over Lithuania, 28 July 2025 and 15 September 2026), and a free run of 40
 drones.
 
 **Teemad** holds views that draw on the stage instead of the map and show their
-text in the panel when the reader clicks something: **Lennu kulg** (one flight
-from the route that is loaded before launch to the target), **Drooni sees**
+text in the panel when the reader clicks something: **Ukraina** (Russia's
+drones over Ukraine month by month, as Ukraine's Air Force reports them and
+ISIS compiles them, and Ukraine's strikes on the oil ports near Estonia),
+**Lennu kulg** (one flight
+from the route that is loaded before launch to the target, with links to the
+demo flights), **Drooni sees**
 (a blueprint of a generic long-range drone whose parts change state as the
 five demo flights play, from the same simulation runs as the map),
 **Droonitüübid** (seven drone models, two Ukrainian and five Russian, at one
 scale and as bars of speed, range, warhead and price, with the Sting
 interceptor and, for price, two air-to-air missiles; every figure names who
-states it, and a time axis «Allatulistamised» of the shoot-downs over Poland
-and the Baltic states with what was used, as far as the sources say), and **Süüdistused** (Russia's
+states it), **Tõrje** (Estonia's means by reach, the shoot-downs over Poland
+and the Baltic states with what was used as far as the sources say, and
+SIPRI's military expenditure of seven countries by one method), and **Süüdistused** (Russia's
 claim that Estonia opened its airspace, the answers, and the claims about
 Russia checked by the same standard).
+
+Terms such as «peibutusdroon» or «Balti õhuturve» open a short explanation
+where they first appear in a text (`src/content/glossary.js`).
 
 A button «Heli» turns on a synthesised engine sound as a listener on the
 ground would hear it; the listener's place is marked on the map.
@@ -88,7 +97,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 53` and `fail 0`.
+Success ends with `pass 55` and `fail 0`.
 
 Build the page:
 

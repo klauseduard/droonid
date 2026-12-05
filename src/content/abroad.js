@@ -330,7 +330,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks Venemaalt sisenenud drooni kukkus alla; üks plahvatas naftahoidlas ja kahjustas tühje mahuteid. Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds lahkus 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talle toetuse võttis. 28. mail kinnitas Saeima uue valitsuse.",
+    "text": "Kaks Venemaalt sisenenud drooni kukkus alla; üks plahvatas naftahoidlas ja kahjustas tühje mahuteid. Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, võttis talt toetuse. 28. mail kinnitas Saeima uue valitsuse.",
     "src": [
       "meduzaLV",
       "wBalt",
@@ -701,7 +701,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "pass",
-    "text": "Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola kaitsejõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.",
+    "text": "Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola relvajõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.",
     "src": [
       "pbs1229"
     ]
@@ -719,7 +719,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "pass",
-    "text": "Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-rünnaku ajal Poola õhuruumis 39 sekundit.",
+    "text": "Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-vastase rünnaku ajal 39 sekundit Poola õhuruumis.",
     "src": [
       "pbs0324"
     ]
@@ -756,7 +756,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks.",
+    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks. Politsei teatel leiti Mołodyczi küla lähedalt põllult rususid.",
     "src": [
       "star1120"
     ]
@@ -792,7 +792,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "hit",
-    "text": "Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäid kadunuks.",
+    "text": "Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.",
     "src": [
       "aj1015"
     ]
@@ -810,7 +810,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "ru",
     "result": "sunk",
-    "text": "Kaubalaev Khoryv uppus 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.",
+    "text": "Kaubalaev Khoryv uppus pärast droonirünnakut 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia ja Euroopa ametnikud süüdistasid rünnakus Venemaad; Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.",
     "src": [
       "aj1023"
     ]
@@ -828,7 +828,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "hit",
-    "text": "Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagus. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.",
+    "text": "Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagu pool. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.",
     "src": [
       "gcap1114"
     ]
@@ -864,7 +864,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Kaubalaev HS Dignity uppus Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.",
+    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.",
     "src": [
       "aj1013"
     ]
@@ -898,7 +898,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "found",
-    "text": "Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad katses rünnata lennujaama ja teatas Venemaa konsulaadi sulgemisest.",
+    "text": "Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad lennujaama ründamise katses ja teatas Venemaa konsulaadi sulgemisest.",
     "src": [
       "zdfLeipzig",
       "pbsLeipzig"

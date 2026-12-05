@@ -23,7 +23,7 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis nähtud lennujaamade ja sõjaväebaaside kohal droone, mille päritolu ei ole kindlaks tehtud. Need on kaardil eraldi märgiga.</p>
-<p>Loendis on ka raketid, mis on lennanud või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Musta meres Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
+<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
       'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida.', 'Lihtsustatud'),
@@ -240,11 +240,11 @@ export const TIMELINE_MARKS = {
 };
 
 export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'päritolu teadmata või kinnitamata' };
-export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maast', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
+export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maapinnalt', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
 /** What an incident abroad was, when it was not a drone: the origin is that of the missile, or of the drones that hit a ship. */
 export const KIND_NAME = {
-  missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'rakett, päritolu kinnitamata' },
-  ship: { ua: 'laeva tabasid Ukraina droonid', ru: 'laeva tabas Vene droon', unk: 'laeva tabasid droonid, päritolu kinnitamata' }
+  missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
+  ship: { ua: 'Ukraina droonid', ru: 'Vene droon', unk: 'kinnitamata päritoluga droonid' }
 };
 export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
 
