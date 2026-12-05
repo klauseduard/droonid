@@ -15,10 +15,15 @@ invented piece of border in three dimensions, which shows what a radar sees
 from its antenna and why a gun may not fire in some directions. On the Regioon
 and Eesti views a simulation flies drones: single flights that each show one
 fault, a reconstruction of 11 November, and a free run of 40 drones. Two
-further entries of the «Näita» menu use the Regioon view. **Süüdistused** shows
-Russia's claim that Estonia opened its airspace, and the answers to it, as a
-timeline of 14 entries. **28. juuli 2025, Vilnius** is a reconstruction of a
-Russian-type drone that flew from Belarus across Lithuania, for comparison.
+**Süüdistused** shows Russia's claim that Estonia opened its airspace and the
+answers to it as a timeline of 14 entries, and then examines the claims that
+Estonia, its allies and Ukraine make about Russia by the same standard. Three
+more reconstructions follow their sources step by step: the shoot-down of
+19 May 2026 over Põltsamaa, and two Russian-type drones over Lithuania
+(28 July 2025, and the shoot-down of 15 September 2026).
+
+A button «Heli» turns on a synthesised engine sound as a listener on the
+ground would hear it; the listener's place is marked on the map.
 
 The model was made by AI (Claude, Anthropic) on my request, from public
 sources. No specialist has reviewed it. It is an independent visualisation and
@@ -46,8 +51,9 @@ Estonia in a run is not an estimate and must not be quoted as one.
   draws the border scene with three.js. A second renderer (CesiumJS, for
   example) would replace these two files and reuse everything else.
 - `src/content/`: Estonian text. `incidents.js`, `abroad.js`, `alert.js`,
-  `claims.js` and `sources.js` are copied from the reference page by
-  `tools/extract-content.cjs`.
+  `claims.js`, `navigation.js` and `sources.js` are copied from the reference
+  page by `tools/extract-content.cjs`. The script also adds the sources that
+  only the model uses and corrects one entry of the list of incidents abroad.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
 - `test/`: tests of the simulation and of the border scene's verdicts.
 - `vendor-dl/`: libraries, fonts and their licences for the self-hosted build.
@@ -60,7 +66,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 41` and `fail 0`.
+Success ends with `pass 42` and `fail 0`.
 
 Build the page:
 
@@ -117,9 +123,14 @@ the Russian side of the border.
   the globe projection, so `mapview.js` clamps the camera itself.
 - The path of 11 November follows the reference page's approximate line,
   moved by up to 6 km so that it crosses the border once.
-- The reconstruction of 28 July 2025 has no radar track behind it. Its path
-  is three straight segments between the places that the sources name, and
-  the place of the border crossing is an assumption.
+- No reconstruction has a radar track behind it. Each path is drawn as straight
+  segments between the places that the sources name; the place of every
+  border crossing and the path of the fighters are assumptions. The comment
+  above each scenario in `src/sim/scenarios.js` lists what is stated and what
+  is assumed.
+- For 19 May 2026 the sources disagree about the time of entry ("around noon"
+  against the pilot's 33 minutes before 12:14). The model follows the pilot,
+  because 14 minutes for 130 km would need 560 km/h.
 - Beside a slow drone a fighter flies a racetrack that travels with the
   drone. The speed, the leg length and the turn radius are assumptions; no
   source describes the pattern that the pilots flew.
