@@ -22,7 +22,6 @@ export const CAMERAS = {
   euroopa: { box: [3, 39.6, 39.2, 62], pitch: 0 },
   laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
-  vaide: { box: [19.5, 45.6, 40.5, 61.6], pitch: 0 },
   regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
@@ -95,8 +94,6 @@ function staticData(geo) {
     'measure': fc([line(measure)]),
     'ticks': fc(ticks),
     'nov11': fc([line(NOV11_PATH.slice(0, -1))]),
-    // every point 1400 km from Ust-Luga, on the side towards Ukraine: the distance that the accusation names
-    'arc1400': fc([line(Array.from({ length: 41 }, (_, k) => destination(TARGETS.ustluga.p, 140 + k * 2.5, 1400)))]),
     'places': fc(places)
   };
 }
@@ -137,7 +134,6 @@ function buildStyle(c, data) {
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
       sym('ticks', 'ticks', { maxzoom: 6.4 }),
-      { id: 'arc1400', type: 'line', source: 'arc1400', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 1.5, 'line-dasharray': [2, 3] } },
       { id: 'nov11', type: 'line', source: 'nov11', paint: { 'line-color': c.muted, 'line-width': 1.6, 'line-dasharray': [3, 3] } },
       { id: 'plan', type: 'line', source: 'plan', paint: { 'line-color': ['case', ['boolean', ['get', 'ru'], false], c.amber, c.violet], 'line-width': 1.2, 'line-dasharray': [0.6, 3], 'line-opacity': 0.9 }, layout: { 'line-cap': 'round' } },
       { id: 'trails', type: 'line', source: 'trails', paint: { 'line-color': ['case', ['boolean', ['get', 'ru'], false], c.amber, c.violet], 'line-width': ['case', ['get', 'ee'], 2.2, 1.1], 'line-opacity': ['case', ['get', 'ee'], 0.95, 0.5] }, layout: { 'line-join': 'round' } },
@@ -170,7 +166,6 @@ function labelList() {
     ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['umbes 860 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
     ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5, 'left'],
-    ['väites nimetatud 1400 km', 30.9, 47.25, 'claim', 0, 7.5],
     ['Gaižiūnai', 24.33, 55.07, 'note', 6.4, 20, 'left'],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
   ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center', only: cls === 'target' || cls === 'base' || cls === 'note' || cls === 'measure' ? 'kodu' : null }));
@@ -196,7 +191,7 @@ export function createMapView(container, geo, handlers = {}) {
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
   let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
   let alerted = '';
-  let showNov11 = true, showScheme = true, showArc = false;
+  let showNov11 = true, showScheme = true;
   let selectedIncident = null;
 
   // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.
@@ -264,7 +259,7 @@ export function createMapView(container, geo, handlers = {}) {
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide) || (l.cls === 'claim' && !showArc);
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -282,7 +277,6 @@ export function createMapView(container, geo, handlers = {}) {
   function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
   function applyToggles() {
     for (const id of ['bands', 'measure', 'ticks']) vis(id, showScheme);
-    vis('arc1400', showArc);
     vis('nov11', showNov11);
     vis('incidents', incidentsVisible);
     vis('abroad', abroadState.visible);
@@ -473,9 +467,8 @@ export function createMapView(container, geo, handlers = {}) {
       if (reduced) map.jumpTo(to); else map.flyTo(Object.assign(to, { duration: 1400, essential: true }));
     },
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
-    setLayers({ scheme, nov11, incidents, arc }) {
-      showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents; showArc = !!arc;
-      if (!abroadState.visible) { extent = arc ? EXTENTS.euroopa : EXTENTS.regioon; limitZoom(); }
+    setLayers({ scheme, nov11, incidents }) {
+      showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
       refreshLabels();
       whenReady(applyToggles);
     },

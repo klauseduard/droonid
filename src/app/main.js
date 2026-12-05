@@ -14,7 +14,7 @@ import { ABROAD, COUNTRY_NAME } from '../content/abroad.js';
 import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
-import { CLAIMS_ABOUT_RUSSIA, CLAIM_DISTANCE, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
+import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -66,7 +66,7 @@ function showClaims(keepScroll) {
   for (const c of CLAIMS) list += `<li class="${c.actor}${c.id === state.claim ? ' sel' : ''}" data-claim="${c.id}"><i></i><div><time>${c.when}</time>${c.text}</div></li>`;
   list += '</ul><p class="ui">Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste ning ring Ukraina vastust. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</p>';
   panel.show({ eyebrow: 'Süüdistused · märts–detsember 2026', title: 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.',
-    html: CLAIM_OPENING + list + CLAIM_AFTER + '<h3>Mida saab Venemaa väite kohta kontrollida</h3>' + CLAIM_DISTANCE + CLAIM_CHECK
+    html: CLAIM_OPENING + list + CLAIM_AFTER + '<h3>Mida saab Venemaa väite kohta kontrollida</h3>' + CLAIM_CHECK
       + '<h3>Väited Venemaa kohta: sama mõõdupuu</h3>' + CLAIMS_ABOUT_RUSSIA(CLAIM_CAUTION.replace(/^.*?sihilikult\. /, '')) + CLAIM_WEIGHT,
     src: [...new Set([...CLAIM_SRC, ...CLAIMS_RU_SRC])], keepScroll });
   const pane = document.getElementById('pane-selgitus');
@@ -383,9 +383,9 @@ function setView(view, keepCamera) {
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     const claims = state.scenario === 'suudistused';
-    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : claims ? 'vaide' : view]);
+    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : view]);
     if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
-    else if (claims) mapView.setLayers({ scheme: true, nov11: false, incidents: false, arc: true });
+    else if (claims) mapView.setLayers({ scheme: true, nov11: false, incidents: false });
     else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();

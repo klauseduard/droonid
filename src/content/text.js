@@ -274,13 +274,6 @@ export const GROUP_TITLE = { droon: 'Droon', eesti: 'Eesti õhupilt ja ohuteavit
 
 // ---------- the accusations view: text of this model, beside the author's text in claims.js ----------
 
-/** The distance in Russia's claim, beside the measured one. The bars are to scale: 860 / 1400 = 61%. */
-export const CLAIM_DISTANCE = `<figure class="dist">
-<div class="row"><span>Väites: üle 1400 km</span><i class="ru" style="width:100%"></i></div>
-<div class="row"><span>Mõõdetud: umbes 860 km</span><i class="ua" style="width:61%"></i></div>
-<figcaption>Kaugus Ukraina alast Ust-Luga sadamani. Violetne joon kaardil on mõõdetud kaugus lähimast Ukraina alast. Katkendkaar näitab kohti, mis asuvad Ust-Lugast 1400 kilomeetri kaugusel: need on Moldovas ja Ukraina lõunaosas, Odessast umbes 75 kilomeetrit põhja pool. Väites nimetatud kaugus vastab seega teekonnale Ukraina lõunaosast, mitte põhjapiirilt.</figcaption>
-</figure>`;
-
 /** caution: the author's sentences on the claim that Russia steers drones on purpose. */
 export const CLAIMS_ABOUT_RUSSIA = (caution) => `<p>Sama mõõdupuuga tuleb hinnata ka väiteid, mida Eesti, tema liitlased ja Ukraina esitavad Venemaa kohta. Neid on kolm ja need ei ole ühtviisi tõendatud.</p>
 <ol class="checks">
