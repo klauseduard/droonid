@@ -1,14 +1,16 @@
-// «Droonitüübid»: the models side by side. Five modes, chosen in the bar:
+// «Droonitüübid»: the models side by side. Six modes, chosen in the bar:
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
 //   lohkepea  warhead mass
 //   hind      unit price, beside an interceptor drone and two air-to-air missiles, on a logarithmic scale
+//   torje     the shoot-downs over the Baltic states and Poland on a time axis; a click opens what was used
 //
 // Invariant: every bar and every time is computed from one published figure of MODELS and drawn only when the
 // figure exists; a missing figure is drawn as «andmed puuduvad», never estimated.
 
 import { MODELS, COMPARE } from '../content/models.js';
+import { DEFENCE, SHOOTDOWNS } from '../content/defence.js';
 import { PARAMS } from '../sim/rules.js';
 import { setHtml } from './html.js';
 
@@ -148,6 +150,29 @@ export function createCompare(stage, bar, ui) {
     raf = requestAnimationFrame(tick);
   }
 
+  /** «Allatulistamised»: September 2025 to December 2026 on one axis, one mark per shoot-down or attempt. A filled
+   *  ring is a drone shot down, an empty ring a miss. Labels alternate above and below the axis so that close dates
+   *  do not overlap. */
+  function drawShootdowns() {
+    const W = 1000, H = 330, x0 = 60, x1 = 960, AX = 165;
+    const t0 = Date.parse('2025-08-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
+    const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.axisLabel}"><path class="axis" d="M${x0} ${AX}H${x1}"/>`;
+    for (let y = 2025, m = 8; y < 2027; m === 12 ? (y++, m = 1) : m++) {
+      const iso = `${y}-${String(m).padStart(2, '0')}-01`, x = X(iso);
+      h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === 1 || (y === 2025 && m === 8) ? `<text class="dim" x="${x + 3}" y="${AX + 34}">${y}</text>` : '');
+    }
+    SHOOTDOWNS.forEach((s, i) => {
+      const x = X(s.date), up = i % 2 === 0;
+      const inner = `<path class="stem" d="M0 ${up ? -12 : 12}V${up ? -48 : 40}"/><circle class="shot ${s.result}" r="9"/>`
+        + `<text class="nm" y="${up ? -94 : 58}" text-anchor="middle">${s.when}</text>`
+        + `<text class="dim" y="${up ? -78 : 74}" text-anchor="middle">${s.country}</text>`
+        + `<text class="dim" y="${up ? -62 : 90}" text-anchor="middle">${s.aircraft}</text>`;
+      h += `<g class="mdl${s.id === sel ? ' sel' : ''}" data-model="${s.id}" tabindex="0" role="button" aria-label="${s.when} ${s.country}, ${s.aircraft}" transform="translate(${x} ${AX})">${inner}</g>`;
+    });
+    return h + '</svg>';
+  }
+
   function draw() {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
@@ -156,8 +181,10 @@ export function createCompare(stage, bar, ui) {
       : mode === 'kiirus' ? drawSpeed()
         : mode === 'kaugus' ? drawBars('range', 'km', COMPARE.toTarget, COMPARE.toTargetLabel)
           : mode === 'lohkepea' ? drawBars('warhead', 'kg')
-            : drawBars('price', COMPARE.priceUnit, null, null, null, true);
-    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${COMPARE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${COMPARE.note}</p></div>`);
+            : mode === 'hind' ? drawBars('price', COMPARE.priceUnit, null, null, null, true)
+              : drawShootdowns();
+    const hint = mode === 'torje' ? DEFENCE.hint : COMPARE.hint[mode], note = mode === 'torje' ? DEFENCE.note : COMPARE.note;
+    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${hint}</p><div class="fig-scroll">${body}</div><p class="note">${note}</p></div>`);
     for (const g of stage.querySelectorAll('[data-model]')) {
       const go = () => ui.model(g.dataset.model === sel ? null : g.dataset.model);
       g.addEventListener('click', go);

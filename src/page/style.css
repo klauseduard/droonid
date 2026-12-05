@@ -486,3 +486,11 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
   .minimap svg{max-width:300px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.cmp.shots .axis{stroke:var(--ink);stroke-width:1.5}
+.cmp.shots .tick{stroke:var(--muted)}
+.cmp.shots .stem{stroke:var(--muted)}
+.cmp.shots .shot{stroke:var(--teal);stroke-width:2.5}
+.cmp.shots .shot.alla{fill:var(--teal)}
+.cmp.shots .shot.mööda{fill:var(--paper)}
+.cmp.shots .mdl{cursor:pointer}
+.cmp.shots .mdl.sel .shot{stroke-width:4}

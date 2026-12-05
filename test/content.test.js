@@ -73,3 +73,12 @@ test('every block on the neighbouring countries names sources that exist', async
     for (const k of c.src) assert.ok(SOURCES[k], `${c.id}: source ${k} is missing`);
   }
 });
+
+test('every shoot-down names sources that exist and has a known result', async () => {
+  const { SHOOTDOWNS, DEFENCE } = await import('../src/content/defence.js');
+  for (const x of SHOOTDOWNS) {
+    assert.ok(x.result === 'alla' || x.result === 'mööda', x.id);
+    for (const k of x.src) assert.ok(SOURCES[k], `${x.id}: source ${k} is missing`);
+  }
+  for (const k of DEFENCE.src) assert.ok(SOURCES[k], `source ${k} is missing`);
+});

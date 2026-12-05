@@ -13,6 +13,7 @@ import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
+import { DEFENCE, SHOOTDOWNS, defenceSources } from '../content/defence.js';
 
 const uniq = (a) => [...new Set(a)];
 const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
@@ -22,7 +23,7 @@ const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
  * handlers: { onScenario(id), onMap(id), runDemo(id) -> { spec, run } }
  */
 export function createTopics(stage, track, panel, handlers) {
-  let current = null, sel = null, live = null;
+  let current = null, sel = null, live = null, cmpMode = 'mudelid';
   const pane = () => document.getElementById('pane-selgitus');
   const topicLabel = (id) => (TOPICS.find((t) => t.id === id) || {}).label;
 
@@ -89,9 +90,25 @@ export function createTopics(stage, track, panel, handlers) {
 
   // ---------- «Droonitüübid» ----------
   const tyybid = {
-    stage() { live = createCompare(stage, track, { model: (id) => pick(id), mode: () => {} }); },
+    stage() {
+      cmpMode = 'mudelid';
+      // the panel follows the mode only where its overview changes: into and out of «Allatulistamised»
+      live = createCompare(stage, track, { model: (id) => pick(id), mode: (m) => { const was = cmpMode; cmpMode = m; if (m === 'torje' || was === 'torje') pick(null); } });
+    },
     bar() {},   // the comparison writes its own bar
     panel() {
+      const shot = SHOOTDOWNS.find((x) => x.id === sel);
+      if (shot) {
+        const i = SHOOTDOWNS.indexOf(shot);
+        panel.show({ eyebrow: `${DEFENCE.label} · ${shot.country}`, title: `${shot.when}: ${shot.aircraft}`,
+          html: shot.html + navButtons(i + 1, SHOOTDOWNS.length), src: shot.src });
+        bindPane({ step: (n) => pick(n === 'all' ? null : SHOOTDOWNS[Number(n) - 1].id) });
+        return;
+      }
+      if (cmpMode === 'torje') {
+        panel.show({ eyebrow: `Droonitüübid · ${DEFENCE.label}`, title: DEFENCE.title, html: DEFENCE.html, src: defenceSources() });
+        return;
+      }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
@@ -226,5 +243,5 @@ export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources()]);
+  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...defenceSources()]);
 }

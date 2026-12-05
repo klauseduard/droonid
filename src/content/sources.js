@@ -403,6 +403,126 @@ export const SOURCES = {
     "t": "Militarnyi, 11.09.2025: Shooting Down Russian Drones in Poland Cost NATO Millions",
     "u": "https://militarnyi.com/en/news/shooting-down-russian-drones-in-poland-cost-nato-millions/"
   },
+  "nl0910": {
+    "s": "Hollandi kaitseministeerium, 10.09.2025",
+    "t": "Hollandi kaitseministeerium, 10.09.2025: Dutch F-35s shoot down Russian drones over Poland",
+    "u": "https://ministryofdefence.nl/latest/news/2025/09/10/dutch-f-35s-shoot-down-russian-drones-over-poland"
+  },
+  "meduzaAim": {
+    "s": "Meduza, 17.09.2025",
+    "t": "Meduza, 17.09.2025: Malfunctioning missile fired from F-16 fell on Polish house during Russian drone incursion, Polish media report",
+    "u": "https://meduza.io/en/news/2025/09/17/malfunctioning-missile-fired-from-f-16-fell-on-polish-house-during-russian-drone-incursion-polish-media-report"
+  },
+  "mil0519": {
+    "s": "Kaitsevägi, 19.05.2026",
+    "t": "Kaitsevägi, 19.05.2026: Romanian fighter jet downed a UAV in Estonian airspace",
+    "u": "https://mil.ee/en/news/romanian-fighter-jet-downed-a-uav-in-estonian-airspace/"
+  },
+  "mapn0519": {
+    "s": "Rumeenia kaitseministeerium, 19.05.2026",
+    "t": "Rumeenia kaitseministeerium, 19.05.2026: A first for the “Carpathian Vipers” Detachment",
+    "u": "https://english.mapn.ro/cpresa/6777_A-first-for-the-%E2%80%9CCarpathian-Vipers%E2%80%9D-Detachment"
+  },
+  "hotnewsAim": {
+    "s": "HotNews, 24.07.2026",
+    "t": "HotNews, 24.07.2026: Drona doborâtă în România: cu ce rachetă au tras avioanele (rumeenia keeles)",
+    "u": "https://hotnews.ro/?p=2308793"
+  },
+  "err1202": {
+    "s": "ERR, 02.12.2026",
+    "t": "ERR, 02.12.2026: Ukraina droone on Eesti õhuruumi sisenenud 39",
+    "u": "https://www.err.ee/1610212717/ukraina-droone-on-eesti-ohuruumi-sisenenud-39"
+  },
+  "lvMod0608": {
+    "s": "Läti kaitseministeerium, 08.06.2026",
+    "t": "Läti kaitseministeerium, 08.06.2026: Allied fighters shoot down foreign drone in Latvian airspace",
+    "u": "https://www.mod.gov.lv/en/news/allied-fighters-shoot-down-foreign-drone-latvian-airspace"
+  },
+  "avi0608": {
+    "s": "The Aviationist, 08.06.2026",
+    "t": "The Aviationist, 08.06.2026: French Rafale Shoots Down Unknown Drone Over Latvia",
+    "u": "https://theaviationist.com/2026/06/08/french-rafale-shoots-unknown-drone-over-latvia/"
+  },
+  "lvMod0814": {
+    "s": "Läti kaitseministeerium, 14.08.2026",
+    "t": "Läti kaitseministeerium, 14.08.2026: Foreign drone shot down by allied fighter jets in Latvian airspace",
+    "u": "https://www.mod.gov.lv/en/news/foreign-drone-shot-down-allied-fighter-jets-latvian-airspace"
+  },
+  "stripes0814": {
+    "s": "Stars and Stripes, 14.08.2026",
+    "t": "Stars and Stripes, 14.08.2026: NATO jets shoot down drone over Latvia",
+    "u": "https://www.stripes.com/theaters/europe/2026-08-14/nato-fighter-jet-shoots-down-drone-latvia-22550042.html"
+  },
+  "emp0915": {
+    "s": "Euromaidan Press, 15.09.2026",
+    "t": "Euromaidan Press, 15.09.2026: Italian jets destroyed a drone over Lithuania in the first such shootdown in the country",
+    "u": "https://euromaidanpress.com/2026/09/15/italian-jets-destroyed-a-drone-over-lithuania-in-the-first-such-shootdown-in-the-country/"
+  },
+  "lrtGerbera": {
+    "s": "LRT, 16.09.2026",
+    "t": "LRT, 16.09.2026: Nausėda: drone shot down over Lithuania was Russian Gerbera headed for Ukraine",
+    "u": "https://lrt.lt/en/news-in-english/19/3054232/nauseda-drone-shot-down-over-lithuania-was-russian-gerbera-headed-for-ukraine"
+  },
+  "mil1111": {
+    "s": "Militarnyi, 11.11.2026",
+    "t": "Militarnyi, 11.11.2026: NATO Fighter Jets Twice Fail to Shoot Down Unknown Drone Over Lithuania",
+    "u": "https://militarnyi.com/en/news/nato-fighter-jets-twice-fail-to-shoot-down-unknown-drone-over-lithuania/"
+  },
+  "yleCost": {
+    "s": "ERR, 24.09.2025",
+    "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
+    "u": "https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini"
+  },
+  "michal0330": {
+    "s": "ERR, 30.03.2026",
+    "t": "ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks",
+    "u": "https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks"
+  },
+  "ewIris": {
+    "s": "Estonian World, 22.06.2026",
+    "t": "Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system",
+    "u": "https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/"
+  },
+  "heremJets": {
+    "s": "ERR, 23.10.2026",
+    "t": "ERR, 23.10.2026: Herem: päris paljakäsi me droonisõjas pole",
+    "u": "https://www.err.ee/1610173126/herem-paris-paljakasi-me-droonisojas-pole"
+  },
+  "kp0608": {
+    "s": "Kyiv Post, 08.06.2026",
+    "t": "Kyiv Post, 08.06.2026: Ukraine’s Punishing Mid-Range Drone Bombardment of Russia – The Aircraft",
+    "u": "https://www.kyivpost.com/post/77759"
+  },
+  "janesFP": {
+    "s": "Janes, 19.06.2026",
+    "t": "Janes, 19.06.2026: Eurosatory 2026: Fire Point’s FP-1, FP-2, FP-5 UAVs used in near daily strikes on Russia",
+    "u": "https://www.janes.com/defence-intelligence-insights/defence-news/defence/eurosatory-2026-fire-points-fp-1-fp-2-fp-5-uavs-used-in-near-daily-strikes-on-russia"
+  },
+  "meduzaG5": {
+    "s": "Meduza, 29.09.2026",
+    "t": "Meduza, 29.09.2026: Putin claims that Ukraine has no ‘antidote’ to Russia’s new jet-powered drones",
+    "u": "https://meduza.io/en/feature/2026/09/29/putin-claims-that-ukraine-has-no-antidote-to-russia-s-new-jet-powered-drones-kyiv-has-already-shown-it-can-shoot-them-down-but-doing-it-at-scale-could-cost-billions"
+  },
+  "meduzaSL": {
+    "s": "Meduza, 06.02.2026",
+    "t": "Meduza, 06.02.2026: Russia was never supposed to have Starlink, so why did SpaceX wait so long to cut it off?",
+    "u": "https://meduza.io/en/feature/2026/02/07/russia-was-never-supposed-to-have-starlink-so-why-did-spacex-wait-so-long-to-cut-it-off"
+  },
+  "twzSim": {
+    "s": "The War Zone, 13.03.2024",
+    "t": "The War Zone, 13.03.2024: Russian Shahed-136 With Camera, Cellular Modem Could Be A Big Problem For Ukraine",
+    "u": "https://www.twz.com/news-features/russian-shahed-136-with-camera-cellular-modem-could-be-a-big-problem-for-ukraine"
+  },
+  "molfarSim": {
+    "s": "Euromaidan Press, 11.12.2025",
+    "t": "Euromaidan Press, 11.12.2025: Russia uses European SIM cards to upgrade Shahed fleet",
+    "u": "https://euromaidanpress.com/2025/12/11/russia-uses-european-sim-cards-to-upgrade-shahed-fleet-investigation-finds/"
+  },
+  "mtSpb": {
+    "s": "The Moscow Times, 09.03.2026",
+    "t": "The Moscow Times, 09.03.2026: Mobile Internet Outages Hit St. Petersburg After Days of Disruptions in Moscow",
+    "u": "https://www.themoscowtimes.com/2026/03/10/mobile-internet-outages-hit-st-petersburg-after-days-of-disruptions-in-moscow"
+  },
   "lvAlert": {
     "s": "LV portāls, 22.05.2026",
     "t": "LV portāls, 22.05.2026: Gaisa apdraudējuma gadījumos turpmāk izmantos divu līmeņu šūnu apraides paziņojumus (läti keeles)",
