@@ -1,17 +1,20 @@
 # Droonide lennumudel
 
 An educational model, in Estonian, of the Ukrainian long-range drones that have
-strayed into Estonian airspace in 2026. It is a companion to the page «Ukraina
-droonid Eesti õhuruumis» (a claude.ai artifact, kept here as
-`reference/page.html`) and uses that page's text, incident list and sources.
+strayed into Estonian airspace in 2026. It is an independent work that stands
+on its own: it names its sources directly and does not refer to any other
+page. It started from the author's earlier page «Ukraina droonid Eesti
+õhuruumis», which is kept as `reference/page.html` for development only; the
+incident lists and the source list were copied from it by a script.
 
-The model has three views. **Regioon** shows the route from Ukraine to the
-ports on the Gulf of Finland on a globe. **Eesti** shows the eight named
-incidents and the timeline of 2026. **Piiriala** is an invented piece of border
-in three dimensions, which shows what a radar sees from its antenna and why a
-gun may not fire in some directions. On the two map views a simulation flies
-drones: single flights that each show one fault, a reconstruction of
-11 November, and a free run of 40 drones.
+The model has four views, from wide to narrow. **Euroopa** shows drone
+incidents in countries that are not at war, 2022–2026. **Regioon** shows the
+route from Ukraine to the targets on the Gulf of Finland on a globe. **Eesti**
+shows the eight named incidents and the timeline of 2026. **Piiriala** is an
+invented piece of border in three dimensions, which shows what a radar sees
+from its antenna and why a gun may not fire in some directions. On the Regioon
+and Eesti views a simulation flies drones: single flights that each show one
+fault, a reconstruction of 11 November, and a free run of 40 drones.
 
 The model was made by AI (Claude, Anthropic) on my request, from public
 sources. No specialist has reviewed it. It is an independent visualisation and
@@ -38,8 +41,8 @@ Estonia in a run is not an estimate and must not be quoted as one.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
   draws the border scene with three.js. A second renderer (CesiumJS, for
   example) would replace these two files and reuse everything else.
-- `src/content/`: Estonian text. `incidents.js` and `sources.js` are copied
-  from the reference page by `tools/extract-content.cjs`.
+- `src/content/`: Estonian text. `incidents.js`, `abroad.js` and `sources.js`
+  are copied from the reference page by `tools/extract-content.cjs`.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
 - `test/`: tests of the simulation and of the border scene's verdicts.
 - `vendor-dl/`: libraries, fonts and their licences for the self-hosted build.
@@ -102,8 +105,11 @@ the Russian side of the border.
 - MapLibre GL JS is pinned to 5.24.1. Version 6 ships as ES modules with a
   separate worker file, which needs one more published file under the
   artifact's content security policy. I have not tried that.
-- The published artifact has not been checked by me in the claude.ai viewer,
-  only the self-hosted build in a local browser.
+- The claude.ai artifact published on 2026-12-05 is no longer updated. The
+  build still writes `dist/droonide-lennumudel.html` in the artifact's format.
+- The reader cannot move the map outside the area that the model describes,
+  nor zoom out beyond the widest view. `maxBounds` of MapLibre does not work on
+  the globe projection, so `mapview.js` clamps the camera itself.
 - The path of 11 November follows the reference page's approximate line,
   moved by up to 6 km so that it crosses the border once.
 - Text labels on the map are DOM elements and do not avoid each other. Labels

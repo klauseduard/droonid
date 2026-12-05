@@ -8,6 +8,7 @@ import { BANDS, BASES, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js
 import { angDiff, bearingDeg, densify, destination, distKm, interpolate } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
+import { ABROAD } from '../content/abroad.js';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
 const maplibregl = globalThis.maplibregl;
@@ -15,17 +16,23 @@ const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m d
 
 /** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
 export const CAMERAS = {
+  euroopa: { box: [3, 39.6, 39.2, 62], pitch: 0 },
+  laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
+  mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
 const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
 /**
- * How far the reader can move. The centre of the view stays inside CENTRE_BOX, and the widest view is the Regioon
- * view plus a small margin: outside these limits the map shows only neighbours that the model says nothing about,
- * and, farther out, the cut edge of its data. MapLibre's own maxBounds does not work on the globe projection, so
- * the centre is clamped in transformCameraUpdate.
+ * How far the reader can move. The centre of the view stays inside a box, and the widest view is one named camera
+ * plus a small margin: outside these limits the map shows only countries that the model says nothing about, and,
+ * farther out, the cut edge of its data. MapLibre's own maxBounds does not work on the globe projection, so the
+ * centre is clamped in transformCameraUpdate. The Euroopa view needs more room than the others.
  */
-const CENTRE_BOX = [17, 49, 41, 62.5];
+const EXTENTS = {
+  regioon: { centre: [17, 49, 41, 62.5], widest: 'regioon' },
+  euroopa: { centre: [5, 40.5, 40, 62.5], widest: 'euroopa' }
+};
 const ZOOM_OUT_MARGIN = 0.35;
 /**
  * Zoom limits are kept as a ground scale, not as a zoom number. At a fixed zoom a Mercator-style map magnifies more
@@ -134,6 +141,7 @@ function buildStyle(c, data) {
       { id: 'tracklinks', type: 'line', source: 'tracklinks', paint: { 'line-color': c.teal, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
       sym('marks', 'marks', {}, { 'icon-size': byZoom(0.5, 0.85) }),
       sym('places', 'places'),
+      sym('abroad', 'abroad', {}, { 'symbol-sort-key': ['get', 'order'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3.6, 0.8, 6, 1.15] }),
       sym('incidents', 'incidents', {}, { 'symbol-sort-key': ['get', 'order'] }),
       sym('ghosts', 'ghosts', {}, rotated),
       sym('tracks', 'tracks', {}, { 'icon-size': byZoom(0.55, 1.05) }),
@@ -159,7 +167,12 @@ function labelList() {
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
     ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
-  ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center' }));
+  ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center', only: cls === 'target' || cls === 'base' || cls === 'note' || cls === 'measure' ? 'kodu' : null }));
+  // countries that matter only on the widest view
+  for (const [text, lon, lat] of [['Rumeenia', 24.9, 45.9], ['Moldova', 28.6, 47.25], ['Bulgaaria', 25.2, 42.7], ['Türgi', 32.5, 40.7], ['Horvaatia', 16.2, 45.4],
+    ['Ungari', 19.4, 47.1], ['Saksamaa', 10.3, 51.1], ['Taani', 9.3, 56.1], ['Holland', 5.6, 52.5], ['Belgia', 4.6, 50.6], ['Norra', 9.5, 61.2], ['Tšehhi', 15.3, 49.8], ['Serbia', 20.8, 44.0]]) {
+    L.push({ text, p: [lon, lat], cls: 'country', z0: 0, z1: 7.5, anchor: 'center', only: 'euroopa' });
+  }
   for (const t of TOWNS) {
     if (t.name === 'Narva-Jõesuu' || t.name === 'Maardu' || t.name === 'Keila') continue;
     L.push({ text: t.name, p: t.p, cls: t.size >= 2 ? 'town big' : 'town', z0: t.size >= 3 ? 5.4 : t.size === 2 && !CROWDED.has(t.name) ? 6.3 : 7.7, z1: 20, anchor: 'top' });
@@ -174,7 +187,8 @@ export function createMapView(container, geo, handlers = {}) {
   let patterns = { 'hatch-alert': hatch(colors.alert) };
   const data = staticData(geo);
   // sources that change while the page runs
-  const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
+  const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
+  let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
   let alerted = '';
   let showNov11 = true, showScheme = true;
   let selectedIncident = null;
@@ -190,19 +204,19 @@ export function createMapView(container, geo, handlers = {}) {
     bounds: [[b0[0], b0[1]], [b0[2], b0[3]]], fitBoundsOptions: { padding: PADDING }, pitch: 0, bearing: 0,
     minZoom: 1, maxZoom: 12, maxPitch: 60, attributionControl: false, renderWorldCopies: false
   });
-  let minScale = 0;
+  let minScale = 0, extent = EXTENTS.regioon;
   map.transformCameraUpdate = (next) => {
-    const c = next.center, out = {};
-    const lng = Math.max(CENTRE_BOX[0], Math.min(CENTRE_BOX[2], c.lng)), lat = Math.max(CENTRE_BOX[1], Math.min(CENTRE_BOX[3], c.lat));
+    const c = next.center, out = {}, box = extent.centre;
+    const lng = Math.max(box[0], Math.min(box[2], c.lng)), lat = Math.max(box[1], Math.min(box[3], c.lat));
     if (lng !== c.lng || lat !== c.lat) out.center = new maplibregl.LngLat(lng, lat);
     const k = Math.log2(Math.cos(lat * Math.PI / 180));   // zoom at this latitude = scale + k
     const zoom = Math.max(minScale + k, Math.min(MAX_SCALE + k, next.zoom));
     if (zoom !== next.zoom) out.zoom = zoom;
     return out;
   };
-  /** The widest view follows the size of the stage: the Regioon view must fit, with a small margin around it. */
+  /** The widest view follows the size of the stage: the widest camera of the extent must fit, with a small margin. */
   function limitZoom() {
-    const b = CAMERAS.regioon.box, cam = map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: PADDING, bearing: 0 });
+    const b = CAMERAS[extent.widest].box, cam = map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: PADDING, bearing: 0 });
     if (cam && Number.isFinite(cam.zoom)) minScale = scaleOf(cam.zoom - ZOOM_OUT_MARGIN, cam.center.lat);
   }
   limitZoom();
@@ -229,10 +243,16 @@ export function createMapView(container, geo, handlers = {}) {
     const marker = new maplibregl.Marker({ element: el, anchor: side, offset }).setLngLat(p).addTo(map);
     return { el, marker, id: inc.id, z0: 6.1, z1: 20 };
   });
+  // one label that follows the selected incident abroad
+  const placeLabel = (() => {
+    const el = document.createElement('div');
+    el.className = 'lbl inc sel'; el.hidden = true;
+    return { el, marker: new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -14] }).setLngLat([25, 55]).addTo(map) };
+  })();
   let incidentsVisible = true;
   function refreshLabels() {
-    const z = map.getZoom();
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme);
+    const z = map.getZoom(), wide = abroadState.visible;
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -252,10 +272,22 @@ export function createMapView(container, geo, handlers = {}) {
     for (const id of ['bands', 'measure', 'ticks']) vis(id, showScheme);
     vis('nov11', showNov11);
     vis('incidents', incidentsVisible);
+    vis('abroad', abroadState.visible);
+    vis('zones-fill', !abroadState.visible); vis('zones-line', !abroadState.visible); vis('places', !abroadState.visible);
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
       map.setFilter('county-alert', f); map.setFilter('county-alert-hatch', f);
     }
+  }
+
+  function abroadFeatures() {
+    const out = [];
+    for (const m of ABROAD) {
+      if (!abroadState.show[m.origin]) continue;
+      const sel = m.id === abroadState.selected;
+      out.push(point(m.p, { id: m.id, icon: 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '') + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
+    }
+    return fc(out);
   }
 
   function incidentFeatures() {
@@ -273,6 +305,9 @@ export function createMapView(container, geo, handlers = {}) {
     applyToggles(); refreshLabels(); limitZoom();
     if (handlers.onReady) handlers.onReady();
   });
+  map.on('click', 'abroad', (e) => { if (e.features && e.features[0] && handlers.onAbroad) handlers.onAbroad(e.features[0].properties.id); });
+  map.on('mouseenter', 'abroad', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'abroad', () => { map.getCanvas().style.cursor = ''; });
   map.on('click', 'incidents', (e) => { if (e.features && e.features[0] && handlers.onIncident) handlers.onIncident(e.features[0].properties.id); });
   map.on('mouseenter', 'incidents', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'incidents', () => { map.getCanvas().style.cursor = ''; });
@@ -383,6 +418,12 @@ export function createMapView(container, geo, handlers = {}) {
     map,
     setRun, renderFrame,
     resize() { map.resize(); limitZoom(); },
+    /** Bring a point into view if it is outside the picture or near its edge; the zoom stays as it is. */
+    reveal(p) {
+      const b = map.getBounds(), w = (b.getEast() - b.getWest()) * 0.12, h = (b.getNorth() - b.getSouth()) * 0.12;
+      if (p[0] > b.getWest() + w && p[0] < b.getEast() - w && p[1] > b.getSouth() + h && p[1] < b.getNorth() - h) return;
+      if (reduced) map.jumpTo({ center: p }); else map.easeTo({ center: p, duration: 900, essential: true });
+    },
     /** Move the camera so that the box [west, south, east, north] is visible. */
     fly({ box, pitch }) {
       const cam = map.cameraForBounds([[box[0], box[1]], [box[2], box[3]]], { padding: PADDING, bearing: 0 });
@@ -399,6 +440,18 @@ export function createMapView(container, geo, handlers = {}) {
     selectIncident(id) {
       selectedIncident = id;
       whenReady(() => { setData('incidents', incidentFeatures()); refreshLabels(); });
+    },
+    /** Incidents in other countries: { visible, show: { ua, ru, unk }, selected }. Showing them widens the limits. */
+    setAbroad(next) {
+      abroadState = Object.assign({}, abroadState, next);
+      extent = abroadState.visible ? EXTENTS.euroopa : EXTENTS.regioon;
+      limitZoom();
+      const m = ABROAD.find((x) => x.id === abroadState.selected);
+      placeLabel.el.hidden = !abroadState.visible || !m;
+      if (m) { placeLabel.el.textContent = m.place; placeLabel.marker.setLngLat(m.p); }
+      setData('abroad', abroadFeatures());
+      refreshLabels();
+      whenReady(applyToggles);
     },
     /** Redraw everything in the colours of the current theme. */
     retheme() {

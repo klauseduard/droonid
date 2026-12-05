@@ -1,8 +1,6 @@
 // Estonian text of the model: view descriptions, scenario descriptions, the wording of events.
 // New public text needs the author's approval before a public release. The incident notes are in incidents.js.
 
-export const PAGE_NAME = '«Ukraina droonid Eesti õhuruumis»';
-
 /** hh:mm from seconds. */
 export function hm(t) {
   const m = Math.floor(t / 60);
@@ -13,13 +11,22 @@ const box = (yes, no, noLabel = 'Oletus') =>
   `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;
 
 export const VIEWS = {
+  euroopa: {
+    title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
+    html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
+<p>Lisaks on mitmes Lääne-Euroopa riigis nähtud lennujaamade ja sõjaväebaaside kohal droone, mille päritolu ei ole kindlaks tehtud. Need on kaardil eraldi märgiga.</p>
+<p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
+    after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
+      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida.', 'Lihtsustatud'),
+    src: ['wList', 'wBalt', 'ne']
+  },
   eesti: {
     title: 'Kaheksa nimeliselt teada juhtumit',
     html: `<p>Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval ja kuus on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes; seetõttu ei ole kaardil 39 drooni.</p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
-      + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused ja märkus Aakre aastaarvu kohta: lehe ' + PAGE_NAME + ' tekst ja selle allikad.',
+      + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'osm', 'ne']
   },
@@ -29,7 +36,7 @@ export const VIEWS = {
 <p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang sellele, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Skeemi idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Kaitseväe skeem «Drooniintsidendid 2026» näitab lähenemissuundi ja kolme suurt katkendringi; need on kantud üle lehelt ' + PAGE_NAME + '. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+      + box('Lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe skeemilt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
         'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Skeemi läänepoolseim ring asub Valgevenes; seal droone mudelis ainult segatakse, kuid ei tabata.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
@@ -163,26 +170,35 @@ export const TIMELINE_MARKS = {
   'damaged': 'ru', 'wander': 'vi', 'reseek': 'vi', 'hit-target': 'vi'
 };
 
+export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'päritolu teadmata või kinnitamata' };
+export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus' };
+
+/** Legend entries: [symbol, text, where it applies]. kaart: the map at rest; lend: while a flight is shown; euroopa: the widest view. */
 export const LEGEND = [
-  ['drone', 'Ukraina droon, tegelik asukoht'],
-  ['drone-ghost', 'koht, kus droon enda arvates on'],
-  ['track', 'jälg Eesti õhupildis'],
-  ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav'],
-  ['fighter', 'liitlaste hävitajapaar'],
-  ['target', 'sihtmärk'],
-  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht'],
-  ['band', 'lähenemissuund kaitseväe skeemil'],
-  ['limit', 'territoriaalmere piir'],
-  ['alert', 'maakond, kus kehtib ohuteavitus'],
-  ['wreck-ee', 'droon kukkus Eestis alla'],
-  ['wreck', 'droon kukkus alla väljaspool Eestit'],
-  ['gone', 'Venemaa õhutõrje hävitas drooni'],
-  ['hit', 'droon jõudis sihtmärgini'],
-  ['inc-crash', 'juhtum: kukkus Eesti pinnale'],
-  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta'],
-  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus'],
-  ['inc-shot', 'juhtum: hävitaja tabamus'],
-  ['inc-query', 'juhtum: aastaarv kontrollimata']
+  ['ab-ua', 'Ukraina droon', 'euroopa'],
+  ['ab-ru', 'Vene droon', 'euroopa'],
+  ['ab-unk', 'päritolu teadmata', 'euroopa'],
+  ['ab-ua-shot', 'tulistati alla', 'euroopa'],
+  ['ab-ru-sel', 'valitud märk', 'euroopa'],
+  ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
+  ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
+  ['track', 'jälg Eesti õhupildis', 'lend'],
+  ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav', 'lend'],
+  ['fighter', 'liitlaste hävitajapaar', 'lend'],
+  ['target', 'sihtmärk', 'kaart lend'],
+  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend'],
+  ['band', 'lähenemissuund kaitseväe skeemil', 'kaart lend'],
+  ['limit', 'territoriaalmere piir', 'kaart lend'],
+  ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
+  ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],
+  ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
+  ['gone', 'Venemaa õhutõrje hävitas drooni', 'lend'],
+  ['hit', 'droon jõudis sihtmärgini', 'lend'],
+  ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart'],
+  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart'],
+  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus', 'kaart'],
+  ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart'],
+  ['inc-query', 'juhtum: aastaarv kontrollimata', 'kaart']
 ];
 
 export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };

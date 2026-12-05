@@ -81,16 +81,34 @@ function tidy(ring, digits) {
   return out;
 }
 
+/**
+ * Make a ring continuous in longitude. Russia's outline crosses the 180th meridian, where the data jumps from 180 to
+ * -180; clipped as it is, that jump becomes an edge across the whole box and paints a wedge over Scandinavia.
+ */
+function unwrap(ring) {
+  let shift = 0, prev = ring[0][0], lo = Infinity, hi = -Infinity;
+  const out = ring.map((p) => {
+    let x = p[0] + shift;
+    if (x - prev > 180) { shift -= 360; x -= 360; } else if (x - prev < -180) { shift += 360; x += 360; }
+    prev = x;
+    if (x < lo) lo = x; if (x > hi) hi = x;
+    return [x, p[1]];
+  });
+  // the ring may have started on the far side of the meridian: bring its middle back between -180 and 180
+  const turn = Math.round((lo + hi) / 2 / 360) * 360;
+  return turn ? out.map((p) => [p[0] - turn, p[1]]) : out;
+}
+
 /** Clip a Polygon or MultiPolygon geometry to a box and round it. Returns a MultiPolygon or null. */
 function clipGeometry(geom, box, digits) {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
   const out = [];
   for (const poly of polys) {
-    const outer = clipRing(poly[0], box);
+    const outer = clipRing(unwrap(poly[0]), box);
     const t = outer && tidy(outer, digits);
     if (!t) continue;
     const rings = [t];
-    for (const hole of poly.slice(1)) { const h = clipRing(hole, box); const th = h && tidy(h, digits); if (th) rings.push(th); }
+    for (const hole of poly.slice(1)) { const h = clipRing(unwrap(hole), box); const th = h && tidy(h, digits); if (th) rings.push(th); }
     out.push(rings);
   }
   return out.length ? { type: 'MultiPolygon', coordinates: out } : null;

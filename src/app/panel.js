@@ -2,7 +2,7 @@
 
 import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { BASIS_LABEL, GROUP_TITLE, PAGE_NAME, eventText, hm } from '../content/text.js';
+import { BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -49,7 +49,7 @@ export function createPanel(handlers) {
     for (const r of RULES) for (const k of r.src) used.add(k);
     for (const k of handlers.sourceKeys || []) used.add(k);
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele mudel toetub</h2>'
-      + `<p>Mudel täiendab lehte ${PAGE_NAME} ja kasutab selle teksti, juhtumite loetelu ja allikaid. Kaks ametlikku selgitust on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest ning õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026.</p>`
+      + '<p>Mudel toetub kahele ametlikule selgitusele. Üks on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest. Teine on õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026. Ülejäänu pärineb avalikest allikatest, mis on nimetatud iga väite juures ja loetletud allpool.</p>'
       + '<p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
       + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
     for (const k of Object.keys(SOURCES)) {
@@ -102,8 +102,9 @@ export function createPanel(handlers) {
     /** Commentary: { eyebrow, title, html, src }. */
     show(c) {
       $('pane-selgitus').innerHTML = `<p class="eyebrow">${esc(c.eyebrow || '')}</p><h2>${esc(c.title)}</h2>${c.html}${srcLine(c.src)}`;
-      $('pane-selgitus').scrollTop = 0;
+      if (!c.keepScroll) $('pane-selgitus').scrollTop = 0;
       for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
     },
     setRun(run) { logRun = run; renderLog(); },
     /** Mark what has happened by time t. */

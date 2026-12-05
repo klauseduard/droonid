@@ -1,0 +1,665 @@
+// Drone incidents in countries that are not at war, 2022–2026: a selection from public sources, not a complete list.
+// Copied from reference/page.html (the list INC) by tools/extract-content.cjs.
+// origin: ua (Ukrainian drone), ru (Russian drone), unk (unknown or unconfirmed), as named by the country's
+// authorities or by the source. result: crash, shot (shot down), pass (flew through), seen (seen in the air).
+// `when` is the date as written for the reader; `date` is the first day it covers, for sorting. Positions are approximate.
+
+export const ABROAD = [
+  {
+    "id": "a01",
+    "when": "10.03.2022",
+    "date": "2022-03-10",
+    "country": "HR",
+    "place": "Zagreb",
+    "p": [
+      15.98,
+      45.81
+    ],
+    "origin": "unk",
+    "result": "crash",
+    "text": "Nõukogude päritolu luuredroon Tu-141 lendas üle Rumeenia ja Ungari ning kukkus pealinna. Ukraina ja Venemaa eitasid mõlemad seotust.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a02",
+    "when": "09.2023–2025",
+    "date": "2023-09-01",
+    "country": "RO",
+    "place": "Doonau delta, Plauru",
+    "p": [
+      28.85,
+      45.3
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Vene droonide rususid on Ukraina Doonau-sadamate vastaskaldalt leitud korduvalt alates 2023. aasta septembrist.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a03",
+    "when": "07.09.2024",
+    "date": "2024-09-07",
+    "country": "LV",
+    "place": "Rēzekne piirkond",
+    "p": [
+      27.02,
+      56.62
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Valgevene kaudu saabunud Vene droon kukkus alla.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a04",
+    "when": "28.07.2025",
+    "date": "2025-07-28",
+    "country": "LT",
+    "place": "Gaižiūnai harjutusväli",
+    "p": [
+      24.33,
+      55.07
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Valgevenest tulnud Gerbera-tüüpi droon kahe kilo lõhkeainega lendas üle Vilniuse ja kukkus sõjaväe harjutusväljale.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a05",
+    "when": "20.08.2025",
+    "date": "2025-08-20",
+    "country": "PL",
+    "place": "Osiny, Łukówi maakond",
+    "p": [
+      22.2,
+      51.93
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Droon kukkus öösel põllule ja plahvatas. Radarid seda ei märganud.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a06",
+    "when": "24.08.2025",
+    "date": "2025-08-24",
+    "country": "EE",
+    "place": "Aakre ja Koruste, Tartumaa",
+    "p": [
+      26.21,
+      58.11
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis.",
+    "src": [
+      "errAakre",
+      "errAakre2"
+    ]
+  },
+  {
+    "id": "a07",
+    "when": "10.09.2025",
+    "date": "2025-09-10",
+    "country": "PL",
+    "place": "Ida-Poola",
+    "p": [
+      23.33,
+      51.57
+    ],
+    "origin": "ru",
+    "result": "shot",
+    "text": "Venemaa rünnaku ajal Ukrainale sisenes Poola õhuruumi umbes 20 drooni. Poola ja liitlaste lennukid tulistasid alla kuni neli. Poola algatas NATO artikli 4 konsultatsioonid.",
+    "src": [
+      "nbcPL",
+      "acaPL"
+    ]
+  },
+  {
+    "id": "a08",
+    "when": "22.09.2025",
+    "date": "2025-09-22",
+    "country": "DK",
+    "place": "Kopenhaageni lennujaam",
+    "p": [
+      12.65,
+      55.62
+    ],
+    "origin": "unk",
+    "result": "seen",
+    "text": "Tundmatud droonid sulgesid lennujaama mitmeks tunniks. Samal ajal nähti droone Oslo lennujaama juures.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a09",
+    "when": "02.11.2025",
+    "date": "2025-11-02",
+    "country": "BE",
+    "place": "Kleine Brogeli lennubaas",
+    "p": [
+      5.47,
+      51.17
+    ],
+    "origin": "unk",
+    "result": "seen",
+    "text": "Droone nähti lennubaasi ja teiste sõjaväeobjektide kohal.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a10",
+    "when": "22.11.2025",
+    "date": "2025-11-22",
+    "country": "NL",
+    "place": "Volkeli lennubaas",
+    "p": [
+      5.7,
+      51.66
+    ],
+    "origin": "unk",
+    "result": "seen",
+    "text": "Sõdurid tulistasid baasi kohal lennanud droone, rususid ei leitud. Eindhoveni lennujaam oli mitu tundi suletud.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a11",
+    "when": "25.11.2025",
+    "date": "2025-11-25",
+    "country": "RO",
+    "place": "Puiești, Vaslui maakond",
+    "p": [
+      27.5,
+      46.42
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Droon lendas mitu tundi sügaval Rumeenia kohal ja kukkus elumaja õuele.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a12",
+    "when": "15.12.2025",
+    "date": "2025-12-15",
+    "country": "TR",
+    "place": "Põhja-Türgi",
+    "p": [
+      33.3,
+      40.9
+    ],
+    "origin": "unk",
+    "result": "shot",
+    "text": "Türgi F-16 tulistas alla Musta mere kohalt lähenenud kontrollimatu drooni.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a13",
+    "when": "19.12.2025",
+    "date": "2025-12-19",
+    "country": "TR",
+    "place": "Kocaeli",
+    "p": [
+      29.93,
+      40.77
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Alla kukkunud droon oli Türgi siseministri sõnul Vene luuredroon Orlan-10.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a14",
+    "when": "23.03.2026",
+    "date": "2026-03-23",
+    "country": "LT",
+    "place": "Lavysase järv, Varėna rajoon",
+    "p": [
+      24.63,
+      54.12
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Droon plahvatas järvejääl. Leedu peaministri sõnul oli see Venemaa sihtmärgi poole teel olnud Ukraina droon.",
+    "src": [
+      "wBalt",
+      "wList"
+    ]
+  },
+  {
+    "id": "a15",
+    "when": "25.03.2026",
+    "date": "2026-03-25",
+    "country": "LV",
+    "place": "Krāslava piirkond",
+    "p": [
+      27.55,
+      55.95
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Venemaalt sisenenud droon kukkus alla ja plahvatas. Läti kinnitas rusude põhjal Ukraina päritolu.",
+    "src": [
+      "lsm"
+    ]
+  },
+  {
+    "id": "a16",
+    "when": "25.03.2026",
+    "date": "2026-03-25",
+    "country": "EE",
+    "place": "Auvere elektrijaam",
+    "p": [
+      27.9,
+      59.27
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Droon tabas elektrijaama korstnat.",
+    "src": [
+      "herem",
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a17",
+    "when": "29.03.2026",
+    "date": "2026-03-29",
+    "country": "FI",
+    "place": "Kouvola ümbrus",
+    "p": [
+      26.7,
+      60.87
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Kaks drooni kukkus alla. Üks tuvastati kui An-196 Ljutõi; selle lõhkemata lõhkepea hävitati kohapeal. Ukraina vabandas.",
+    "src": [
+      "kiFI",
+      "reutersFI"
+    ]
+  },
+  {
+    "id": "a18",
+    "when": "31.03.2026",
+    "date": "2026-03-31",
+    "country": "EE",
+    "place": "Hammaste ja Peipsi järv",
+    "p": [
+      27,
+      58.29
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Kaks drooni kukkus alla: üks põllule Kastre vallas, teine Peipsi järve.",
+    "src": [
+      "herem",
+      "pm3103"
+    ]
+  },
+  {
+    "id": "a19",
+    "when": "07.05.2026",
+    "date": "2026-05-07",
+    "country": "LV",
+    "place": "Rēzekne",
+    "p": [
+      27.33,
+      56.51
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Kaks Venemaalt sisenenud drooni kukkus alla; üks plahvatas naftahoidlas ja kahjustas tühje mahuteid. Kaitseminister astus kolm päeva hiljem tagasi, peaminister nädal hiljem.",
+    "src": [
+      "meduzaLV",
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a20",
+    "when": "16.05.2026",
+    "date": "2026-05-16",
+    "country": "TR",
+    "place": "Samsun",
+    "p": [
+      36.33,
+      41.29
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Droon kukkus linna ja kahjustas kahte hoonet; teadete järgi Ukraina peibutusdroon.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a21",
+    "when": "17.05.2026",
+    "date": "2026-05-17",
+    "country": "LT",
+    "place": "Samanė, Utena rajoon",
+    "p": [
+      25.72,
+      55.62
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Elanikud leidsid põllult Ukraina drooni, mis ei plahvatanud. Leedu radarid ei olnud seda märganud.",
+    "src": [
+      "meduzaLT"
+    ]
+  },
+  {
+    "id": "a22",
+    "when": "19.05.2026",
+    "date": "2026-05-19",
+    "country": "EE",
+    "place": "Põltsamaa vald",
+    "p": [
+      26.04,
+      58.6
+    ],
+    "origin": "ua",
+    "result": "shot",
+    "text": "Balti õhuturbe Rumeenia F-16 tulistas drooni alla. Esimene allatulistamine Eesti kohal.",
+    "src": [
+      "herem",
+      "err1905"
+    ]
+  },
+  {
+    "id": "a23",
+    "when": "23.05.2026",
+    "date": "2026-05-23",
+    "country": "LV",
+    "place": "Drīdzise järv, Krāslava piirkond",
+    "p": [
+      27.28,
+      56
+    ],
+    "origin": "unk",
+    "result": "crash",
+    "text": "Droon kukkus järve ja plahvatas. Sensorid selle sisenemist ei märganud ja hoiatust ei antud.",
+    "src": [
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a24",
+    "when": "29.05.2026",
+    "date": "2026-05-29",
+    "country": "RO",
+    "place": "Galați",
+    "p": [
+      28.05,
+      45.44
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Geran-2 tabas korterelamu katust. Kaks inimest sai vigastada.",
+    "src": [
+      "wList"
+    ]
+  },
+  {
+    "id": "a25",
+    "when": "03.06.2026",
+    "date": "2026-06-03",
+    "country": "EE",
+    "place": "Plaani, Rõuge vald",
+    "p": [
+      27.08,
+      57.67
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Peibutusdroon viie kilo lõhkeainega. Radarijälg kadus 3. juunil; elanik leidis drooni heinamaalt 10. juunil.",
+    "src": [
+      "herem",
+      "tv3"
+    ]
+  },
+  {
+    "id": "a26",
+    "when": "08.06.2026",
+    "date": "2026-06-08",
+    "country": "LV",
+    "place": "Bērzgale",
+    "p": [
+      27.52,
+      56.63
+    ],
+    "origin": "ua",
+    "result": "shot",
+    "text": "Balti õhuturbe Prantsuse Rafale tulistas alla Venemaalt sisenenud drooni; teadete järgi Ukraina peibutusdroon.",
+    "src": [
+      "wBalt",
+      "wList"
+    ]
+  },
+  {
+    "id": "a27",
+    "when": "24.07.2026",
+    "date": "2026-07-24",
+    "country": "RO",
+    "place": "Padina, Buzău maakond",
+    "p": [
+      27.12,
+      44.84
+    ],
+    "origin": "ru",
+    "result": "shot",
+    "text": "Rumeenia F-16 tulistas drooni alla. Esimene allatulistamine Rumeenia kohal pärast kümneid sissetunge.",
+    "src": [
+      "reutersRO"
+    ]
+  },
+  {
+    "id": "a28",
+    "when": "08.08.2026",
+    "date": "2026-08-08",
+    "country": "BG",
+    "place": "Kardam",
+    "p": [
+      28.11,
+      43.75
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Rumeenia poolt sisenenud droon plahvatas põllul gaasijuhtme kompressorjaama lähedal. Kaitseministeeriumi hinnangul tõenäoliselt Ukraina peibutusdroon Maya.",
+    "src": [
+      "bbBG"
+    ]
+  },
+  {
+    "id": "a29",
+    "when": "14.08.2026",
+    "date": "2026-08-14",
+    "country": "LV",
+    "place": "Rugāji, Balvi piirkond",
+    "p": [
+      27.13,
+      57
+    ],
+    "origin": "ua",
+    "result": "shot",
+    "text": "Itaalia Eurofighter tulistas alla Venemaalt sisenenud drooni; arvatavasti Ukraina oma.",
+    "src": [
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a30",
+    "when": "16.08.2026",
+    "date": "2026-08-16",
+    "country": "RO",
+    "place": "Galațist põhjas",
+    "p": [
+      27.85,
+      45.8
+    ],
+    "origin": "ru",
+    "result": "shot",
+    "text": "NATO õhuturbe Hispaania F-18 tulistas alla Moldova poolt sisenenud drooni; aasta neljas allatulistamine Rumeenias.",
+    "src": [
+      "cnnRO"
+    ]
+  },
+  {
+    "id": "a31",
+    "when": "02.09.2026",
+    "date": "2026-09-02",
+    "country": "FI",
+    "place": "Porvoo rannik",
+    "p": [
+      25.66,
+      60.33
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Rannalt leiti Vene luuredroon Geoscan 701. Soome kaitseministri sõnul oli Venemaa lahtipääsenud droonist ette teatanud.",
+    "src": [
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a32",
+    "when": "08.09.2026",
+    "date": "2026-09-08",
+    "country": "MD",
+    "place": "Mihăileni, Rîșcani rajoon",
+    "p": [
+      27.55,
+      47.95
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Vene droon lendas läbi Moldova ja Rumeenia õhuruumi ning kukkus Moldovas põllule.",
+    "src": [
+      "kiMD"
+    ]
+  },
+  {
+    "id": "a33",
+    "when": "15.09.2026",
+    "date": "2026-09-15",
+    "country": "LT",
+    "place": "Pratkūnai, Kaišiadoryse rajoon",
+    "p": [
+      24.42,
+      54.87
+    ],
+    "origin": "ru",
+    "result": "shot",
+    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud Vene drooni Gerbera-2, mis oli presidendi sõnul suunatud Ukraina vastu.",
+    "src": [
+      "wBalt"
+    ]
+  },
+  {
+    "id": "a34",
+    "when": "03.10.2026",
+    "date": "2026-10-03",
+    "country": "MD",
+    "place": "Ștefan Vodă rajoon",
+    "p": [
+      29.75,
+      46.47
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Venemaa rünnaku ajal Ukrainale plahvatasid droonid Moldova neljas rajoonis; põlesid põllud ja kahju said põllumajandushooned.",
+    "src": [
+      "kpMD"
+    ]
+  },
+  {
+    "id": "a35",
+    "when": "18.10.2026",
+    "date": "2026-10-18",
+    "country": "LT",
+    "place": "Juodžionys, Pasvalyse rajoon",
+    "p": [
+      24.45,
+      56.15
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Ukraina droon FP-1 plahvatas umbes 10 km kaugusel Läti piirist. Leedu kaitseministri sõnul kuulus see Peterburi piirkonna rünnakusse.",
+    "src": [
+      "lrt"
+    ]
+  },
+  {
+    "id": "a36",
+    "when": "11.11.2026",
+    "date": "2026-11-11",
+    "country": "EE",
+    "place": "Krabi, Rõuge vald",
+    "p": [
+      26.83,
+      57.61
+    ],
+    "origin": "unk",
+    "result": "pass",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Itaalia hävitaja rakett Leedus ei tabanud.",
+    "src": [
+      "herem",
+      "err1111",
+      "wList"
+    ]
+  },
+  {
+    "id": "a37",
+    "when": "17.11.2026",
+    "date": "2026-11-17",
+    "country": "MD",
+    "place": "Chișinău",
+    "p": [
+      28.86,
+      47
+    ],
+    "origin": "ru",
+    "result": "pass",
+    "text": "Õhuruum suleti, kui Shahed-tüüpi droon liikus pealinna suunas. Presidendi sõnul rikkus päeva jooksul õhuruumi mitu Vene drooni.",
+    "src": [
+      "euMD"
+    ]
+  }
+];
+
+export const COUNTRY_NAME = {
+  "EE": "Eesti",
+  "LV": "Läti",
+  "LT": "Leedu",
+  "FI": "Soome",
+  "PL": "Poola",
+  "RO": "Rumeenia",
+  "MD": "Moldova",
+  "BG": "Bulgaaria",
+  "TR": "Türgi",
+  "HR": "Horvaatia",
+  "DK": "Taani",
+  "BE": "Belgia",
+  "NL": "Holland"
+};

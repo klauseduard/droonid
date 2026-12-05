@@ -69,6 +69,24 @@ function incident(kind, c, selected) {
   });
 }
 
+/**
+ * An incident in another country. The shape says whose drone it was: a disc for a Ukrainian drone, a square for a
+ * Russian one, a dashed ring where the origin is unknown. A teal ring means it was shot down; the orange ring marks
+ * the reader's selection and leaves the mark's own colour as it is.
+ */
+function abroad(origin, shot, selected, c) {
+  return canvas((g) => {
+    const r = selected ? 6.2 : 5;
+    const ring = (rad, col, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.arc(0, 0, rad, 0, 7); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
+    g.beginPath(); g.arc(0, 0, r + (shot ? 6 : 2.2), 0, 7); g.fillStyle = c.plate; g.fill();
+    if (origin === 'ua') { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = c.violet; g.fill(); }
+    else if (origin === 'ru') { g.fillStyle = c.amber; g.fillRect(-r, -r, 2 * r, 2 * r); }
+    else ring(r - 0.6, c.muted, 1.8, [3, 2.4]);
+    if (shot) ring(r + 4.2, c.teal, 2.2);
+    if (selected) ring(r + (shot ? 7.6 : 4.4), c.pick, 2.2);
+  });
+}
+
 function cross(col, halo) {
   return canvas((g) => {
     const p = () => { g.beginPath(); g.moveTo(-6, -6); g.lineTo(6, 6); g.moveTo(-6, 6); g.lineTo(6, -6); };
@@ -130,6 +148,9 @@ export function makeIcons(c) {
     'tick': disc(3.2, c.plate, c.violet, 1.6)
   };
   for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }
+  for (const o of ['ua', 'ru', 'unk']) for (const shot of [false, true]) for (const sel of [false, true]) {
+    icons['ab-' + o + (shot ? '-shot' : '') + (sel ? '-sel' : '')] = abroad(o, shot, sel, c);
+  }
   return icons;
 }
 

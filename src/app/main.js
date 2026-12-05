@@ -10,7 +10,9 @@ import { makeWorld } from '../sim/world.js';
 import { runScenario } from '../sim/sim.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { INCIDENTS } from '../content/incidents.js';
-import { LEGEND, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { ABROAD, COUNTRY_NAME } from '../content/abroad.js';
+import { SOURCES, sourceShort } from '../content/sources.js';
+import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { createPanel } from './panel.js';
@@ -18,7 +20,8 @@ import { onThemeChange } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null };
+const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
+  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' } };
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null;
 
@@ -33,6 +36,7 @@ function showCommentary() {
     showReadout();
     return;
   }
+  if (state.view === 'euroopa') { showAbroad(false); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
     panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
@@ -41,11 +45,78 @@ function showCommentary() {
   const inc = INCIDENTS.find((i) => i.id === state.incident);
   if (inc) {
     const more = inc.id === 'i1111' ? '<p class="ui"><button type="button" class="btn pri" data-scenario="nov11">Vaata rekonstruktsiooni</button></p>' : '';
-    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
+    const background = inc.more ? '<h3>Aastaarv vajab ülekontrollimist</h3>' + inc.more : '';
+    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}${background}`, src: inc.src });
     return;
   }
   const v = VIEWS[state.view];
   panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+/** The widest view: the commentary, the selected incident, and the list by country. */
+function showAbroad(keepScroll) {
+  const v = VIEWS.euroopa, a = state.abroad, esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const srcOf = (m) => m.src.map((k) => (SOURCES[k].u ? `<a href="${SOURCES[k].u}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
+  const m = ABROAD.find((x) => x.id === a.selected);
+  const picked = m ? `<div class="picked"><p><b>${esc(m.when)} ${COUNTRY_NAME[m.country]}, ${esc(m.place)}.</b> ${esc(m.text)}</p><p class="src">${ORIGIN_NAME[m.origin]} · ${RESULT_NAME[m.result]} · ${srcOf(m)}</p></div>` : '';
+  let list = '<div class="inc-list">';
+  for (const c of Object.keys(COUNTRY_NAME)) {
+    const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin]);
+    if (!rows.length) continue;
+    list += `<details${m && m.country === c ? ' open' : ''}><summary>${COUNTRY_NAME[c]} <span>${rows.length} ${rows.length === 1 ? 'kirje' : 'kirjet'}</span></summary><ul>`;
+    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}.</b> ${RESULT_NAME[r.result]}, ${ORIGIN_NAME[r.origin]}</span></button></li>`;
+    list += '</ul></details>';
+  }
+  panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: picked + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
+}
+
+function selectAbroad(id) {
+  const a = state.abroad;
+  a.selected = a.selected === id ? null : id;
+  const m = ABROAD.find((x) => x.id === a.selected);
+  if (m && !a.show[m.origin]) { a.show[m.origin] = true; syncAbroadButtons(); }
+  mapView.setAbroad({ selected: a.selected, show: a.show });
+  if (m) mapView.reveal(m.p);
+  drawAbroadTimeline();
+  showAbroad(false);
+  panel.select('selgitus');
+}
+
+function syncAbroadButtons() {
+  for (const b of document.querySelectorAll('[data-origin]')) b.setAttribute('aria-pressed', state.abroad.show[b.dataset.origin] ? 'true' : 'false');
+  for (const b of document.querySelectorAll('[data-area]')) b.setAttribute('aria-pressed', b.dataset.area === state.abroad.area ? 'true' : 'false');
+}
+
+/** 2022 to 2026 on one axis; every incident is a mark in the shape and colour that it has on the map. */
+function drawAbroadTimeline() {
+  const a = state.abroad, W = 1000, x0 = 16, x1 = 984, t0 = Date.parse('2022-01-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
+  const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+  // the tallest stack in 2026 has eight marks; the axis sits low enough for it
+  const AXIS = 96;
+  let h = `<svg viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, 2022 kuni 2026"><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+  for (let y = 2022; y <= 2027; y++) {
+    h += `<line class="tick" x1="${X(y + '-01-01')}" y1="${AXIS - 6}" x2="${X(y + '-01-01')}" y2="${AXIS + 6}"/>`;
+    if (y < 2027) h += `<text x="${X(y + '-07-02')}" y="${AXIS + 18}" text-anchor="middle">${y}</text>`;
+  }
+  const rows = [];   // the last x used in each row; a mark goes to the lowest row with room
+  for (const m of [...ABROAD].sort((p, q) => (p.date < q.date ? -1 : 1))) {
+    if (!a.show[m.origin]) continue;
+    const x = X(m.date);
+    let row = rows.findIndex((last) => x - last >= 11);
+    if (row < 0) { row = rows.length; rows.push(0); }
+    rows[row] = x;
+    const y = AXIS - 10 - row * 10, sel = m.id === a.selected, r = sel ? 5 : 4;
+    const shape = m.origin === 'ua' ? `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--violet)"/>`
+      : m.origin === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
+        : `<circle cx="${x}" cy="${y}" r="${r - 0.8}" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>`;
+    h += `<g class="ev${sel ? ' sel' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${m.when} ${COUNTRY_NAME[m.country]}, ${m.place}">`
+      + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
+  }
+  $('track').innerHTML = h + '</svg>';
+  for (const g of $('track').querySelectorAll('.ev')) {
+    g.addEventListener('click', () => selectAbroad(g.dataset.id));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAbroad(g.dataset.id); } });
+  }
 }
 
 function statsHtml() {
@@ -140,11 +211,13 @@ function drawSceneControls() {
 }
 
 function drawBar() {
-  const scene = state.view === 'piiriala';
-  $('transport').hidden = scene || !state.run;
+  const scene = state.view === 'piiriala', wide = state.view === 'euroopa';
+  $('transport').hidden = scene || wide || !state.run;
   $('scene-ctl').hidden = !scene;
+  $('abroad-ctl').hidden = !wide;
   $('again').hidden = state.scenario !== 'wave';
   if (scene) drawSceneControls();
+  else if (wide) drawAbroadTimeline();
   else if (state.run) drawRunTimeline();
   else drawCalendar();
 }
@@ -180,6 +253,8 @@ function setPlaying(on) {
 // ---------- state changes ----------
 
 function setView(view, keepCamera) {
+  // The widest view shows incidents only. A flight that is on the map ends when the reader goes there.
+  if (view === 'euroopa' && state.run) { setPlaying(false); state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; state.run = null; state.spec = null; mapView.setRun(null); panel.setRun(null); }
   state.view = view;
   $('app').dataset.view = view;
   for (const b of document.querySelectorAll('.views .btn')) b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
@@ -199,10 +274,14 @@ function setView(view, keepCamera) {
     } catch (err) { fail('Ruumilist vaadet ei õnnestunud avada: brauser ei luba WebGL-i kasutada.'); }
   } else {
     if (border) { border.play(false); border.show(false); }
+    const wide = view === 'euroopa';
     mapView.resize();
-    if (!keepCamera) mapView.fly(CAMERAS[view]);
-    mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
+    mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
+    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : view]);
+    if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
+    else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
+  buildLegend();
   drawBar();
   showCommentary();
 }
@@ -252,6 +331,7 @@ function setScenario(id) {
 
 function buildLegend() {
   const icons = mapView.icons(), ul = $('legend-list');
+  const mode = state.view === 'euroopa' ? 'euroopa' : state.run ? 'lend' : 'kaart';
   ul.textContent = '';
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="color-mix(in srgb,var(--amber) 12%,transparent)" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
@@ -259,7 +339,8 @@ function buildLegend() {
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>'
   };
-  for (const [key, text] of LEGEND) {
+  for (const [key, text, where] of LEGEND) {
+    if (!where.split(' ').includes(mode)) continue;
     const li = document.createElement('li');
     if (swatch[key]) li.innerHTML = swatch[key];
     else {
@@ -284,10 +365,11 @@ function start() {
   panel = createPanel({
     onJump: (t) => { state.t = t; render(); },
     onScenario: (id) => setScenario(id),
-    sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || [])]
+    onAbroad: (id) => selectAbroad(id),
+    sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src)]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onReady: () => { if (state.run) render(); } });
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); } });
   } catch (err) {
     fail('Kaarti ei õnnestunud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
     showFallback();
@@ -303,6 +385,20 @@ function start() {
     const on = $('scene-play').getAttribute('aria-pressed') !== 'true';
     border.play(on);
     $('scene-play').setAttribute('aria-pressed', on ? 'true' : 'false'); $('scene-play').textContent = on ? 'Peata' : 'Esita';
+  });
+  for (const b of document.querySelectorAll('[data-area]')) b.addEventListener('click', () => {
+    state.abroad.area = b.dataset.area; syncAbroadButtons();
+    mapView.fly(CAMERAS[b.dataset.area]);
+  });
+  for (const b of document.querySelectorAll('[data-origin]')) b.addEventListener('click', () => {
+    const a = state.abroad, k = b.dataset.origin;
+    a.show[k] = !a.show[k];
+    const m = ABROAD.find((x) => x.id === a.selected);
+    if (m && !a.show[m.origin]) a.selected = null;
+    syncAbroadButtons();
+    mapView.setAbroad({ show: a.show, selected: a.selected });
+    mapView.setLayers({ scheme: false, nov11: a.show.unk, incidents: false });
+    drawAbroadTimeline(); showAbroad(true);
   });
   for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => {
     border.camera(b.dataset.cam);

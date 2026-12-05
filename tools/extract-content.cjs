@@ -1,5 +1,6 @@
-// Copy the incident list and the source list from the source page into src/content/. Run with: node tools/extract-content.cjs
-// The page is the authority for this text. Run this again after replacing reference/page.html with a newer version.
+// Copy the incident lists and the source list from reference/page.html into src/content/. Run with: node tools/extract-content.cjs
+// reference/page.html is the author's earlier page, from which the model started. The model is an independent work
+// and does not refer to that page, so text that points at the page's own figures is adapted below.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -20,6 +21,34 @@ const inc = EV.map((e) => {
   return {
     id: 'i' + m + d, date: `2026-${m}-${d}`, label: e.date, name: e.name,
     pins: e.pins.map((p) => ({ p: moved[e.date] || [p.lo, p.la], kind: p.k, land: !!p.land })), note: e.note, src: srcOf[e.date]
+  };
+});
+
+// Aakre: the note pointed at a block under the page's figure. The model carries that block itself, as `more`.
+const aakre = inc.find((i) => i.id === 'i0824');
+const cut = '; vaata lisateavet joonise all.';
+if (!aakre.note.includes(cut)) throw new Error('the Aakre note has changed; adapt it by hand');
+aakre.note = aakre.note.replace(cut, '.');
+a = html.indexOf('<summary>Lisateave: Aakre leiu aastaarv vajab ülekontrollimist</summary>');
+b = html.indexOf('<p class="x-src"', a);
+const paras = html.slice(a, b).match(/<p>[\s\S]*?<\/p>/g);
+if (!paras || paras.length !== 3) throw new Error('expected three paragraphs in the Aakre block');
+aakre.more = paras.join('')
+  .replace('samalaadset avalikku teadet selle lehe koostamisel ei leidunud', 'samalaadset avalikku teadet mudeli koostamisel ei leidunud')
+  .replace('Lehel on arvud esitatud nii', 'Mudelis on arvud esitatud nii');
+aakre.src = ['herem', 'kv0412', 'errAakre', 'errAakre2'];
+for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);
+
+// --- incidents in countries that are not at war ---
+a = html.indexOf('var INC = ['); b = html.indexOf('];\nvar CNAME', a);
+const INC = eval(html.slice(a + 10, b + 1));
+const CNAME = eval('(' + html.match(/var CNAME = (\{[^}]*\});/)[1] + ')');
+const abroad = INC.map((m, k) => {
+  const full = m.d.match(/^(\d\d)\.(\d\d)\.(\d{4})$/), month = m.d.match(/^(\d\d)\.(\d{4})/);
+  if (!full && !month) throw new Error('unreadable date: ' + m.d);
+  return {
+    id: 'a' + String(k + 1).padStart(2, '0'), when: m.d, date: full ? `${full[3]}-${full[2]}-${full[1]}` : `${month[2]}-${month[1]}-01`,
+    country: m.c, place: m.p, p: [m.lo, m.la], origin: m.o, result: m.r, text: m.t, src: m.s.split(' ')
   };
 });
 
@@ -50,4 +79,16 @@ export function sourceShort(key) {
   return s.s || s.t.split(':')[0].replace(/\\s*\\(.*$/, '');
 }
 `);
-console.log(inc.length + ' incidents, ' + Object.keys(SRC).length + ' sources');
+for (const m of abroad) for (const k of m.src) if (!SRC[k]) throw new Error('unknown source ' + k + ' in ' + m.id);
+fs.writeFileSync(path.join(ROOT, 'src/content/abroad.js'),
+`// Drone incidents in countries that are not at war, 2022–2026: a selection from public sources, not a complete list.
+// Copied from reference/page.html (the list INC) by tools/extract-content.cjs.
+// origin: ua (Ukrainian drone), ru (Russian drone), unk (unknown or unconfirmed), as named by the country's
+// authorities or by the source. result: crash, shot (shot down), pass (flew through), seen (seen in the air).
+// \`when\` is the date as written for the reader; \`date\` is the first day it covers, for sorting. Positions are approximate.
+
+export const ABROAD = ${js(abroad)};
+
+export const COUNTRY_NAME = ${js(CNAME)};
+`);
+console.log(inc.length + ' incidents, ' + abroad.length + ' incidents abroad, ' + Object.keys(SRC).length + ' sources');

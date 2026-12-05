@@ -12,6 +12,7 @@
       <h1>Droonid Eesti <em>õhuruumis</em></h1>
     </div>
     <nav class="views" aria-label="Vaade">
+      <button type="button" class="btn" data-view="euroopa" aria-pressed="false">Euroopa</button>
       <button type="button" class="btn" data-view="regioon" aria-pressed="false">Regioon</button>
       <button type="button" class="btn" data-view="eesti" aria-pressed="true">Eesti</button>
       <button type="button" class="btn" data-view="piiriala" aria-pressed="false">Piiriala</button>
@@ -55,6 +56,16 @@
         <button type="button" class="btn" data-cam="pealt" aria-pressed="false">Pealtvaade</button>
         <button type="button" class="btn" data-cam="radar" aria-pressed="false">Radari vaade</button>
         <button type="button" class="btn" data-cam="laskur" aria-pressed="false">Laskuri vaade</button>
+      </div>
+      <div class="scene-ctl" id="abroad-ctl" hidden>
+        <span class="pick">Ala</span>
+        <button type="button" class="btn" data-area="euroopa" aria-pressed="true">Kogu ala</button>
+        <button type="button" class="btn" data-area="laanemeri" aria-pressed="false">Läänemeri</button>
+        <button type="button" class="btn" data-area="mustmeri" aria-pressed="false">Must meri</button>
+        <span class="pick">Päritolu</span>
+        <button type="button" class="btn" data-origin="ua" aria-pressed="true">Ukraina</button>
+        <button type="button" class="btn" data-origin="ru" aria-pressed="true">Venemaa</button>
+        <button type="button" class="btn" data-origin="unk" aria-pressed="true">Teadmata</button>
       </div>
     </div>
     <div class="track" id="track"></div>
