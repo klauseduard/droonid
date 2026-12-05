@@ -22,6 +22,12 @@ more reconstructions follow their sources step by step: the shoot-down of
 19 May 2026 over Põltsamaa, and two Russian-type drones over Lithuania
 (28 July 2025, and the shoot-down of 15 September 2026).
 
+**Soome laht** marks what the drones aim at (ports, a refinery, naval and
+industrial sites, ships struck at sea) and sets out Finland's position with
+six claims about it that the sources do not support. **Droonitüübid** shows
+six drone types by task and three drones at one scale. The border scene's
+commentary also explains which other sensors detect drones.
+
 A button «Heli» turns on a synthesised engine sound as a listener on the
 ground would hear it; the listener's place is marked on the map.
 
@@ -51,8 +57,9 @@ Estonia in a run is not an estimate and must not be quoted as one.
   draws the border scene with three.js. A second renderer (CesiumJS, for
   example) would replace these two files and reuse everything else.
 - `src/content/`: Estonian text. `incidents.js`, `abroad.js`, `alert.js`,
-  `claims.js`, `navigation.js` and `sources.js` are copied from the reference
-  page by `tools/extract-content.cjs`. The script also adds the sources that
+  `claims.js`, `navigation.js`, `sensors.js`, `dronetypes.js` and `sources.js`
+  are copied from the reference page by `tools/extract-content.cjs`. `text.js`,
+  `places.js` and `gulf.js` are text of this model. The script also adds the sources that
   only the model uses and corrects one entry of the list of incidents abroad.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
 - `test/`: tests of the simulation and of the border scene's verdicts.
@@ -66,7 +73,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 43` and `fail 0`.
+Success ends with `pass 44` and `fail 0`.
 
 Build the page:
 

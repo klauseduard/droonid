@@ -17,6 +17,7 @@ import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_S
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
 import { GULF_COUNT, GULF_FINLAND, GULF_FINLAND_SRC, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
+import { SIZES_NOTE, SIZES_SRC, SIZES_SVG, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -47,6 +48,7 @@ function showCommentary() {
   if (state.view === 'euroopa') { showAbroad(false); return; }
   if (state.scenario === 'suudistused') { showClaims(false); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
+  if (state.scenario === 'tyybid') { showTypes(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
     panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
@@ -61,6 +63,16 @@ function showCommentary() {
   }
   const v = VIEWS[state.view];
   panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+/** Drone types by task: six cards, and under the map the same drones at one scale. */
+function showTypes() {
+  let cards = '<div class="types">';
+  for (const c of TYPES) cards += `<div class="type">${c.svg}<p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div>`;
+  cards += `</div><p class="ui">${TYPES_NOTE}</p><p class="ui">Kaardi all on kolm drooni, inimene ja FPV-droon samas mõõtkavas. ${SIZES_NOTE}</p>`;
+  const more = TYPES_MORE.map((m) => `<details class="more"><summary>Taust: ${m.title}</summary><div>${m.html}</div></details>`).join('');
+  panel.show({ eyebrow: 'Taust · avalikud allikad', title: 'Droonil on sõjas mitu ülesannet.', html: TYPES_INTRO + cards + more,
+    src: [...new Set([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src)])] });
 }
 
 /** The Gulf of Finland: what the drones aim at, and Finland's position. */
@@ -299,6 +311,7 @@ function drawBar() {
   else if (wide) drawAbroadTimeline();
   else if (state.run) drawRunTimeline();
   else if (state.scenario === 'suudistused') drawClaimTimeline();
+  else if (state.scenario === 'tyybid') $('track').innerHTML = `<div class="sizes">${SIZES_SVG}</div>`;
   else drawCalendar();
 }
 
@@ -430,12 +443,12 @@ function setScenario(id) {
   setPlaying(false);
   state.scenario = id;
   $('scenario').value = id;
-  if (id === 'juhtumid' || id === 'suudistused' || id === 'laht') {
+  if (id === 'juhtumid' || id === 'suudistused' || id === 'laht' || id === 'tyybid') {
     state.run = null; state.spec = null; state.clock0 = null; state.listener = null;
     syncSound();
     mapView.setRun(null);
     panel.setRun(null);
-    setView(id === 'juhtumid' ? (state.view === 'piiriala' ? 'eesti' : state.view) : 'regioon');
+    setView(id === 'juhtumid' || id === 'tyybid' ? (state.view === 'piiriala' ? 'eesti' : state.view) : 'regioon');
     panel.select('selgitus');
     return;
   }
@@ -518,7 +531,8 @@ function start() {
       setView('euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, ...GULF_FINLAND_SRC, 'mtvKRP']
+      ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, ...GULF_FINLAND_SRC, 'mtvKRP',
+      ...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src)]
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); } });

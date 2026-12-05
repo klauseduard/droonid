@@ -8,6 +8,10 @@ export function hm(t) {
 }
 
 import { NAV_HOW } from './navigation.js';
+import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
+
+// Background texts that open on request under the commentary of the border scene.
+const SENSORS_MORE = `${SENSORS_PLAN}<details class="more"><summary>Taust: millega veel droone avastatakse</summary><div>${SENSORS.html}</div></details><details class="more"><summary>Näide: Rõuge droon ja katkev radarijälg</summary><div>${ROUGE_TRACK.html}</div></details>`;
 
 // A background text that opens on request, under the commentary of the flights that it explains.
 const NAV_MORE = `<details class="more"><summary>Taust: kuidas kaugdroon teab, kus ta on</summary><div>${NAV_HOW}<p class="ui">Näidislennus on mõlemad asukohad näha: täisjoonega droon on seal, kus ta tegelikult lendab, ja katkendjoonega kujutis seal, kus ta enda arvates on.</p></div></details>`;
@@ -52,10 +56,10 @@ export const VIEWS = {
     html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti, paremal Venemaa; droon põikab mõneks minutiks üle piiri.</p>
 <p>Kõrgused on 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha. Sama palju on suurendatud maakera kumerus: radarist kaugemal jääb maapind allapoole, 40 kilomeetri kaugusel 94 meetrit.</p>
 <p>Drooni lennujoon on pidev seal, kus radaril on otsenähtavus, ja katkendlik seal, kus mets või maakera kumerus jääb vahele. Muuda lennukõrgust ja antenni kõrgust ning vaata, kuidas nähtavad lõigud muutuvad. Radari vaade näitab sama pilti antenni kõrguselt.</p>
-<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Kaar näitab, kuhu kukuks mürsk, mis drooni ei taba. Laskuri vaade näitab sama pilti kahuri tagant.</p>`,
+<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Kaar näitab, kuhu kukuks mürsk, mis drooni ei taba. Laskuri vaade näitab sama pilti kahuri tagant.</p>` + SENSORS_MORE,
     after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
       'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
-    src: ['herem']
+    src: ['herem', ...SENSORS.src, ...ROUGE_TRACK.src]
   }
 };
 
@@ -67,6 +71,7 @@ export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
   { id: 'suudistused', group: null, label: 'Süüdistused: väited ja nende kontroll' },
   { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja Soome seisukoht' },
+  { id: 'tyybid', group: null, label: 'Droonitüübid' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>

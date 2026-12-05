@@ -269,6 +269,11 @@ test('every source that the content cites is in the list of sources', async () =
   add('gulf', gulf.GULF_FINLAND_SRC); add('gulf', gulf.GULF_TARGETS_SRC);
   const { RULES } = await import('../src/sim/rules.js');
   for (const r of RULES) add('rule ' + r.id, r.src);
+  for (const v of Object.entries(text.VIEWS)) add('view ' + v[0], v[1].src);
+  const types = await import('../src/content/dronetypes.js');
+  add('types', types.TYPES_SRC); add('sizes', types.SIZES_SRC);
+  for (const m of types.TYPES_MORE) add('types more', m.src);
+  assert.equal(types.TYPES.length, 6);
   const missing = [...used].filter(([k]) => !SOURCES[k]).map(([k, w]) => `${k} (${w})`);
   assert.deepEqual(missing, []);
   // every mark of the Gulf of Finland view has a text of its own or of its group

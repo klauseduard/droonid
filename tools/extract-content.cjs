@@ -114,6 +114,72 @@ export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'err
 `);
 }
 
+// --- drone types: six cards with silhouettes, a size comparison, two background texts ---
+{
+  a = html.indexOf('<section class="gp-section" id="droonid">'); b = html.indexOf('<section class="gp-section" id="riigid">');
+  const sec = html.slice(a, b);
+  const tidy = (x) => x.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+  const intro = sec.match(/<div class="gp-prose">\s*(<p>[\s\S]*?<\/p>)/)[1];
+  const cards = [...sec.matchAll(/<div class="x-card">\s*(<svg[\s\S]*?<\/svg>)\s*<p class="gp-label">([\s\S]*?)<\/p>\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>\s*<p class="x-ex">([\s\S]*?)<\/p>/g)]
+    .map((m) => ({ svg: tidy(m[1]), task: m[2].trim(), name: m[3].trim(), text: m[4].trim(), examples: m[5].trim() }));
+  if (cards.length !== 6) throw new Error('expected six drone type cards, got ' + cards.length);
+  const figs = [...sec.matchAll(/<figure class="gp-plate">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+  const caption = (f) => f.match(/<figcaption><p>([\s\S]*?)<\/p>/)[1].trim();
+  const srcOf = (f) => (f.match(/data-src="([^"]*)"/) || [, ''])[1].split(' ').filter(Boolean);
+  const sizes = tidy(figs[1].match(/<svg[\s\S]*?<\/svg>/)[0]).replace(/ style="[^"]*"/, '').replace(/<!--[\s\S]*?-->/g, '');
+  const more = [...sec.matchAll(/<details class="x-more">\s*<summary>Lisateave: ([\s\S]*?)<\/summary>\s*<div class="x-body">([\s\S]*?)<p class="x-src" data-src="([^"]*)"><\/p>/g)]
+    .map((m) => ({ title: m[1].trim(), html: m[2].replace(/\n\s+/g, '\n').trim(), src: m[3].split(' ') }));
+  if (more.length !== 2) throw new Error('expected two background texts on drone types');
+  const all = JSON.stringify([intro, cards, caption(figs[0]), caption(figs[1]), more]);
+  if (/joonis|Joon\.|lehe/i.test(all.replace(/joonistatud|joonised/g, ''))) throw new Error('the drone type text refers to the page');
+  fs.writeFileSync(path.join(ROOT, 'src/content/dronetypes.js'),
+`// Drone types by task. The author's text and drawings, copied from reference/page.html by tools/extract-content.cjs.
+// The drawings are general symbols, not drawings of particular models.
+
+export const TYPES_INTRO = ${js(intro)};
+
+export const TYPES = ${js(cards)};
+
+export const TYPES_NOTE = ${js(caption(figs[0]))};
+
+export const TYPES_SRC = ${js(srcOf(figs[0]))};
+
+/** Top views at one scale: 1 m = 44 px of the drawing. */
+export const SIZES_SVG = ${js(sizes)};
+
+export const SIZES_NOTE = ${js(caption(figs[1]))};
+
+export const SIZES_SRC = ${js(srcOf(figs[1]))};
+
+export const TYPES_MORE = ${js(more)};
+`);
+}
+
+// --- what else detects drones, and one example of a radar track that breaks off (background) ---
+{
+  const sec0 = html.indexOf('<section class="gp-section" id="radar">');
+  const grab = (title) => {
+    const i = html.indexOf('<summary>Lisateave: ' + title + '</summary>', sec0);
+    if (i < 0) throw new Error('not found: ' + title);
+    const body = html.slice(html.indexOf('<div class="x-body">', i) + 20, html.indexOf('</details>', i));
+    const src = (body.match(/data-src="([^"]*)"/) || [, ''])[1].split(' ').filter(Boolean);
+    return { html: body.replace(/<p class="x-src"[\s\S]*?<\/p>/, '').replace(/<\/div>\s*$/, '').replace(/\n\s+/g, '\n').trim(), src };
+  };
+  const sensors = grab('millega veel droone avastatakse'), rouge = grab('Rõuge droon kui näide katkevast radarijäljest');
+  const m = html.slice(sec0).match(/<p>(Kaitseministri sõnul parandab olukorda[\s\S]*?)<\/p>/);
+  if (!m) throw new Error('the paragraph on additional sensors was not found');
+  fs.writeFileSync(path.join(ROOT, 'src/content/sensors.js'),
+`// What else detects drones, and the Rõuge drone as an example of a radar track that breaks off. The author's text,
+// copied from reference/page.html by tools/extract-content.cjs.
+
+export const SENSORS_PLAN = ${js('<p>' + m[1].trim() + '</p>')};
+
+export const SENSORS = ${js(sensors)};
+
+export const ROUGE_TRACK = ${js(rouge)};
+`);
+}
+
 // --- how a long-range drone knows where it is (background) ---
 {
   a = html.indexOf('<summary>Lisateave: kuidas kaugdroon teab, kus ta on</summary>'); b = html.indexOf('</details>', a);
