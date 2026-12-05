@@ -298,6 +298,21 @@ export const SOURCES = {
     "t": "RBC-Ukraine, 21.04.2026: Russian drones guided live to hit cars and troops – Ukrainian Air Force",
     "u": "https://newsukraine.rbc.ua/news/russian-drones-guided-live-to-hit-cars-and-1776759308.html"
   },
+  "milLiutyi21": {
+    "s": "Militarnyi, 21.03.2024",
+    "t": "Militarnyi, 21.03.2024: «Лютий». Дебют українського «Шахеда» (ukraina keeles)",
+    "u": "https://militarnyi.com/uk/articles/lyutyj-debyut-ukrayinskogo-shaheda/"
+  },
+  "apFP": {
+    "s": "AP, 21.08.2025",
+    "t": "AP (PBS NewsHour vahendusel), 21.08.2025: Ukraine becoming the Silicon Valley of defense as startups develop long-range drones and missiles",
+    "u": "https://www.pbs.org/newshour/world/ukraine-becoming-the-silicon-valley-of-defense-as-startups-develop-long-range-drones-and-missiles"
+  },
+  "znFP": {
+    "s": "ZN.UA, 11.10.2025",
+    "t": "ZN.UA, 11.10.2025: Inside Fire Point: drones, missiles and politics. An interview with chief designer Denys Shtilerman",
+    "u": "https://zn.ua/eng/inside-fire-point-drones-missiles-and-politicsan-interview-with-chief-designer-denys-shtilerman.html"
+  },
   "ukrob2022": {
     "s": "ArmyInform, 17.10.2022",
     "t": "ArmyInform, 17.10.2022: Укроборонпром анонсував завершення розробки вітчизняного БПЛА",

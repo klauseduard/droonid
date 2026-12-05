@@ -28,9 +28,10 @@ text in the panel when the reader clicks something: **Lennu kulg** (one flight
 from the route that is loaded before launch to the target), **Drooni sees**
 (a blueprint of a generic long-range drone whose parts change state as the
 five demo flights play, from the same simulation runs as the map),
-**Droonitüübid** (eight models at one scale and as bars of speed, range,
-warhead and price, with an interceptor and two air-to-air missiles for
-comparison; every figure names who states it), and **Süüdistused** (Russia's
+**Droonitüübid** (seven drone models, two Ukrainian and five Russian, at one
+scale and as bars of speed, range, warhead and price, with the Sting
+interceptor and, for price, two air-to-air missiles; every figure names who
+states it), and **Süüdistused** (Russia's
 claim that Estonia opened its airspace, the answers, and the claims about
 Russia checked by the same standard).
 
