@@ -114,6 +114,19 @@ export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'err
 `);
 }
 
+// --- how a long-range drone knows where it is (background) ---
+{
+  a = html.indexOf('<summary>Lisateave: kuidas kaugdroon teab, kus ta on</summary>'); b = html.indexOf('</details>', a);
+  const paras = html.slice(a, b).match(/<p>[\s\S]*?<\/p>/g);
+  if (!paras || paras.length !== 3) throw new Error('expected three paragraphs on navigation');
+  fs.writeFileSync(path.join(ROOT, 'src/content/navigation.js'),
+`// How a long-range drone knows where it is. The author's text, copied from reference/page.html by
+// tools/extract-content.cjs. Background knowledge; the page gives no separate source for it.
+
+export const NAV_HOW = ${js(paras.join('\n'))};
+`);
+}
+
 // --- incidents in countries that are not at war ---
 a = html.indexOf('var INC = ['); b = html.indexOf('];\nvar CNAME', a);
 const INC = eval(html.slice(a + 10, b + 1));

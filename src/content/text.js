@@ -7,6 +7,11 @@ export function hm(t) {
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 }
 
+import { NAV_HOW } from './navigation.js';
+
+// A background text that opens on request, under the commentary of the flights that it explains.
+const NAV_MORE = `<details class="more"><summary>Taust: kuidas kaugdroon teab, kus ta on</summary><div>${NAV_HOW}<p class="ui">Näidislennus on mõlemad asukohad näha: täisjoonega droon on seal, kus ta tegelikult lendab, ja katkendjoonega kujutis seal, kus ta enda arvates on.</p></div></details>`;
+
 const box = (yes, no, noLabel = 'Oletus') =>
   `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;
 
@@ -80,6 +85,7 @@ export const SCENARIOS = [
     html: `<p>Segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi. Anduri väike suunaviga viib ta kursilt kõrvale. Katkendjoonega droonikujutis näitab kohta, kus droon enda arvates on.</p>
 <p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
 <p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
+      + NAV_MORE
       + box('Venemaa elektrooniline segamine on kaitseväe hinnangul eksimise peamine põhjus. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
         'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
     src: ['kv0412', 'herem'] },
@@ -87,6 +93,7 @@ export const SCENARIOS = [
     title: 'Võltsitud signaal',
     html: `<p>Sihtmärgi lähedal saab droon võltsitud asukoha: ta usub, et on tegelikust asukohast 41 kilomeetrit kirde pool. Kurssi parandades lendab ta tegelikult läände, Narva lahe kohale.</p>
 <p>Seal, kus droon enda arvates on sihtmärgi kohal, sukeldub ta merre. Katkendjoonega kujutis näitab kogu aeg kohta, kus droon enda arvates on.</p>`
+      + NAV_MORE
       + box('Venemaa õhutõrje elektrooniline mõju on üks võimalikest põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
         'Segamise ja võltsimise eristus on lisatud selgitus: allikad neid eraldi ei nimeta. Võltsimisala asukoht ja nihke suurus on ette antud.'),
     src: ['herem', 'kv0412'] },
