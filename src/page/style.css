@@ -82,6 +82,7 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .lbl.inc.sel{color:var(--pick)}
 .lbl.note{color:var(--muted);font-size:11px}
 .lbl.measure{color:var(--violet);font-weight:600}
+.lbl.claim{color:var(--amber);font-weight:600}
 .maplibregl-popup-content{background:var(--plate);color:var(--ink);border:1px solid var(--ink);border-radius:var(--radius-md);box-shadow:none;padding:12px 14px 12px;font-family:var(--font-display);max-height:min(330px,46vh);overflow-y:auto}
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{border-top-color:var(--ink)}
 .maplibregl-popup-anchor-top .maplibregl-popup-tip,.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,.maplibregl-popup-anchor-top-right .maplibregl-popup-tip{border-bottom-color:var(--ink)}
@@ -168,6 +169,14 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .examples li:last-child button{border-bottom:1px solid var(--line)}
 .examples button:hover{background:var(--plate)}
 .examples button::after{content:" ›";color:var(--violet);font-weight:700}
+.claims{list-style:none;margin:10px 0 14px;padding:0}
+.claims li{display:grid;grid-template-columns:14px 1fr;gap:9px;padding:8px 0;border-top:1px solid var(--line);font:15px/1.45 var(--font-display);cursor:pointer}
+.claims li.sel{background:color-mix(in srgb,var(--pick) 12%,var(--paper))}
+.claims li i{width:10px;height:10px;margin-top:6px;display:block}
+.claims li.ru i{background:var(--amber)} .claims li.ee i{background:var(--teal);transform:rotate(45deg)} .claims li.ua i{background:var(--violet);border-radius:50%}
+.claims time{display:block;font:12.5px/1.5 var(--font-mono);color:var(--muted)}
+.checks{margin:0 0 .8em;padding-left:20px}
+.checks li{font-size:15px;line-height:1.45;margin:0 0 6px}
 .inc-list{margin:12px 0 0}
 .inc-list details{border-top:1px solid var(--line)}
 .inc-list summary{cursor:pointer;padding:8px 0;font:600 15px var(--font-display);display:flex;justify-content:space-between;gap:10px}

@@ -11,6 +11,7 @@ import { runScenario } from '../sim/sim.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD, COUNTRY_NAME } from '../content/abroad.js';
+import { CLAIMS, CLAIM_AFTER, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -22,6 +23,7 @@ const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
   abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' },
+  claim: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null;
@@ -38,6 +40,7 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
+  if (state.scenario === 'suudistused') { showClaims(false); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
     panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
@@ -52,6 +55,57 @@ function showCommentary() {
   }
   const v = VIEWS[state.view];
   panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+/** Russia's accusation and the answers to it, in the order in which they were made. */
+function showClaims(keepScroll) {
+  let list = '<ul class="claims">';
+  for (const c of CLAIMS) list += `<li class="${c.actor}${c.id === state.claim ? ' sel' : ''}" data-claim="${c.id}"><i></i><div><time>${c.when}</time>${c.text}</div></li>`;
+  list += '</ul><p class="ui">Ruut tähistab Venemaa esitatud väidet või ähvardust, romb Eesti ja liitlaste vastust, ring Ukrainat. Märtsi sündmuste järjestus ja kellaajad pärinevad Re:Baltica uurimusest. Kanaleid, saateid ja isikuid ei ole siin nimetatud; nimed on allikates.</p>';
+  const arc = '<p class="ui">Katkendkaar kaardil ühendab kohad, mis on Ust-Lugast 1400 kilomeetri kaugusel: see kulgeb läbi Moldova ja Ukraina lõunaosa.</p>';
+  panel.show({ eyebrow: 'Süüdistused · märts–detsember 2026', title: 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.',
+    html: CLAIM_OPENING + list + CLAIM_AFTER + '<h3>Mida saab väite kohta kontrollida</h3>' + CLAIM_CHECK + arc, src: CLAIM_SRC, keepScroll });
+  const pane = document.getElementById('pane-selgitus');
+  for (const li of pane.querySelectorAll('[data-claim]')) li.addEventListener('click', () => selectClaim(li.dataset.claim));
+  const sel = pane.querySelector('.claims li.sel');
+  if (sel && keepScroll && pane.scrollHeight > pane.clientHeight + 4) pane.scrollTop = Math.max(0, sel.offsetTop - pane.offsetTop - 60);
+}
+
+function selectClaim(id) {
+  state.claim = state.claim === id ? null : id;
+  drawClaimTimeline();
+  showClaims(true);
+  panel.select('selgitus');
+}
+
+/** March to December 2026; a square is Russia, a diamond is Estonia and its allies, a disc is Ukraine. */
+function drawClaimTimeline() {
+  const W = 1000, x0 = 16, x1 = 984, t0 = Date.parse('2026-03-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z'), AXIS = 72;
+  const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+  let h = `<svg viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Väide ja vastused ajajoonel, märtsist detsembrini 2026"><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+  ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'].forEach((name, i) => {
+    const m = String(i + 3).padStart(2, '0'), next = i === 9 ? '2027-01-01' : `2026-${String(i + 4).padStart(2, '0')}-01`;
+    h += `<line class="tick" x1="${X(`2026-${m}-01`)}" y1="${AXIS - 6}" x2="${X(`2026-${m}-01`)}" y2="${AXIS + 6}"/><text x="${(X(`2026-${m}-01`) + X(next)) / 2}" y="${AXIS + 18}" text-anchor="middle">${name}</text>`;
+  });
+  h += `<line class="tick" x1="${x1}" y1="${AXIS - 6}" x2="${x1}" y2="${AXIS + 6}"/>`;
+  const rows = [];
+  for (const c of CLAIMS) {
+    const x = X(c.date);
+    let row = rows.findIndex((last) => x - last >= 13);
+    if (row < 0) { row = rows.length; rows.push(0); }
+    rows[row] = x;
+    const y = AXIS - 11 - row * 12, sel = c.id === state.claim, r = sel ? 5.5 : 4.5;
+    const shape = c.actor === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
+      : c.actor === 'ee' ? `<path d="M${x} ${y - r - 1}L${x + r + 1} ${y}L${x} ${y + r + 1}L${x - r - 1} ${y}z" fill="var(--teal)"/>`
+        : `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--violet)"/>`;
+    h += `<g class="ev${sel ? ' sel' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${c.when}"><circle cx="${x}" cy="${y}" r="8" fill="transparent"/>${shape}`
+      + `${sel ? `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
+  }
+  $('track').innerHTML = h + '</svg>';
+  for (const g of $('track').querySelectorAll('.ev')) {
+    g.addEventListener('click', () => selectClaim(g.dataset.id));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectClaim(g.dataset.id); } });
+  }
 }
 
 /** The widest view: the commentary, the selected incident, and the list by country. */
@@ -127,6 +181,7 @@ function statsHtml() {
       + cell(s.crashed, 'kukkus alla või sukeldus mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
       + `<p class="ui">Läbimäng nr ${state.seed}. Nupp «Uus läbimäng» annab teistsuguse tulemuse; sageli ei jõua Eestisse ükski droon.</p>`;
   }
+  if (state.spec.scripted && !state.spec.scripted.alerts.length) return '';
   if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(0, 'drooni tulistati alla') + '</div>';
   return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
 }
@@ -223,6 +278,7 @@ function drawBar() {
   if (scene) drawSceneControls();
   else if (wide) drawAbroadTimeline();
   else if (state.run) drawRunTimeline();
+  else if (state.scenario === 'suudistused') drawClaimTimeline();
   else drawCalendar();
 }
 
@@ -274,6 +330,8 @@ function setPlaying(on) {
 
 function setView(view, keepCamera) {
   // The widest view shows incidents only. A flight that is on the map ends when the reader goes there.
+  // The accusation is shown on the Regioon view only; any other view returns to the incidents.
+  if (state.scenario === 'suudistused' && view !== 'regioon') { state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; }
   if (view === 'euroopa' && state.run) { setPlaying(false); state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; state.run = null; state.spec = null; mapView.setRun(null); panel.setRun(null); }
   state.view = view;
   $('app').dataset.view = view;
@@ -298,8 +356,10 @@ function setView(view, keepCamera) {
     const wide = view === 'euroopa';
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
-    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : view]);
+    const claims = state.scenario === 'suudistused';
+    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : claims ? 'vaide' : view]);
     if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
+    else if (claims) mapView.setLayers({ scheme: true, nov11: false, incidents: false, arc: true });
     else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();
@@ -326,11 +386,12 @@ function setScenario(id) {
   setPlaying(false);
   state.scenario = id;
   $('scenario').value = id;
-  if (id === 'juhtumid') {
+  if (id === 'juhtumid' || id === 'suudistused') {
     state.run = null; state.spec = null; state.clock0 = null;
     mapView.setRun(null);
     panel.setRun(null);
-    setView(state.view === 'piiriala' ? 'eesti' : state.view);
+    setView(id === 'suudistused' ? 'regioon' : state.view === 'piiriala' ? 'eesti' : state.view);
+    panel.select('selgitus');
     return;
   }
   const sc = SCENARIOS.find((s) => s.id === id);
@@ -341,7 +402,7 @@ function setScenario(id) {
   state.speed = sc.speed; $('speed').value = String(sc.speed);
   mapView.setRun(state.run, state.spec);
   const entry = state.run.events.find((e) => e.type === 'enter-ee');
-  state.clock0 = state.spec.clockAtEntryS != null && entry ? state.spec.clockAtEntryS - entry.t : null;
+  state.clock0 = state.spec.clock0S != null ? state.spec.clock0S : state.spec.clockAtEntryS != null && entry ? state.spec.clockAtEntryS - entry.t : null;
   noticeKey = null;
   panel.setRun(state.run, clockText);
   setView(sc.view, true);

@@ -160,7 +160,41 @@ export function nov11Scenario() {
   };
 }
 
+/**
+ * 28 July 2025: a Russian-type drone over Vilnius. A reconstruction like nov11Scenario: only what sources describe.
+ *
+ * What the sources say (AeroTime 06.08.2025, which quotes LRT and Lithuanian officials; LRT 17.09.2025):
+ *   on the morning of 28 July a drone entered Lithuania from Belarus and flew more than 100 km across the country;
+ *   residents of Vilnius heard a low-flying drone at about 05:00; it was found on 1 August inside the Gaižiūnai
+ *   training ground in Jonava district, about 100 km from the border; it was a Gerbera and carried about 2 kg of
+ *   explosives, which did not explode; the air force said its radars cannot always detect targets at very low
+ *   altitude. Lithuania's crisis centre: launched by Russia towards Ukraine, entered Lithuania by accident.
+ *   A media report with unnamed sources: a deliberate test of air defences.
+ * Assumptions: the place of the border crossing and the exact line; the speed, 160 km/h, the highest speed that
+ * public data give for the Gerbera; the altitude.
+ */
+const LT2507_PATH = [[26.25, 54.42], [25.74, 54.55], [25.28, 54.69], [24.33, 55.07]];
+
+export function lt2507Scenario() {
+  const path = LT2507_PATH, kmh = 160;
+  const at = (vertex) => Math.round(lineLengthKm(path.slice(0, vertex + 1)) / kmh * 3600 / 10) * 10;
+  return {
+    id: 'lt2507', kind: 'reconstruction', seed: 7, zones: [], bounds: [20, 52.5, 30, 57.5],
+    clock0S: 5 * 3600 - at(2),   // over Vilnius at about 05:00
+    scripted: {
+      alerts: [],
+      notes: [
+        { t: at(1), key: 'lt2507-piir', p: path[1] },
+        { t: at(2), key: 'lt2507-vilnius', p: path[2] },
+        { t: at(3) + 10, key: 'lt2507-leid', p: path[3] }
+      ]
+    },
+    drones: [{ start: path[0], script: { path, end: 'crash' }, launchT: 0, altM: 60, speedKmh: kmh, rangeKm: 2000, kind: 'strike', origin: 'ru', label: '28.07.2025' }]
+  };
+}
+
 export function buildScenario(name, opts) {
+  if (name === 'lt2507') return lt2507Scenario();
   if (name === 'wave') return waveScenario(opts);
   if (name === 'nov11') return nov11Scenario();
   if (DEMOS[name]) return DEMOS[name]();

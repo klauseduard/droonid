@@ -263,6 +263,16 @@ export const SOURCES = {
     "t": "Foto Valdai teabekastis: Venemaa presidendi pressi- ja infoteenistus (kremlin.ru), CC BY 4.0, Wikimedia Commonsi kaudu",
     "u": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg"
   },
+  "aerotimeLT": {
+    "s": "AeroTime, 06.08.2025",
+    "t": "AeroTime, 06.08.2025: Russian drone that overflew Lithuania carried explosives",
+    "u": "https://www.aerotime.aero/articles/russian-drone-overflew-vilnius-with-explosives-lithuania-urges-nato-response"
+  },
+  "lrtLT": {
+    "s": "LRT, 17.09.2025",
+    "t": "LRT, 17.09.2025: Lithuania: Russian drones that fell in July likely entered airspace accidentally",
+    "u": "https://www.lrt.lt/en/news-in-english/19/2681175/lithuania-russian-drones-that-fell-in-july-likely-entered-airspace-accidentally"
+  },
   "ne": {
     "s": "Natural Earth",
     "t": "Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand",

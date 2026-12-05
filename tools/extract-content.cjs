@@ -61,6 +61,52 @@ export const ALERT_RECORD = ${js(record)};
 export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
 `);
 
+// --- Russia's accusation and the answers to it ---
+{
+  const sec = html.indexOf('<section class="gp-section" id="suudistused">');
+  const prose = html.slice(sec, html.indexOf('<p class="x-src"', sec)).match(/<p>[\s\S]*?<\/p>/g);
+  if (!prose || prose.length !== 2) throw new Error('expected two opening paragraphs on the accusation');
+  const opening = prose.join('\n').replace('Joonisel on väite käik ja sellele antud vastused.', 'Ajajoonel on väite käik ja sellele antud vastused.');
+  const ol = html.slice(html.indexOf('<ol class="x-tl">', sec), html.indexOf('</ol>', sec));
+  const claims = [];
+  for (const li of ol.split('<li').slice(1)) {
+    const cells = li.includes('t-start') ? [['start', li]] : [...li.matchAll(/<div class="t-c (t-l|t-r)">([\s\S]*?)(?=<i class="t-ax">|<\/li>)/g)].map((m) => [m[1], m[2]]);
+    for (const [side, cell] of cells) {
+      const when = (cell.match(/<span class="t-d">([^<]*)<\/span>/) || [])[1], text = (cell.match(/<p>([\s\S]*?)<\/p>/) || [])[1];
+      if (!text) continue;
+      const dm = when.match(/(\d\d)\.(?:–\d\d\.)?(\d\d)/) || when.match(/(\d\d)\.(\d\d)/);
+      // who speaks: Russia (ru), Estonia and allies (ee), Ukraine (ua)
+      const actor = side === 't-l' ? 'ru' : side === 'start' || text.startsWith('Ukraina välisministeerium') ? 'ua' : 'ee';
+      claims.push({ id: 'v' + String(claims.length + 1).padStart(2, '0'), when, date: `2026-${dm[2]}-${dm[1]}`, actor, text });
+    }
+  }
+  if (claims.length !== 14) throw new Error('expected 14 entries in the accusation timeline, got ' + claims.length);
+  const fig = html.indexOf('</figure>', sec);
+  const after = html.slice(fig, html.indexOf('<p class="x-src"', fig)).match(/<p>[\s\S]*?<\/p>/g);
+  if (!after || after.length !== 2) throw new Error('expected two paragraphs after the accusation timeline');
+  a = html.indexOf('<summary>Lisateave: mida saab väite kohta kontrollida</summary>'); b = html.indexOf('<p class="x-src"', a);
+  let check = html.slice(html.indexOf('<div class="x-body">', a) + 20, b).replace(/ style="[^"]*"/g, '').replace(/\n\s+/g, '\n').trim();
+  check = check.replace('Osa väitest saab võrrelda selle lehe joonistega.', 'Osa väitest saab võrrelda kaardi ja arvudega.')
+    .replace(' (joonis 3)', ' (peen violetne joon kaardil)').replace(' (joonis 1)', '').replace(' (joonis 2)', '')
+    .replace('<ol class="x-list">', '<ol class="checks">').replace(/<li><b>\d<\/b><span>/g, '<li>').replace(/<\/span><\/li>/g, '</li>');
+  if (/joonis|lehe/i.test(check + opening + after.join(''))) throw new Error('the accusation text still refers to the page');
+  fs.writeFileSync(path.join(ROOT, 'src/content/claims.js'),
+`// Russia's accusation that the Baltic states opened their airspace, and the answers to it. The author's text,
+// copied from reference/page.html by tools/extract-content.cjs. Channels, programmes and persons are not named
+// here on purpose; the names are in the sources.
+
+export const CLAIMS = ${js(claims)};
+
+export const CLAIM_OPENING = ${js(opening)};
+
+export const CLAIM_AFTER = ${js(after.join('\n'))};
+
+export const CLAIM_CHECK = ${js(check)};
+
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
+`);
+}
+
 // --- incidents in countries that are not at war ---
 a = html.indexOf('var INC = ['); b = html.indexOf('];\nvar CNAME', a);
 const INC = eval(html.slice(a + 10, b + 1));
@@ -79,6 +125,8 @@ const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
 SRC.osm = { s: 'OpenStreetMap', t: 'Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL', u: 'https://www.openstreetmap.org/copyright' };
 SRC.meduzaValdai = { s: 'Meduza, 26.10.2026 (Raadio Vaba Euroopa)', t: 'Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50', u: 'https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts' };
 SRC.putinFoto = { s: 'Kremlin.ru (foto)', t: 'Foto Valdai teabekastis: Venemaa presidendi pressi- ja infoteenistus (kremlin.ru), CC BY 4.0, Wikimedia Commonsi kaudu', u: 'https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg' };
+SRC.aerotimeLT = { s: 'AeroTime, 06.08.2025', t: 'AeroTime, 06.08.2025: Russian drone that overflew Lithuania carried explosives', u: 'https://www.aerotime.aero/articles/russian-drone-overflew-vilnius-with-explosives-lithuania-urges-nato-response' };
+SRC.lrtLT = { s: 'LRT, 17.09.2025', t: 'LRT, 17.09.2025: Lithuania: Russian drones that fell in July likely entered airspace accidentally', u: 'https://www.lrt.lt/en/news-in-english/19/2681175/lithuania-russian-drones-that-fell-in-july-likely-entered-airspace-accidentally' };
 SRC.ne = { s: 'Natural Earth', t: 'Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand', u: 'https://www.naturalearthdata.com' };
 
 fs.writeFileSync(path.join(ROOT, 'src/content/incidents.js'),

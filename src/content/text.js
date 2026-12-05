@@ -60,6 +60,7 @@ export const VIEWS = {
  */
 export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
+  { id: 'suudistused', group: null, label: 'Süüdistused: väide ja vastused' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
@@ -78,7 +79,7 @@ export const SCENARIOS = [
     title: 'Segamine',
     html: `<p>Segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi. Anduri väike suunaviga viib ta kursilt kõrvale. Katkendjoonega droonikujutis näitab kohta, kus droon enda arvates on.</p>
 <p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
-<p>Hävitajad jõuavad drooni juurde, kuid ei tulista: droon lendab madalal, lennusuunas on Venemaa ja hiljem on lähedal ka linn.</p>`
+<p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
       + box('Venemaa elektrooniline segamine on kaitseväe hinnangul eksimise peamine põhjus. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
         'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
     src: ['kv0412', 'herem'] },
@@ -104,6 +105,15 @@ export const SCENARIOS = [
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
         'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
     src: ['herem', 'err1111', 'wBalt', 'wList'] },
+  { id: 'lt2507', group: 'Rekonstruktsioon', label: '28. juuli 2025, Vilnius: Vene droon', view: 'regioon', camera: { box: [22.4, 53.7, 27.4, 55.9], pitch: 20 }, speed: 60, start: 0,
+    title: '28. juuli 2025, Vilnius',
+    html: `<p>Selle juhtumi droon ei olnud Ukraina oma. 28. juuli hommikul sisenes Valgevenest Leetu Vene tüüpi droon Gerbera ja lendas üle Vilniuse, kus elanikud kuulsid umbes kell 5 madalalt lendava drooni heli. Droon lendas Leedu kohal üle 100 kilomeetri ja kukkus Jonava rajoonis Gaižiūnai sõjaväe harjutusväljale.</p>
+<p>Rusud leiti alles 1. augustil. Leedu peaprokuröri sõnul oli droonis umbes kaks kilo lõhkeainet; see ei plahvatanud ja tehti kahjutuks. Leedu õhuväe staabiülem ütles, et radarid ei suuda alati tuvastada madalal ja väga madalal lendavaid sihtmärke.</p>
+<p>Leedu riikliku kriisijuhtimiskeskuse järgi lasi drooni välja Venemaa Ukraina suunas ja Leetu sattus see kogemata. Leedu meedias väideti nimetamata allikatele viidates, et lend oli õhukaitse tahtlik proovimine. Pärast juhtumit palus Leedu NATO-lt täiendavat õhutõrjet.</p>
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad. See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selle pardal võib olla lõhkeaine.</p>`
+      + box('Sisenemine Valgevenest, lend üle Vilniuse, kellaaeg, leiukoht ja leidmise aeg, lõhkeaine, drooni tüüp, peaprokuröri ja õhuväe staabiülema sõnad, pöördumine NATO poole: AeroTime 06.08.2025. Kriisijuhtimiskeskuse hinnang ja meedias esitatud vastupidine väide: LRT 17.09.2025.',
+        'Piiriületuse koht ja teekonna täpne kulg. Kiirus 160 km/h on Gerbera kohta avalikes andmetes nimetatud suurim kiirus; lennukõrgust allikad ei anna.'),
+    src: ['aerotimeLT', 'lrtLT'] },
   { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Soome lahe äärde', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
@@ -118,6 +128,9 @@ const NOTES = {
   'nov11-havitajad': 'Türgi hävitajad olid Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ooteala asukoht kaardil on tinglik.',
   'nov11-teavitus': 'Sel ööl anti ohuteavitus kaheksas maakonnas: Lääne-Virumaal, Ida-Virumaal, Jõgevamaal, Viljandimaal, Tartumaal, Valgamaal, Põlvamaal ja Võrumaal.',
   'nov11-leedu': 'Droon sisenes Valgevenest Leetu Druskininkai suunas.',
+  'lt2507-piir': 'Droon ületas Valgevene ja Leedu piiri. Ületamise koht kaardil on oletus.',
+  'lt2507-vilnius': 'Umbes kell 5 kuulsid Vilniuse elanikud madalalt lendava drooni heli.',
+  'lt2507-leid': 'Droon kukkus Gaižiūnai harjutusväljale. Rusud leiti 1. augustil; droonis oli umbes kaks kilo lõhkeainet, mis ei plahvatanud.',
   'nov11-birzai': 'Biržai lähedal tulistas Itaalia hävitaja drooni pihta raketi, mis ei tabanud.'
 };
 
@@ -144,7 +157,7 @@ export function eventText(e, many) {
   const dGen = many && e.drone != null ? `drooni ${e.drone + 1}` : 'drooni';
   switch (e.type) {
     case 'launch':
-      if (e.scripted) return { html: 'Rekonstruktsioon algab: droon on Valgevene kohal ja lendab Leedu poole.' };
+      if (e.scripted) return { html: 'Rekonstruktsioon algab: droon on Valgevene kohal ja lendab Leedu poole.' };   // true of both reconstructions
       return many ? null : { html: e.configError ? `${d} startis. Ühes teekonnapunktis on viga.` : `${d} startis.` };
     case 'jam': return { html: `${d} jõudis segamisalasse ja kaotas satelliitnavigatsiooni signaali.`, cls: 'ru' };
     case 'spoof': return { html: `${d} sai võltsitud asukoha, nihe ${e.offsetKm} km.`, cls: 'ru' };
@@ -198,6 +211,7 @@ export const LEGEND = [
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
   ['track', 'jälg Eesti õhupildis', 'lend'],
   ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav', 'lend'],
+  ['drone-ru', 'Vene droon', 'lend'],
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
   ['target', 'sihtmärk', 'kaart lend'],
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend'],
@@ -208,6 +222,7 @@ export const LEGEND = [
   ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
   ['gone', 'Venemaa õhutõrje hävitas drooni', 'lend'],
   ['hit', 'droon jõudis sihtmärgini', 'lend'],
+  ['ab-ru', 'Vene droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
   ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart'],
   ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart'],

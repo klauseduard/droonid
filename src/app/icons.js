@@ -134,6 +134,7 @@ export function makeIcons(c) {
     'drone': shape(dronePath, c.violet, null, c.plate),
     'drone-in': shape(dronePath, c.violet, c.ink, c.plate),          // inside Estonia's airspace: dark outline
     'drone-ghost': shape(dronePath, null, c.violet, null, [2.2, 2.2]),
+    'drone-ru': shape(jetPath, c.amber, null, c.plate),          // a Russian drone, in a reconstruction
     'jet': shape(jetPath, c.violet, null, c.plate),
     'jet-in': shape(jetPath, c.violet, c.ink, c.plate),
     'fighter': shape(fighterPath, c.teal, null, c.plate),

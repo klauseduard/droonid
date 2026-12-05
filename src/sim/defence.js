@@ -2,7 +2,7 @@
 // Everything here works from the air picture (tracks), never from the true drone positions, with one exception:
 // a fighter that has reached a drone sees it and follows it directly.
 
-import { bearingDeg, destination, distKm, norm360, R2D } from './geo.js';
+import { angDiff, bearingDeg, destination, distKm, norm360, R2D } from './geo.js';
 import { STATUS } from './drone.js';
 import { BASES } from './world.js';
 
@@ -47,7 +47,9 @@ export function makeDefence(world, P, rng, opts = {}) {
     id, name: b.name, base: b.p, pos: b.p.slice(), heading: 0,
     state: 'ground',          // ground | scramble | transit | shadow | return
     readyT: 0, droneId: null, lastKnown: null, lostT: null, outT: null, nextPassT: 0, lastReasons: '', hold: null, forced: false,
-    circle: null, phase: 0, anchor: null
+    circle: null, phase: 0,
+    race: null,               // beside a slow drone: { s, side, hdg, joining, ahead }
+    met: new Set()            // drones that this pair has already reached once
   }));
   for (const f of fighters) {
     const early = opts.early && opts.early[f.id];
@@ -61,8 +63,56 @@ export function makeDefence(world, P, rng, opts = {}) {
     if (scripted.hold) { f.hold = scripted.hold; f.forced = true; f.state = 'transit'; f.pos = destination(scripted.hold, 270, HOLD_KM); }
   }
   const speedKmS = P.fighterKmh / 3600, loiterKmS = P.loiterKmh / 3600;
-  // Beside a drone the fighter flies one circle per pass (rule 'kiirusevahe').
-  const passKm = loiterKmS * P.passS / (2 * Math.PI);
+
+  // Beside a slow drone a fighter cannot hold position, and it does not orbit the drone either. It makes passes:
+  // from behind, close past the drone, on ahead, a wide turn back, a leg in the opposite direction beside the
+  // drone's track, a second turn, and in again from behind. That path is a racetrack that travels with the drone.
+  // LEG is the length of each straight leg and TURN the radius of each half turn, both in km (rule 'kiirusevahe').
+  const LEG = P.raceLegKm, TURN = P.raceTurnKm, LAP = 2 * LEG + 2 * Math.PI * TURN, CLOSE = 0.4;
+
+  /**
+   * The point at distance s along the racetrack beside a drone at `centre` flying on heading `hdg`.
+   * side: 1 puts the return leg to the right of the drone, -1 to the left. `ahead` is how far in front of the drone
+   * the point lies (negative: behind) while on the passing leg, and null elsewhere.
+   */
+  function raceAt(centre, hdg, s, side) {
+    s = ((s % LAP) + LAP) % LAP;
+    const half = Math.PI * TURN;
+    let a, b, turn, ahead = null;
+    if (s < LEG) { a = s - LEG / 2; b = CLOSE; turn = 0; ahead = a; }
+    else if (s < LEG + half) { const q = (s - LEG) / TURN; a = LEG / 2 + TURN * Math.sin(q); b = CLOSE + TURN * (1 - Math.cos(q)); turn = q * R2D; }
+    else if (s < 2 * LEG + half) { a = LEG / 2 - (s - LEG - half); b = CLOSE + 2 * TURN; turn = 180; }
+    else { const q = (s - 2 * LEG - half) / TURN; a = -LEG / 2 - TURN * Math.sin(q); b = CLOSE + TURN * (1 + Math.cos(q)); turn = 180 + q * R2D; }
+    return { pos: destination(destination(centre, hdg, a), hdg + 90 * side, b), heading: norm360(hdg + side * turn), ahead };
+  }
+
+  /** The side on which a whole lap stays out of Russia, or 0 if neither side does. */
+  function clearSide(centre, hdg) {
+    for (const side of [1, -1]) {
+      let clear = true;
+      for (let k = 0; k < 24 && clear; k++) if (world.inRussia(raceAt(centre, hdg, k * LAP / 24, side).pos)) clear = false;
+      if (clear) return side;
+    }
+    return 0;
+  }
+
+  /** The firing decision at one pass. Returns true when the drone was shot down. */
+  function pass(f, drone, t, emit) {
+    const reasons = fireBlockers(world, P, drone);
+    if (reasons.includes('valjas')) return false;   // just across the border, inside the margin of the exit rule
+    if (reasons.length) {
+      const key = reasons.join(',');
+      if (key !== f.lastReasons) { f.lastReasons = key; emit('no-fire', drone, { reasons, base: f.name }); }
+      return false;
+    }
+    if (rng.chance(drone.jet ? P.pKillJet : P.pKillPiston)) {
+      drone.status = STATUS.SHOTDOWN; drone.cause = 'fighter'; drone.endT = t;
+      emit('shot-down', drone, { base: f.name });
+      return true;
+    }
+    emit('fire-missed', drone, { base: f.name });
+    return false;
+  }
 
   // Invariant: an airborne fighter always moves. It cannot hover, so wherever it has to wait (at its holding point,
   // at the last known place of a track, at the Russian border, beside a slow drone) it flies a circle.
@@ -134,7 +184,7 @@ export function makeDefence(world, P, rng, opts = {}) {
 
   function release(f, drone, t) {
     if (drone) released.set(drone.id, t);
-    f.droneId = null; f.lastKnown = null; f.lostT = null; f.outT = null; f.circle = null; f.anchor = null;
+    f.droneId = null; f.lastKnown = null; f.lostT = null; f.outT = null; f.circle = null; f.race = null;
     f.state = f.hold ? 'transit' : 'return';
   }
 
@@ -192,32 +242,58 @@ export function makeDefence(world, P, rng, opts = {}) {
           const goal = f.lastKnown || f.hold;
           if (!goal) { f.state = 'return'; idle(f, dt); continue; }
           goAndWait(f, goal, f.lastKnown ? NEAR_KM : HOLD_KM, dt);
-          if (drone && distKm(f.pos, drone.pos) < 4) {
-            f.state = 'shadow'; f.nextPassT = t; f.lastReasons = ''; f.outT = null;
-            f.circle = null; f.anchor = clearCentre(f, drone.pos, passKm);
-            f.phase = distKm(f.anchor, f.pos) > 0.01 ? bearingDeg(f.anchor, f.pos) : f.heading + 180;
-            emit('intercept', drone, { base: f.name });
+          // Close enough to see the drone. A slow drone is joined only where a whole racetrack fits on this side of
+          // the Russian border; otherwise the fighter keeps circling here and waits.
+          const fast = drone && drone.speedKmh >= P.fighterMinKmh;
+          const side = drone && !fast && distKm(f.pos, drone.pos) < 6 ? clearSide(drone.pos, drone.heading) : 0;
+          if (drone && distKm(f.pos, drone.pos) < 6 && (fast ? !world.inRussia(drone.pos) : side !== 0)) {
+            f.state = 'shadow'; f.lastReasons = ''; f.outT = null; f.circle = null;
+            if (!fast) {
+              // enter the racetrack at the point nearest to where the fighter is now
+              let best = 0, bd = Infinity;
+              for (let k = 0; k < 48; k++) { const d = distKm(f.pos, raceAt(drone.pos, drone.heading, k * LAP / 48, side).pos); if (d < bd) { bd = d; best = k * LAP / 48; } }
+              f.race = { s: best, side, hdg: drone.heading, joining: true, ahead: null };
+            }
+            if (!f.met.has(drone.id)) { f.met.add(drone.id); emit('intercept', drone, { base: f.name }); }
+            if (drone.inEE && pass(f, drone, t, emit)) { release(f, null, t); continue; }
           } else if (f.droneId != null && !threatIds.has(f.droneId)) {
             // No track, or a track that no longer points at Estonia.
             if (f.lostT == null) f.lostT = t;
-            if (t - f.lostT > SEARCH_END_S) { release(f, drone, t); emit('search-ended', null, { base: f.name }); }
+            if (t - f.lostT > SEARCH_END_S) {
+              emit(drone && f.met.has(drone.id) ? 'escort-ended' : 'search-ended', drone && f.met.has(drone.id) ? drone : null, { base: f.name });
+              release(f, drone, t);
+            }
           }
         } else if (f.state === 'shadow') {
           if (!drone || drone.status !== STATUS.FLYING) { release(f, null, t); idle(f, dt); continue; }
-          // The fighter circles the drone, because it cannot fly as slowly as the drone does. Over Russia the drone
-          // is out of reach, and the fighter keeps circling the last place where it could follow.
           const overRussia = world.inRussia(drone.pos);
+          let abeam = false;
           if (drone.speedKmh >= P.fighterMinKmh) {
             // a fast drone: the fighter flies alongside, and circles on this side of the border when the drone leaves
-            if (!overRussia) { f.pos = drone.pos.slice(); f.heading = drone.heading; f.circle = null; }
+            if (!overRussia) { f.pos = drone.pos.slice(); f.heading = drone.heading; f.circle = null; abeam = t >= f.nextPassT; if (abeam) f.nextPassT = t + 120; }
             else { if (!f.circle) startCircle(f, destination(f.pos, bearingDeg(f.pos, f.base), HOLD_KM), HOLD_KM); circleStep(f, f.circle.c, f.circle.r, dt); }
           } else {
-            // The centre of the circle follows the drone, never faster than the drone flies, so that the fighter's
-            // own speed over the ground stays well above its minimum.
-            const want = overRussia ? f.anchor : clearCentre(f, drone.pos, passKm);
-            const gap = distKm(f.anchor, want), reach = drone.speedKmh / 3600 * dt;
-            f.anchor = gap <= reach ? want : destination(f.anchor, bearingDeg(f.anchor, want), reach);
-            circleStep(f, f.anchor, passKm, dt);
+            const r = f.race;
+            // the racetrack turns with the drone, but slowly, so that a sharp turn of the drone does not fling the fighter
+            r.hdg = norm360(r.hdg + Math.max(-2 * dt, Math.min(2 * dt, angDiff(r.hdg, drone.heading))));
+            // joining ends when the racetrack is within one step; from then on the fighter is on it
+            if (r.joining && distKm(f.pos, raceAt(drone.pos, r.hdg, r.s, r.side).pos) <= speedKmS * dt) r.joining = false;
+            const next = raceAt(drone.pos, r.hdg, r.joining ? r.s : r.s + loiterKmS * dt, r.side);
+            if (world.inRussia(next.pos)) {
+              // The racetrack would lead into Russia: break off, circle on this side, and come back if the drone does.
+              f.state = 'transit'; f.race = null;
+              startCircle(f, destination(f.pos, bearingDeg(f.pos, f.base), HOLD_KM), HOLD_KM);
+              circleStep(f, f.circle.c, f.circle.r, dt);
+              continue;
+            }
+            if (r.joining) {
+              if (fly(f, next.pos, dt) === 'blocked') { f.state = 'transit'; f.race = null; startCircle(f, destination(f.pos, bearingDeg(f.pos, f.base), HOLD_KM), HOLD_KM); continue; }
+            } else {
+              r.s += loiterKmS * dt;
+              abeam = r.ahead != null && r.ahead < 0 && next.ahead != null && next.ahead >= 0;   // passing the drone now
+              f.pos = next.pos; f.heading = next.heading;
+            }
+            r.ahead = next.ahead;
           }
           // Before the first entry the fighter waits beside the drone over allied territory.
           if (drone.inEE) f.outT = null;
@@ -228,23 +304,7 @@ export function makeDefence(world, P, rng, opts = {}) {
             idle(f, dt);
             continue;
           }
-          if (t >= f.nextPassT && drone.inEE) {
-            f.nextPassT = t + P.passS;
-            const reasons = fireBlockers(world, P, drone);
-            if (reasons.includes('valjas')) {
-              // just across the border, inside the one-minute margin of the exit rule: nothing to decide
-            } else if (reasons.length) {
-              const key = reasons.join(',');
-              if (key !== f.lastReasons) { f.lastReasons = key; emit('no-fire', drone, { reasons, base: f.name }); }
-            } else {
-              const hit = rng.chance(drone.jet ? P.pKillJet : P.pKillPiston);
-              if (hit) {
-                drone.status = STATUS.SHOTDOWN; drone.cause = 'fighter'; drone.endT = t;
-                emit('shot-down', drone, { base: f.name });
-                release(f, null, t);
-              } else emit('fire-missed', drone, { base: f.name });
-            }
-          }
+          if (abeam && drone.inEE && pass(f, drone, t, emit)) release(f, null, t);
         } else if (f.state === 'return') idle(f, dt);
       }
     }

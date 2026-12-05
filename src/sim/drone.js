@@ -20,7 +20,7 @@ export const MODE = { ROUTE: 0, WANDER: 1, DAMAGED: 2, SCRIPT: 3 };
 export function makeDrone(id, spec) {
   const first = spec.script ? spec.script.path[1] : spec.route[0];
   return {
-    id, kind: spec.kind || 'strike', jet: !!spec.jet, label: spec.label || null, targetId: spec.targetId || null, band: spec.band || null,
+    id, kind: spec.kind || 'strike', origin: spec.origin || 'ua', jet: !!spec.jet, label: spec.label || null, targetId: spec.targetId || null, band: spec.band || null,
     pos: spec.start.slice(), est: spec.start.slice(), alt: spec.altM, speedKmh: spec.speedKmh,
     heading: bearingDeg(spec.start, first), hdgCmd: bearingDeg(spec.start, first),
     route: spec.route || [], wp: 0, target: spec.route ? spec.route[spec.route.length - 1] : null,
