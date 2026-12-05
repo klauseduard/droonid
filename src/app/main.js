@@ -65,7 +65,7 @@ function showAbroad(keepScroll) {
     const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin]);
     if (!rows.length) continue;
     list += `<details${m && m.country === c ? ' open' : ''}><summary>${COUNTRY_NAME[c]} <span>${rows.length} ${rows.length === 1 ? 'kirje' : 'kirjet'}</span></summary><ul>`;
-    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}.</b> ${RESULT_NAME[r.result]}, ${ORIGIN_NAME[r.origin]}</span></button></li>`;
+    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${ORIGIN_NAME[r.origin]}, ${RESULT_NAME[r.result]}</span></button></li>`;
     list += '</ul></details>';
   }
   panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: picked + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
@@ -247,7 +247,7 @@ function showNotice() {
 function render() {
   if (!state.run) return;
   mapView.renderFrame(state.t);
-  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Kell ' + clockText(state.t) + ' (ligikaudne)';
+  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Kell ' + clockText(state.t) + ' (ligikaudu)';
   showNotice();
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);

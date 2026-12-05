@@ -97,8 +97,8 @@ export const SCENARIOS = [
   { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [22.6, 53.4, 29.4, 59.3], pitch: 20 }, speed: 300, start: 0,
     title: '11. november, Krabi',
     html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnast Eesti õhuruumi. Kaitseministri sõnul oli droon seal väga lühikest aega ja liikus Venemaa suunas. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
-<p>Leedu kohal püüdsid liitlaste hävitajad drooni alla tulistada. Wikipedia koondloendi järgi tulistas Itaalia hävitaja Biržai lähedal raketi, mis ei tabanud. Eesti kohal olid Türgi hävitajad õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ühtegi drooni alla ei tulistatud: kaitseministri sõnul ei olnud droonid piisavalt turvalises kohas, sest Venemaa piiri lähedal oleks tulistamine tähendanud laskmist Venemaa territooriumile.</p>
-<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad; mudeli reeglid siin midagi ei arvuta. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Ka drooni edasist lendu allikad ei kirjelda. Wikipedia koondloendi järgi naasis droon Venemaa õhuruumi; kukkumisest ei teata ükski allikas, mida mudeli koostamisel loeti.</p>`
+<p>Leedu kohal püüdsid liitlaste hävitajad drooni alla tulistada. Wikipedia koondloendi järgi tulistas Itaalia hävitaja Biržai lähedal raketi, mis ei tabanud. Eesti kohal olid Türgi hävitajad õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ühtegi drooni alla ei tulistatud: kaitseministri sõnul ei olnud droonid kohas, kus neid oleks saanud ohutult alla tulistada, sest Venemaa piiri lähedal oleks tulistamine tähendanud laskmist Venemaa territooriumile.</p>
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad; mudeli reeglid siin midagi ei arvuta. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Drooni edasist lendu Eesti allikad ei kirjelda. Wikipedia koondloendi järgi jõudis droon Venemaa õhuruumi; kukkumisest ei teata ükski allikas, mida mudeli koostamisel loeti.</p>`
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
         'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
     src: ['herem', 'err1111', 'wBalt', 'wList'] },
@@ -113,10 +113,10 @@ export const SCENARIOS = [
 
 /** Statements of sources that a reconstruction shows at a fixed moment. */
 const NOTES = {
-  'nov11-havitajad': 'Türgi hävitajad on Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi siseneb. Ooteala asukoht kaardil on tinglik.',
+  'nov11-havitajad': 'Türgi hävitajad olid Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ooteala asukoht kaardil on tinglik.',
   'nov11-teavitus': 'Sel ööl anti ohuteavitus kaheksas maakonnas: Lääne-Virumaal, Ida-Virumaal, Jõgevamaal, Viljandimaal, Tartumaal, Valgamaal, Põlvamaal ja Võrumaal.',
-  'nov11-leedu': 'Droon siseneb Valgevenest Leetu Druskininkai suunalt.',
-  'nov11-birzai': 'Biržai lähedal tulistab Itaalia hävitaja drooni pihta raketi, mis ei taba.'
+  'nov11-leedu': 'Droon sisenes Valgevenest Leetu Druskininkai suunas.',
+  'nov11-birzai': 'Biržai lähedal tulistas Itaalia hävitaja drooni pihta raketi, mis ei tabanud.'
 };
 
 const REASON = {
