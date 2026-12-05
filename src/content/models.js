@@ -27,7 +27,7 @@ export const MODELS = [
     range: { v: 2700, lo: 1400, text: '1400–2700', who: 'tootja Fire Point: 1400 (2025), uuem versioon 2700 (2026)' },
     warhead: { v: 60, text: 'kuni 60', who: 'tootja Fire Point' },
     price: { v: 60000, lo: 55000, text: '55 000–60 000', who: 'AP: 55 000 (2025); peakonstruktori sihthind 2022: umbes 60 000' },
-    html: '<p>Leedus tuvastati alla kukkunud droon kui FP-1. Sõltumatu analüütik H I Sutton kirjutas 2026. aasta juulis, et FP-1 edu põhineb suuresti satelliitsidel Starlink Mini, mille abil piloot saab drooni viimases lennuetapis juhtida. Fire Pointi juhi sõnul suudavad ettevõtte süsteemid ülesande täita ka ilma satelliitsideta. Juhi sõnul tehakse FP-1 või FP-2-ga umbes 60 protsenti Ukraina süvalöökidest Venemaale. Mõõtmeid ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>Leedus tuvastati alla kukkunud droon kui FP-1. Sõltumatu analüütik H I Sutton kirjutas 2026. aasta juulis, et FP-1 edu põhineb suuresti satelliitsidel Starlink Mini, mille abil piloot saab drooni viimases lennuetapis juhtida. Fire Pointi juhi sõnul suudavad ettevõtte süsteemid ülesande täita ka ilma satelliitsideta. Tema sõnul tehakse FP-1 või FP-2-ga umbes 60 protsenti Ukraina süvalöökidest Venemaale. Mõõtmeid ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
     src: ['kpFP1', 'upFP1', 'huttonFP1', 'apFP', 'znFP', 'upFP', 'janesFP'] },
   { id: 'geran2', name: 'Geran-2 (Shahed-136)', origin: 'ru', kind: 'delta', role: 'Kaugmaa ründedroon',
     span: 2.5, length: 3.5, sizeWho: 'Kyiv Post; CSIS: 2,5–3 m × 3,3–3,5 m',
@@ -80,7 +80,7 @@ export const MODELS = [
     src: ['kiAim', 'hotnewsAim'] },
   { id: 'aim120', name: 'Rakett AIM-120', origin: 'def', kind: 'none', only: ['hind'], role: 'Keskmaa õhk-õhk-rakett, NATO hävitajate relv',
     price: { v: 2000000, lo: 1500000, text: '1,5–2 miljonit', who: 'Militarnyi (müügilepingute põhjal)', est: true },
-    html: '<p>Hind ei ole avalik; Militarnyi arvutas selle USA liitlastele tehtud müügilepingute põhjal. Poola ajaleht Rzeczpospolita kirjutas anonüümsele allikale viidates, et 2025. aasta septembris kaotas üks Poola F-16 lastud AIM-120 juhtimise ja kukkus elumajale.</p>',
+    html: '<p>Hind ei ole avalik; Militarnyi arvutas selle USA liitlastele tehtud müügilepingute põhjal. Poola ajaleht Rzeczpospolita kirjutas anonüümsele allikale viidates, et 2025. aasta septembris kaotas üks Poola F-16-lt lastud AIM-120 juhtimise ja kukkus elumajale.</p>',
     src: ['milAim', 'meduzaAim'] }
 ];
 
@@ -102,7 +102,7 @@ export const COMPARE = {
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks lähimast Ukraina alast Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust lähimast Ukraina alast Ust-Lugani. Tegelik teekond on sirgest pikem.',
     lohkepea: 'Lõhkepea mass.',
-    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO õhuturbemissiooni raames liitlaste hävitajad; mida Eesti kohal kasutati, on näha vaates «Allatulistamised».'
+    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati, on näha vaates «Allatulistamised».'
   },
   rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroon' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },

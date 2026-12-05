@@ -150,17 +150,24 @@ export function createCompare(stage, bar, ui) {
     raf = requestAnimationFrame(tick);
   }
 
-  /** «Allatulistamised»: September 2025 to December 2026 on one axis, one mark per shoot-down or attempt. A filled
-   *  ring is a drone shot down, an empty ring a miss. Labels alternate above and below the axis so that close dates
-   *  do not overlap. */
+  /** «Allatulistamised»: one mark per shoot-down or attempt on a time axis. A filled ring is a drone shot down, an
+   *  empty ring a miss. The axis is broken between October 2025 and March 2026, where nothing happened, so that the
+   *  2026 marks get the width; labels alternate above and below the axis so that close dates do not overlap. */
   function drawShootdowns() {
     const W = 1000, H = 330, x0 = 60, x1 = 960, AX = 165;
-    const t0 = Date.parse('2025-08-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
-    const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
-    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.axisLabel}"><path class="axis" d="M${x0} ${AX}H${x1}"/>`;
-    for (let y = 2025, m = 8; y < 2027; m === 12 ? (y++, m = 1) : m++) {
-      const iso = `${y}-${String(m).padStart(2, '0')}-01`, x = X(iso);
-      h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === 1 || (y === 2025 && m === 8) ? `<text class="dim" x="${x + 3}" y="${AX + 34}">${y}</text>` : '');
+    const day = (iso) => Date.parse(iso + 'T00:00:00Z');
+    // two pieces of the axis: [from, to] in time onto [a, b] in pixels
+    const parts = [{ from: day('2025-08-15'), to: day('2025-10-15'), a: x0, b: x0 + 110 },
+      { from: day('2026-03-01'), to: day('2027-01-01'), a: x0 + 170, b: x1 }];
+    const X = (iso) => { const t = day(iso), q = parts.find((r) => t < r.to) || parts[1]; return q.a + (q.b - q.a) * (t - q.from) / (q.to - q.from); };
+    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.axisLabel}">`;
+    for (const q of parts) h += `<path class="axis" d="M${q.a} ${AX}H${q.b}"/>`;
+    h += `<path class="axis" d="M${x0 + 128} ${AX + 8}l8 -16M${x0 + 144} ${AX + 8}l8 -16"/>`;   // the break
+    for (const [y, m0, m1] of [[2025, 9, 10], [2026, 3, 12]]) {
+      for (let m = m0; m <= m1; m++) {
+        const x = X(`${y}-${String(m).padStart(2, '0')}-01`);
+        h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === m0 ? `<text class="dim" x="${x + 3}" y="${AX + 34}">${y}</text>` : '');
+      }
     }
     SHOOTDOWNS.forEach((s, i) => {
       const x = X(s.date), up = i % 2 === 0;

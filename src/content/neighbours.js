@@ -3,30 +3,30 @@
 
 export const NEIGHBOURS = {
   title: 'Naaberriikides',
-  lead: '<p>Läti ja Leedu hoiatavad droonide eest samuti mobiilsidevõrgu leviteatega, mis jõuab kõigisse piirkonnas olevatesse telefonidesse. Soome võttis sellise süsteemi kasutusele 2026. aasta novembris, Poola kavatseb seda teha 2027. aasta teisel poolel. Klõpsa riigil, et lugeda lähemalt.</p>',
+  lead: '<p>Läti ja Leedu hoiatavad droonide eest mobiilsidevõrgu leviteatega, mis jõuab kõigisse piirkonnas olevatesse telefonidesse. Soome võttis sellise süsteemi kasutusele 2026. aasta novembris, Poola kavatseb seda teha 2027. aasta teisel poolel. Klõpsa riigil, et lugeda lähemalt.</p>',
   countries: [
     { id: 'lv', name: 'Läti',
-      html: '<p>Läti relvajõud hoiatavad elanikke mobiilsidevõrgu leviteatega nendes omavalitsustes, mida oht võib puudutada. Alates 23. maist 2026 on hoiatusel kaks taset. Kollane «Iespējams apdraudējums gaisa telpā» (võimalik oht õhuruumis) on teadmiseks: teate järgi ei ole praegu vaja midagi muud teha. Oranž «Apdraudējums gaisa telpā» (oht õhuruumis) kutsub minema siseruumi ja järgima kahe seina põhimõtet. Ohu lõpust antakse eraldi teade.</p>'
-        + '<p>19. mail 2026, enne kahetasemelist korda, said hoiatuse üheksa omavalitsust Krāslavast Valmierani. Relvajõudude andmetel lõpetati hoiatus seitsmes neist kell 13.36 ning Krāslavas ja Ludzas kell 14.02.</p>'
-        + '<p>7. mail 2026 lendasid mitu drooni Venemaa poolt Läti õhuruumi ja vähemalt üks kukkus Rēzeknes kütusehoidlale. BNN-i andmetel saadeti hoiatus alles pärast seda. Peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
+      html: '<p>Läti relvajõud hoiatavad elanikke mobiilsidevõrgu leviteatega nendes omavalitsustes, mida oht võib puudutada. Alates 23. maist 2026 on hoiatusel kaks taset. Kollane «Iespējams apdraudējums gaisa telpā» (võimalik oht õhuruumis) on teadmiseks: teate järgi ei ole praegu vaja midagi muud teha. Oranž «Apdraudējums gaisa telpā» (oht õhuruumis) kutsub minema siseruumi, vähemalt kahe seina taha. Ohu lõpust antakse eraldi teade.</p>'
+        + '<p>19. mail 2026, enne kahetasemelist korda, sai hoiatuse üheksa omavalitsust Krāslavast Valmierani. Relvajõudude andmetel lõpetati hoiatus seitsmes neist kell 13.36 ning Krāslavas ja Ludzas kell 14.02.</p>'
+        + '<p>7. mail 2026 lendas mitu drooni Venemaa suunalt Läti õhuruumi ja vähemalt üks kukkus Rēzeknes kütusehoidlale. BNN-i andmetel saadeti hoiatus alles pärast seda. Läti peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
       src: ['lvAlert', 'nbs0519', 'bnnRezekne'] },
     { id: 'lt', name: 'Leedu',
       html: '<p>Leedus otsustab hoiatuse saatmise kaitsevägi. Tuletõrje- ja päästeamet saadab selle telefonidesse nendes maakondades, mille kaitsevägi nimetab. Tasemeid on neli:</p>'
-        + '<ul><li>kollane «Tikėtinas oro pavojus» (tõenäoline õhuoht): vali välja varjumiskoht, kuid sinna veel ei kutsuta;</li>'
+        + '<ul><li>kollane «Tikėtinas oro pavojus» (tõenäoline õhuoht): vali välja varjumiskoht, kuid sinna ei pea veel minema;</li>'
         + '<li>punane «Oro pavojus» (õhuoht): mine kohe varjumiskohta;</li>'
         + '<li>kollane pärast punast: jää varjumiskohta;</li>'
         + '<li>valge «Oro pavojaus nėra» (õhuohtu ei ole): võid varjumiskohast lahkuda.</li></ul>'
-        + '<p>Punase taseme järel võidakse kasutada ka sireene; seda otsustatakse iga kord eraldi.</p>'
-        + '<p>15. septembril 2026 umbes kell 00.10 said hoiatuse Vilniuse maakonna ja peagi ka Kaunase maakonna elanikud. Umbes kell 00.20 tulistasid Itaalia hävitajad drooni alla ja kell 00.30 hoiatus tühistati.</p>'
-        + '<p>18. oktoobril 2026 lendas droon kaitseministri sõnul Leetu Poola poolt, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
+        + '<p>Punase taseme korral võidakse kasutada ka sireene; seda otsustatakse iga kord eraldi.</p>'
+        + '<p>15. septembril 2026 umbes kell 0.10 said hoiatuse Vilniuse maakonna ja peagi ka Kaunase maakonna elanikud. Umbes kell 0.20 tulistasid Itaalia hävitajad drooni alla ja kell 0.30 hoiatus tühistati.</p>'
+        + '<p>18. oktoobril 2026 lendas droon Leedu kaitseministri sõnul Leetu Poola suunalt, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
       src: ['lrtLevels', 'lrt0520', 'lrtSirens', 'lrt0915', 'lrt1018'] },
     { id: 'fi', name: 'Soome',
       html: '<p>Soomes annab droonide eest ohuteate (soome keeles vaaratiedote) siseministeeriumi päästeasutus. 15. mail 2026 öösel sai ohuteate Uusimaa ja inimestel paluti minna siseruumi. Kell 7.06 teatati, et oht on möödas.</p>'
-        + '<p>Rakenduses 112 Suomi ei saanud osa kasutajaid teadet üldse, ja ohu lõpp ilmus rakendusse alles kell 7.52. 2026. aasta novembris võttis Soome kasutusele mobiilsidevõrgu leviteate FI-Alert; esimene üleriigiline katse oli 17. novembril.</p>',
+        + '<p>Osa rakenduse 112 Suomi kasutajaid ei saanud teadet üldse ja teade ohu lõpust ilmus rakendusse alles kell 7.52. 2026. aasta novembris võttis Soome kasutusele mobiilsidevõrgu leviteate FI-Alert; esimene üleriigiline katse oli 17. novembril.</p>',
       src: ['helDrone', 'yle0515', 'fiAlert'] },
     { id: 'pl', name: 'Poola',
-      html: '<p>Poolas saadab valitsuse julgeolekukeskus RCB hoiatuse SMS-ina kõigile, kes on ohupiirkonnas, olenemata mobiilsidevõrgust. Väikseim piirkond, kuhu hoiatust saab saata, on maakond (powiat). Lisaks kasutatakse sireene.</p>'
-        + '<p>Alates 2026. aasta septembrist on SMS-il kolm teksti: Venemaa õhurünnak Ukraina kohal, mille ajal Poola lennuvägi tegutseb; massiivne õhurünnak Lääne-Ukrainale; ja otsene oht Poolale, «Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce» (õhurünnaku oht, otsi ohutu koht). Tekstid räägivad õhurünnakust, mitte droonidest. 16. oktoobril 2026 said esimese teksti näiteks paljud Lublini vojevoodkonna maakonnad.</p>'
+      html: '<p>Poolas saadab valitsuse julgeolekukeskus RCB hoiatuse SMS-ina kõigile, kes on ohupiirkonnas, olenemata mobiilsideoperaatorist. Väikseim piirkond, kuhu hoiatust saab saata, on maakond (powiat). Lisaks kasutatakse sireene.</p>'
+        + '<p>Alates 2026. aasta septembrist on SMS-hoiatusel kolm teksti: Venemaa õhurünnak Ukraina kohal, mille ajal Poola lennuvägi tegutseb; massiivne õhurünnak Lääne-Ukrainale; otsene oht Poolale, «Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce» (õhurünnaku oht, leia ohutu koht). Tekstid räägivad õhurünnakust, mitte droonidest. 16. oktoobril 2026 said esimese teksti näiteks paljud Lublini vojevoodkonna maakonnad.</p>'
         + '<p>30. juulil 2026 kukkus Lublini vojevoodkonda Venemaa tiibrakett. Elanikke hoiatati ainult sireenidega ja SMS-i ei saadetud. Mobiilsidevõrgu leviteade on kavas võtta kasutusele 2027. aasta teisel poolel.</p>',
       src: ['plRcb', 'plPowiat', 'plTexts', 'rmf1016', 'kprm0730', 'plCb'] }
   ]

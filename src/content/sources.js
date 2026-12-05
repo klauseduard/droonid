@@ -518,6 +518,11 @@ export const SOURCES = {
     "t": "Euromaidan Press, 11.12.2025: Russia uses European SIM cards to upgrade Shahed fleet",
     "u": "https://euromaidanpress.com/2025/12/11/russia-uses-european-sim-cards-to-upgrade-shahed-fleet-investigation-finds/"
   },
+  "mtPeskov": {
+    "s": "The Moscow Times, 10.03.2026",
+    "t": "The Moscow Times, 10.03.2026: Widespread Mobile Internet Outages Are Lawful and Needed for Security, Kremlin Says",
+    "u": "https://www.themoscowtimes.com/2026/03/10/widespread-mobile-internet-outages-are-lawful-and-needed-for-security-kremlin-says-a92174"
+  },
   "mtSpb": {
     "s": "The Moscow Times, 09.03.2026",
     "t": "The Moscow Times, 09.03.2026: Mobile Internet Outages Hit St. Petersburg After Days of Disruptions in Moscow",

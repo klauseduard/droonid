@@ -31,7 +31,8 @@ five demo flights play, from the same simulation runs as the map),
 **Droonitüübid** (seven drone models, two Ukrainian and five Russian, at one
 scale and as bars of speed, range, warhead and price, with the Sting
 interceptor and, for price, two air-to-air missiles; every figure names who
-states it), and **Süüdistused** (Russia's
+states it, and a time axis «Allatulistamised» of the shoot-downs over Poland
+and the Baltic states with what was used, as far as the sources say), and **Süüdistused** (Russia's
 claim that Estonia opened its airspace, the answers, and the claims about
 Russia checked by the same standard).
 
@@ -74,7 +75,9 @@ Estonia in a run is not an estimate and must not be quoted as one.
   `places.js` and `gulf.js` are text of this model. The script also adds the sources that
   only the model uses and corrects one entry of the list of incidents abroad.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
-- `test/`: tests of the simulation and of the border scene's verdicts.
+- `test/`: tests of the simulation, of the border scene's verdicts, of the
+  sources that the text names, and of the distances in the comment on the
+  1400 km claim, which `test/distances.test.js` recomputes from `data/geo.json`.
 - `vendor-dl/`: libraries, fonts and their licences for the self-hosted build.
 
 ## Commands
@@ -85,7 +88,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 49` and `fail 0`.
+Success ends with `pass 53` and `fail 0`.
 
 Build the page:
 
