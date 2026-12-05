@@ -13,7 +13,7 @@ import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
 const SENSORS_MORE = `${SENSORS_PLAN}<details class="more"><summary>Taust: millega veel droone avastatakse</summary><div>${SENSORS.html}</div></details><details class="more"><summary>Näide: Rõuge droon ja katkev radarijälg</summary><div>${ROUGE_TRACK.html}</div></details>`;
 
 // A link to the topic that explains these flights from inside the drone, in the reading view «Selgitused».
-const NAV_MORE = '<p class="ui"><button type="button" class="btn" data-topic="mehhanism">Kuidas droon teab, kus ta on</button> Sama lend drooni seest vaadatuna.</p>';
+const NAV_MORE = '<p class="ui"><button type="button" class="btn" data-topic="sees">Drooni sees</button> Sama lend drooni seest vaadatuna.</p>';
 
 const box = (yes, no, noLabel = 'Oletus') =>
   `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;

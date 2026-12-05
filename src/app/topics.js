@@ -1,0 +1,201 @@
+// The views of the menu «Teemad». Each draws on the stage in place of the map, may put its controls in the bar, and
+// shows its text in the panel: an overview when nothing is selected, and the text of a part when the reader clicks it.
+//
+// Invariant: a topic writes only into the stage, the bar track and the panel's first pane, and it moves nothing else
+// on the page; leaving a topic goes through the handlers, so main.js keeps the one state object.
+
+import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
+import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
+import { SIZES_NOTE, SIZES_SRC, SIZES_SVG, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
+import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, TOPIC_TEXT } from '../content/mechanism.js';
+import { TOPICS } from '../content/menus.js';
+import { setHtml } from './html.js';
+import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
+
+const uniq = (a) => [...new Set(a)];
+const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
+
+/**
+ * stage: the element that replaces the map; track: the bar's track; panel: the panel of main.js.
+ * handlers: { onScenario(id), onMap(id), runDemo(id) -> { spec, run } }
+ */
+export function createTopics(stage, track, panel, handlers) {
+  let current = null, sel = null, live = null;
+  const pane = () => document.getElementById('pane-selgitus');
+  const topicLabel = (id) => (TOPICS.find((t) => t.id === id) || {}).label;
+
+  /** Bind the buttons that a topic puts into its panel text. */
+  function bindPane(map) {
+    for (const [attr, fn] of Object.entries(map)) for (const b of pane().querySelectorAll(`[data-${attr}]`)) b.addEventListener('click', () => fn(b.dataset[attr]));
+  }
+
+  // ---------- «Lennu kulg» ----------
+  const kulg = {
+    stage() { live = createChain(stage, { step: (n) => pick(n) }); },
+    bar() {
+      setHtml(track, `<div class="steps-bar" role="group" aria-label="Lennu kulg">${CHAIN.map((c) => `<button type="button" class="btn" data-step="${c.n}" aria-pressed="${c.n === sel}"><b>${c.n}</b> ${c.title}</button>`).join('')}</div>`);
+      for (const b of track.querySelectorAll('[data-step]')) b.addEventListener('click', () => pick(Number(b.dataset.step)));
+    },
+    panel() {
+      const c = CHAIN.find((x) => x.n === sel);
+      if (c) {
+        panel.show({ eyebrow: `Lennu kulg · ${c.n}/6`, title: c.title, html: c.html + navButtons(c.n, CHAIN.length), src: c.src });
+      } else {
+        const list = '<ol class="step-list">' + CHAIN.map((x) => `<li><button type="button" data-step="${x.n}"><b>${x.n}</b> ${x.title}</button></li>`).join('') + '</ol>';
+        const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p></div>`).join('');
+        panel.show({ eyebrow: 'Teema · Lennu kulg', title: MECH_TITLE, html: MECH_LEAD + list + `<h3>${MEANS_TITLE}</h3><div class="means">${means}</div>` + TOPIC_TEXT.toInside, src: mechanismSources() });
+      }
+      bindPane({ step: (n) => pick(n === 'all' ? null : Number(n)) });
+    },
+    select() { if (live) live.select(sel); }
+  };
+
+  // ---------- «Drooni sees» ----------
+  const sees = {
+    stage() {
+      live = createInside(stage, track, {
+        runDemo: handlers.runDemo,
+        flight: (st) => { sees.flight = st; if (current === 'sees' && sel == null) sees.panel(); },
+        part: (id) => pick(id)
+      });
+    },
+    bar() {},   // the inside view writes its own bar
+    panel() {
+      const st = sees.flight;
+      if (!st) return;
+      const { sigma, demo, kmh } = driftParams();
+      const drift = `<h3>${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><p class="ui note">${DRIFT.note(sigma, demo, kmh)}</p></div>`;
+      panel.show({ eyebrow: 'Teema · Drooni sees', title: st.label,
+        html: st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
+          + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift,
+        src: ['kv0412', 'herem'] });
+      const deg = document.getElementById('mx-deg');
+      const out = () => { const v = Number(deg.value); document.getElementById('mx-deg-out').textContent = v + '°'; document.getElementById('mx-drift').textContent = DRIFT.result(v, driftKm(v, 100), driftKm(v, 300)); };
+      deg.addEventListener('input', out);
+      out();
+    },
+    select() {}
+  };
+
+  // ---------- «Droonitüübid» ----------
+  const tyybid = {
+    stage() {
+      let cards = '<div class="types">';
+      for (const c of TYPES) cards += `<div class="type">${c.svg}<p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div>`;
+      setHtml(stage, `<div class="topic-scroll">${cards}</div><p class="ui note">${TYPES_NOTE}</p><figure class="fig"><div class="fig-scroll sizes">${SIZES_SVG}</div><figcaption>${SIZES_NOTE}</figcaption></figure></div>`);
+      live = null;
+    },
+    bar() { setHtml(track, ''); },
+    panel() {
+      const more = TYPES_MORE.map((m) => `<h3>${m.title[0].toUpperCase() + m.title.slice(1)}</h3>${m.html}`).join('');
+      panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet.', html: TYPES_INTRO + more,
+        src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src)]) });
+    },
+    select() {}
+  };
+
+  // ---------- «Süüdistused» ----------
+  const suudistused = {
+    stage() { live = null; drawClaims(); },
+    bar() {
+      setHtml(track, '<div class="claims-key"><span><i class="ru"></i> Venemaa väide või ähvardus</span><span><i class="ee"></i> Eesti ja liitlaste vastus</span><span><i class="ua"></i> Ukraina</span></div>');
+    },
+    panel() {
+      const i = CLAIMS.findIndex((c) => c.id === sel);
+      if (i >= 0) {
+        const c = CLAIMS[i];
+        panel.show({ eyebrow: `Süüdistused · ${c.when}`, title: ACTOR[c.actor], html: `<p>${c.text}</p>` + navButtons(i + 1, CLAIMS.length), src: uniq([...CLAIM_SRC]) });
+        bindPane({ step: (n) => pick(n === 'all' ? null : CLAIMS[Number(n) - 1].id) });
+        return;
+      }
+      panel.show({ eyebrow: 'Teema · Süüdistused', title: 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.',
+        html: CLAIM_OPENING + `<p class="ui">${TOPIC_TEXT.claimsHint}</p>` + CLAIM_AFTER + '<h3>Mida saab Venemaa väite kohta kontrollida</h3>' + CLAIM_CHECK
+          + `<p class="ui"><button type="button" class="btn" data-map="regioon">Ava Regiooni kaart</button> ${TOPIC_TEXT.claimsMap}</p>`
+          + `<h3>Väited Venemaa kohta: sama mõõdupuu</h3>${CLAIMS_ABOUT_RUSSIA(CLAIM_CAUTION.replace(/^.*?sihilikult\. /, ''))}${CLAIM_WEIGHT}`,
+        src: uniq([...CLAIM_SRC, ...CLAIMS_RU_SRC]) });
+    },
+    select() { drawClaims(); }
+  };
+
+  const TOPIC = { kulg, sees, tyybid, suudistused };
+
+  /** Previous, next and back to the overview; n counts from 1. */
+  function navButtons(n, count) {
+    return '<p class="ui stepnav">'
+      + (n > 1 ? `<button type="button" class="btn" data-step="${n - 1}">‹ Eelmine</button>` : '')
+      + (n < count ? `<button type="button" class="btn" data-step="${n + 1}">Järgmine ›</button>` : '')
+      + '<button type="button" class="btn" data-step="all">Ülevaade</button></p>';
+  }
+
+  /** Select a part of the current topic (null: the overview), and show its text. */
+  function pick(id) {
+    sel = id;
+    const t = TOPIC[current];
+    t.select();
+    if (current === 'kulg') t.bar();
+    t.panel();
+    panel.select('selgitus');
+  }
+
+  // ---------- the accusation timeline on the stage ----------
+
+  /** Three lanes, March to December 2026: Russia, Estonia and its allies, Ukraine. */
+  function drawClaims() {
+    const W = 1000, H = 370, x0 = 160, x1 = 980, t0 = Date.parse('2026-03-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
+    const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+    // the lanes leave room above them for marks that stack: four Russian statements fall within two weeks in March
+    const LANE = { ru: 128, ee: 222, ua: 300 }, AXIS = 338;
+    let h = `<svg class="claim-lanes" viewBox="0 0 ${W} ${H}" role="group" aria-label="Väide ja vastused ajajoonel, märtsist detsembrini 2026">`;
+    for (const [k, y] of Object.entries(LANE)) h += `<line class="lane" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/><text class="lane-name ${k}" x="${x0 - 14}" y="${y + 5}" text-anchor="end">${ACTOR[k]}</text>`;
+    h += `<line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+    ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'].forEach((name, i) => {
+      const m = String(i + 3).padStart(2, '0'), next = i === 9 ? '2027-01-01' : `2026-${String(i + 4).padStart(2, '0')}-01`, x = X(`2026-${m}-01`);
+      h += `<line class="grid" x1="${x}" y1="20" x2="${x}" y2="${AXIS + 6}"/><text class="month" x="${(x + X(next)) / 2}" y="${AXIS + 22}" text-anchor="middle">${name}</text>`;
+    });
+    const rows = { ru: [], ee: [], ua: [] };
+    for (const c of CLAIMS) {
+      const x = X(c.date), lane = rows[c.actor];
+      let row = lane.findIndex((last) => x - last >= 40);
+      if (row < 0) { row = lane.length; lane.push(0); }
+      lane[row] = x;
+      const y = LANE[c.actor] - row * 26, on = c.id === sel, r = on ? 8 : 7;
+      const shape = c.actor === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" class="m ru"/>`
+        : c.actor === 'ee' ? `<path d="M${x} ${y - r - 2}L${x + r + 2} ${y}L${x} ${y + r + 2}L${x - r - 2} ${y}z" class="m ee"/>`
+          : `<circle cx="${x}" cy="${y}" r="${r}" class="m ua"/>`;
+      h += `<g class="ev${on ? ' sel' : ''}" data-claim="${c.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${c.when}, ${ACTOR[c.actor]}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/>${shape}`
+        + `<text class="when" x="${x + 11}" y="${y - 9}">${c.when.replace(/ kell .*|, .*| ja .*/, '')}</text>`
+        + `${on ? `<circle cx="${x}" cy="${y}" r="${r + 5}" class="ring"/>` : ''}</g>`;
+    }
+    setHtml(stage, `<div class="topic-scroll claims-stage"><p class="stage-hint">${TOPIC_TEXT.claimsStage}</p><div class="fig-scroll">${h}</svg></div></div>`);
+    for (const g of stage.querySelectorAll('[data-claim]')) {
+      const go = () => pick(sel === g.dataset.claim ? null : g.dataset.claim);
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    }
+  }
+
+  return {
+    /** Open a topic: its stage, its bar and its overview in the panel. */
+    show(id) {
+      if (!TOPIC[id]) id = TOPICS[0].id;
+      if (live) live.stop();
+      current = id; sel = null; live = null;
+      TOPIC[id].stage();
+      TOPIC[id].bar();
+      TOPIC[id].panel();
+    },
+    /** Write the topic's panel text again, for example after the reader came back from another tab. */
+    commentary() { if (current) TOPIC[current].panel(); },
+    hide() { if (live) live.stop(); },
+    get current() { return current; },
+    label: topicLabel,
+    sourceKeys: () => topicSourceKeys()
+  };
+}
+
+export { chainSvg };
+
+/** Every source key that the topics cite, for the list of sources; it needs no instance. */
+export function topicSourceKeys() {
+  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources()]);
+}

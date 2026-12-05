@@ -336,7 +336,7 @@ export function createMapView(container, geo, handlers = {}) {
   map.on('click', (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
-    if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); return; }
+    if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
     const zone = map.queryRenderedFeatures(e.point, { layers: ['zones-fill'] })[0];
     if (!zone) { popup.remove(); return; }
     if (zone.properties.id === 'z-valdai') { const pl = PLACES.find((x) => x.id === 'valdai'); infobox(pl, pl.p); return; }

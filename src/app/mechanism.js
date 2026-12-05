@@ -1,9 +1,9 @@
-// The topic «Kuidas droon teab, kus ta on». Three figures:
-//   the chain     a fixed drawing of one flight, from programming to the target, with the places where it can go wrong;
-//   inside view   the five demo flights of the map, played back from the same simulation runs: on the left a simplified
-//                 map with the true track and the believed position, on the right the parts of the drone and their
-//                 state at that moment;
-//   arithmetic    how far a constant heading error carries the drone, from the parameters of the model.
+// Two topics of the menu «Teemad»:
+//   «Lennu kulg»   createChain: a fixed drawing of one flight, from programming to the target, with numbered places
+//                  where it can go wrong; a click on a number selects that step, and the panel shows its text;
+//   «Drooni sees»  createInside: the five demo flights of the map, played back from the same simulation runs: a
+//                  simplified map with the true track and the believed position, and the parts of the drone with
+//                  their state at that moment. The bar holds the choice of flight and the playback.
 //
 // Invariant: the inside view draws only what a run recorded (true position, believed position, navigation state, events)
 // and computes nothing of its own except which waypoint is next, which it derives with the same capture distance as
@@ -16,8 +16,7 @@ import { STATUS } from '../sim/drone.js';
 import { destination, distKm } from '../sim/geo.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { SCENARIOS, eventText, hm } from '../content/text.js';
-import { CHAIN, CHAIN_LABELS, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, STATES } from '../content/mechanism.js';
-import { srcLine } from './panel.js';
+import { CHAIN, CHAIN_LABELS, INSIDE, MEANS, STATES } from '../content/mechanism.js';
 import { setHtml } from './html.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,9 +35,9 @@ export function mechanismSources() {
 const PLANE = 'M-11 -1.6L5 -1.6L11 0L5 1.6L-11 1.6Z M-1 -1.6L-6 -9L-2.6 -9L4 -1.6Z M-1 1.6L-6 9L-2.6 9L4 1.6Z M-11 -1.6L-13 -4.5L-10.5 -4.5L-8.5 -1.6Z M-11 1.6L-13 4.5L-10.5 4.5L-8.5 1.6Z';
 const SAT = 'M-4 -4h8v8h-8z M-15 -2.5h9v5h-9z M6 -2.5h9v5h-9z';
 
-function chainSvg() {
+export function chainSvg() {
   const L = CHAIN_LABELS;
-  const mark = (n, x, y) => `<g class="num"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
+  const mark = (n, x, y) => `<g class="num" data-step="${n}" tabindex="0" role="button" aria-label="${n}. ${CHAIN[n - 1].title}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
   const plane = (x, y, cls = '', rot = 0) => `<path class="plane ${cls}" d="${PLANE}" transform="translate(${x} ${y}) rotate(${rot})"/>`;
   const sat = (x, y) => `<path class="sat" d="${SAT}" transform="translate(${x} ${y})"/>`;
   return `<svg class="chain" viewBox="0 0 1000 330" role="img" aria-label="Skeem: teekond sisestatakse enne starti; lennu ajal annavad asukoha satelliidid ja inertsiaalandur; side üldjuhul puudub; Venemaa kohal segamine ja õhutõrje; sihtmärk Soome lahe ääres; Eesti asub teekonna lõpuosa kõrval, kuhu eksinud droon võib sattuda.">
@@ -181,43 +180,50 @@ function insideSvg() {
 
 // ---------- the topic ----------
 
-export function createMechanism(body, handlers) {
+/** The drift of a constant heading error, as text: deg in degrees, km flown. */
+export function driftKm(deg, km) { return (km * Math.sin(deg * Math.PI / 180)).toFixed(1).replace('.', ','); }
+
+/** The parameters behind the drift sentence: the model's typical heading error, the one of the demo flight, the speed. */
+export function driftParams() {
+  return { sigma: PARAMS.driftSigmaDeg.value, demo: Math.abs(buildScenario('segamine').drones[0].force.biasDeg), kmh: PARAMS.speedKmh.value };
+}
+
+/**
+ * «Lennu kulg» on the stage. ui.step(n) is called when the reader picks a numbered place; ui.step(null) for none.
+ * Returns { select(n) } so that the panel can select a step too.
+ */
+export function createChain(stage, ui) {
+  setHtml(stage, `<figure class="chain-fig"><div class="fig-scroll">${chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`);
+  function select(n) {
+    for (const g of stage.querySelectorAll('[data-step]')) g.classList.toggle('sel', Number(g.dataset.step) === n);
+  }
+  for (const g of stage.querySelectorAll('[data-step]')) {
+    const pick = () => { const n = Number(g.dataset.step); ui.step(g.classList.contains('sel') ? null : n); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  }
+  return { select, stop() {}, start() {} };
+}
+
+/**
+ * «Drooni sees»: the stage shows the small map, the parts of the drone and the readout; the bar shows the choice of
+ * flight and the playback. ui: { runDemo(id) -> { spec, run }, flight(state) when another flight is loaded,
+ * part(id) when the reader clicks a part of the drone }.
+ */
+export function createInside(stage, bar, ui) {
   const states = STATES.map((s) => Object.assign({ label: (SCENARIOS.find((x) => x.id === s.id) || {}).label || s.id }, s));
-  const sigma = PARAMS.driftSigmaDeg.value, kmh = PARAMS.speedKmh.value;
-  const demoBias = Math.abs(buildScenario('segamine').drones[0].force.biasDeg);
-  const drift = (deg, km) => (km * Math.sin(deg * Math.PI / 180)).toFixed(1).replace('.', ',');
+  setHtml(stage, `<div class="sees"><figure class="minimap"><svg id="mm" viewBox="0 0 ${f1(MW)} ${f1(MH)}" role="img" aria-label="Lihtsustatud kaart: drooni tegelik teekond ja koht, kus droon enda arvates on."><g>${baseMap()}</g><g id="mm-flight"></g><g id="mm-move"></g></svg><figcaption>${INSIDE.mapNote}</figcaption></figure>`
+    + `<div class="sees-main"><div class="parts">${insideSvg()}</div><dl class="readout" id="mx-read"></dl></div></div>`);
+  setHtml(bar, `<div class="sees-bar"><div class="states" role="group" aria-label="Näidislend">${states.map((s) => `<button type="button" class="btn" data-state="${s.id}" aria-pressed="false">${s.label}</button>`).join('')}</div>`
+    + `<div class="play"><button type="button" class="btn pri" id="mx-play" aria-pressed="false">${INSIDE.play}</button><input type="range" id="mx-t" min="0" max="100" step="10" value="0" aria-label="Lennu aeg"></div></div>`);
+  const $ = (sel) => stage.querySelector(sel) || bar.querySelector(sel);
 
-  const chainCards = CHAIN.map((c) => `<div class="step"><span class="n">${c.n}</span><div><h3>${c.title}</h3>${c.html}${srcLine(c.src)}</div></div>`).join('');
-  const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p>${srcLine(m.src)}</div>`).join('');
-  setHtml(body, `<p class="eyebrow">Selgitus · avalikud allikad ja mudel</p><h2>${MECH_TITLE}</h2><div class="prose">${MECH_LEAD}</div>`
-    + `<figure class="fig"><div class="fig-scroll">${chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`
-    + `<div class="steps">${chainCards}</div>`
-    + '<h3 class="sec">Drooni sees ja kaardil</h3>'
-    + `<div class="states" role="group" aria-label="Näidislend">${states.map((s) => `<button type="button" class="btn" data-state="${s.id}" aria-pressed="false">${s.label}</button>`).join('')}</div>`
-    + `<div class="inside-wrap"><figure class="minimap"><svg id="mm" viewBox="0 0 ${f1(MW)} ${f1(MH)}" role="img" aria-label="Lihtsustatud kaart: drooni tegelik teekond ja koht, kus droon enda arvates on."><g>${baseMap()}</g><g id="mm-flight"></g><g id="mm-move"></g></svg><figcaption>${INSIDE.mapNote}</figcaption></figure>`
-    + `<div class="inside-col"><div class="fig-scroll">${insideSvg()}</div>`
-    + `<div class="play"><button type="button" class="btn pri" id="mx-play" aria-pressed="false">${INSIDE.play}</button><input type="range" id="mx-t" min="0" max="100" step="10" value="0" aria-label="Lennu aeg"></div>`
-    + '<dl class="readout" id="mx-read"></dl></div></div>'
-    + '<div class="state-text" id="mx-text"></div>'
-    + `<h3 class="sec">${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><p class="ui note">${DRIFT.note(sigma, demoBias, kmh)}</p></div>`
-    + `<h3 class="sec">${MEANS_TITLE}</h3><div class="means">${means}</div>`
-    + srcLine(mechanismSources()));
-
-  const $ = (sel) => body.querySelector(sel);
-
-  // ---------- the drift arithmetic ----------
-  const deg = $('#mx-deg');
-  const showDrift = () => { const v = Number(deg.value); $('#mx-deg-out').textContent = v + '°'; $('#mx-drift').textContent = DRIFT.result(v, drift(v, 100), drift(v, 300)); };
-  deg.addEventListener('input', showDrift);
-  showDrift();
-
-  // ---------- the inside view ----------
   let cur = null, t = 0, playing = false, raf = 0, last = 0;
 
   function load(id) {
     const st = states.find((s) => s.id === id) || states[0];
-    const { spec, run } = handlers.runDemo(st.id);
-    const d = spec.drones[0], n = run.drones.length;
+    const { spec, run } = ui.runDemo(st.id);
+    const d = spec.drones[0];
     // which waypoint the drone is flying to, frame by frame: the same rule as the simulation, applied to the believed position
     // (after a re-seek or a wander the simulation sends the drone straight to the target, so the display does too)
     const wpAt = new Int16Array(run.frames.length);
@@ -231,7 +237,7 @@ export function createMechanism(body, handlers) {
     });
     const events = run.events.filter((e) => DRONE_EVENTS.has(e.type) && (e.drone == null || e.drone === 0));
     const sc = SCENARIOS.find((s) => s.id === st.id);
-    cur = { st, spec, run, wpAt, events, n, end: run.stats.endT, trail: run.frames.map((f) => P([f.d[0], f.d[1]])), believed: run.frames.map((f) => P([f.d[4], f.d[5]])) };
+    cur = { st, spec, run, wpAt, events, end: run.stats.endT, trail: run.frames.map((f) => P([f.d[0], f.d[1]])), believed: run.frames.map((f) => P([f.d[4], f.d[5]])) };
     t = Math.min(sc ? sc.start : 0, cur.end);
     setHtml($('#mm-flight'), flightMap(spec));
     setHtml($('#in-mem-wp'), d.route.slice(0, -1).map((w, i) => {
@@ -240,10 +246,8 @@ export function createMechanism(body, handlers) {
     }).join(''));
     const slider = $('#mx-t');
     slider.max = String(cur.end); slider.value = String(Math.round(t));
-    for (const b of body.querySelectorAll('[data-state]')) b.setAttribute('aria-pressed', b.dataset.state === st.id ? 'true' : 'false');
-    setHtml($('#mx-text'), `<h3>${st.label}</h3>${st.html}<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
-      + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>`);
-    for (const b of $('#mx-text').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => { stop(); handlers.onScenario(b.dataset.scenario); });
+    for (const b of bar.querySelectorAll('[data-state]')) b.setAttribute('aria-pressed', b.dataset.state === st.id ? 'true' : 'false');
+    ui.flight(st);
     draw();
   }
 
@@ -265,7 +269,6 @@ export function createMechanism(body, handlers) {
     const be = cur.believed.slice(0, upto).map((p, k) => (k ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1])).join('');
     const p = P(s.pos), q = P(s.est), err = distKm(s.pos, s.est);
     let h = `<path class="believed" d="${be}"/><path class="trail" d="${tr}"/>`;
-    const started = t >= (cur.run.drones[0].launchT || 0);
     if (s.flying) {
       if (err > 0.5) h += `<path class="tie" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/><path class="plane ghost" d="${PLANE}" transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${(s.hdg - 90).toFixed(0)}) scale(.8)"/>`;
       h += `<path class="plane${s.mode === 2 ? ' hurt' : ''}" d="${PLANE}" transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${(s.hdg - 90).toFixed(0)}) scale(.8)"/>`;
@@ -277,12 +280,24 @@ export function createMechanism(body, handlers) {
       if (e.type === 'hit-target') h += `<circle class="hit" cx="${f1(c[0])}" cy="${f1(c[1])}" r="7"/>`;
       if (e.type === 'damaged') h += `<circle class="dmg" cx="${f1(c[0])}" cy="${f1(c[1])}" r="6"/>`;
     }
-    if (!started) h = '';
     setHtml($('#mm-move'), h);
+    drawParts(s, err, d);
+    // the readout
+    const live = s.flying, nav = live ? s.nav : 0;
+    const ev = cur.events.filter((e) => e.t <= t).map((e) => eventText(e, false)).filter(Boolean).pop();
+    const R = INSIDE.readout;
+    setHtml($('#mx-read'), `<div><dt>${R.time}</dt><dd>${hm(t)}</dd></div>`
+      + `<div><dt>${R.gnss}</dt><dd class="${live && nav ? 'no' : ''}">${live ? INSIDE.gnss[nav] : '–'}</dd></div>`
+      + `<div><dt>${R.error}</dt><dd>${live ? err.toFixed(1).replace('.', ',') + ' km' : '–'}</dd></div>`
+      + `<div><dt>${R.ee}</dt><dd class="${live && s.inEE ? 'al' : ''}">${live && s.inEE ? INSIDE.yes : INSIDE.no}</dd></div>`
+      + `<div class="wide"><dt>${R.last}</dt><dd>${ev ? ev.html : '–'}</dd></div>`);
+    const slider = $('#mx-t');
+    if (document.activeElement !== slider) slider.value = String(Math.round(t));
+  }
 
-    // the parts of the drone
-    const live = s.flying;
-    const nav = live ? s.nav : 0;
+  /** The parts of the drone and their state at this moment. */
+  function drawParts(s, err, d) {
+    const live = s.flying, nav = live ? s.nav : 0;
     // SVG elements have no hidden property; the attribute and the page's [hidden] rule do the work
     $('#in-jam').toggleAttribute('hidden', !(live && nav === 1));
     $('#in-spoof').toggleAttribute('hidden', !(live && nav === 2));
@@ -297,18 +312,7 @@ export function createMechanism(body, handlers) {
     const pilot = !live ? INSIDE.pilot.ended : s.mode === 2 ? INSIDE.pilot.damaged : s.mode === 1 ? INSIDE.pilot.wander : wp >= last ? INSIDE.pilot.target : INSIDE.pilot.route(wp + 1);
     $('#in-ap-s').textContent = pilot;
     $('#in-ap').classList.toggle('bad', live && (s.mode === 1 || s.mode === 2));
-    for (const g of body.querySelectorAll('.mwp')) g.classList.toggle('now', live && s.mode === 0 && Number(g.dataset.i) === wp);
-
-    // the readout
-    const ev = cur.events.filter((e) => e.t <= t).map((e) => eventText(e, false)).filter(Boolean).pop();
-    const R = INSIDE.readout;
-    setHtml($('#mx-read'), `<div><dt>${R.time}</dt><dd>${hm(t)}</dd></div>`
-      + `<div><dt>${R.gnss}</dt><dd class="${live && nav ? 'no' : ''}">${live ? INSIDE.gnss[nav] : '–'}</dd></div>`
-      + `<div><dt>${R.error}</dt><dd>${live ? err.toFixed(1).replace('.', ',') + ' km' : '–'}</dd></div>`
-      + `<div><dt>${R.ee}</dt><dd class="${live && s.inEE ? 'al' : ''}">${live && s.inEE ? INSIDE.yes : INSIDE.no}</dd></div>`
-      + `<div class="wide"><dt>${R.last}</dt><dd>${ev ? ev.html : '–'}</dd></div>`);
-    const slider = $('#mx-t');
-    if (document.activeElement !== slider) slider.value = String(Math.round(t));
+    for (const g of stage.querySelectorAll('.mwp')) g.classList.toggle('now', live && s.mode === 0 && Number(g.dataset.i) === wp);
   }
 
   function tick(now) {
@@ -328,12 +332,17 @@ export function createMechanism(body, handlers) {
   }
   function stop() { setPlaying(false); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-  for (const b of body.querySelectorAll('[data-state]')) b.addEventListener('click', () => { stop(); load(b.dataset.state); if (!reduced) setPlaying(true); });
+  for (const b of bar.querySelectorAll('[data-state]')) b.addEventListener('click', () => { stop(); load(b.dataset.state); if (!reduced) setPlaying(true); });
   $('#mx-play').addEventListener('click', () => setPlaying(!playing));
   $('#mx-t').addEventListener('input', (e) => { t = Number(e.target.value); draw(); });
+  for (const g of stage.querySelectorAll('[data-part]')) {
+    const pick = () => ui.part(g.dataset.part);
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  }
 
   load('segamine');
   if (!reduced) setPlaying(true);
 
-  return { stop, start() { if (!reduced && cur && t < cur.end) setPlaying(true); }, get state() { return cur && cur.st.id; }, set(id) { stop(); load(id); } };
+  return { stop, start() { if (!reduced && cur && t < cur.end) setPlaying(true); }, get state() { return cur && cur.st; } };
 }

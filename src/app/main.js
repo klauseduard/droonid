@@ -1,10 +1,14 @@
 // Wiring: one state object, and functions that move the page from one state to the next.
 //
-// state.view      euroopa | regioon | eesti | piiriala | selgitused   what the page shows; selgitused is the reading view
-// state.topic     the topic of the reading view
-// state.scenario  juhtumid | a scenario id        what the menu «Näita» selects
-// state.run       the recording of the scenario, or null
+// state.view      euroopa | regioon | eesti | piiriala | teema   what the stage shows; teema is a topic in place of the map
+// state.topic     the topic of «Teemad»
+// state.scenario  juhtumid | laht | a flight id      laht is the Regioon view with the Gulf of Finland
+// state.run       the recording of a flight, or null
 // state.t         playback time in seconds
+//
+// The page moves from one place to another only through go(menu, id), where menu is one of the three menus of the
+// header: kaart (a map), lend (a flight) or teema (a topic). Clicks inside a view (an incident, a place) may change
+// the camera or the panel, but not the place.
 
 import geo from '../../data/geo.json';
 import { makeWorld } from '../sim/world.js';
@@ -16,7 +20,10 @@ import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
-import { createReading } from './reading.js';
+import { createTopics, topicSourceKeys } from './topics.js';
+import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
+import { setHtml } from './html.js';
+import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -28,10 +35,10 @@ const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
   abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' },
-  topic: 'mehhanism', listener: null,
+  topic: 'kulg', gulfPanel: null, listener: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
-let mapView = null, border = null, panel = null, reading = null;
+let mapView = null, border = null, panel = null, topics = null;
 const MAP_VIEWS = ['euroopa', 'regioon', 'eesti'];
 
 function fail(message) { const el = $('fail'); el.textContent = message; el.hidden = false; }
@@ -39,6 +46,7 @@ function fail(message) { const el = $('fail'); el.textContent = message; el.hidd
 // ---------- commentary ----------
 
 function showCommentary() {
+  if (state.view === 'teema') { topics.commentary(); return; }
   if (state.view === 'piiriala') {
     const v = VIEWS.piiriala;
     panel.show({ eyebrow: 'Piiriala · väljamõeldud maastik', title: v.title, html: v.html + '<div id="readout"></div>' + v.after, src: v.src });
@@ -63,8 +71,9 @@ function showCommentary() {
   panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
 }
 
-/** The Gulf of Finland: what the drones aim at. Finland's position is a topic of the reading view. */
+/** The Gulf of Finland: what the drones aim at, or, after a click on a Finnish mark or the button, Finland's position. */
 function showGulf() {
+  if (state.gulfPanel === 'soome') { showFinland(); return; }
   const targets = [...PLACES.filter((p) => p.id === 'ustluga' || p.id === 'primorsk'), ...GULF_PLACES.filter((p) => p.kind === 'target')];
   const strip = (h) => h.replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '');
   let list = '<h3>Sihtmärgid</h3><ul class="targets">';
@@ -72,8 +81,30 @@ function showGulf() {
   list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome alal tähistavad sinna kukkunud droone.</p>';
   const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src)])];
   panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Droonid on teel Venemaa naftasadamate ja tehaste poole.',
-    html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-topic="soome">Soome seisukoht</button> Mida Soome ametivõimud on öelnud ja mida mitte.</p>', src });
-  for (const li of document.getElementById('pane-selgitus').querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
+    html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-gulf="soome">Soome seisukoht</button> Mida Soome ametivõimud on öelnud ja mida mitte.</p>', src });
+  const pane = $('pane-selgitus');
+  for (const li of pane.querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
+  for (const b of pane.querySelectorAll('[data-gulf]')) b.addEventListener('click', () => { state.gulfPanel = 'soome'; showGulf(); });
+}
+
+/** Finland: the incidents, the position, and what Finland has not said. Opens from the Gulf of Finland map. */
+function showFinland() {
+  const fi = GULF_PLACES.filter((p) => p.id.startsWith('fi-')), seen = new Set();
+  let list = '<ul class="targets">';
+  for (const p of fi) {
+    const key = p.group || p.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const text = p.group ? GULF_GROUPS[p.group].html : p.html;
+    const title = p.group ? 'Kouvola, Luumäki, Parikkala ja Iitti, märts–aprill 2026' : p.title;
+    list += `<li data-place="${p.id}"><b>${title}</b> ${text.replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '')}</li>`;
+  }
+  const src = [...new Set([...GULF_FINLAND_SRC, ...fi.flatMap((p) => (p.group ? GULF_GROUPS[p.group].src : p.src) || [])])];
+  panel.show({ eyebrow: 'Soome laht · Soome', title: 'Soome seisukoht ja see, mida Soome ei ole öelnud',
+    html: '<p class="ui"><button type="button" class="btn" data-gulf="sihtmargid">‹ Sihtmärgid</button></p><h3>Juhtumid Soomes</h3>' + list + '</ul>' + GULF_FINLAND, src });
+  const pane = $('pane-selgitus');
+  for (const li of pane.querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
+  for (const b of pane.querySelectorAll('[data-gulf]')) b.addEventListener('click', () => { state.gulfPanel = null; showGulf(); });
 }
 
 /** The widest view: the commentary, the selected incident, and the list by country. */
@@ -238,11 +269,12 @@ function drawSceneControls() {
 }
 
 function drawBar() {
-  const scene = state.view === 'piiriala', wide = state.view === 'euroopa';
-  $('transport').hidden = scene || wide || !state.run;
+  const scene = state.view === 'piiriala', wide = state.view === 'euroopa', topic = state.view === 'teema';
+  $('transport').hidden = scene || wide || topic || !state.run;
   $('scene-ctl').hidden = !scene;
   $('abroad-ctl').hidden = !wide;
   $('again').hidden = state.scenario !== 'wave';
+  if (topic) return;   // a topic writes its own bar
   if (scene) drawSceneControls();
   else if (wide) drawAbroadTimeline();
   else if (state.run) drawRunTimeline();
@@ -316,33 +348,29 @@ function setPlaying(on) {
 
 // ---------- state changes ----------
 
-function setView(view, keepCamera) {
-  // The widest view shows incidents only. A flight that is on the map ends when the reader goes there.
-  // The Gulf of Finland is shown on the Regioon view only; another map view returns to the incidents.
-  if (state.scenario === 'laht' && (view === 'eesti' || view === 'euroopa')) { state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; }
-  if (view === 'euroopa' && state.run) { setPlaying(false); state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; state.run = null; state.spec = null; mapView.setRun(null); panel.setRun(null); }
+/**
+ * Show a view: a map view, the border scene, or a topic. It changes only what is shown; go() decides which flight and
+ * which map mode belong to it.
+ */
+function showView(view, keepCamera) {
   state.view = view;
-  hear();
   $('app').dataset.view = view;
-  for (const b of document.querySelectorAll('.views .btn')) b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
-  // The reading view replaces the map, the bar and the panel (see style.css); a flight on the map pauses meanwhile.
-  const read = view === 'selgitused';
-  $('doc').hidden = !read;
-  if (read) {
-    setPlaying(false);
-    if (border) { border.play(false); border.show(false); }
-    $('clock').hidden = true; $('notice').hidden = true;
-    reading.show(state.topic);
+  syncMenus();
+  const scene = view === 'piiriala', topic = view === 'teema';
+  $('map').hidden = scene || topic; $('border').hidden = !scene; $('topic').hidden = !topic;
+  $('legend').hidden = scene || topic; $('credit').hidden = scene || topic;
+  $('clock').hidden = scene || topic || !state.run;
+  if (scene || topic || view === 'euroopa' || !state.run) $('notice').hidden = true; else noticeKey = null;
+  if (!topic) topics.hide();
+  if (scene || topic) setPlaying(false);
+  if (border && !scene) { border.play(false); border.show(false); }
+  hear();
+  if (topic) {
+    topics.show(state.topic);
+    drawBar();
     return;
   }
-  reading.hide();
-  const scene = view === 'piiriala';
-  $('map').hidden = scene; $('border').hidden = !scene;
-  $('legend').hidden = scene; $('credit').hidden = scene;
-  $('clock').hidden = scene || !state.run;
-  if (scene || view === 'euroopa' || !state.run) $('notice').hidden = true; else noticeKey = null;
   if (scene) {
-    setPlaying(false);
     try {
       if (!border) {
         border = createBorderScene($('border'), $('border-canvas'), $('border-labels'), (s) => { state.border = s; showReadout(); const o = $('sc-u-out'); if (o) o.textContent = Math.round(s.minute) + '. minut'; });
@@ -352,7 +380,6 @@ function setView(view, keepCamera) {
       border.show(true);
     } catch (err) { fail('Ruumilist vaadet ei õnnestunud avada: brauser ei luba WebGL-i kasutada.'); }
   } else {
-    if (border) { border.play(false); border.show(false); }
     const wide = view === 'euroopa';
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
@@ -367,13 +394,45 @@ function setView(view, keepCamera) {
   showCommentary();
 }
 
+/** Remove the flight from the map and the panel; the view stays. */
+function clearRun() {
+  setPlaying(false);
+  state.run = null; state.spec = null; state.clock0 = null; state.listener = null;
+  syncSound();
+  mapView.setRun(null);
+  panel.setRun(null);
+}
+
+/**
+ * The one way to move between places of the page. menu 'kaart': id is a map of MAPS; 'lend': a flight of SCENARIOS;
+ * 'teema': a topic of TOPICS. A map or a topic ends the flight that was on the map.
+ */
+function go(menu, id) {
+  closeMenus();
+  if (menu === 'lend') { openFlight(id); return; }
+  clearRun();
+  if (menu === 'teema') { state.topic = id; showView('teema'); panel.select('selgitus'); return; }
+  state.scenario = id === 'laht' ? 'laht' : 'juhtumid';
+  state.gulfPanel = null;
+  showView(id === 'laht' ? 'regioon' : id);
+  panel.select('selgitus');
+}
+
+/** Where the page is, as a menu and an item: for the header. */
+function where() {
+  if (state.view === 'teema') return ['teema', state.topic];
+  if (state.run) return ['lend', state.scenario];
+  if (state.scenario === 'laht') return ['kaart', 'laht'];
+  return ['kaart', state.view];
+}
+
 function selectIncident(id) {
   state.incident = state.incident === id ? null : id;
   mapView.selectIncident(state.incident);
   const inc = INCIDENTS.find((i) => i.id === state.incident);
   if (state.view === 'piiriala' || state.scenario !== 'juhtumid') return;
   if (inc) {
-    if (state.view !== 'eesti') setView('eesti', true);
+    if (state.view !== 'eesti') showView('eesti', true);
     const p = inc.pins[0].p;
     mapView.fly({ box: [p[0] - 1.5, p[1] - 0.55, p[0] + 1.1, p[1] + 0.55], pitch: 20 });
   }
@@ -382,20 +441,12 @@ function selectIncident(id) {
   panel.select('selgitus');
 }
 
-function setScenario(id) {
+/** Run a flight and show it on the map view and with the camera that the flight names. */
+function openFlight(id) {
   setPlaying(false);
-  state.scenario = id;
-  $('scenario').value = id;
-  if (id === 'juhtumid' || id === 'laht') {
-    state.run = null; state.spec = null; state.clock0 = null; state.listener = null;
-    syncSound();
-    mapView.setRun(null);
-    panel.setRun(null);
-    setView(id === 'laht' ? 'regioon' : MAP_VIEWS.includes(state.view) ? state.view : 'eesti');
-    panel.select('selgitus');
-    return;
-  }
-  const sc = SCENARIOS.find((s) => s.id === id);
+  const sc = SCENARIOS.find((x) => x.id === id);
+  if (!sc || !sc.view) { go('kaart', 'eesti'); return; }
+  state.scenario = id; state.gulfPanel = null;
   state.incident = null; mapView.selectIncident(null);
   state.spec = buildScenario(id, { seed: state.seed, count: 40 });
   state.run = runScenario(world, state.spec);
@@ -409,11 +460,73 @@ function setScenario(id) {
   state.clock0 = state.spec.clock0S != null ? state.spec.clock0S : state.spec.clockAtEntryS != null && entry ? state.spec.clockAtEntryS - entry.t : null;
   noticeKey = null;
   panel.setRun(state.run, clockText);
-  setView(sc.view, true);
+  showView(sc.view, true);
   mapView.fly(sc.camera);
   panel.select('selgitus');
   render();
   if (!reduced) setPlaying(true);
+}
+
+// ---------- the menus of the header ----------
+
+/** Three disclosure menus: a button that opens a list of places. Escape or a click elsewhere closes them. */
+function buildMenus() {
+  const item = (menu, id, label, hint) => `<li><button type="button" class="menu-item" data-go="${menu}:${id}"><b>${label}</b>${hint ? `<span>${hint}</span>` : ''}</button></li>`;
+  let flights = '', group = null;
+  for (const sc of SCENARIOS) {
+    if (!sc.group) continue;
+    if (sc.group !== group) { group = sc.group; flights += `<li class="menu-group" role="presentation">${FLIGHT_GROUPS[group] || group}</li>`; }
+    flights += item('lend', sc.id, sc.label);
+  }
+  const lists = {
+    kaart: MAPS.map((m) => item('kaart', m.id, m.label, m.hint)).join(''),
+    lend: flights,
+    teema: TOPICS.map((t) => item('teema', t.id, t.label, t.hint)).join('')
+  };
+  setHtml($('menus'), Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
+    + `<ul class="menu-list" id="menu-${m}" hidden>${lists[m]}</ul></div>`).join(''));
+  for (const btn of document.querySelectorAll('.menu-btn')) btn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    closeMenus();
+    if (!open) return;
+    const list = $(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', 'true'); list.hidden = false;
+    const cur = list.querySelector('[aria-current="true"]') || list.querySelector('.menu-item');
+    if (cur) cur.focus();
+  });
+  for (const b of document.querySelectorAll('.menu-item')) b.addEventListener('click', () => { const [m, id] = b.dataset.go.split(':'); go(m, id); });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.menu')) closeMenus(); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    const open = document.querySelector('.menu-btn[aria-expanded="true"]');
+    if (open) { closeMenus(); open.focus(); }
+  });
+  // arrow keys move inside an open list
+  $('menus').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+    const list = ev.target.closest('.menu-list');
+    if (!list) return;
+    const items = [...list.querySelectorAll('.menu-item')], i = items.indexOf(ev.target);
+    if (i < 0) return;
+    ev.preventDefault();
+    items[(i + (ev.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+  });
+}
+function closeMenus() {
+  for (const b of document.querySelectorAll('.menu-btn')) { b.setAttribute('aria-expanded', 'false'); $(b.getAttribute('aria-controls')).hidden = true; }
+}
+/** Mark the menu and the item of the place where the page is. */
+function syncMenus() {
+  const [menu, id] = where();
+  for (const m of Object.keys(MENU_LABEL)) {
+    const on = m === menu, el = document.querySelector(`.menu[data-menu="${m}"]`);
+    if (!el) continue;
+    el.classList.toggle('on', on);
+    const b = el.querySelector(`[data-go="${m}:${id}"]`);
+    $('menu-now-' + m).textContent = on && b ? b.querySelector('b').textContent : '';
+    for (const x of el.querySelectorAll('.menu-item')) x.setAttribute('aria-current', on && x === b ? 'true' : 'false');
+  }
 }
 
 // ---------- start ----------
@@ -444,34 +557,21 @@ function buildLegend() {
 }
 
 function start() {
-  const select = $('scenario');
-  let group = null, og = null;
-  for (const sc of SCENARIOS) {
-    const o = document.createElement('option'); o.value = sc.id; o.textContent = sc.label;
-    if (sc.group !== group) { group = sc.group; og = group ? document.createElement('optgroup') : null; if (og) { og.label = group; select.appendChild(og); } }
-    (og || select).appendChild(o);
-  }
-  reading = createReading($('doc-nav'), $('doc-body'), {
-    onScenario: (id) => setScenario(id),
-    /** A map view from the reading view: without a flight, so that the map shows the scheme and the incidents. */
-    onView: (view) => { if (state.run && view !== 'piiriala') setScenario('juhtumid'); setView(view); },
-    onShow: (id) => { state.topic = id; },
-    runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; }
-  });
+  buildMenus();
   panel = createPanel({
     onJump: (t) => { state.t = t; render(); },
-    onScenario: (id) => setScenario(id),
-    onTopic: (id) => { state.topic = id; setView('selgitused'); },
+    onScenario: (id) => go('lend', id),
+    onTopic: (id) => go('teema', id),
+    onMap: (id) => go('kaart', id),
     onAbroad: (id) => selectAbroad(id),
     /** Open a flight at the moment of its first event of the given type, two minutes before it. */
     onExample: (id, jump) => {
-      setScenario(id);
+      go('lend', id);
       const e = jump && state.run.events.find((x) => x.type === jump);
       if (e) { state.t = Math.max(0, e.t - 120); render(); }
     },
     onIncidentOpen: (id) => {
-      if (state.scenario !== 'juhtumid') setScenario('juhtumid');
-      if (state.view !== 'eesti') setView('eesti', true);
+      if (state.run || state.scenario !== 'juhtumid' || state.view !== 'eesti') go('kaart', 'eesti');
       if (state.incident !== id) selectIncident(id);
     },
     /** The widest view with one origin only, on the Baltic area. */
@@ -479,13 +579,20 @@ function start() {
       const a = state.abroad;
       a.show = { ua: false, ru: false, unk: false }; a.show[origin] = true; a.selected = null; a.area = 'laanemeri';
       syncAbroadButtons();
-      setView('euroopa');
+      go('kaart', 'euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...reading.sourceKeys()]
+      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys()]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); } });
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); },
+      /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
+      onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
+    topics = createTopics($('topic'), $('track'), panel, {
+      onScenario: (id) => go('lend', id),
+      onMap: (id) => go('kaart', id),
+      runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; }
+    });
   } catch (err) {
     console.error(String((err && err.stack) || err));
     fail('Kaarti ei õnnestunud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
@@ -493,8 +600,6 @@ function start() {
     return;
   }
   buildLegend();
-  select.addEventListener('change', () => setScenario(select.value));
-  for (const b of document.querySelectorAll('.views .btn')) b.addEventListener('click', () => setView(b.dataset.view));
   $('play').addEventListener('click', () => setPlaying(!state.playing));
   $('sound').addEventListener('click', () => {
     if (!sound) sound = createSound();
@@ -503,7 +608,7 @@ function start() {
     hear();
   });
   $('speed').addEventListener('change', (e) => { state.speed = Number(e.target.value); });
-  $('again').addEventListener('click', () => { state.seed++; setScenario('wave'); });
+  $('again').addEventListener('click', () => { state.seed++; go('lend', 'wave'); });
   $('notice-more').addEventListener('click', () => panel.select('ohuteavitus'));
   $('scene-play').addEventListener('click', () => {
     const on = $('scene-play').getAttribute('aria-pressed') !== 'true';
@@ -533,6 +638,7 @@ function start() {
   panel.setRun(null);
   drawBar();
   showCommentary();
+  syncMenus();
 }
 
 /** Without WebGL the commentary still works; say so instead of leaving an empty stage. */
@@ -542,5 +648,5 @@ function showFallback() {
 }
 
 // exported for tests in the browser console
-window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText, map: () => mapView && mapView.map, sound: () => sound, reading: () => reading };
+window.__droonid = { state, world, go, EXAGGERATION, eventText, map: () => mapView && mapView.map, sound: () => sound, topics: () => topics };
 start();

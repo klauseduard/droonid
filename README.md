@@ -7,35 +7,29 @@ page. It started from the author's earlier page «Ukraina droonid Eesti
 õhuruumis», which is kept as `reference/page.html` for development only; the
 incident lists and the source list were copied from it by a script.
 
-The model has four map views, from wide to narrow, and a reading view. **Euroopa** shows drone
-incidents in countries that are not at war, 2022–2026. **Regioon** shows the
-route from Ukraine to the targets on the Gulf of Finland on a globe. **Eesti**
-shows the eight named incidents and the timeline of 2026. **Piiriala** is an
-invented piece of border in three dimensions, which shows what a radar sees
-from its antenna and why a gun may not fire in some directions. On the Regioon
-and Eesti views a simulation flies drones: single flights that each show one
-fault, a reconstruction of 11 November, and a free run of 40 drones. Three
-more reconstructions follow their sources step by step: the shoot-down of
-19 May 2026 over Põltsamaa, and two Russian-type drones over Lithuania
-(28 July 2025, and the shoot-down of 15 September 2026).
+The header has three menus. **Kaardid** holds the map views, from wide to
+narrow. **Euroopa** shows drone incidents in countries that are not at war,
+2022–2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
+of Finland on a globe, and **Soome laht** the targets themselves and the
+incidents in Finland; a click on a Finnish mark shows Finland's position in
+the panel. **Eesti** shows the eight named incidents and the timeline of 2026.
+**Piiriala** is an invented piece of border in three dimensions, which shows
+what a radar sees from its antenna and why a gun may not fire in some
+directions.
 
-**Soome laht** marks what the drones aim at: ports, a refinery, naval and
-industrial sites, and ships struck at sea. The border scene's commentary also
-explains which other sensors detect drones.
+**Lennud** holds the simulated flights: five demo flights that each show one
+fault, four reconstructions that follow their sources step by step (11 November
+2026, the shoot-down of 19 May 2026 over Põltsamaa, and two Russian-type drones
+over Lithuania, 28 July 2025 and 15 September 2026), and a free run of 40
+drones.
 
-A fifth button, **Selgitused**, set apart from the four map views, opens a
-wide reading page in place of the map, the bar and the panel. It holds the
-topics that have nothing to show on the map:
-
-- **Kuidas droon teab, kus ta on**: a drawing of one flight from the route
-  that is loaded before launch to the target, the five demo flights played
-  back from inside the drone (from the same simulation runs as the map), the
-  arithmetic of a heading error, and what affects a drone and who does it.
-- **Droonitüübid**: six drone types by task, and three drones at one scale.
-- **Süüdistused**: Russia's claim that Estonia opened its airspace, the
-  answers to it, and the claims about Russia checked by the same standard.
-- **Soome seisukoht**: the incidents in Finland, Finland's position, and six
-  claims about it that the sources do not support.
+**Teemad** holds views that draw on the stage instead of the map and show their
+text in the panel when the reader clicks something: **Lennu kulg** (one flight
+from the route that is loaded before launch to the target), **Drooni sees**
+(the five demo flights played back from inside the drone, from the same
+simulation runs as the map), **Droonitüübid**, and **Süüdistused** (Russia's
+claim that Estonia opened its airspace, the answers, and the claims about
+Russia checked by the same standard).
 
 A button «Heli» turns on a synthesised engine sound as a listener on the
 ground would hear it; the listener's place is marked on the map.
@@ -63,8 +57,8 @@ Estonia in a run is not an estimate and must not be quoted as one.
   `sim.js` runs a scenario to its end and returns a recording; the page plays
   the recording back.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
-  draws the border scene with three.js, `reading.js` and `mechanism.js` write
-  the reading view. New code writes HTML only through `html.js`; all HTML
+  draws the border scene with three.js, `topics.js` and `mechanism.js` draw
+  the views of the menu «Teemad». New code writes HTML only through `html.js`; all HTML
   comes from the fixed text in `src/content/`. A second renderer (CesiumJS, for
   example) would replace these two files and reuse everything else.
 - `src/content/`: Estonian text. `incidents.js`, `abroad.js`, `alert.js`,

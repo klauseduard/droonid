@@ -125,6 +125,7 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
       for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));
       for (const b of $('pane-selgitus').querySelectorAll('[data-topic]')) b.addEventListener('click', () => handlers.onTopic(b.dataset.topic));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-map]')) b.addEventListener('click', () => handlers.onMap(b.dataset.map));
     },
     /** clock: how a time in seconds is written, for runs that show the time of day. */
     setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },

@@ -11,14 +11,7 @@
       <p class="kicker">Mudel · detsember 2026</p>
       <h1>Droonid Eesti <em>õhuruumis</em></h1>
     </div>
-    <nav class="views" aria-label="Vaade">
-      <button type="button" class="btn" data-view="euroopa" aria-pressed="false">Euroopa</button>
-      <button type="button" class="btn" data-view="regioon" aria-pressed="false">Regioon</button>
-      <button type="button" class="btn" data-view="eesti" aria-pressed="true">Eesti</button>
-      <button type="button" class="btn" data-view="piiriala" aria-pressed="false">Piiriala</button>
-      <span class="views-sep" aria-hidden="true"></span>
-      <button type="button" class="btn" data-view="selgitused" aria-pressed="false">Selgitused</button>
-    </nav>
+    <nav class="menus" id="menus" aria-label="Vaated"></nav>
   </header>
 
   <section class="stage" aria-label="Kaart">
@@ -27,6 +20,7 @@
       <canvas id="border-canvas"></canvas>
       <div id="border-labels" class="border-labels" aria-hidden="true"></div>
     </div>
+    <div id="topic" class="topic" hidden></div>
     <div class="clock" id="clock" hidden></div>
     <div class="notice" id="notice" hidden>
       <p><b id="notice-title">Ohuteavitus mudelis</b> · tase «võimalik õhuoht»</p>
@@ -41,16 +35,8 @@
     <p class="fail" id="fail" hidden></p>
   </section>
 
-  <section class="doc" id="doc" aria-label="Selgitused" hidden>
-    <nav class="doc-nav" id="doc-nav" aria-label="Teemad"></nav>
-    <article class="doc-body" id="doc-body"></article>
-  </section>
-
   <section class="bar" aria-label="Ajajoon ja juhtimine">
     <div class="bar-row">
-      <label class="pick" for="scenario">Näita
-        <select id="scenario"></select>
-      </label>
       <div class="transport" id="transport" hidden>
         <button type="button" class="btn pri" id="play" aria-pressed="false">Esita</button>
         <label class="pick" for="speed">Kiirus
