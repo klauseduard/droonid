@@ -308,12 +308,26 @@ const lenRaw = read('data/raw/ne_10m_admin_1_states_provinces.geojson').features
 if (!lenRaw) throw new Error('Leningrad oblast (RU-LEN) not found in the admin-1 file');
 const leningrad = { type: 'Feature', properties: { iso: 'RU-LEN' }, geometry: clipGeometry(lenRaw.geometry, REGION_BOX, 2) };
 
+// Ukraine view: Crimea and Sevastopol (occupied since 2014; Natural Earth files them under Russia, the model draws them
+// as Ukraine), and the four oblasts that Russia claims to have annexed in 2022 (Donetsk, Luhansk, Zaporizhzhia, Kherson).
+// These are administrative borders, not the line of contact: part of each oblast is free, and the model says so.
+const adm1 = read('data/raw/ne_10m_admin_1_states_provinces.geojson').features;
+const byIso = (iso) => { const f = adm1.find((x) => x.properties.iso_3166_2 === iso); if (!f) throw new Error('admin-1 region ' + iso + ' not found'); return f.geometry; };
+const merge = (isos) => {
+  const polys = isos.map(byIso).map((g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates));
+  return clipGeometry({ type: 'MultiPolygon', coordinates: polygonClipping.union(...polys) }, REGION_BOX, 2);
+};
+const ukraine = {
+  crimea: { type: 'Feature', properties: { id: 'krimm' }, geometry: merge(['UA-43', 'UA-40']) },
+  claimed: { type: 'Feature', properties: { id: 'annekt' }, geometry: merge(['UA-14', 'UA-09', 'UA-23', 'UA-65']) }
+};
+
 const fc = (features) => ({ type: 'FeatureCollection', features });
 const out = {
   note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL.',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
-  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: regionOutlines(), leningrad },
+  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: regionOutlines(), leningrad, ukraine },
   detail: {
     countries: fc(detail.features),
     // without Estonia's borders with Russia and Latvia, which come from OpenStreetMap below

@@ -10,6 +10,7 @@ import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD } from '../content/abroad.js';
 import { PLACES, ZONE_INFO } from '../content/places.js';
+import { UA_AREAS } from '../content/ukraine.js';
 import { GULF_GROUPS, GULF_PLACES } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { linkTerms } from './glossary.js';
@@ -26,6 +27,7 @@ export const CAMERAS = {
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
   regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
+  ukraina: { box: [22.0, 44.2, 40.3, 52.5], pitch: 0 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
 const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
@@ -37,7 +39,8 @@ const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
  */
 const EXTENTS = {
   regioon: { centre: [17, 49, 41, 62.5], widest: 'regioon' },
-  euroopa: { centre: [5, 40.5, 40, 62.5], widest: 'euroopa' }
+  euroopa: { centre: [5, 40.5, 40, 62.5], widest: 'euroopa' },
+  ukraina: { centre: [21, 43.5, 41.5, 53.5], widest: 'ukraina' }
 };
 const ZOOM_OUT_MARGIN = 0.35;
 /**
@@ -80,7 +83,8 @@ function staticData(geo) {
   for (let d = 200; d < total; d += 200) ticks.push(point(interpolate(NEAREST_UA, TARGETS.ustluga.p, d / total), { icon: 'tick' }));
   const b = geo.detailBox;
   // the marks of the Gulf of Finland view carry gulf: true and are hidden elsewhere
-  const places = [...PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: false })), ...GULF_PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: true }))];
+  // places of the Ukraine view carry uav: true and are shown only there
+  const places = [...PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: false, uav: pl.view === 'ukraina' })), ...GULF_PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: true, uav: false }))];
   return {
     'region-countries': geo.region.countries,
     'region-lakes': geo.region.lakes,
@@ -98,7 +102,8 @@ function staticData(geo) {
     'measure': fc([line(measure)]),
     'ticks': fc(ticks),
     'nov11': fc([line(NOV11_PATH.slice(0, -1))]),
-    'places': fc(places)
+    'places': fc(places),
+    'ua-areas': fc([geo.region.ukraine.crimea, geo.region.ukraine.claimed])
   };
 }
 
@@ -122,6 +127,10 @@ function buildStyle(c, data) {
       { id: 'region-land', type: 'fill', source: 'region-countries', paint: { 'fill-color': ['match', ['get', 'a2'], 'EE', c.landEE, 'RU', c.landRU, 'UA', c.landUA, c.land], 'fill-antialias': false } },
       { id: 'region-lakes', type: 'fill', source: 'region-lakes', maxzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
       { id: 'region-lines', type: 'line', source: 'region-lines', maxzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.8 } },
+      // the Ukraine view: Crimea filled (occupied since 2014), the four claimed oblasts hatched (borders, not the front)
+      { id: 'ua-areas-fill', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'id'], 'krimm', 0.3, 0.02] } },
+      { id: 'ua-areas-hatch', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'annekt'], paint: { 'fill-pattern': 'hatch-amber' } },
+      { id: 'ua-areas-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 1.3, 'line-dasharray': [3, 2] } },
       { id: 'detail-sea', type: 'fill', source: 'detail-sea', minzoom: DETAIL_Z, paint: { 'fill-color': c.water, 'fill-antialias': false } },
       { id: 'detail-land', type: 'fill', source: 'detail-countries', minzoom: DETAIL_Z, paint: { 'fill-color': landBy, 'fill-antialias': false } },
       { id: 'ee-land', type: 'fill', source: 'ee-land', minzoom: DETAIL_Z, paint: { 'fill-color': c.landEE, 'fill-antialias': false } },
@@ -144,7 +153,7 @@ function buildStyle(c, data) {
       { id: 'links', type: 'line', source: 'links', paint: { 'line-color': c.violet, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
       { id: 'tracklinks', type: 'line', source: 'tracklinks', paint: { 'line-color': c.teal, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
       sym('marks', 'marks', {}, { 'icon-size': byZoom(0.5, 0.85) }),
-      sym('places', 'places', { filter: NOT_GULF }),
+      sym('places', 'places', { filter: placeFilter(false, false) }),
       sym('abroad', 'abroad', {}, { 'symbol-sort-key': ['get', 'order'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3.6, 0.8, 6, 1.15] }),
       sym('incidents', 'incidents', {}, { 'symbol-sort-key': ['get', 'order'] }),
       sym('ghosts', 'ghosts', {}, rotated),
@@ -178,6 +187,12 @@ function labelList() {
     ['Ungari', 19.4, 47.1], ['Saksamaa', 10.3, 51.1], ['Taani', 9.3, 56.1], ['Holland', 5.6, 52.5], ['Belgia', 4.6, 50.6], ['Norra', 9.5, 61.2], ['Tšehhi', 15.3, 49.8], ['Serbia', 20.8, 44.0]]) {
     L.push({ text, p: [lon, lat], cls: 'country', z0: 0, z1: 7.5, anchor: 'center', only: 'euroopa' });
   }
+  // the Ukraine view: a few cities and the seas, for orientation
+  for (const [text, lon, lat, cls, anchor] of [['Kiiev', 30.52, 50.45, 'town big', 'left'], ['Lviv', 24.03, 49.84, 'town big', 'left'], ['Harkiv', 36.23, 49.99, 'town big', 'left'],
+    ['Dnipro', 35.05, 48.46, 'town big', 'left'], ['Odessa', 30.73, 46.48, 'town big', 'left'], ['Zaporižžja', 35.14, 47.84, 'town big', 'left'], ['Donetsk', 37.80, 48.00, 'town big', 'left'],
+    ['Krimm', 34.3, 45.25, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
+    L.push({ text, p: [lon, lat], cls, z0: 0, z1: 20, anchor, only: 'ukraina' });
+  }
   for (const t of TOWNS) {
     if (t.name === 'Narva-Jõesuu' || t.name === 'Maardu' || t.name === 'Keila') continue;
     L.push({ text: t.name, p: t.p, cls: t.size >= 2 ? 'town big' : 'town', z0: t.size >= 3 ? 5.4 : t.size === 2 && !CROWDED.has(t.name) ? 6.3 : 7.7, z1: 20, anchor: 'top' });
@@ -193,16 +208,19 @@ function placeInfo(id) {
 
 /** Filter of the 'places' layer outside the Gulf of Finland view. */
 const NOT_GULF = ['!', ['get', 'gulf']];
+/** Which places show: in the Ukraine view only its own; in the Gulf view the Gulf marks too; elsewhere neither. */
+const placeFilter = (gulf, ukraine) => (ukraine ? ['==', ['get', 'uav'], true] : gulf ? ['!', ['get', 'uav']] : ['all', NOT_GULF, ['!', ['get', 'uav']]]);
 
 export function createMapView(container, geo, handlers = {}) {
   if (!maplibregl) throw new Error('MapLibre GL JS did not load');
   let colors = palette();
   let icons = makeIcons(colors);
-  let patterns = { 'hatch-alert': hatch(colors.alert) };
+  let patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber) };
   const data = staticData(geo);
   // sources that change while the page runs
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
   let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
+  let showUkraine = false;
   let alerted = '';
   let showNov11 = true, showScheme = true, showGulf = false;
   let selectedIncident = null;
@@ -273,7 +291,7 @@ export function createMapView(container, geo, handlers = {}) {
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide) || (l.only === 'laht' && !showGulf);
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide && !showUkraine) || (l.only === 'kodu' && (wide || showUkraine)) || (l.only === 'laht' && !showGulf) || (l.only === 'ukraina' && !showUkraine);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -294,7 +312,9 @@ export function createMapView(container, geo, handlers = {}) {
     vis('nov11', showNov11);
     vis('incidents', incidentsVisible);
     vis('abroad', abroadState.visible);
-    vis('zones-fill', !abroadState.visible); vis('zones-line', !abroadState.visible); vis('places', !abroadState.visible);
+    vis('zones-fill', !abroadState.visible && !showUkraine); vis('zones-line', !abroadState.visible && !showUkraine); vis('places', !abroadState.visible);
+    for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line']) vis(id, showUkraine);
+    if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
       map.setFilter('county-alert', f); map.setFilter('county-alert-hatch', f);
@@ -341,6 +361,8 @@ export function createMapView(container, geo, handlers = {}) {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
     if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
+    const area = showUkraine && map.queryRenderedFeatures(e.point, { layers: ['ua-areas-fill'] })[0];
+    if (area && UA_AREAS[area.properties.id]) { infobox(UA_AREAS[area.properties.id], e.lngLat); return; }
     const zone = map.queryRenderedFeatures(e.point, { layers: ['zones-fill'] })[0];
     if (!zone) { popup.remove(); return; }
     if (zone.properties.id === 'z-valdai') { const pl = PLACES.find((x) => x.id === 'valdai'); infobox(pl, pl.p); return; }
@@ -488,7 +510,7 @@ export function createMapView(container, geo, handlers = {}) {
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
     setLayers({ scheme, nov11, incidents, gulf }) {
       showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
-      if (showGulf !== !!gulf) { showGulf = !!gulf; if (map.getLayer('places')) map.setFilter('places', showGulf ? null : NOT_GULF); popup.remove(); }
+      if (showGulf !== !!gulf) { showGulf = !!gulf; if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine)); popup.remove(); }
       refreshLabels();
       whenReady(applyToggles);
     },
@@ -509,9 +531,18 @@ export function createMapView(container, geo, handlers = {}) {
       refreshLabels();
       whenReady(applyToggles);
     },
+    /** The Ukraine view: its layers and places, and limits that let the reader move over all of Ukraine. */
+    setUkraine(on) {
+      showUkraine = !!on;
+      extent = showUkraine ? EXTENTS.ukraina : abroadState.visible ? EXTENTS.euroopa : EXTENTS.regioon;
+      limitZoom();
+      popup.remove();
+      refreshLabels();
+      whenReady(applyToggles);
+    },
     /** Redraw everything in the colours of the current theme. */
     retheme() {
-      colors = palette(); icons = makeIcons(colors); patterns = { 'hatch-alert': hatch(colors.alert) };
+      colors = palette(); icons = makeIcons(colors); patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber) };
       map.setStyle(buildStyle(colors, Object.assign({}, data, dyn)));
       map.once('styledata', applyToggles);
     },

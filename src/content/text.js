@@ -41,6 +41,12 @@ export const VIEWS = {
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'osm', 'ne']
   },
+  ukraina: {
+    title: 'Ukraina kaardil',
+    html: `<p>Kaardil on Krimm, mille Venemaa annekteeris 2014. aastal, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Klõpsa alal või märgil, et lugeda lähemalt.</p>
+<p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button> Venemaa droonirünnakud kuude kaupa ja Ukraina löögid naftasadamatele.</p>`,
+    src: ['pbs1012']
+  },
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
@@ -242,6 +248,9 @@ export const TIMELINE_MARKS = {
 export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'päritolu teadmata või kinnitamata' };
 export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maapinnalt', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
 /** What an incident abroad was, when it was not a drone: the origin is that of the missile, or of the drones that hit a ship. */
+/** The bar under the map «Ukraina». */
+export const UA_KEY = 'Täidetud ala: Krimm, mille Venemaa annekteeris 2014. aastal. Viirutatud ala: neli oblastit, mille annekteerimisest Venemaa teatas 2022. aastal; viirutus näitab halduspiire, mitte rindejoont. Klõpsa alal, et lugeda ÜRO seisukohta.';
+
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
   ship: { ua: 'Ukraina droonid', ru: 'Vene droon', unk: 'kinnitamata päritoluga droonid' }
@@ -257,6 +266,8 @@ export const LEGEND = [
   ['abk-missile-ru', 'rakett', 'euroopa'],
   ['abk-ship-unk', 'laev, mida tabasid droonid', 'euroopa'],
   ['ab-ru-sel', 'valitud märk', 'euroopa'],
+  ['uaCrimea', 'Krimm, mille Venemaa annekteeris 2014', 'ukraina'],
+  ['uaClaimed', 'neli oblastit, mille annekteerimisest Venemaa teatas 2022 (halduspiirid, mitte rindejoon)', 'ukraina'],
   ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
   ['track', 'jälg Eesti õhupildis', 'lend'],

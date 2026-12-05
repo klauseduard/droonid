@@ -738,6 +738,11 @@ export const SOURCES = {
     "t": "Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office",
     "u": "https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office"
   },
+  "pbs1012": {
+    "s": "PBS NewsHour (AP), 12.10.2022",
+    "t": "PBS NewsHour (AP), 12.10.2022: United Nations demands Russia reverse ‘illegal’ annexations of Ukraine regions",
+    "u": "https://www.pbs.org/newshour/world/united-nations-demands-russia-reverse-illegal-annexations-of-ukraine-regions"
+  },
   "unRes": {
     "s": "ÜRO Peaassamblee, 02.03.2022",
     "t": "ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine",

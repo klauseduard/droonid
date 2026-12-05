@@ -387,6 +387,7 @@ SRC.bnnSpruds = { s: 'BNN (LETA), 10.05.2026', t: 'BNN (LETA), 10.05.2026: Latvi
 SRC.aj0528 = { s: 'Al Jazeera, 28.05.2026', t: 'Al Jazeera, 28.05.2026: Latvia parliament approves new gov’t after drone dispute toppled coalition', u: 'https://www.aljazeera.com/news/2026/5/28/latvia-parliament-approves-new-govt-after-drone-dispute-toppled-coalition' };
 SRC.mk0528 = { s: 'Läti valitsus, 29.05.2026', t: 'Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office', u: 'https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office' };
 // Ukraine (src/content/ukraine.js)
+SRC.pbs1012 = { s: 'PBS NewsHour (AP), 12.10.2022', t: 'PBS NewsHour (AP), 12.10.2022: United Nations demands Russia reverse ‘illegal’ annexations of Ukraine regions', u: 'https://www.pbs.org/newshour/world/united-nations-demands-russia-reverse-illegal-annexations-of-ukraine-regions' };
 SRC.unRes = { s: 'ÜRO Peaassamblee, 02.03.2022', t: 'ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine', u: 'https://documents.un.org/doc/undoc/gen/n22/293/36/pdf/n2229336.pdf' };
 SRC.unVote = { s: 'UN News, 02.03.2022', t: 'UN News, 02.03.2022: General Assembly resolution demands end to Russian offensive in Ukraine', u: 'https://news.un.org/en/story/2022/03/1113152' };
 SRC.isis2024 = { s: 'ISIS, 09.2024', t: 'Institute for Science and International Security, 26.09.2024: Update: Alabuga’s Production Rate of Shahed 136 Drones', u: 'https://isis-online.org/isis-reports/update-alabugas-production-rate-of-shahed-136-drones' };

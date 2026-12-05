@@ -25,7 +25,7 @@ import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -43,7 +43,7 @@ const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null, topics = null, float = null;
-const MAP_VIEWS = ['euroopa', 'regioon', 'eesti'];
+const MAP_VIEWS = ['euroopa', 'ukraina', 'regioon', 'eesti'];
 
 function fail(message) { const el = $('fail'); el.textContent = message; el.hidden = false; }
 
@@ -58,6 +58,7 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina', title: v.title, html: v.html, src: v.src }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -288,6 +289,7 @@ function drawBar() {
   if (topic) return;   // a topic writes its own bar
   if (scene) drawSceneControls();
   else if (wide) drawAbroadTimeline();
+  else if (state.view === 'ukraina') $('track').innerHTML = `<p class="ua-key">${UA_KEY}</p>`;
   else if (state.run) drawRunTimeline();
   else drawCalendar();
 }
@@ -395,9 +397,11 @@ function showView(view, keepCamera) {
     const wide = view === 'euroopa';
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
+    mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
     if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
+    else if (view === 'ukraina') mapView.setLayers({ scheme: false, nov11: false, incidents: false });
     else if (gulf) mapView.setLayers({ scheme: false, nov11: false, incidents: true, gulf: true });
     else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
@@ -545,13 +549,15 @@ function syncMenus() {
 
 function buildLegend() {
   const icons = mapView.icons(), ul = $('legend-list');
-  const mode = state.view === 'euroopa' ? 'euroopa' : state.run ? 'lend' : 'kaart';
+  const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : 'kaart';
   ul.textContent = '';
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="color-mix(in srgb,var(--amber) 12%,transparent)" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
-    alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>'
+    alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
+    uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--amber) 32%,var(--plate))" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
+    uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--amber)" stroke-width="1.3"/></svg>'
   };
   for (const [key, text, where] of LEGEND) {
     if (!where.split(' ').includes(mode)) continue;

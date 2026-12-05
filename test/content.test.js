@@ -8,7 +8,7 @@ import { DEMOS } from '../src/sim/scenarios.js';
 
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
-  assert.deepEqual(MAPS.map((m) => m.id), ['euroopa', 'regioon', 'laht', 'eesti', 'piiriala']);
+  assert.deepEqual(MAPS.map((m) => m.id), ['euroopa', 'ukraina', 'regioon', 'laht', 'eesti', 'piiriala']);
   assert.deepEqual(TOPICS.map((t) => t.id), ['ukraina', 'kulg', 'sees', 'tyybid', 'torje', 'suudistused']);
   // every flight has a group heading, a view of the map and a camera; the maps are not flights
   const flights = SCENARIOS.filter((s) => s.group);

@@ -84,7 +84,17 @@ export const UKRAINE = {
     src: ['unRes', 'afpSep25', 'isisSep26'] }
 };
 
+/** The two areas of the map «Ukraina». They are administrative borders, not the line of contact. */
+export const UA_AREAS = {
+  krimm: { title: 'Krimm',
+    html: '<p>Venemaa annekteeris Krimmi poolsaare 2014. aastal. ÜRO Peaassamblee võttis samal aastal vastu resolutsiooni, mis kinnitab Ukraina territoriaalset terviklikkust ja kuulutab annekteerimiseni viinud referendumi ebaseaduslikuks; poolt hääletas 100 riiki, vastu 11 ja 58 jäi erapooletuks. Selle mudeli kaardid näitavad Krimmi Ukraina osana.</p>',
+    src: ['pbs1012'] },
+  annekt: { title: 'Neli oblastit, mille annekteerimisest Venemaa teatas',
+    html: '<p>Venemaa teatas 2022. aasta septembris Donetski, Luhanski, Hersoni ja Zaporižžja oblasti annekteerimisest pärast «referendumeid», mida Ukraina ja lääneriigid peavad näilisteks. ÜRO Peaassamblee mõistis 12. oktoobril 2022 hukka «ebaseadusliku annekteerimise katse» ja nõudis selle viivitamatut tühistamist; poolt hääletas 143 riiki, vastu 5 ja 35 jäi erapooletuks.</p><p>Viirutus näitab nende oblastite halduspiire, mitte rindejoont.</p>',
+    src: ['pbs1012'] }
+};
+
 export function ukraineSources() {
   return [...new Set([...MONTHLY_SRC, ...Object.values(MONTH_NOTES).flatMap((x) => x.src), ...PORT_STRIKES.flatMap((s) => s.src),
-    ...Object.values(UKRAINE.overview).flatMap((o) => o.src), ...UKRAINE.place.src])];
+    ...Object.values(UKRAINE.overview).flatMap((o) => o.src), ...UKRAINE.place.src, ...Object.values(UA_AREAS).flatMap((x) => x.src)])];
 }
