@@ -144,7 +144,7 @@ const abroad = INC.map((m, k) => {
 {
   const e = abroad.find((x) => x.when === '15.09.2026' && x.country === 'LT');
   if (!e || !e.text.includes('Gerbera-2')) throw new Error('the entry of 15.09.2026 in Lithuania has changed; check the correction');
-  e.text = 'Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.';
+  e.text = 'Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera-tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.';
   e.src = ['lrtArmy26', 'lrtPres26', 'lrtExpl26'];
 }
 
