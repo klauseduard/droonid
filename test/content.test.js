@@ -34,3 +34,28 @@ test('every source that «Lennu kulg» cites is in the list of sources', () => {
   assert.deepEqual(keys.filter((k) => !SOURCES[k]), []);
   assert.deepEqual(CHAIN.map((c) => c.n), [1, 2, 3, 4, 5, 6]);
 });
+
+test('every figure of the drone comparison names who states it, and every source exists', async () => {
+  const { MODELS, modelSources } = await import('../src/content/models.js');
+  for (const m of MODELS) {
+    for (const key of ['speed', 'range', 'warhead', 'price']) {
+      const f = m[key];
+      if (!f) continue;
+      assert.equal(typeof f.v, 'number', `${m.id}.${key}: no value`);
+      assert.ok(f.who && f.who.length > 3, `${m.id}.${key}: no source named`);
+      if (f.lo != null) assert.ok(f.lo < f.v, `${m.id}.${key}: the lower end is not below the value`);
+    }
+    if (m.span) assert.ok(m.length && m.sizeWho, `${m.id}: a size without a length or a source`);
+    assert.ok(['ua', 'ru', 'def'].includes(m.origin), `${m.id}: origin ${m.origin}`);
+  }
+  assert.deepEqual(modelSources().filter((k) => !SOURCES[k]), []);
+  // the two Ukrainian types that were identified after falling in Finland and Lithuania are in the comparison
+  for (const id of ['an196', 'fp1', 'geran2']) assert.ok(MODELS.find((m) => m.id === id), id);
+});
+
+test('every part of the blueprint has a text, and its sources exist', async () => {
+  const { PARTS } = await import('../src/content/mechanism.js');
+  assert.deepEqual(PARTS.map((p) => p.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (const p of PARTS) assert.ok(p.html.length > 40, p.id);
+  assert.deepEqual(PARTS.flatMap((p) => p.src).filter((k) => !SOURCES[k]), []);
+});

@@ -3,7 +3,7 @@
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
 //   lohkepea  warhead mass
-//   hind      unit price, beside an interceptor drone
+//   hind      unit price, beside an interceptor drone and two air-to-air missiles, on a logarithmic scale
 //
 // Invariant: every bar and every time is computed from one published figure of MODELS and drawn only when the
 // figure exists; a missing figure is drawn as «andmed puuduvad», never estimated.
@@ -63,8 +63,8 @@ export function createCompare(stage, bar, ui) {
   function drawModels() {
     const s = 24;   // pixels per metre
     let y = 10, h = '';
-    for (const o of ['ua', 'ru', 'int']) {
-      const list = models.filter((m) => m.origin === o);
+    for (const o of ['ua', 'ru', 'def']) {
+      const list = models.filter((m) => m.origin === o && !m.only);
       if (!list.length) continue;
       const tall = Math.max(60, ...list.map((m) => (m.span ? m.span * s : 60)));
       h += `<text class="row" x="10" y="${y + 14}">${COMPARE.rows[o]}</text>`;
@@ -85,12 +85,19 @@ export function createCompare(stage, bar, ui) {
     return `<svg class="cmp hangar" viewBox="0 0 1000 ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
   }
 
-  /** Horizontal bars of one figure, with an optional reference line. */
-  function drawBars(key, unit, ref, refLabel, extra) {
-    const list = models.slice();
-    const vmax = Math.max(...list.map((m) => (m[key] && m[key].v) || 0), ref || 0) * 1.08;
-    const x0 = 250, x1 = 820, X = (v) => x0 + (x1 - x0) * v / vmax, rowH = 34;
+  /**
+   * Horizontal bars of one figure, with an optional reference line. A means of defence appears only where it has the
+   * figure; an entry with `only` appears only in those modes. log: a logarithmic axis from 1000 upwards.
+   */
+  function drawBars(key, unit, ref, refLabel, extra, log) {
+    const list = models.filter((m) => (!m.only || m.only.includes(mode)) && (m.origin !== 'def' || (m[key] && m[key].v != null)));
+    const vmax = Math.max(...list.map((m) => (m[key] && m[key].v) || 0), ref || 0) * (log ? 1.6 : 1.08);
+    const L0 = 3, L1 = log ? Math.log10(vmax) : 0;
+    const x0 = 250, x1 = extra ? 640 : 800, rowH = 34;
+    const X = (v) => (log ? x0 + (x1 - x0) * (Math.log10(Math.max(v, 1000)) - L0) / (L1 - L0) : x0 + (x1 - x0) * v / vmax);
     let h = `<svg class="cmp bars" viewBox="0 0 1000 ${list.length * rowH + 70}" role="group" aria-label="${COMPARE.modes.find((x) => x.id === mode).label}">`;
+    // the reference line first, so that the bars and their labels lie over it
+    if (ref) h += `<path class="ref" d="M${X(ref)} 18V${list.length * rowH + 30}"/><text class="reft" x="${X(ref) + 6}" y="${list.length * rowH + 48}">${refLabel}</text>`;
     list.forEach((m, i) => {
       const y = 30 + i * rowH, f = m[key];
       const label = `<text class="nm" x="${x0 - 12}" y="${y + 15}" text-anchor="end">${m.name} ${origin(m)}</text>`;
@@ -101,7 +108,10 @@ export function createCompare(stage, bar, ui) {
         : `<text class="none" x="${x0 + 4}" y="${y + 16}">${COMPARE.noData}</text>`;
       h += pickable(m, label + bar, 0, 0);
     });
-    if (ref) h += `<path class="ref" d="M${X(ref)} 18V${list.length * rowH + 30}"/><text class="reft" x="${X(ref) + 6}" y="${list.length * rowH + 48}">${refLabel}</text>`;
+    if (log) for (let e = 3; e <= Math.floor(L1); e++) {
+      const x = X(10 ** e);
+      h += `<path class="tick" d="M${x} 20V${list.length * rowH + 34}"/><text class="dim" x="${x}" y="${list.length * rowH + 48}" text-anchor="middle">${(10 ** e).toLocaleString('et-EE')}</text>`;
+    }
     return h + '</svg>';
   }
 
@@ -116,7 +126,7 @@ export function createCompare(stage, bar, ui) {
   function race() {
     const el = stage.querySelector('#cmp-race');
     if (!el) return;
-    const list = shown('speed');
+    const list = shown('speed').filter((m) => m.origin !== 'def');   // an interceptor does not fly to Ust-Luga
     if (raf) cancelAnimationFrame(raf);
     const t0 = performance.now(), H = list.length * 26 + 40;
     const draw1 = (hours) => {
@@ -146,7 +156,7 @@ export function createCompare(stage, bar, ui) {
       : mode === 'kiirus' ? drawSpeed()
         : mode === 'kaugus' ? drawBars('range', 'km', COMPARE.toTarget, COMPARE.toTargetLabel)
           : mode === 'lohkepea' ? drawBars('warhead', 'kg')
-            : drawBars('price', COMPARE.priceUnit);
+            : drawBars('price', COMPARE.priceUnit, null, null, null, true);
     setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${COMPARE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${COMPARE.note}</p></div>`);
     for (const g of stage.querySelectorAll('[data-model]')) {
       const go = () => ui.model(g.dataset.model === sel ? null : g.dataset.model);

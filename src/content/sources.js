@@ -298,6 +298,96 @@ export const SOURCES = {
     "t": "RBC-Ukraine, 21.04.2026: Russian drones guided live to hit cars and troops – Ukrainian Air Force",
     "u": "https://newsukraine.rbc.ua/news/russian-drones-guided-live-to-hit-cars-and-1776759308.html"
   },
+  "ukrob2022": {
+    "s": "ArmyInform, 17.10.2022",
+    "t": "ArmyInform, 17.10.2022: Укроборонпром анонсував завершення розробки вітчизняного БПЛА",
+    "u": "https://armyinform.com.ua/2022/10/17/ukroboronprom-anonsuvav-zavershennya-rozrobky-vitchyznyanogo-bpla/"
+  },
+  "milLiutyi": {
+    "s": "Militarnyi, 25.11.2024",
+    "t": "Militarnyi, 25.11.2024: Liutyi Attack Drone Upgraded for Strikes with Increased Payload",
+    "u": "https://militarnyi.com/en/news/liutyi-attack-drone-upgraded-for-strikes-with-increased-payload/"
+  },
+  "kpLiutyi": {
+    "s": "Kyiv Post, 19.05.2024",
+    "t": "Kyiv Post, 19.05.2024: Hello ‘Liutiy’ UAV – Goodbye Russian Oil Refineries",
+    "u": "https://www.kyivpost.com/post/32898"
+  },
+  "kpFP1": {
+    "s": "Kyiv Post, 02.12.2025",
+    "t": "Kyiv Post, 02.12.2025: What Is Fire Point? Co-founders Break Silence at First Public Briefing",
+    "u": "https://www.kyivpost.com/post/65428"
+  },
+  "upFP1": {
+    "s": "Ukrainska Pravda, 18.06.2026",
+    "t": "Ukrainska Pravda, 18.06.2026: Ukrainian defence company Fire Point presents upgraded FP-1/2 drones with extended range",
+    "u": "https://www.pravda.com.ua/eng/news/2026/06/18/8039970/"
+  },
+  "huttonFP1": {
+    "s": "Covert Shores, 23.07.2026",
+    "t": "Covert Shores (H I Sutton), 23.07.2026: Ukrainian FP-1 / FP-2 Deep Strike Drones",
+    "u": "https://www.hisutton.com/FP-1-Drone.html"
+  },
+  "kp23": {
+    "s": "Kyiv Post, 10.12.2023",
+    "t": "Kyiv Post, 10.12.2023: A Technophile’s Guide to the Evolution of Russian Shahed Drones",
+    "u": "https://www.kyivpost.com/post/25204"
+  },
+  "isisWarhead": {
+    "s": "ISIS, 2024",
+    "t": "Institute for Science and International Security, 2024: Alabuga’s Shahed 136 (Geran 2) Warheads: A Dangerous Escalation",
+    "u": "https://isis-online.org/isis-reports/detail/alabugas-shahed-136-geran-2-warheads-a-dangerous-escalation/"
+  },
+  "milHUR": {
+    "s": "Militarnyi, 18.02.2025",
+    "t": "Militarnyi, 18.02.2025: Ukrainian Defense Intelligence: Russians Significantly Modernized Shahed and Gerbera Drones",
+    "u": "https://militarnyi.com/en/news/ukrainian-defense-intelligence-russians-significantly-modernized-shahed-and-gerbera-drones/"
+  },
+  "milGeran3": {
+    "s": "Militarnyi, 16.09.2025",
+    "t": "Militarnyi, 16.09.2025: Ukrainian Intelligence Releases Detailed Analysis of Russian Geran-3 Jet-Powered UAV",
+    "u": "https://militarnyi.com/en/news/ukrainian-intelligence-releases-detailed-analysis-of-russian-geran-3-jet-powered-uav-series-u"
+  },
+  "kpGeran5": {
+    "s": "Kyiv Post, 19.01.2026",
+    "t": "Kyiv Post, 19.01.2026: Russia’s Jet-Powered Geran-5 Drone Can Fly 600 km/h, Carry 90 kg Warhead – HUR",
+    "u": "https://www.kyivpost.com/post/68327"
+  },
+  "milGeran5": {
+    "s": "Militarnyi, 23.10.2026",
+    "t": "Militarnyi, 23.10.2026: Russia Deploying Two New Variants of Geran-5: What Is Known About Them",
+    "u": "https://militarnyi.com/en/news/russia-deploys-two-new-variants-of-geran-5/"
+  },
+  "hurGerbera": {
+    "s": "Ukraina sõjaväeluure: Gerbera",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: Gerbera",
+    "u": "https://war-sanctions.gur.gov.ua/en/uav/329"
+  },
+  "hurGerbera2": {
+    "s": "Ukraina sõjaväeluure: Gerbera-2",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: Gerbera-2 UAV",
+    "u": "https://war-sanctions.gur.gov.ua/en/page-gerbera-2"
+  },
+  "isisDecoy": {
+    "s": "ISIS, 18.12.2024",
+    "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",
+    "u": "https://isis-online.org/isis-reports/detail/russian-decoy-drones-that-depend-on-western-parts-pose-a-great-challenge"
+  },
+  "biSting": {
+    "s": "Business Insider, 12.08.2025",
+    "t": "Business Insider (AOL vahendusel), 12.08.2025: A $2,500 interceptor drone built to destroy Iranian Shaheds was recorded flying at the speed of a bullet train",
+    "u": "https://www.aol.com/news/2-500-interceptor-drone-built-034112966.html"
+  },
+  "kiAim": {
+    "s": "Kyiv Independent, 11.09.2025",
+    "t": "Kyiv Independent, 11.09.2025: NATO’s response to Russian drones reveals glaring issue with Europe’s air defenses",
+    "u": "https://kyivindependent.com/natos-response-to-russian-drones-reveals-glaring-issue-with-europes-air-defenses"
+  },
+  "milAim": {
+    "s": "Militarnyi, 11.09.2025",
+    "t": "Militarnyi, 11.09.2025: Shooting Down Russian Drones in Poland Cost NATO Millions",
+    "u": "https://militarnyi.com/en/news/shooting-down-russian-drones-in-poland-cost-nato-millions/"
+  },
   "errKiviselg": {
     "s": "ERR, 27.03.2026",
     "t": "ERR, 27.03.2026: Kiviselg: Venemaa tegi sel nädalal Ukrainale kogu sõja suurima õhurünnaku",
