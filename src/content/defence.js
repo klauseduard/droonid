@@ -41,7 +41,7 @@ export const DEFENCE = {
     { id: 'eelarve', label: 'Sõjalised kulud' }
   ],
   hint: {
-    kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et kuulipilduja ja keskmaa raketisüsteem mahuksid ühele joonisele. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
+    kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
     alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
@@ -55,12 +55,12 @@ export const DEFENCE = {
   layersLabel: 'Eesti tõrjevahendite ulatus: kaugus ja kõrgus',
   budgetLabel: 'Sõjalised kulud protsendina SKP-st',
   axisDistance: 'kaugus (logaritmiline skaala)',
-  axisHeight: 'kõrgus',
-  band: 'alla 100 m: siin lendasid Eestisse sattunud droonid',
+  axisHeight: 'kõrgus (logaritmiline skaala)',
+  band: 'alla 100 m: siin näevad radarid kaitseministri sõnul drooni vaid katkendlikult',
   noReach: 'Ulatust selle mudeli allikad ei anna:',
   back: 'Kõik riigid',
   overview: {
-    kihid: { title: 'Millega Eesti droone tõrjub', html: '<p>Joonisel on Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad. Nende asukohti mudel ei näita.</p>' + '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuliüksus jõudis Ämarisse 22. juunil 2026.</p>' + '<p>Eestil endal hävitajaid ei ole. Kaitseväe sõnul kaitsevad Balti riikide õhuruumi liitlaste hävitajad, mis vahetuvad tavaliselt iga nelja kuu järel; vaata «Liitlaste hävitaja».</p>', src: ['michal0330', 'ewIris', 'milAmari'] },
+    kihid: { title: 'Millega Eesti droone tõrjub', html: '<p>Joonisel on Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad. Nende asukohti mudel ei näita.</p>' + '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuleüksus jõudis Ämarisse 22. juunil 2026.</p>' + '<p>Eestil endal hävitajaid ei ole. Kaitseväe sõnul kaitsevad Balti riikide õhuruumi liitlaste hävitajad, mis vahetuvad tavaliselt iga nelja kuu järel; vaata «Liitlaste hävitaja».</p>', src: ['michal0330', 'ewIris', 'milAmari', 'herem'] },
     alla: { title: 'Millega droone alla tulistatakse',
       html: '<p>Peaministri sõnul tegutsevad Eestis ja Leedus NATO Balti õhuturbe raames liitlaste hävitajad. Need hävitajad on tulistanud alla kõik droonid, mis selle mudeli allikate järgi on Balti riikide kohal alla tulistatud. Kõigil juhtudel, kus relv on teada, oli see õhk-õhk-rakett. Valitsuste avaldused, mida selle mudeli jaoks loeti, raketi tüüpi ei nimeta; meedia on anonüümsetele allikatele viidates nimetanud rakette AIM-9X ja AIM-120.</p>'
         + '<h3>Mida see maksab</h3>' + '<p>Ühe väljalennu ega allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot ja rakett AMRAAM (AIM-120) umbes 1,5 miljonit eurot. Võrdluseks maksab Yle andmetel maapealse õhutõrjesüsteemi IRIS-T rakett 400 000 eurot ja Ukrainas toodetud püüdurdroon Sting veidi üle 2000 euro. Need on ajakirjanike hinnangud, mitte valitsuste arvud, ja mudel neid kokku ei liida.</p>',
@@ -69,13 +69,13 @@ export const DEFENCE = {
       html: '<p>Joonisel on Stockholmi rahu-uuringute instituudi SIPRI andmed 2025. aasta kohta. SIPRI arvutab kõigi riikide sõjalised kulud ühe meetodiga, ka Venemaa ja Ukraina omad; need kaks on SIPRI hinnangud. SIPRI hinnangul olid Ukraina sõjalised kulud ligi 40 protsenti SKP-st ja Venemaa omad 7,5 protsenti.</p><p>Riikide endi 2026. aasta eelarvearvud avanevad riigi tulbal klõpsates. Need on arvutatud riigiti eri moodi ega ole omavahel täpselt võrreldavad.</p>',
       src: ['sipriDb', 'sipriFact'] }
   },
-  ownMeans: '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuliüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
+  ownMeans: '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuleüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
   ownMeansSrc: ['michal0330', 'ewIris', 'heremJets']
 };
 
 export const LAYERS = [
   { id: 'iris', name: 'IRIS-T SLM', role: 'Keskmaa õhutõrjesüsteem', status: 'tarnimisel', reachKm: 40, heightKm: 20,
-    html: '<p>Kaitseväe andmetel tõrjub IRIS-T SLM lennukeid, helikoptereid ja tiibrakette kuni umbes 40 km kaugusel ja kuni 20 km kõrgusel. Kaitseinvesteeringute keskus hankis kolm tuliüksust; esimene jõudis Eestisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Õhuväe ülema sõnul võib operaatorite väljaõpe võtta kuid.</p><p>Soome Yle hinnangul maksab üks IRIS-T rakett umbes 400 000 eurot.</p>',
+    html: '<p>Kaitseväe andmetel tõrjub IRIS-T SLM lennukeid, helikoptereid ja tiibrakette kuni umbes 40 km kaugusel ja kuni 20 km kõrgusel. Kaitseinvesteeringute keskus hankis kolm tuleüksust; esimene jõudis Eestisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Õhuväe ülema sõnul võib operaatorite väljaõpe võtta kuid.</p><p>Soome Yle hinnangul maksab üks IRIS-T rakett umbes 400 000 eurot.</p>',
     src: ['milIrisSlm', 'yleCost'] },
   { id: 'mistral', name: 'Mistral', role: 'Lühimaa õhutõrjeraketisüsteem', status: 'kasutusel', reachKm: 8, heightKm: 6,
     html: '<p>Mistral on kaitseväes kasutusel. Kaitseministeeriumi andmetel tabab see õhusihtmärke kuni kuue kilomeetri kaugusel. Tootja MBDA andmetel ulatub uusima versiooni Mistral 3 tabamiskaugus kuni 8 km ja -kõrgus kuni 6 km ning selle sihtmärkide hulka kuuluvad ka droonid. Joonisel on tootja arvud.</p><p>Eesti hangib Mistrali rakette koos Belgia, Küprose, Prantsusmaa ja Ungariga.</p>',
