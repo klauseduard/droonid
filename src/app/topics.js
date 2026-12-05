@@ -6,11 +6,13 @@
 
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
-import { SIZES_NOTE, SIZES_SRC, SIZES_SVG, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
+import { SIZES_SRC, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
 import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT } from '../content/mechanism.js';
 import { TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
+import { createCompare } from './compare.js';
+import { COMPARE, MODELS, modelSources } from '../content/models.js';
 
 const uniq = (a) => [...new Set(a)];
 const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
@@ -63,7 +65,7 @@ export function createTopics(stage, track, panel, handlers) {
     panel() {
       const part = PARTS.find((x) => x.id === sel);
       if (part) {
-        panel.show({ eyebrow: `Drooni sees · ${part.n}`, title: part.title,
+        panel.show({ eyebrow: `Drooni sees · ${part.n}. osa`, title: part.title,
           html: part.html + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
         bindPane({ step: () => pick(null) });
         return;
@@ -87,20 +89,39 @@ export function createTopics(stage, track, panel, handlers) {
 
   // ---------- «Droonitüübid» ----------
   const tyybid = {
-    stage() {
-      let cards = '<div class="types">';
-      for (const c of TYPES) cards += `<div class="type">${c.svg}<p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div>`;
-      setHtml(stage, `<div class="topic-scroll">${cards}</div><p class="ui note">${TYPES_NOTE}</p><figure class="fig"><div class="fig-scroll sizes">${SIZES_SVG}</div><figcaption>${SIZES_NOTE}</figcaption></figure></div>`);
-      live = null;
-    },
-    bar() { setHtml(track, ''); },
+    stage() { live = createCompare(stage, track, { model: (id) => pick(id), mode: () => {} }); },
+    bar() {},   // the comparison writes its own bar
     panel() {
-      const more = TYPES_MORE.map((m) => `<h3>${m.title[0].toUpperCase() + m.title.slice(1)}</h3>${m.html}`).join('');
-      panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet.', html: TYPES_INTRO + more,
-        src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src)]) });
+      const m = MODELS.find((x) => x.id === sel);
+      if (m) {
+        panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
+          html: modelCard(m) + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${COMPARE.back}</button></p>`, src: m.src });
+        bindPane({ step: () => pick(null) });
+        return;
+      }
+      const tasks = '<ul class="tasks">' + TYPES.map((c) => `<li><div class="sv">${c.svg}</div><div><p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div></li>`).join('') + '</ul>';
+      const more = TYPES_MORE.map((x) => `<h3>${x.title[0].toUpperCase() + x.title.slice(1)}</h3>${x.html}`).join('');
+      panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet.',
+        html: TYPES_INTRO + `<p class="ui">${COMPARE.panelHint}</p><h3>${COMPARE.tasksTitle}</h3>` + tasks + `<p class="ui note">${TYPES_NOTE}</p>` + more,
+        src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((x) => x.src), ...modelSources()]) });
     },
-    select() {}
+    select() { if (live && live.select) live.select(sel); }
   };
+
+  /** The card of one model: each figure with who states it. */
+  function modelCard(m) {
+    const row = (label, f, unit) => {
+      if (!f) return '';
+      const val = f.v == null ? COMPARE.noData : `${f.text || String(f.v).replace('.', ',')}${unit ? ' ' + unit : ''}`;
+      return `<tr><th>${label}</th><td>${val}${f.who ? `<span class="who">${f.who}</span>` : ''}</td></tr>`;
+    };
+    const L = COMPARE.card;
+    return `<p class="task">${m.role}</p><table class="specs">`
+      + row(L.engine, m.engine ? { v: 1, text: m.engine.text, who: m.engine.who } : null)
+      + row(L.speed, m.speed, 'km/h') + row(L.range, m.range, 'km') + row(L.warhead, m.warhead, 'kg')
+      + row(L.size, m.span ? { v: 1, text: `${String(m.span).replace('.', ',')} m × ${String(m.length).replace('.', ',')} m`, who: m.sizeWho } : null)
+      + row(L.price, m.price, COMPARE.priceUnit) + '</table>' + (m.html || '');
+  }
 
   // ---------- «Süüdistused» ----------
   const suudistused = {
@@ -205,5 +226,5 @@ export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources()]);
+  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources()]);
 }

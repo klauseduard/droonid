@@ -3,9 +3,9 @@
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026' },
-  { id: 'regioon', label: 'Regioon', hint: 'teekonnad Ukrainast Soome laheni' },
+  { id: 'regioon', label: 'Regioon', hint: 'droonide lähenemissuunad Ukrainast Soome laheni' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
-  { id: 'eesti', label: 'Eesti', hint: 'juhtumid 2026' },
+  { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },
   { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' }
 ];
 
@@ -14,7 +14,7 @@ export const FLIGHT_GROUPS = { 'Näidislend': 'Näidislennud', 'Rekonstruktsioon
 
 /** «Teemad»: views that draw on the stage and show their text in the panel when the reader clicks something. */
 export const TOPICS = [
-  { id: 'kulg', label: 'Lennu kulg', hint: 'stardist sihtmärgini ja mis teel juhtuda võib' },
+  { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
   { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine' },
   { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
   { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' }

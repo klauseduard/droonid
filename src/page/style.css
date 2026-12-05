@@ -322,6 +322,43 @@ svg.blueprint .burst{fill:var(--amber);stroke:var(--plate)}
 .partlist .ps{display:block;color:var(--muted);font-size:13px}
 .partlist .ps.warn{color:var(--amber);font-weight:600}
 .partlist .ps:empty{display:none}
+/* «Droonitüübid» */
+.cmp-bar{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-stage .note{max-width:90ch}
+svg.cmp{display:block;width:100%;height:auto;min-width:700px}
+svg.cmp text{font-family:var(--font-display);fill:var(--ink)}
+svg.cmp .row{font:600 12px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;fill:var(--muted)}
+svg.cmp .nm{font-size:13px;font-weight:700} svg.cmp .dim{font:11px var(--font-mono);fill:var(--muted)}
+svg.cmp .o{font:600 10.5px var(--font-mono)} svg.cmp .o.ua{fill:var(--violet)} svg.cmp .o.ru{fill:var(--amber)} svg.cmp .o.int{fill:var(--teal)}
+svg.cmp .sil path,svg.cmp .sil rect,svg.cmp .sil circle{stroke:var(--ink);stroke-width:1.2}
+svg.cmp .sil.ua path,svg.cmp .sil.ua rect,svg.cmp .sil.ua circle{fill:color-mix(in srgb,var(--violet) 22%,var(--plate))}
+svg.cmp .sil.ru path,svg.cmp .sil.ru rect,svg.cmp .sil.ru circle{fill:color-mix(in srgb,var(--amber) 24%,var(--plate))}
+svg.cmp .sil.int path,svg.cmp .sil.int rect,svg.cmp .sil.int circle{fill:color-mix(in srgb,var(--teal) 22%,var(--plate))}
+svg.cmp .sil .arm{fill:none;stroke-width:2.2} svg.cmp .sil .eng{fill:var(--plate)}
+svg.cmp .mdl{cursor:pointer}
+svg.cmp .mdl:hover .nm,svg.cmp .mdl:focus-visible .nm{fill:var(--violet)}
+svg.cmp .mdl.sel .nm{fill:var(--pick)} svg.cmp .mdl.sel .sil path,svg.cmp .mdl.sel .sil rect{stroke:var(--pick);stroke-width:2}
+svg.cmp .scale{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg.cmp .unknown{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
+svg.cmp .bar.ua{fill:var(--violet)} svg.cmp .bar.ru{fill:var(--amber)} svg.cmp .bar.int{fill:var(--teal)}
+svg.cmp .bar.est{opacity:.55}
+svg.cmp .range{stroke:var(--paper);stroke-width:2;stroke-dasharray:2 2}
+svg.cmp .val{font-size:12.5px} svg.cmp .none{font-size:12.5px;fill:var(--muted);font-style:italic}
+svg.cmp .ref{stroke:var(--alert);stroke-width:1.6;stroke-dasharray:5 4} svg.cmp .reft{font:600 12px var(--font-display);fill:var(--alert)}
+svg.cmp.race .lane,svg.cmp.race .track{stroke:var(--line);stroke-width:1}
+svg.cmp.race .dot.ua{fill:var(--violet)} svg.cmp.race .dot.ru{fill:var(--amber)} svg.cmp.race .dot.int{fill:var(--teal)}
+svg.cmp.race .clock{font:600 13px var(--font-mono)}
+.pane .tasks{list-style:none;margin:8px 0;padding:0}
+.pane .tasks li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:14.5px/1.4 var(--font-display)}
+.pane .tasks svg{width:84px;height:auto}
+.pane .tasks h3{margin:0 0 2px !important;font-size:15px}
+.pane .tasks p{font-family:var(--font-display) !important;font-size:14px !important;line-height:1.4 !important;margin:0 0 4px !important}
+.pane .tasks .task,.pane p.task{font:11.5px/1.3 var(--font-mono) !important;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pane .tasks .ex{color:var(--muted)}
+.specs{width:100%;border-collapse:collapse;margin:6px 0 12px;font:14.5px/1.4 var(--font-display)}
+.specs th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;vertical-align:top;width:38%;border-top:1px solid var(--line)}
+.specs td{padding:6px 0;border-top:1px solid var(--line)}
+.specs .who{display:block;font:12px/1.35 var(--font-mono);color:var(--muted)}
 /* «Süüdistused» */
 svg.claim-lanes{display:block;width:100%;height:auto;min-width:720px}
 svg.claim-lanes .lane{stroke:var(--line);stroke-width:1}
