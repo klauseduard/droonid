@@ -488,6 +488,11 @@ export const SOURCES = {
     "t": "ERR, 23.10.2026: Herem: päris paljakäsi me droonisõjas pole",
     "u": "https://www.err.ee/1610173126/herem-paris-paljakasi-me-droonisojas-pole"
   },
+  "lbFP": {
+    "s": "LB.ua, 04.08.2026",
+    "t": "LB.ua, 04.08.2026: How is a drone’s price calculated? A closer look at the latest anti-corruption debate (Guardiani artiklile viidates)",
+    "u": "https://en.lb.ua/news/2026/08/04/39414_how_drones_price_calculated.html"
+  },
   "kp0608": {
     "s": "Kyiv Post, 08.06.2026",
     "t": "Kyiv Post, 08.06.2026: Ukraine’s Punishing Mid-Range Drone Bombardment of Russia – The Aircraft",
