@@ -10,6 +10,7 @@ import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD } from '../content/abroad.js';
 import { PLACES, ZONE_INFO } from '../content/places.js';
+import { GULF_GROUPS, GULF_PLACES } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
@@ -22,6 +23,7 @@ export const CAMERAS = {
   euroopa: { box: [3, 39.6, 39.2, 62], pitch: 0 },
   laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
+  laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
   regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
@@ -76,7 +78,8 @@ function staticData(geo) {
   const total = distKm(NEAREST_UA, TARGETS.ustluga.p), ticks = [];
   for (let d = 200; d < total; d += 200) ticks.push(point(interpolate(NEAREST_UA, TARGETS.ustluga.p, d / total), { icon: 'tick' }));
   const b = geo.detailBox;
-  const places = PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id }));
+  // the marks of the Gulf of Finland view carry gulf: true and are hidden elsewhere
+  const places = [...PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: false })), ...GULF_PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: true }))];
   return {
     'region-countries': geo.region.countries,
     'region-lakes': geo.region.lakes,
@@ -140,7 +143,7 @@ function buildStyle(c, data) {
       { id: 'links', type: 'line', source: 'links', paint: { 'line-color': c.violet, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
       { id: 'tracklinks', type: 'line', source: 'tracklinks', paint: { 'line-color': c.teal, 'line-width': 1.1, 'line-dasharray': [1.5, 2.5] } },
       sym('marks', 'marks', {}, { 'icon-size': byZoom(0.5, 0.85) }),
-      sym('places', 'places'),
+      sym('places', 'places', { filter: NOT_GULF }),
       sym('abroad', 'abroad', {}, { 'symbol-sort-key': ['get', 'order'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3.6, 0.8, 6, 1.15] }),
       sym('incidents', 'incidents', {}, { 'symbol-sort-key': ['get', 'order'] }),
       sym('ghosts', 'ghosts', {}, rotated),
@@ -181,6 +184,15 @@ function labelList() {
   return L;
 }
 
+/** The text of a place mark; marks that share a text take it from their group. */
+function placeInfo(id) {
+  const pl = PLACES.find((x) => x.id === id) || GULF_PLACES.find((x) => x.id === id);
+  return pl && pl.group ? Object.assign({}, pl, GULF_GROUPS[pl.group]) : pl;
+}
+
+/** Filter of the 'places' layer outside the Gulf of Finland view. */
+const NOT_GULF = ['!', ['get', 'gulf']];
+
 export function createMapView(container, geo, handlers = {}) {
   if (!maplibregl) throw new Error('MapLibre GL JS did not load');
   let colors = palette();
@@ -191,7 +203,7 @@ export function createMapView(container, geo, handlers = {}) {
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
   let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
   let alerted = '';
-  let showNov11 = true, showScheme = true;
+  let showNov11 = true, showScheme = true, showGulf = false;
   let selectedIncident = null;
 
   // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.
@@ -228,7 +240,8 @@ export function createMapView(container, geo, handlers = {}) {
   });
 
   // ---------- labels ----------
-  const labels = labelList().map((l) => {
+  const gulfLabels = GULF_PLACES.filter((pl) => pl.label).map((pl) => ({ text: pl.label, p: pl.p, cls: pl.icon === 'target' ? 'target' : 'note', z0: 0, z1: 20, anchor: 'left', only: 'laht' }));
+  const labels = [...labelList(), ...gulfLabels].map((l) => {
     const el = document.createElement('div');
     el.className = 'lbl ' + l.cls; el.textContent = l.text;
     const offset = l.anchor === 'left' ? [9, 0] : l.anchor === 'right' ? [-9, 0] : l.anchor === 'top' ? [0, 5] : l.anchor === 'bottom' ? [0, -9] : [0, 0];
@@ -259,7 +272,7 @@ export function createMapView(container, geo, handlers = {}) {
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide);
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide) || (l.only === 'kodu' && wide) || (l.only === 'laht' && !showGulf);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -323,7 +336,7 @@ export function createMapView(container, geo, handlers = {}) {
   map.on('click', (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
-    if (place) { const pl = PLACES.find((x) => x.id === place.properties.id); if (pl) infobox(pl, pl.p); return; }
+    if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); return; }
     const zone = map.queryRenderedFeatures(e.point, { layers: ['zones-fill'] })[0];
     if (!zone) { popup.remove(); return; }
     if (zone.properties.id === 'z-valdai') { const pl = PLACES.find((x) => x.id === 'valdai'); infobox(pl, pl.p); return; }
@@ -447,6 +460,8 @@ export function createMapView(container, geo, handlers = {}) {
   return {
     map,
     setRun, renderFrame,
+    /** Open the infobox of a place and bring the place into view. */
+    openPlace(id) { const pl = placeInfo(id); if (pl) { this.reveal(pl.p); infobox(pl, pl.p); } },
     /** l: { name, p } or null. */
     setListener(l) {
       listenerLabel.el.hidden = !l;
@@ -467,8 +482,9 @@ export function createMapView(container, geo, handlers = {}) {
       if (reduced) map.jumpTo(to); else map.flyTo(Object.assign(to, { duration: 1400, essential: true }));
     },
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
-    setLayers({ scheme, nov11, incidents }) {
+    setLayers({ scheme, nov11, incidents, gulf }) {
       showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
+      if (showGulf !== !!gulf) { showGulf = !!gulf; if (map.getLayer('places')) map.setFilter('places', showGulf ? null : NOT_GULF); popup.remove(); }
       refreshLabels();
       whenReady(applyToggles);
     },

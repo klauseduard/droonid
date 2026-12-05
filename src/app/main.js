@@ -15,6 +15,8 @@ import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
+import { GULF_COUNT, GULF_FINLAND, GULF_FINLAND_SRC, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
+import { PLACES } from '../content/places.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -44,6 +46,7 @@ function showCommentary() {
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
   if (state.scenario === 'suudistused') { showClaims(false); return; }
+  if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
     panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
@@ -58,6 +61,19 @@ function showCommentary() {
   }
   const v = VIEWS[state.view];
   panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+}
+
+/** The Gulf of Finland: what the drones aim at, and Finland's position. */
+function showGulf() {
+  const targets = [...PLACES.filter((p) => p.id === 'ustluga' || p.id === 'primorsk'), ...GULF_PLACES.filter((p) => p.kind === 'target')];
+  const strip = (h) => h.replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '');
+  let list = '<h3>Sihtmärgid</h3><ul class="targets">';
+  for (const p of targets) list += `<li data-place="${p.id}"><b>${p.title}</b> ${strip(p.html)}</li>`;
+  list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome kaardil tähistavad sinna kukkunud droone.</p>';
+  const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src), ...GULF_FINLAND_SRC])];
+  panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Droonid on teel Venemaa naftasadamate ja tehaste poole.',
+    html: GULF_TARGETS_INTRO + list + GULF_COUNT + GULF_FINLAND, src });
+  for (const li of document.getElementById('pane-selgitus').querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
 }
 
 /** Russia's accusation and the answers to it, in the order in which they were made. */
@@ -356,7 +372,7 @@ function setPlaying(on) {
 function setView(view, keepCamera) {
   // The widest view shows incidents only. A flight that is on the map ends when the reader goes there.
   // The accusation is shown on the Regioon view only; any other view returns to the incidents.
-  if (state.scenario === 'suudistused' && view !== 'regioon') { state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; }
+  if ((state.scenario === 'suudistused' || state.scenario === 'laht') && view !== 'regioon') { state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; }
   if (view === 'euroopa' && state.run) { setPlaying(false); state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; state.run = null; state.spec = null; mapView.setRun(null); panel.setRun(null); }
   state.view = view;
   hear();
@@ -383,9 +399,11 @@ function setView(view, keepCamera) {
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     const claims = state.scenario === 'suudistused';
-    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : view]);
+    const gulf = state.scenario === 'laht';
+    if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
     if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
     else if (claims) mapView.setLayers({ scheme: true, nov11: false, incidents: false });
+    else if (gulf) mapView.setLayers({ scheme: false, nov11: false, incidents: true, gulf: true });
     else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();
@@ -412,12 +430,12 @@ function setScenario(id) {
   setPlaying(false);
   state.scenario = id;
   $('scenario').value = id;
-  if (id === 'juhtumid' || id === 'suudistused') {
+  if (id === 'juhtumid' || id === 'suudistused' || id === 'laht') {
     state.run = null; state.spec = null; state.clock0 = null; state.listener = null;
     syncSound();
     mapView.setRun(null);
     panel.setRun(null);
-    setView(id === 'suudistused' ? 'regioon' : state.view === 'piiriala' ? 'eesti' : state.view);
+    setView(id === 'juhtumid' ? (state.view === 'piiriala' ? 'eesti' : state.view) : 'regioon');
     panel.select('selgitus');
     return;
   }
@@ -499,11 +517,13 @@ function start() {
       syncAbroadButtons();
       setView('euroopa');
     },
-    sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src)]
+    sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
+      ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, ...GULF_FINLAND_SRC, 'mtvKRP']
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); } });
   } catch (err) {
+    console.error(String((err && err.stack) || err));
     fail('Kaarti ei õnnestunud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
     showFallback();
     return;

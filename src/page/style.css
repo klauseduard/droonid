@@ -178,6 +178,9 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .claims li.ru i{background:var(--amber)} .claims li.ee i{background:var(--teal);transform:rotate(45deg)} .claims li.ua i{background:var(--violet);border-radius:50%}
 .claims time{display:block;font:12.5px/1.5 var(--font-mono);color:var(--muted)}
 .checks{margin:0 0 .8em;padding-left:20px}
+.targets{list-style:none;margin:6px 0 10px;padding:0}
+.targets li{padding:8px 0;border-top:1px solid var(--line);font:15px/1.45 var(--font-display);cursor:pointer}
+.targets li b{display:block}
 details.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;padding:8px 0}
 details.more summary{cursor:pointer;font:600 15px/1.4 var(--font-display)}
 details.more>div{margin-top:8px}

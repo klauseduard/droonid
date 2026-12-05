@@ -3,11 +3,11 @@
 
 export const PLACES = [
   { id: 'ustluga', p: [28.39, 59.68], icon: 'target', title: 'Ust-Luga',
-    html: '<p>Sadam ja naftaterminal Soome lahe lõunakaldal, Eesti piirist umbes 30 kilomeetri kaugusel. Ukraina droonid on seda 2026. aastal korduvalt rünnanud, esimest korda märtsi lõpus.</p><p>Mitu Eesti juhtumit langeb samale ööpäevale, mil rünnati Ust-Lugat: 25. märts, 27. märts ja 11. november.</p>',
-    src: ['upUL', 'err1111', 'wBalt'] },
+    html: '<p>Sadam Soome lahe lõunakaldal, Eesti piirist umbes 30 kilomeetri kaugusel. Siin on gaasikondensaadi töötlemise tehas ning nafta ja naftasaaduste terminalid.</p><p>Venemaa kohalike võimude teatel rünnati sadamat 2026. aasta märtsis viiel ööl: 22., 25., 27., 29. ja 31. märtsil. Reutersi avaldatud satelliidipiltide järgi sai tules kahjustada kaheksa naftasaaduste mahutit, umbes veerand terminali mahutitest. Sadamat rünnati uuesti aprillis, augustis, septembris ja 11. novembril, mil tulekahju oli näha Ida-Virumaalt.</p><p>Mitu Eesti juhtumit langeb samale ööpäevale, mil rünnati Ust-Lugat: 25. märts, 27. märts ja 11. november.</p>',
+    src: ['reutersPrimorsk', 'errNews1111', 'upUL', 'err1111', 'wBalt'] },
   { id: 'primorsk', p: [28.61, 60.37], icon: 'target', title: 'Primorsk',
-    html: '<p>Naftasadam Soome lahe põhjakaldal, Eesti piirist umbes 100 kilomeetri kaugusel. Ukraina ründas seda koos Ust-Lugaga 23.–25. märtsil 2026.</p>',
-    src: ['wBalt'] },
+    html: '<p>Naftasadam Soome lahe põhjakaldal, Eesti piirist umbes 100 kilomeetri kaugusel. Reutersi andmetel suudab sadam laadida miljon barrelit naftat päevas, ligi ühe protsendi maailma naftatarnetest.</p><p>Ukraina ründas sadamat koos Ust-Lugaga 2026. aasta märtsi lõpus. Reutersi avaldatud satelliidipiltide järgi sai kahjustada vähemalt kaheksa mahutit, vähemalt 40 protsenti sadama mahutitest.</p>',
+    src: ['reutersPrimorsk', 'wBalt'] },
   { id: 'peterburi', p: [30.31, 59.94], icon: 'target', title: 'Peterburi',
     html: '<p>Kaitseväe avaldatud joonisel on Ukraina droonidel Venemaa sihtmärkideni kaks teed; idapoolne viib Peterburi poole. 18. oktoobril 2026 plahvatas Leedus Ukraina droon, mis kuulus Leedu kaitseministri sõnul Peterburi piirkonna rünnakusse.</p>',
     src: ['kv0412', 'lrt'] },

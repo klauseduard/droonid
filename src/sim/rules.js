@@ -62,7 +62,7 @@ export const RULES = [
     text: 'Hävitaja väikseim kiirus on kaitseministri näites 220 km/h ja drooni kiirus 150 km/h. Hävitaja ei saa drooni kannul püsida, vaid möödub sellest. Mudelis lendab hävitaja drooni kõrval pikka ovaali: üks sirge lõik kulgeb drooni lähedalt, seejärel pöörab hävitaja laia kaarega tagasi ja tuleb uuesti. Iga möödumine on üks võimalus tulistada. Venemaa piirist hoiab hävitaja mudelis vähemalt 8 kilomeetri kaugusele; kui droon lendab piirile lähemal, jälgib hävitaja seda eemalt ega tulista. Oodates lendab hävitaja samasugust ovaali, sest õhus paigal seista ta ei saa. Kiirus, ovaali mõõtmed, pöörderaadius ja kaugus piirist on oletused.' },
   { id: 'soojus', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Soojusjälg',
-    text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Mudelis on kolbmootoriga drooni tabamise tõenäosus seetõttu väiksem kui reaktiivmootoriga drooni puhul; arvud on oletused.' },
+    text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Mudelis on kolbmootoriga drooni tabamise tõenäosus seetõttu väiksem kui reaktiivmootoriga drooni puhul. Arvud on oletused, mis lähtuvad 2026. aasta juhtumitest: teadaolevatest allatulistamise katsetest Balti riikide kohal õnnestus enamik, 11. novembril Leedus rakett ei tabanud.' },
   { id: 'maapealne', group: 'tuli', basis: 'allikas', src: ['herem'],
     title: 'Maapealne õhutõrje',
     text: 'Maapealne õhutõrje ei ole rahuajal kogu riigis pidevas valmiduses: see nõuaks üle tuhande inimese teenistust aasta ringi. Eesti kaardil mudel seda ei kujuta. Piiriala vaade näitab, miks tulistamine on piiratud ka valmiduse korral.' }
@@ -117,8 +117,8 @@ export const PARAMS = {
   fighterAudibleKm: { value: 20,  unit: 'km',    basis: 'oletus',  label: 'Kaugus, millest alates hävitaja heli mudelis ei kosta' },
   fireSafetyKm:    { value: 40,   unit: 'km',    basis: 'oletus',  label: 'Mööda lennanud raketi ohuala pikkus' },
   debrisKm:        { value: 6,    unit: 'km',    basis: 'oletus',  label: 'Ohutu kaugus linnast' },
-  pKillPiston:     { value: 0.35, unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, kolbmootor' },
-  pKillJet:        { value: 0.6,  unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, reaktiivmootor (lendudes praegu kasutamata)' }
+  pKillPiston:     { value: 0.7,  unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, kolbmootor' },
+  pKillJet:        { value: 0.8,  unit: '',      basis: 'oletus',  label: 'Tabamise tõenäosus möödalennul, reaktiivmootor (lendudes praegu kasutamata)' }
 };
 
 /** Plain values of the default parameters, with optional overrides. */

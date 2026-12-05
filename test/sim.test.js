@@ -251,3 +251,26 @@ test('the two shoot-downs follow their sources: times, places, and a fighter tha
     }
   }
 });
+
+test('every source that the content cites is in the list of sources', async () => {
+  const src = (await import('../src/content/sources.js'));
+  const SOURCES = src.SOURCES || src.SRC || src.default;
+  const used = new Map();
+  const add = (where, keys) => { for (const k of keys || []) used.set(k, where); };
+  const text = await import('../src/content/text.js');
+  for (const s of text.SCENARIOS) add('scenario ' + s.id, s.src);
+  add('claims', text.CLAIMS_RU_SRC);
+  const places = await import('../src/content/places.js');
+  for (const p of places.PLACES) add('place ' + p.id, p.src);
+  for (const z of Object.values(places.ZONE_INFO)) add('zone', z.src);
+  const gulf = await import('../src/content/gulf.js');
+  for (const p of gulf.GULF_PLACES) add('gulf ' + p.id, p.src);
+  for (const g of Object.values(gulf.GULF_GROUPS)) add('gulf group', g.src);
+  add('gulf', gulf.GULF_FINLAND_SRC); add('gulf', gulf.GULF_TARGETS_SRC);
+  const { RULES } = await import('../src/sim/rules.js');
+  for (const r of RULES) add('rule ' + r.id, r.src);
+  const missing = [...used].filter(([k]) => !SOURCES[k]).map(([k, w]) => `${k} (${w})`);
+  assert.deepEqual(missing, []);
+  // every mark of the Gulf of Finland view has a text of its own or of its group
+  for (const p of gulf.GULF_PLACES) assert.ok(p.html || gulf.GULF_GROUPS[p.group], p.id);
+});

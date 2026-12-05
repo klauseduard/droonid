@@ -66,6 +66,7 @@ export const VIEWS = {
 export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
   { id: 'suudistused', group: null, label: 'Süüdistused: väited ja nende kontroll' },
+  { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja Soome seisukoht' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
