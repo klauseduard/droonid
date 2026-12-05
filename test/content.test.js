@@ -59,3 +59,8 @@ test('every part of the blueprint has a text, and its sources exist', async () =
   for (const p of PARTS) assert.ok(p.html.length > 40, p.id);
   assert.deepEqual(PARTS.flatMap((p) => p.src).filter((k) => !SOURCES[k]), []);
 });
+
+test('every number of the simulation is either sourced or an assumption', async () => {
+  const { PARAMS } = await import('../src/sim/rules.js');
+  for (const [k, p] of Object.entries(PARAMS)) assert.ok(p.basis === 'allikas' || p.basis === 'oletus', `${k}: ${p.basis}`);
+});

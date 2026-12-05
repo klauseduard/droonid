@@ -84,7 +84,7 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
   if (!v09 || !v09.text.includes('Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri')) throw new Error('claim v09 has changed; check the distance comment');
-  v09.note = 'Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Kui lennata ainult üle Ukraina ja Venemaa, on lühimad teed umbes 710 ja 880 kilomeetrit.';
+  v09.note = 'Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit.';
   const fig = html.indexOf('</figure>', sec);
   const after = html.slice(fig, html.indexOf('<p class="x-src"', fig)).match(/<p>[\s\S]*?<\/p>/g);
   if (!after || after.length !== 2) throw new Error('expected two paragraphs after the accusation timeline');

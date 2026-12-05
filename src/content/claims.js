@@ -65,7 +65,7 @@ export const CLAIMS = [
     "date": "2026-04-14",
     "actor": "ru",
     "text": "Venemaa presidendi abi nimetab naaberriike rünnakute kaasosalisteks. Tema sõnul on Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri ja selline teekond nõuab läbitavate riikide nõusolekut.",
-    "note": "Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Kui lennata ainult üle Ukraina ja Venemaa, on lühimad teed umbes 710 ja 880 kilomeetrit."
+    "note": "Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit."
   },
   {
     "id": "v10",

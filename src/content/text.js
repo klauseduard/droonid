@@ -280,9 +280,9 @@ export const GROUP_TITLE = { droon: 'Droon', eesti: 'Eesti õhupilt ja ohuteavit
 export const ASSUME = {
   eyebrow: 'Mudeli eeldused',
   title: 'Mida mudel eeldab',
-  summary: (n, sourced, guessed, list) => `<p>Läbimängud kasutavad ${n} arvu. Allikast pärineb neist ${sourced}: ${list}. Ülejäänud ${guessed} on selle mudeli oletused, näiteks pöördekiirus, segamise suunaviga ja tabamise tõenäosus. Oletused on valitud nii, et mehhanismid oleksid näha; neid ei ole mõõdetud. Seepärast ei ole ükski läbimängu tulemus hinnang tegelikkusele.</p>`,
-  mechTitle: 'Mehhanismid',
-  mechIntro: 'Iga mehhanismi juures on kirjas, millest see lähtub. «Allikas» tähendab, et mehhanism kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita. «Arvud: oletus» tähendab, et mehhanism on allikast, kuid selle arvud on oletatud.',
+  summary: (n, sourced, guessed, list) => `<p>Mudelis on ${n} arvu. Allikast pärineb neist ${sourced}: ${list}. Ülejäänud ${guessed} on selle mudeli oletused, näiteks pöördekiirus, suunaviga segamise ajal ja tabamise tõenäosus. Oletused on valitud nii, et mehhanismid oleksid näha; neid ei ole mõõdetud. Seepärast ei ole ükski läbimängu tulemus hinnang tegelikkusele.</p>`,
+  mechTitle: 'Reeglid',
+  mechIntro: 'Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita. «Arvud: oletus» tähendab, et reegel pärineb allikast, kuid selle arvud on oletatud.',
   sourcedTitle: 'Allikast pärit arvud',
   guessedTitle: 'Oletatud arvud',
   guessedIntro: 'Need arvud on selle mudeli valik. Ükski allikas neid ei anna.'

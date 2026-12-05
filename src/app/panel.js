@@ -48,9 +48,10 @@ export function createPanel(handlers) {
   });
   (function rules() {
     const params = Object.values(PARAMS);
-    const sourced = params.filter((p) => p.basis !== 'oletus'), guessed = params.filter((p) => p.basis === 'oletus');
+    // every number is 'allikas' or 'oletus' (test/content.test.js), so the two lists cover all of them
+    const sourced = params.filter((p) => p.basis === 'allikas'), guessed = params.filter((p) => p.basis === 'oletus');
     const num = (p) => `${esc(p.label)}: <b>${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}</b>`;
-    const list = sourced.map((p) => `${esc(p.label.toLowerCase())} ${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}`).join('; ');
+    const list = sourced.map((p) => `${esc(p.label[0].toLowerCase() + p.label.slice(1))} (${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''})`).join('; ');
     let h = `<p class="eyebrow">${ASSUME.eyebrow}</p><h2>${ASSUME.title}</h2>` + ASSUME.summary(params.length, sourced.length, guessed.length, list);
     h += `<h3>${ASSUME.sourcedTitle}</h3><ul class="srclist">` + sourced.map((p) => `<li>${num(p)} <span class="chip ${p.basis}">${BASIS_LABEL[p.basis]}</span></li>`).join('') + '</ul>';
     h += `<h3>${ASSUME.mechTitle}</h3><p class="ui">${ASSUME.mechIntro}</p>`;
