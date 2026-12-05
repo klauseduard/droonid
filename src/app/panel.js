@@ -30,7 +30,22 @@ export function createPanel(handlers) {
 
   // ---------- the alert guide, rules and sources: written once ----------
   $('pane-ohuteavitus').innerHTML = '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
-    + ALERT_GUIDE + '<h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC);
+    + ALERT_GUIDE
+    + '<h3>Näited mudelis</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, kus teavituse reegel on näha.</p><ul class="examples">'
+    + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
+    + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
+    + '<li><button type="button" data-example="seadistus" data-jump="no-alert-water"><b>Teavitust ei anta.</b> Droon on Eesti õhuruumis Peipsi järve kohal ega liigu maismaa poole. Näidislend «Vale teekonnapunkt».</button></li>'
+    + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
+    + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühike rikkumine, teavituseta.</button></li>'
+    + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühike rikkumine, teavituseta.</button></li>'
+    + '<li><button type="button" data-incident="i0824"><b>24. august, Aakre.</b> Rusud leiti hiljem; sisenemise aega ei teata, seega teavitust anda ei saanud.</button></li>'
+    + '</ul><h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC);
+  $('pane-ohuteavitus').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.example) handlers.onExample(b.dataset.example, b.dataset.jump || null);
+    else if (b.dataset.incident) handlers.onIncidentOpen(b.dataset.incident);
+  });
   (function rules() {
     let h = '<p class="eyebrow">Mudeli reeglid</p><h2>Mida mudel eeldab</h2>'
       + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
@@ -108,6 +123,7 @@ export function createPanel(handlers) {
       if (!c.keepScroll) $('pane-selgitus').scrollTop = 0;
       for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
       for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));
     },
     /** clock: how a time in seconds is written, for runs that show the time of day. */
     setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },

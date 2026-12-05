@@ -28,7 +28,7 @@ const LOCAL = { maplibre: 'vendor/maplibre-gl.js', three: 'vendor/three.min.js',
 
 const bundle = await esbuild.build({
   entryPoints: [path.join(ROOT, 'src/app/main.js')], bundle: true, format: 'iife', write: false,
-  target: ['es2020'], legalComments: 'none', minify: process.argv.includes('--minify'), charset: 'utf8'
+  target: ['es2020'], legalComments: 'none', loader: { '.jpg': 'dataurl' }, minify: process.argv.includes('--minify'), charset: 'utf8'
 });
 const js = bundle.outputFiles[0].text;
 if (js.includes('</script')) throw new Error('the bundle contains a closing script tag');

@@ -4,11 +4,14 @@
 
 import { palette } from './theme.js';
 import { makeIcons, hatch, imageData, ICON_PIXEL_RATIO } from './icons.js';
-import { BANDS, BASES, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
+import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { angDiff, bearingDeg, densify, destination, distKm, interpolate } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD } from '../content/abroad.js';
+import { PLACES, ZONE_INFO } from '../content/places.js';
+import { SOURCES, sourceShort } from '../content/sources.js';
+import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
 const maplibregl = globalThis.maplibregl;
@@ -73,10 +76,7 @@ function staticData(geo) {
   const total = distKm(NEAREST_UA, TARGETS.ustluga.p), ticks = [];
   for (let d = 200; d < total; d += 200) ticks.push(point(interpolate(NEAREST_UA, TARGETS.ustluga.p, d / total), { icon: 'tick' }));
   const b = geo.detailBox;
-  const places = [
-    ...Object.values(TARGETS).map((t) => point(t.p, { icon: 'target' })),
-    ...Object.values(BASES).map((t) => point(t.p, { icon: 'base' }))
-  ];
+  const places = PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id }));
   return {
     'region-countries': geo.region.countries,
     'region-lakes': geo.region.lakes,
@@ -165,7 +165,7 @@ function labelList() {
     ['Vilnius', 25.28, 54.69, 'town big', 4.2, 20, 'left'], ['Helsingi', 24.94, 60.17, 'town big', 4.2, 20, 'right'], ['Moskva', 37.62, 55.75, 'town big', 3.8, 20, 'left'],
     ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['umbes 860 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
-    ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5],
+    ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5, 'left'],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
   ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center', only: cls === 'target' || cls === 'base' || cls === 'note' || cls === 'measure' ? 'kodu' : null }));
   // countries that matter only on the widest view
@@ -305,6 +305,26 @@ export function createMapView(container, geo, handlers = {}) {
     applyToggles(); refreshLabels(); limitZoom();
     if (handlers.onReady) handlers.onReady();
   });
+  // ---------- infoboxes of key places and of the dashed rings ----------
+  const popup = new maplibregl.Popup({ closeButton: true, closeOnClick: false, focusAfterOpen: false, maxWidth: '300px', offset: 10 });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  function infobox(info, at) {
+    const src = (info.src || []).map((k) => (SOURCES[k].u ? `<a href="${esc(SOURCES[k].u)}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
+    const img = info.portrait ? `<figure class="info-fig"><img src="${portrait}" alt="" width="60" height="75"><figcaption>${esc(info.caption)}</figcaption></figure>` : '';
+    popup.setLngLat(at).setHTML(`<div class="info"><h3>${esc(info.title)}</h3>${img}${info.html}${src ? `<p class="src">Allikad: ${src}</p>` : ''}</div>`).addTo(map);
+  }
+  map.on('click', (e) => {
+    if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
+    const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
+    if (place) { const pl = PLACES.find((x) => x.id === place.properties.id); if (pl) infobox(pl, pl.p); return; }
+    const zone = map.queryRenderedFeatures(e.point, { layers: ['zones-fill'] })[0];
+    if (!zone) { popup.remove(); return; }
+    if (zone.properties.id === 'z-valdai') { const pl = PLACES.find((x) => x.id === 'valdai'); infobox(pl, pl.p); return; }
+    const info = ZONE_INFO[zone.properties.id] || ZONE_INFO[zone.properties.basis];
+    if (info) infobox(info, e.lngLat);
+  });
+  map.on('mouseenter', 'places', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'places', () => { map.getCanvas().style.cursor = ''; });
   map.on('click', 'abroad', (e) => { if (e.features && e.features[0] && handlers.onAbroad) handlers.onAbroad(e.features[0].properties.id); });
   map.on('mouseenter', 'abroad', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'abroad', () => { map.getCanvas().style.cursor = ''; });
@@ -313,7 +333,7 @@ export function createMapView(container, geo, handlers = {}) {
   map.on('mouseleave', 'incidents', () => { map.getCanvas().style.cursor = ''; });
 
   function zoneFeatures(zones) {
-    return fc(zones.map((z) => feat({ type: 'Polygon', coordinates: [circle(z.c, z.rKm)] }, { basis: z.basis })));
+    return fc(zones.map((z) => feat({ type: 'Polygon', coordinates: [circle(z.c, z.rKm)] }, { basis: z.basis, id: z.id })));
   }
 
   // ---------- a recorded run ----------
@@ -390,6 +410,7 @@ export function createMapView(container, geo, handlers = {}) {
 
   function setRun(r, scenario) {
     run = r; trailKey = -1; markKey = -1;
+    popup.remove();
     if (!r) {
       for (const id of ['plan', 'trails', 'links', 'tracklinks', 'marks', 'ghosts', 'tracks', 'drones', 'fighters']) setData(id, EMPTY);
       setData('zones', zoneFeatures(ZONES.filter((z) => z.basis !== 'oletus')));
@@ -445,6 +466,7 @@ export function createMapView(container, geo, handlers = {}) {
     /** Incidents in other countries: { visible, show: { ua, ru, unk }, selected }. Showing them widens the limits. */
     setAbroad(next) {
       abroadState = Object.assign({}, abroadState, next);
+      if (abroadState.visible) popup.remove();
       extent = abroadState.visible ? EXTENTS.euroopa : EXTENTS.regioon;
       limitZoom();
       const m = ABROAD.find((x) => x.id === abroadState.selected);

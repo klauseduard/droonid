@@ -146,7 +146,8 @@ export function makeIcons(c) {
     'gone': cross(c.amber, c.plate),
     'hit': burst(c.amber, c.plate),
     'miss': burst(c.teal, c.plate),
-    'tick': disc(3.2, c.plate, c.violet, 1.6)
+    'tick': disc(3.2, c.plate, c.violet, 1.6),
+    'poi': disc(3.6, c.amber, c.plate, 1.6)
   };
   for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }
   for (const o of ['ua', 'ru', 'unk']) for (const shot of [false, true]) for (const sel of [false, true]) {

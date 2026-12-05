@@ -258,6 +258,11 @@ export const SOURCES = {
     "t": "Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50",
     "u": "https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts"
   },
+  "putinFoto": {
+    "s": "Kremlin.ru (foto)",
+    "t": "Foto Valdai teabekastis: Venemaa presidendi pressi- ja infoteenistus (kremlin.ru), CC BY 4.0, Wikimedia Commonsi kaudu",
+    "u": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg"
+  },
   "ne": {
     "s": "Natural Earth",
     "t": "Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand",

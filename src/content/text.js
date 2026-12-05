@@ -23,6 +23,8 @@ export const VIEWS = {
   eesti: {
     title: 'Kaheksa nimeliselt teada juhtumit',
     html: `<p>Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval ja kuus on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes; seetõttu ei ole kaardil 39 drooni.</p>
+<p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Ühtegi Vene drooni ei ole selle mudeli allikate järgi Eesti õhuruumis kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
+<p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone naaberriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`

@@ -390,6 +390,24 @@ function start() {
     onJump: (t) => { state.t = t; render(); },
     onScenario: (id) => setScenario(id),
     onAbroad: (id) => selectAbroad(id),
+    /** Open a flight at the moment of its first event of the given type, two minutes before it. */
+    onExample: (id, jump) => {
+      setScenario(id);
+      const e = jump && state.run.events.find((x) => x.type === jump);
+      if (e) { state.t = Math.max(0, e.t - 120); render(); }
+    },
+    onIncidentOpen: (id) => {
+      if (state.scenario !== 'juhtumid') setScenario('juhtumid');
+      if (state.view !== 'eesti') setView('eesti', true);
+      if (state.incident !== id) selectIncident(id);
+    },
+    /** The widest view with one origin only, on the Baltic area. */
+    onOriginOnly: (origin) => {
+      const a = state.abroad;
+      a.show = { ua: false, ru: false, unk: false }; a.show[origin] = true; a.selected = null; a.area = 'laanemeri';
+      syncAbroadButtons();
+      setView('euroopa');
+    },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src)]
   });
   try {
