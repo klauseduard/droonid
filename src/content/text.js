@@ -23,6 +23,7 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis nähtud lennujaamade ja sõjaväebaaside kohal droone, mille päritolu ei ole kindlaks tehtud. Need on kaardil eraldi märgiga.</p>
+<p>Loendis on ka raketid, mis on lennanud või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Musta meres Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
       'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida.', 'Lihtsustatud'),
@@ -43,7 +44,7 @@ export const VIEWS = {
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on kantud üle kaitseväe joonisel ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi järeldab seda Venemaa õhutõrjepositsioonide paigutusest ja õhuhäirete järjestusest: Venemaa ootab ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonid on kaitseväe sõnul ohustanud Lõuna-Eestit, tulles Venemaalt või Valgevenest üle Läti.</p>
+<p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi järeldab neid suundi Venemaa õhutõrjepositsioonide paigutusest ja õhuhäirete järjestusest: nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
       + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe avaldatud jooniselt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
@@ -239,7 +240,13 @@ export const TIMELINE_MARKS = {
 };
 
 export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'päritolu teadmata või kinnitamata' };
-export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus' };
+export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maast', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
+/** What an incident abroad was, when it was not a drone: the origin is that of the missile, or of the drones that hit a ship. */
+export const KIND_NAME = {
+  missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'rakett, päritolu kinnitamata' },
+  ship: { ua: 'laeva tabasid Ukraina droonid', ru: 'laeva tabas Vene droon', unk: 'laeva tabasid droonid, päritolu kinnitamata' }
+};
+export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
 
 /** Legend entries: [symbol, text, where it applies]. kaart: the map at rest; lend: while a flight is shown; euroopa: the widest view. */
 export const LEGEND = [
@@ -247,6 +254,8 @@ export const LEGEND = [
   ['ab-ru', 'Vene droon', 'euroopa'],
   ['ab-unk', 'päritolu teadmata', 'euroopa'],
   ['ab-ua-shot', 'tulistati alla', 'euroopa'],
+  ['abk-missile-ru', 'rakett', 'euroopa'],
+  ['abk-ship-unk', 'laev, mida tabasid droonid', 'euroopa'],
   ['ab-ru-sel', 'valitud märk', 'euroopa'],
   ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],

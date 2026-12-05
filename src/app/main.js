@@ -25,7 +25,7 @@ import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -117,14 +117,14 @@ function showAbroad(keepScroll) {
   const srcOf = (m) => m.src.map((k) => (SOURCES[k].u ? `<a href="${SOURCES[k].u}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
   const m = ABROAD.find((x) => x.id === a.selected);
   // the chosen incident opens in the card over the map, so that the list here keeps its place
-  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${ORIGIN_NAME[m.origin]} · ${RESULT_NAME[m.result]}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
+  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${RESULT_NAME[m.result]}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
   else float.hide();
   let list = '<div class="inc-list">';
   for (const c of Object.keys(COUNTRY_NAME)) {
     const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin]);
     if (!rows.length) continue;
     list += `<details${m && m.country === c ? ' open' : ''}><summary>${COUNTRY_NAME[c]} <span>${rows.length} ${rows.length === 1 ? 'kirje' : 'kirjet'}</span></summary><ul>`;
-    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${ORIGIN_NAME[r.origin]}, ${RESULT_NAME[r.result]}</span></button></li>`;
+    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${originName(r)}, ${RESULT_NAME[r.result]}</span></button></li>`;
     list += '</ul></details>';
   }
   panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: v.html + list + '</div>' + v.after, src: v.src, keepScroll });
@@ -166,9 +166,13 @@ function drawAbroadTimeline() {
     if (row < 0) { row = rows.length; rows.push(0); }
     rows[row] = x;
     const y = AXIS - 10 - row * 10, sel = m.id === a.selected, r = sel ? 5 : 4;
-    const shape = m.origin === 'ua' ? `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--violet)"/>`
-      : m.origin === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
-        : `<circle cx="${x}" cy="${y}" r="${r - 0.8}" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>`;
+    // a missile is a triangle and a ship a boat, in the colour of its origin; a drone keeps the shape of the map
+    const paint = m.origin === 'ua' ? 'fill="var(--violet)"' : m.origin === 'ru' ? 'fill="var(--amber)"' : 'fill="var(--paper)" stroke="var(--muted)" stroke-width="1.4"';
+    const shape = m.kind === 'missile' ? `<path d="M${x} ${y - r - 1}L${x + r} ${y + r}H${x - r}Z" ${paint}/>`
+      : m.kind === 'ship' ? `<path d="M${x - r - 1} ${y - 1}H${x + r + 1}L${x + r * 0.5} ${y + r}H${x - r * 0.5}Z" ${paint}/>`
+        : m.origin === 'ua' ? `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--violet)"/>`
+          : m.origin === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
+            : `<circle cx="${x}" cy="${y}" r="${r - 0.8}" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>`;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${m.when} ${COUNTRY_NAME[m.country]}, ${m.place}">`
       + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
   }
@@ -188,7 +192,7 @@ function statsHtml() {
   }
   if (state.spec.scripted && !state.spec.scripted.alerts.length) return '';
   if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(s.shotDown, s.shotDown === 1 ? 'droon tulistati alla' : 'drooni tulistati alla') + '</div>';
-  return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennuaeg mudeli alguspunktist') + '</div>'
+  return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennuaeg näidislennu algusest') + '</div>'
     + '<p class="ui note">Näidislend algab Venemaal Läti piiri lähedal. Kogu lennuaeg Ukrainast oleneb stardikohast ja on mitu tundi pikem.</p>';
 }
 

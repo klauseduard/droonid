@@ -87,6 +87,25 @@ function abroad(origin, shot, selected, c) {
   });
 }
 
+/** A missile (triangle) or a ship hit by drones (boat), in the colour of its origin, as on the timeline. */
+function abroadKind(kind, origin, selected, c) {
+  return canvas((g) => {
+    const r = selected ? 6.4 : 5.4;
+    const path = () => {
+      g.beginPath();
+      if (kind === 'missile') { g.moveTo(0, -r - 1); g.lineTo(r, r); g.lineTo(-r, r); }
+      else { g.moveTo(-r - 1.5, -1); g.lineTo(r + 1.5, -1); g.lineTo(r * 0.55, r); g.lineTo(-r * 0.55, r); }
+      g.closePath();
+    };
+    path(); g.strokeStyle = c.plate; g.lineWidth = 5; g.stroke();
+    path();
+    if (origin === 'ua') { g.fillStyle = c.violet; g.fill(); }
+    else if (origin === 'ru') { g.fillStyle = c.amber; g.fill(); }
+    else { g.fillStyle = c.plate; g.fill(); g.setLineDash([3, 2.4]); g.strokeStyle = c.muted; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
+    if (selected) { g.beginPath(); g.arc(0, 0, r + 5, 0, 7); g.strokeStyle = c.pick; g.lineWidth = 2.2; g.stroke(); }
+  });
+}
+
 function cross(col, halo) {
   return canvas((g) => {
     const p = () => { g.beginPath(); g.moveTo(-6, -6); g.lineTo(6, 6); g.moveTo(-6, 6); g.lineTo(6, -6); };
@@ -154,6 +173,7 @@ export function makeIcons(c) {
   for (const o of ['ua', 'ru', 'unk']) for (const shot of [false, true]) for (const sel of [false, true]) {
     icons['ab-' + o + (shot ? '-shot' : '') + (sel ? '-sel' : '')] = abroad(o, shot, sel, c);
   }
+  for (const k of ['missile', 'ship']) for (const o of ['ua', 'ru', 'unk']) for (const sel of [false, true]) icons[`abk-${k}-${o}${sel ? '-sel' : ''}`] = abroadKind(k, o, sel, c);
   return icons;
 }
 

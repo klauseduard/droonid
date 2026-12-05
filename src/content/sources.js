@@ -648,6 +648,96 @@ export const SOURCES = {
     "t": "Ukraina kaitseministeerium, 10.06.2026: Defense and security expenditures increased by UAH 1.56 trillion",
     "u": "https://mod.gov.ua/en/news/defense-and-security-expenditures-increased-by-uah-1-56-trillion"
   },
+  "kiPrz": {
+    "s": "Kyiv Independent, 28.09.2023",
+    "t": "Kyiv Independent, 28.09.2023: Polish government confirms Ukrainian air defense missile fell on Polish soil last year",
+    "u": "https://kyivindependent.com/polish-government-confirms-ukrainian-air-defense-missile-fell-on-polish-soil-last-year/"
+  },
+  "mt2022md": {
+    "s": "The Moscow Times, 01.11.2022",
+    "t": "The Moscow Times, 01.11.2022: Moldova Expels Russian Diplomat Over Ukraine Missile Debris",
+    "u": "https://www.themoscowtimes.com/2022/11/01/moldova-expels-russian-diplomat-over-ukraine-missile-debris-a79255"
+  },
+  "pbs1229": {
+    "s": "PBS NewsHour (AP), 29.12.2023",
+    "t": "PBS NewsHour (AP), 29.12.2023: Poland says ‘everything indicates’ Russian missile briefly crossed country’s airspace",
+    "u": "https://www.pbs.org/newshour/world/poland-says-everything-indicates-russian-missile-briefly-crossed-countrys-airspace"
+  },
+  "pbs0324": {
+    "s": "PBS NewsHour (AP), 24.03.2024",
+    "t": "PBS NewsHour (AP), 24.03.2024: Poland says Russian missile entered its airspace during latest major attack on Ukraine",
+    "u": "https://www.pbs.org/newshour/world/poland-says-russian-missile-entered-its-airspace-during-latest-major-attack-on-ukraine"
+  },
+  "aj0731": {
+    "s": "Al Jazeera, 31.07.2026",
+    "t": "Al Jazeera, 31.07.2026: Poland protests to Russian ambassador over missile incursion",
+    "u": "https://www.aljazeera.com/news/2026/7/31/poland-protests-to-russian-ambassador-over-missile-incursion"
+  },
+  "star1120": {
+    "s": "The Star (Reuters), 20.11.2026",
+    "t": "The Star (Reuters), 20.11.2026: Poland condemns Russian ‘provocation’ after three airspace violations",
+    "u": "https://www.thestar.com.my/news/world/2026/11/20/polish-army-investigates-report-of-unknown-objects-near-ukraine-border"
+  },
+  "mexGas": {
+    "s": "The Maritime Executive, 23.07.2026",
+    "t": "The Maritime Executive, 23.07.2026: Seafarer From Stricken LPG Carrier Gas Lisbon Dies of His Wounds",
+    "u": "https://maritime-executive.com/article/sailor-aboard-lpg-carrier-gas-lisbon-dies-of-his-wounds"
+  },
+  "aj1015": {
+    "s": "Al Jazeera, 15.10.2026",
+    "t": "Al Jazeera, 15.10.2026: Seven missing after two tankers catch fire off Romania’s Black Sea coast",
+    "u": "https://www.aljazeera.com/news/2026/10/15/ship-catches-fire-in-romanias-waters-amid-rising-attacks-in-the-black-sea"
+  },
+  "aj1023": {
+    "s": "Al Jazeera, 23.10.2026",
+    "t": "Al Jazeera, 23.10.2026: Romania blames Russia after drone sinks ship in the Black Sea",
+    "u": "https://www.aljazeera.com/news/2026/10/23/romania-blames-russia-after-drone-sinks-ship-in-the-black-sea"
+  },
+  "gcap1114": {
+    "s": "gCaptain, 15.11.2026",
+    "t": "gCaptain, 15.11.2026: Three Ships Struck By Drones In Black Sea Near Romanian Shipping Canal",
+    "u": "https://gcaptain.com/three-ships-struck-by-drones-in-black-sea-near-romanian-shipping-canal/"
+  },
+  "aj1006": {
+    "s": "Al Jazeera, 06.10.2026",
+    "t": "Al Jazeera, 06.10.2026: Bulgaria searches for missing crew after drones hit two ships in Black Sea",
+    "u": "https://www.aljazeera.com/news/2026/10/6/bulgaria-says-two-commercial-vessels-were-hit-in-drone-attack-in-its-waters"
+  },
+  "aj1013": {
+    "s": "Al Jazeera, 13.10.2026",
+    "t": "Al Jazeera, 13.10.2026: Drone attack sinks ship off Bulgaria’s Black Sea coast, PM says",
+    "u": "https://www.aljazeera.com/news/2026/10/13/drone-attack-sinks-ship-off-bulgarias-black-sea-coast-pm-says"
+  },
+  "munichAp": {
+    "s": "Müncheni lennujaam, 03.10.2025",
+    "t": "Müncheni lennujaam, föderaalpolitsei ja Ülem-Baieri politsei ühisteade, 03.10.2025: Drone sightings at Munich Airport",
+    "u": "http://www.munich-airport.com/press-drone-sighting-at-munich-airport-35709068"
+  },
+  "zdfLeipzig": {
+    "s": "ZDFheute, 05.08.2026",
+    "t": "ZDFheute, 05.08.2026: Leipziger Flughafen: Drohne hatte laut LKA „Sprengvorrichtung“ (saksa keeles)",
+    "u": "https://www.zdfheute.de/panorama/leipzig-flughafen-drohne-zwischenfall-100.html"
+  },
+  "pbsLeipzig": {
+    "s": "PBS NewsHour (AP), 01.09.2026",
+    "t": "PBS NewsHour (AP), 01.09.2026: Germany blames Russia for attempted drone attack at Leipzig airport",
+    "u": "https://pbs.org/newshour/world/germany-blames-russia-for-attempted-drone-attack-at-leipzig-airport"
+  },
+  "bnnSpruds": {
+    "s": "BNN (LETA), 10.05.2026",
+    "t": "BNN (LETA), 10.05.2026: Latvian Defence Minister Sprūds resigns from office",
+    "u": "https://bnn-news.com/latvian-defence-minister-spruds-resigns-from-office-280039"
+  },
+  "aj0528": {
+    "s": "Al Jazeera, 28.05.2026",
+    "t": "Al Jazeera, 28.05.2026: Latvia parliament approves new gov’t after drone dispute toppled coalition",
+    "u": "https://www.aljazeera.com/news/2026/5/28/latvia-parliament-approves-new-govt-after-drone-dispute-toppled-coalition"
+  },
+  "mk0528": {
+    "s": "Läti valitsus, 29.05.2026",
+    "t": "Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office",
+    "u": "https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office"
+  },
   "unRes": {
     "s": "ÜRO Peaassamblee, 02.03.2022",
     "t": "ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine",

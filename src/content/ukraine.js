@@ -19,12 +19,12 @@ export const MONTHLY_SRC = ['isis2024', 'isis2025', 'isisSep26', 'isisOct26'];
 
 /** What else the sources say about a month; shown when the reader clicks its bar. */
 export const MONTH_NOTES = {
-  '2025-07': { html: '<p>Ööl vastu 9. juulit 2025 teatas õhuvägi 728 Shahed-tüüpi droonist ja peibutisest. Õhuväe andmetel tulistati neist alla 296 ning 415 kadus radarilt või summutati elektroonilise võitlusega.</p>', src: ['up0709'] },
-  '2025-09': { html: '<p>Ööl vastu 7. septembrit 2025 teatas õhuvägi 810 Shahed-tüüpi droonist ja peibutisest. See on suurim ühe öö arv allikates, mida selle mudeli jaoks loeti. Õhuväe andmetel tulistati alla või summutati neist 747.</p><p>AFP andmetel tulistas õhuvägi septembris alla või summutas 87 protsenti Venemaa droonidest.</p>', src: ['up0907', 'afpSep25'] },
-  '2026-03': { html: '<p>23. märtsi õhtust 24. märtsi õhtuni 2026 teatas õhuvägi 948 droonist; 906 neist hävitati. Ukraina kaitseministeeriumi andmetel oli märtsis Shahed-tüüpi droone ja muid droone 6463 ning neist peatati 90 protsenti.</p>', src: ['mil948', 'modMar26'] },
+  '2025-07': { html: '<p>Ööl vastu 9. juulit 2025 teatas Ukraina õhuvägi 728 Shahed-tüüpi droonist ja peibutisest. Õhuväe andmetel tulistati neist alla 296 ning 415 kadus radarilt või tõrjuti elektroonilise võitluse vahenditega.</p>', src: ['up0709'] },
+  '2025-09': { html: '<p>Ööl vastu 7. septembrit 2025 teatas Ukraina õhuvägi 810 Shahed-tüüpi droonist ja peibutisest. See on suurim ühe öö arv allikates, mida selle mudeli jaoks loeti. Õhuväe andmetel tulistati neist alla või tõrjuti elektrooniliselt 747.</p><p>AFP andmetel tulistas õhuvägi septembris alla või tõrjus elektrooniliselt 87 protsenti Venemaa droonidest.</p>', src: ['up0907', 'afpSep25'] },
+  '2026-03': { html: '<p>23. märtsi õhtust 24. märtsi õhtuni 2026 teatas Ukraina õhuvägi 948 droonist; neist hävitati 906. Ukraina kaitseministeeriumi andmetel oli märtsis Shahed-tüüpi droone ja muid droone 6463 ning neist peatati 90 protsenti.</p>', src: ['mil948', 'modMar26'] },
   '2026-04': { html: '<p>AFP andmetel tulistas Ukraina aprillis alla 88 protsenti kõigist droonidest ja rakettidest.</p>', src: ['afpApr26'] },
   '2026-05': { html: '<p>Suurim kuu arv selles reas. Alates maist ei kata õhuväe igapäevased aruanded ISIS-e sõnul alati tervet ööpäeva, nii et sellest kuust alates on rea arvud tegelikust väiksemad.</p>', src: ['isisSep26'] },
-  '2026-10': { html: '<p>Ametlikud kuu kogusummad on suuremad kui igapäevaste aruannete summa. Kindralstaabi andmetel oli oktoobris Shahed-tüüpi ründedroone 6473 ja neist hävitati 4859. Õhuväe kõneisiku Juri Ihnati sõnul oli tavalisi droone, peibutised kaasa arvatud, 4740 ja reaktiivmootoriga droone üle 4000.</p><p>Kindralstaabi andmetel peatati 89 protsenti tavalistest ja 66 protsenti reaktiivmootoriga droonidest.</p>', src: ['isisOct26', 'u24Oct26', 'upIhnat'] }
+  '2026-10': { html: '<p>Ametlikud kuu kogusummad on suuremad kui igapäevaste aruannete summa. Ukraina kindralstaabi andmetel oli oktoobris Shahed-tüüpi ründedroone 6473 ja neist hävitati 4859. Õhuväe kõneisiku Juri Ihnati sõnul oli tavalisi droone, peibutised kaasa arvatud, 4740 ja reaktiivmootoriga droone üle 4000.</p><p>Kindralstaabi andmetel peatati 89 protsenti tavalistest ja 66 protsenti reaktiivmootoriga droonidest.</p>', src: ['isisOct26', 'u24Oct26', 'upIhnat'] }
 };
 
 /** Ukraine's strikes on the Russian oil ports on the Gulf of Finland, as their sources describe them. */
@@ -33,7 +33,7 @@ export const PORT_STRIKES = [
     html: '<p>Kyiv Posti andmetel ründasid Ukraina julgeolekuteenistuse SBU droonid Primorski naftasadamat. Leningradi oblasti kuberneri Aleksandr Drozdenko sõnul puhkes tulekahju laeval ja pumbajaamas ning see kustutati.</p><p>SBU allikas ütles Kyiv Postile, et sellised löögid takistavad naftadollarite jõudmist agressori eelarvesse.</p>',
     src: ['kp59997'] },
   { id: 's260325', date: '2026-03-25', when: '25.03.2026', place: 'Ust-Luga',
-    html: '<p>Kuberner Drozdenko teatas, et õhutõrje tulistas oblasti kohal alla 33 drooni ja Ust-Luga sadamas kustutati tulekahju. See oli üks mitmest märtsi rünnakust; Ust-Luga märk kaardil «Soome laht» loetleb need.</p>',
+    html: '<p>Kuberner Drozdenko teatas, et õhutõrje tulistas oblasti kohal alla 33 drooni ja Ust-Luga sadamas kustutati tulekahju. See oli üks mitmest märtsi rünnakust; need on loetletud Ust-Luga märgi juures kaardil «Soome laht».</p>',
     src: ['up0325'] },
   { id: 's260901', date: '2026-09-01', when: '01.09.2026', place: 'Ust-Luga',
     html: '<p>Kuberner Drozdenko teatas, et õhutõrje tulistas nelja tunni jooksul alla 52 drooni ning Ust-Luga sadama piirkonnas oli kahjustusi ja tulekahju. Ohvreid tema sõnul ei olnud.</p>',
@@ -50,11 +50,11 @@ export const UKRAINE = {
     { id: 'loogid', label: 'Löögid Venemaa naftasadamatele' }
   ],
   hint: {
-    rynnakud: 'Shahed-tüüpi droonid ja peibutised, mille Venemaa on saatnud Ukraina kohale, kuude kaupa. Klõpsa tulbal, et lugeda kuu kohta.',
-    loogid: 'Ukraina löögid Soome lahe naftasadamatele, mida selle mudeli allikad kirjeldavad. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
+    rynnakud: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa, Ukraina õhuväe aruannete järgi. Klõpsa tulbal, et lugeda selle kuu kohta.',
+    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
   },
   note: {
-    rynnakud: 'Arvud on Ukraina õhuväe igapäevastest aruannetest, mille on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et viimaste kuude arvud on tegelikust väiksemad.',
+    rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et viimaste kuude arvud on tegelikust väiksemad.',
     loogid: 'Venemaa poole teated on Leningradi oblasti kuberneri omad; Ukraina poole teated on Ukraina ametnike ja ajakirjanike omad. Kumbagi ei ole selle mudeli jaoks sõltumatult kontrollitud.'
   },
   axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024–2026',
@@ -63,24 +63,24 @@ export const UKRAINE = {
   monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul ISIS-e kokkuarvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
   overview: {
     rynnakud: { title: 'Venemaa sõda Ukraina vastu',
-      html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. ÜRO Peaassamblee mõistis selle hukka ja taunis 2. märtsil 2022 resolutsioonis ES-11/1 «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki, vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. 35 riiki jäi erapooletuks.</p>'
-        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP andmetel on Venemaa alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. ISIS-e kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist ning 2026. aasta jaanuarist septembrini 53 335.</p>'
+      html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. 2. märtsil 2022 mõistis ÜRO Peaassamblee resolutsioonis ES-11/1 selle hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki, vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. 35 riiki jäi erapooletuks.</p>'
+        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP andmetel on Venemaa alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist ning 2026. aasta jaanuarist septembrini 53 335.</p>'
         + '<h3>Tsiviilohvrid ja energiataristu</h3>'
         + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
         + '<p>2026. aasta jaanuaris kahjustasid Venemaa rünnakud missiooni andmetel energiataristut vähemalt 17 piirkonnas ja Kiievis. Kiievis jäi pärast elektrijaamade tabamist korduvalt ilma keskkütteta ligi 6000 kortermaja.</p>'
-        + '<p>Sama missioon märgib ka Venemaa ametivõimude teateid: nende sõnul hukkus 2026. aasta oktoobris Venemaal vähemalt 59 ja sai viga 402 inimest. Missioon ei ole saanud enamikku neist väidetest kontrollida.</p>',
+        + '<p>Sama missioon toob ära ka Venemaa ametivõimude teated: nende sõnul hukkus 2026. aasta oktoobris Venemaal vähemalt 59 ja sai viga 402 inimest. Missioon ei ole saanud enamikku neist väidetest kontrollida.</p>',
       src: ['unRes', 'unVote', 'afpSep25', 'isisSep26', 'hrmmu2025', 'hrmmuJan26', 'hrmmuOct26'] },
     loogid: { title: 'Miks Ukraina droonid lendavad Eesti lähedale',
       html: '<p>Ukraina vastab rünnakutele löökidega Venemaa sõjatööstusele ja naftasektorile. President Zelenskõi nimetab neid «kaugsanktsioonideks» ja ütleb, et iga selline löök vähendab Venemaa sõjamasina ressursse. SBU allikas ütles Kyiv Postile, et löögid takistavad naftadollarite jõudmist agressori eelarvesse.</p>'
         + '<p>Venemaa suured naftasadamad Ust-Luga ja Primorsk asuvad Soome lahe ääres, Eesti lähedal. Teel nende sadamate poole on osa Ukraina droone sattunud Eestisse.</p>'
         + '<p class="ui"><button type="button" class="btn" data-map="laht">Soome laht</button> Sihtmärgid kaardil.</p>'
         + '<h3>Ukraina oma droonid</h3>'
-        + '<p>Ukraina kaitseministeeriumi andmetel sai Ukraina armee 2025. aastal 3 miljonit FPV-drooni ning 2026. aasta novembri seisuga toodab Ukraina umbes 10 miljonit drooni aastas. Mehitamata õhukaitsesüsteemide ülema sõnul tulistati 2026. aasta veebruaris püüdurdroonidega alla iga kolmas hävitatud Venemaa droon.</p>',
+        + '<p>Ukraina kaitseministeeriumi andmetel sai Ukraina armee 2025. aastal 3 miljonit FPV-drooni ning 2026. aasta novembri seisuga toodab Ukraina umbes 10 miljonit drooni aastas. Ukraina mehitamata õhukaitsesüsteemide ülema sõnul tulistati 2026. aasta veebruaris püüdurdroonidega alla iga kolmas hävitatud Venemaa droon.</p>',
       src: ['zel0628', 'kp59997', 'mod1227', 'brave1', 'up0223'] }
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
-    html: '<p>Venemaa sõjas Ukraina vastu ründab Venemaa Ukrainat igal ööl kaugdroonidega; 2025. aastal oli neid Ukraina õhuväe aruannetes ISIS-e kokkuarvutuse järgi 54 538. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
+    html: '<p>Oma sõjas Ukraina vastu ründab Venemaa Ukrainat igal ööl kaugdroonidega; 2025. aastal oli neid Ukraina õhuväe aruannetes USA uurimisinstituudi ISIS kokkuarvutuse järgi 54 538. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
     src: ['unRes', 'isisSep26'] }
 };
 

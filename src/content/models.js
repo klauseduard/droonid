@@ -101,7 +101,7 @@ export const COMPARE = {
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks lähimast Ukraina alast Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust lähimast Ukraina alast Ust-Lugani. Tegelik teekond on sirgest pikem.',
     lohkepea: 'Lõhkepea mass.',
-    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati ja mida Eestil endal on, on teemas «Tõrje».'
+    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati ja millised vahendid on Eestil endal, näitab teema «Tõrje».'
   },
   rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroon' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },

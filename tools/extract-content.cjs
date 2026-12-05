@@ -240,6 +240,46 @@ const abroad = INC.map((m, k) => {
   e.text = 'Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera-tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.';
   e.src = ['lrtArmy26', 'lrtPres26', 'lrtExpl26'];
 }
+// Rēzekne, 7 May 2026: the entry names the resignations; the author asked why they happened.
+{
+  const e = abroad.find((x) => x.when === '07.05.2026' && x.country === 'LV');
+  const old = 'Kaitseminister astus kolm päeva hiljem tagasi, peaminister nädal hiljem.';
+  if (!e || !e.text.includes(old)) throw new Error('the entry of 07.05.2026 in Latvia has changed; check the correction');
+  e.text = e.text.replace(old, 'Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds lahkus 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talle toetuse võttis. 28. mail kinnitas Saeima uue valitsuse.');
+  e.src = [...e.src, 'bnnSpruds', 'aj0528', 'mk0528'];
+}
+// Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
+// (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
+abroad.push(
+  { id: 'b01', when: '15.11.2022', date: '2022-11-15', country: 'PL', place: 'Przewodów', p: [23.93, 50.47], kind: 'missile', origin: 'ua', result: 'crash',
+    text: 'Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust: rakett oli Nõukogude päritolu, kuid kuulus Ukraina sõjaväele; see oli Ukraina õhutõrjerakett.', src: ['kiPrz'] },
+  { id: 'b02', when: '31.10.2022', date: '2022-10-31', country: 'MD', place: 'Naslavcea', p: [27.58, 48.47], kind: 'missile', origin: 'ru', result: 'crash',
+    text: 'Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid; viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.', src: ['mt2022md'] },
+  { id: 'b03', when: '29.12.2023', date: '2023-12-29', country: 'PL', place: 'Hrubieszówi lähedal', p: [23.89, 50.81], kind: 'missile', origin: 'ru', result: 'pass',
+    text: 'Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola kaitsejõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.', src: ['pbs1229'] },
+  { id: 'b04', when: '24.03.2024', date: '2024-03-24', country: 'PL', place: 'Oserdów', p: [23.95, 50.55], kind: 'missile', origin: 'ru', result: 'pass',
+    text: 'Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-rünnaku ajal Poola õhuruumis 39 sekundit.', src: ['pbs0324'] },
+  { id: 'b05', when: '30.07.2026', date: '2026-07-30', country: 'PL', place: 'Tarnawa-Kolonia', p: [22.85, 50.85], kind: 'missile', origin: 'ru', result: 'crash',
+    text: 'Venemaa tiibrakett Kh-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla; ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.', src: ['aj0731', 'kprm0730'] },
+  { id: 'b06', when: '20.11.2026', date: '2026-11-20', country: 'PL', place: 'Kagu-Poola', p: [22.5, 50.3], kind: 'missile', origin: 'ru', result: 'crash',
+    text: 'Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks.', src: ['star1120'] },
+  { id: 'b07', when: '19.07.2026', date: '2026-07-19', country: 'RO', place: 'Must meri, Rumeenia ranniku lähedal', p: [29.1, 44.25], kind: 'ship', origin: 'unk', result: 'hit',
+    text: 'Ukrainasse teel olnud gaasitanker Gas Lisbon süttis umbes 20 meremiili kaugusel Rumeenia rannikust. Rumeenia ametivõimude teatel suri üks meremees saadud vigastustesse. The Maritime Executive’i andmetel tabasid laeva tõenäoliselt Venemaa droonid.', src: ['mexGas'] },
+  { id: 'b08', when: '15.10.2026', date: '2026-10-15', country: 'RO', place: 'Sulina lähedal', p: [29.85, 45.0], kind: 'ship', origin: 'unk', result: 'hit',
+    text: 'Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäid kadunuks.', src: ['aj1015'] },
+  { id: 'b09', when: '23.10.2026', date: '2026-10-23', country: 'RO', place: 'Constanța lähedal', p: [28.95, 44.12], kind: 'ship', origin: 'ru', result: 'sunk',
+    text: 'Kaubalaev Khoryv uppus 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.', src: ['aj1023'] },
+  { id: 'b10', when: '14.11.2026', date: '2026-11-14', country: 'RO', place: 'Sulina kanali lähedal', p: [29.73, 45.1], kind: 'ship', origin: 'unk', result: 'hit',
+    text: 'Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagus. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.', src: ['gcap1114'] },
+  { id: 'b11', when: '06.10.2026', date: '2026-10-06', country: 'BG', place: 'Must meri, Bulgaaria majandusvöönd', p: [29.5, 43.2], kind: 'ship', origin: 'unk', result: 'sunk',
+    text: 'Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Alfa Watan uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.', src: ['aj1006'] },
+  { id: 'b12', when: '13.10.2026', date: '2026-10-13', country: 'BG', place: 'Krapetsi lähedal', p: [28.75, 43.63], kind: 'ship', origin: 'unk', result: 'sunk',
+    text: 'Kaubalaev HS Dignity uppus Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.', src: ['aj1013'] },
+  { id: 'b13', when: '02.10.2025', date: '2025-10-02', country: 'DE', place: 'Müncheni lennujaam', p: [11.79, 48.35], origin: 'unk', result: 'seen',
+    text: 'Lennujaama juures ja territooriumil nähti droone; lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.', src: ['munichAp'] },
+  { id: 'b14', when: '04.08.2026', date: '2026-08-04', country: 'DE', place: 'Leipzigi-Halle lennujaam', p: [12.24, 51.43], origin: 'ru', result: 'found',
+    text: 'Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad katses rünnata lennujaama ja teatas Venemaa konsulaadi sulgemisest.', src: ['zdfLeipzig', 'pbsLeipzig'] }
+);
 
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);
 const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
@@ -327,6 +367,25 @@ SRC.lvMod26 = { s: 'Läti kaitseministeerium, 12.2025', t: 'Läti kaitseministee
 SRC.lrt26 = { s: 'LRT, 11.12.2025', t: 'LRT, 11.12.2025: Lithuanian Seimas approves 2026 budget with record military spending', u: 'https://www.lrt.lt/en/news-in-english/19/2772232/lithuanian-seimas-approves-2026-budget-with-record-military-spending' };
 SRC.plBudget26 = { s: 'Poola peaministri kantselei, 28.08.2025', t: 'Poola peaministri kantselei, 28.08.2025: Bezpieczeństwo, wsparcie rodzin i ambitne inwestycje – rząd przyjął budżet 2026 (poola keeles)', u: 'https://www.gov.pl/web/premier/bezpieczenstwo-wsparcie-rodzin-i-ambitne-inwestycje--rzad-przyjal-budzet-2026' };
 SRC.modUa26 = { s: 'Ukraina kaitseministeerium, 10.06.2026', t: 'Ukraina kaitseministeerium, 10.06.2026: Defense and security expenditures increased by UAH 1.56 trillion', u: 'https://mod.gov.ua/en/news/defense-and-security-expenditures-increased-by-uah-1-56-trillion' };
+// incidents abroad added by this model: missiles, ships, German airports, and the Latvian resignations
+SRC.kiPrz = { s: 'Kyiv Independent, 28.09.2023', t: 'Kyiv Independent, 28.09.2023: Polish government confirms Ukrainian air defense missile fell on Polish soil last year', u: 'https://kyivindependent.com/polish-government-confirms-ukrainian-air-defense-missile-fell-on-polish-soil-last-year/' };
+SRC.mt2022md = { s: 'The Moscow Times, 01.11.2022', t: 'The Moscow Times, 01.11.2022: Moldova Expels Russian Diplomat Over Ukraine Missile Debris', u: 'https://www.themoscowtimes.com/2022/11/01/moldova-expels-russian-diplomat-over-ukraine-missile-debris-a79255' };
+SRC.pbs1229 = { s: 'PBS NewsHour (AP), 29.12.2023', t: 'PBS NewsHour (AP), 29.12.2023: Poland says ‘everything indicates’ Russian missile briefly crossed country’s airspace', u: 'https://www.pbs.org/newshour/world/poland-says-everything-indicates-russian-missile-briefly-crossed-countrys-airspace' };
+SRC.pbs0324 = { s: 'PBS NewsHour (AP), 24.03.2024', t: 'PBS NewsHour (AP), 24.03.2024: Poland says Russian missile entered its airspace during latest major attack on Ukraine', u: 'https://www.pbs.org/newshour/world/poland-says-russian-missile-entered-its-airspace-during-latest-major-attack-on-ukraine' };
+SRC.aj0731 = { s: 'Al Jazeera, 31.07.2026', t: 'Al Jazeera, 31.07.2026: Poland protests to Russian ambassador over missile incursion', u: 'https://www.aljazeera.com/news/2026/7/31/poland-protests-to-russian-ambassador-over-missile-incursion' };
+SRC.star1120 = { s: 'The Star (Reuters), 20.11.2026', t: 'The Star (Reuters), 20.11.2026: Poland condemns Russian ‘provocation’ after three airspace violations', u: 'https://www.thestar.com.my/news/world/2026/11/20/polish-army-investigates-report-of-unknown-objects-near-ukraine-border' };
+SRC.mexGas = { s: 'The Maritime Executive, 23.07.2026', t: 'The Maritime Executive, 23.07.2026: Seafarer From Stricken LPG Carrier Gas Lisbon Dies of His Wounds', u: 'https://maritime-executive.com/article/sailor-aboard-lpg-carrier-gas-lisbon-dies-of-his-wounds' };
+SRC.aj1015 = { s: 'Al Jazeera, 15.10.2026', t: 'Al Jazeera, 15.10.2026: Seven missing after two tankers catch fire off Romania’s Black Sea coast', u: 'https://www.aljazeera.com/news/2026/10/15/ship-catches-fire-in-romanias-waters-amid-rising-attacks-in-the-black-sea' };
+SRC.aj1023 = { s: 'Al Jazeera, 23.10.2026', t: 'Al Jazeera, 23.10.2026: Romania blames Russia after drone sinks ship in the Black Sea', u: 'https://www.aljazeera.com/news/2026/10/23/romania-blames-russia-after-drone-sinks-ship-in-the-black-sea' };
+SRC.gcap1114 = { s: 'gCaptain, 15.11.2026', t: 'gCaptain, 15.11.2026: Three Ships Struck By Drones In Black Sea Near Romanian Shipping Canal', u: 'https://gcaptain.com/three-ships-struck-by-drones-in-black-sea-near-romanian-shipping-canal/' };
+SRC.aj1006 = { s: 'Al Jazeera, 06.10.2026', t: 'Al Jazeera, 06.10.2026: Bulgaria searches for missing crew after drones hit two ships in Black Sea', u: 'https://www.aljazeera.com/news/2026/10/6/bulgaria-says-two-commercial-vessels-were-hit-in-drone-attack-in-its-waters' };
+SRC.aj1013 = { s: 'Al Jazeera, 13.10.2026', t: 'Al Jazeera, 13.10.2026: Drone attack sinks ship off Bulgaria’s Black Sea coast, PM says', u: 'https://www.aljazeera.com/news/2026/10/13/drone-attack-sinks-ship-off-bulgarias-black-sea-coast-pm-says' };
+SRC.munichAp = { s: 'Müncheni lennujaam, 03.10.2025', t: 'Müncheni lennujaam, föderaalpolitsei ja Ülem-Baieri politsei ühisteade, 03.10.2025: Drone sightings at Munich Airport', u: 'http://www.munich-airport.com/press-drone-sighting-at-munich-airport-35709068' };
+SRC.zdfLeipzig = { s: 'ZDFheute, 05.08.2026', t: 'ZDFheute, 05.08.2026: Leipziger Flughafen: Drohne hatte laut LKA „Sprengvorrichtung“ (saksa keeles)', u: 'https://www.zdfheute.de/panorama/leipzig-flughafen-drohne-zwischenfall-100.html' };
+SRC.pbsLeipzig = { s: 'PBS NewsHour (AP), 01.09.2026', t: 'PBS NewsHour (AP), 01.09.2026: Germany blames Russia for attempted drone attack at Leipzig airport', u: 'https://pbs.org/newshour/world/germany-blames-russia-for-attempted-drone-attack-at-leipzig-airport' };
+SRC.bnnSpruds = { s: 'BNN (LETA), 10.05.2026', t: 'BNN (LETA), 10.05.2026: Latvian Defence Minister Sprūds resigns from office', u: 'https://bnn-news.com/latvian-defence-minister-spruds-resigns-from-office-280039' };
+SRC.aj0528 = { s: 'Al Jazeera, 28.05.2026', t: 'Al Jazeera, 28.05.2026: Latvia parliament approves new gov’t after drone dispute toppled coalition', u: 'https://www.aljazeera.com/news/2026/5/28/latvia-parliament-approves-new-govt-after-drone-dispute-toppled-coalition' };
+SRC.mk0528 = { s: 'Läti valitsus, 29.05.2026', t: 'Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office', u: 'https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office' };
 // Ukraine (src/content/ukraine.js)
 SRC.unRes = { s: 'ÜRO Peaassamblee, 02.03.2022', t: 'ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine', u: 'https://documents.un.org/doc/undoc/gen/n22/293/36/pdf/n2229336.pdf' };
 SRC.unVote = { s: 'UN News, 02.03.2022', t: 'UN News, 02.03.2022: General Assembly resolution demands end to Russian offensive in Ukraine', u: 'https://news.un.org/en/story/2022/03/1113152' };
@@ -451,11 +510,12 @@ fs.writeFileSync(path.join(ROOT, 'src/content/abroad.js'),
 `// Drone incidents in countries that are not at war, 2022–2026: a selection from public sources, not a complete list.
 // Copied from reference/page.html (the list INC) by tools/extract-content.cjs.
 // origin: ua (Ukrainian drone), ru (Russian drone), unk (unknown or unconfirmed), as named by the country's
-// authorities or by the source. result: crash, shot (shot down), pass (flew through), seen (seen in the air).
+// authorities or by the source. result: crash, shot (shot down), pass (flew through), seen (seen in the air),
+// found (found on the ground), hit (a ship damaged), sunk (a ship sunk). kind: missile or ship; without kind, a drone.
 // \`when\` is the date as written for the reader; \`date\` is the first day it covers, for sorting. Positions are approximate.
 
 export const ABROAD = ${js(abroad)};
 
-export const COUNTRY_NAME = ${js(CNAME)};
+export const COUNTRY_NAME = ${js(Object.assign({}, CNAME, CNAME.DE ? {} : { DE: 'Saksamaa' }))};
 `);
 console.log(inc.length + ' incidents, ' + abroad.length + ' incidents abroad, ' + Object.keys(SRC).length + ' sources');

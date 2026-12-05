@@ -305,7 +305,8 @@ export function createMapView(container, geo, handlers = {}) {
     for (const m of ABROAD) {
       if (!abroadState.show[m.origin]) continue;
       const sel = m.id === abroadState.selected;
-      out.push(point(m.p, { id: m.id, icon: 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '') + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
+      const icon = m.kind ? `abk-${m.kind}-${m.origin}` : 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '');
+      out.push(point(m.p, { id: m.id, icon: icon + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
     }
     return fc(out);
   }

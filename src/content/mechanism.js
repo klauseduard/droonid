@@ -32,7 +32,7 @@ export const CHAIN = [
 /** Labels inside the drawing of the chain. */
 export const CHAIN_LABELS = {
   liveTitle: 'Sama liikumas',
-  liveHint: 'Iga näidislend näitab kaardil liikumas üht seda, mis võib teel juhtuda. Teema «Drooni sees» näitab samu lende drooni seest.',
+  liveHint: 'Iga näidislend näitab kaardil liikumises üht olukorda, mis võib teel tekkida. Teema «Drooni sees» näitab samu lende drooni seest.',
   inside: 'Drooni sees',
   ukraina: 'Ukraina', venemaa: 'Venemaa ja Valgevene', eesti: 'Eesti', laht: 'Soome laht',
   start: 'Start', route: 'teekonnapunktid', sats: 'Satelliidid', ins: 'inertsiaalandur', noLink: 'side üldjuhul puudub',
