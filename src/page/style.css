@@ -279,11 +279,49 @@ svg.chain .num.sel circle{fill:var(--pick)}
 .pane .basis{font:14px/1.45 var(--font-display) !important;color:var(--muted)}
 .pane .basis b{font:600 11.5px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--amber);margin-right:6px}
 /* «Drooni sees» */
-.sees{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:18px;align-items:start;max-width:1180px;margin:0 auto}
+.sees{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:18px;align-items:start;max-width:1280px;margin:0 auto;width:100%}
 .sees-main .parts svg{display:block;width:100%;max-width:640px;height:auto}
 .sees-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .sees-bar .states{margin:0}
 .sees-bar .play{flex:1;min-width:220px;margin:0}
+/* the blueprint of «Drooni sees» */
+.sees-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 22px;align-items:start}
+.sees-main .bp{margin:0;grid-column:1 / -1}
+.sees-main .bp figcaption{font:12.5px/1.4 var(--font-display);color:var(--muted);margin-top:2px}
+.sees-main .partlist{grid-column:1;columns:2;column-gap:18px}
+.sees-main .partlist li{break-inside:avoid}
+.sees-main .readout{grid-column:2;margin-top:0}
+svg.blueprint{display:block;width:100%;height:auto;max-width:880px;margin:0 auto}
+svg.blueprint .body{fill:color-mix(in srgb,var(--violet) 6%,var(--plate));stroke:var(--ink);stroke-width:1.4}
+svg.blueprint .pt{fill:var(--plate);stroke:var(--ink);stroke-width:1.2}
+svg.blueprint .pt.none{stroke-dasharray:4 3;stroke:var(--muted)}
+svg.blueprint .pt.warhead{fill:color-mix(in srgb,var(--ink) 14%,var(--plate))}
+svg.blueprint .surf{fill:color-mix(in srgb,var(--ink) 10%,var(--plate));stroke:var(--ink);stroke-width:1}
+svg.blueprint .prop{fill:color-mix(in srgb,var(--ink) 6%,transparent);stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+svg.blueprint .elems circle{fill:var(--ink)}
+svg.blueprint .lead{stroke:var(--muted);stroke-width:1}
+svg.blueprint .num circle{fill:var(--ink)} svg.blueprint .num text{fill:var(--paper);font:700 11.5px var(--font-mono)}
+svg.blueprint .part{cursor:pointer}
+svg.blueprint .part:hover .num circle,svg.blueprint .part:focus-visible .num circle{fill:var(--violet)}
+svg.blueprint .part.sel .num circle{fill:var(--pick)}
+svg.blueprint .part.bad .pt,svg.blueprint .part.bad .surf{fill:color-mix(in srgb,var(--amber) 22%,var(--plate));stroke:var(--amber);stroke-width:2}
+svg.blueprint .part.busy .pt{stroke:var(--violet);stroke-width:2}
+svg.blueprint .mwp{fill:var(--plate);stroke:var(--violet);stroke-width:1.2} svg.blueprint .mwp.now{fill:var(--violet)} svg.blueprint .mwp.wrong{stroke:var(--alert);stroke-width:2}
+svg.blueprint .sat{fill:var(--plate);stroke:var(--ink);stroke-width:1.2} svg.blueprint .sig{stroke:var(--ink);stroke-width:.9;stroke-dasharray:2 3;fill:none}
+svg.blueprint #bp-sats.off{opacity:.35}
+svg.blueprint .jamw{fill:none;stroke:var(--amber);stroke-width:1.6;stroke-dasharray:5 4}
+svg.blueprint .sat.fake{stroke:var(--amber);stroke-dasharray:2 1.5} svg.blueprint .sigf{stroke:var(--amber);stroke-width:1.6;stroke-dasharray:4 3}
+svg.blueprint .lbl{font:600 12px var(--font-display)} svg.blueprint .lbl.ru{fill:var(--amber)}
+svg.blueprint .burst{fill:var(--amber);stroke:var(--plate)}
+.partlist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.partlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font:14px/1.35 var(--font-display)}
+.partlist li:hover,.partlist li:focus-visible{background:color-mix(in srgb,var(--violet) 7%,transparent)}
+.partlist li b{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 11px/20px var(--font-mono);text-align:center}
+.partlist li.sel b{background:var(--pick)}
+.partlist .pn{display:block;font-weight:700}
+.partlist .ps{display:block;color:var(--muted);font-size:13px}
+.partlist .ps.warn{color:var(--amber);font-weight:600}
+.partlist .ps:empty{display:none}
 /* «Süüdistused» */
 svg.claim-lanes{display:block;width:100%;height:auto;min-width:720px}
 svg.claim-lanes .lane{stroke:var(--line);stroke-width:1}
@@ -397,6 +435,9 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
   .menu-list{left:0;right:auto}
   .topic{position:relative;inset:auto;min-height:56vh}
   .sees{grid-template-columns:minmax(0,1fr)}
+  .sees-main{grid-template-columns:minmax(0,1fr)}
+  .sees-main .partlist,.sees-main .readout{grid-column:1;grid-row:auto}
+  .sees-main .partlist{columns:1}
   .minimap svg{max-width:300px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}

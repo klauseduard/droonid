@@ -16,7 +16,7 @@ import { STATUS } from '../sim/drone.js';
 import { destination, distKm } from '../sim/geo.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { SCENARIOS, eventText, hm } from '../content/text.js';
-import { CHAIN, CHAIN_LABELS, INSIDE, MEANS, STATES } from '../content/mechanism.js';
+import { CHAIN, CHAIN_LABELS, INSIDE, MEANS, PARTS, PART_STATE, STATES } from '../content/mechanism.js';
 import { setHtml } from './html.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,31 +154,41 @@ function flightMap(spec) {
   return h;
 }
 
-// ---------- the inside view: the parts of the drone ----------
+// ---------- the inside view: a blueprint of the drone ----------
 
-function insideSvg() {
-  const I = INSIDE;
-  const box = (id, x, y, w, h, title, sub = '') => `<g id="${id}" class="part"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`
-    + `<text class="pt" x="${x + 10}" y="${y + 20}">${title}</text><text class="ps" id="${id}-s" x="${x + 10}" y="${y + 38}">${sub}</text></g>`;
-  return `<svg class="inside" viewBox="0 0 420 420" role="img" aria-label="Drooni osad: satelliitvastuvõtja, inertsiaalandur, mälu teekonnapunktidega, autopiloot, mootor ja tüürid; raadioside üldjuhul puudub.">
-  <g id="in-sats"><path class="sat" d="${SAT}" transform="translate(60 24)"/><path class="sat" d="${SAT}" transform="translate(130 18)"/><path class="sat" d="${SAT}" transform="translate(200 24)"/>
-    <text class="pt" x="230" y="30">${I.sats}</text>
-    <path class="sig" d="M60 32L90 84M130 26L130 84M200 32L170 84"/></g>
-  <g id="in-jam" class="ru" hidden><path class="tower" d="M372 92L380 56L388 92M380 56V50"/><path class="jamw" d="M366 50q-10 14 0 28M356 44q-18 20 0 40M346 38q-26 26 0 52"/><text class="ps ru" x="380" y="108" text-anchor="middle">${I.jammer}</text></g>
-  <g id="in-spoof" class="ru" hidden><path class="sat fake" d="${SAT}" transform="translate(360 40)"/><path class="sigf" d="M344 54L262 104"/><text class="ps ru" x="360" y="72" text-anchor="middle">${I.spoofer}</text></g>
-  ${box('in-rx', 20, 84, 240, 50, I.receiver)}
-  ${box('in-ins', 20, 160, 240, 50, I.ins, I.insNote)}
-  <g id="in-mem" class="part"><rect x="268" y="160" width="132" height="50" rx="5"/><text class="pt" x="278" y="180">${I.memory}</text><g id="in-mem-wp"></g></g>
-  ${box('in-ap', 20, 244, 380, 50, I.autopilot)}
-  ${box('in-ctl', 20, 336, 240, 44, I.controls)}
-  <g class="part none"><rect x="280" y="336" width="120" height="44" rx="5"/><text class="pt" x="290" y="356">${I.radio}</text><text class="ps" x="290" y="372">${I.radioNone}</text></g>
-  <path class="link" d="M140 134V244M140 210V244M340 210V244M140 294V336"/>
-  <path class="head" d="M135 237L140 244L145 237M335 237L340 244L345 237M135 329L140 336L145 329"/>
-  <g id="in-hit" class="ru" hidden><path class="burst" d="M232 330l6 -14l4 12l10 -10l-2 14l12 2l-12 6l8 10l-14 -4l-2 12l-6 -12l-10 6l4 -12l-12 -2z"/></g>
+/**
+ * A general top view of a long-range one-way drone, nose to the right, with numbered parts. Each part is a group with
+ * data-part, so that a click opens its text; its classes show its state while a flight plays (see drawParts).
+ * The layout is schematic: it follows the parts that the sources name, not the drawing of any model.
+ */
+function blueprintSvg() {
+  const call = (n, x, y, tx, ty) => `<path class="lead" d="M${x} ${y}L${tx} ${ty}"/><g class="num"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 4}" text-anchor="middle">${n}</text></g>`;
+  const part = (id, n, body, cx, cy, tx, ty) => `<g class="part" id="bp-${id}" data-part="${id}" tabindex="0" role="button" aria-label="${n}">${body}${call(n, cx, cy, tx, ty)}</g>`;
+  return `<svg class="blueprint" viewBox="70 6 630 394" role="img" aria-label="Kaugmaa ründedrooni üldistatud pealtvaade: lõhkepea, antenn, satelliitvastuvõtja, lennuarvuti, inertsiaalandur, kütusepaak, raadiomodem, mootor ja propeller, tüürid ja kaamera.">
+  <g id="bp-sats"><path class="sat" d="${SAT}" transform="translate(630 22)"/><path class="sat" d="${SAT}" transform="translate(676 40)"/><path class="sig" d="M630 30L548 188M676 48L552 190"/></g>
+  <g id="bp-jam" class="ru" hidden><path class="jamw" d="M700 330m-70 0a70 70 0 0 1 70 -70M700 330m-110 0a110 110 0 0 1 110 -110M700 330m-150 0a150 150 0 0 1 150 -150"/><text class="lbl ru" x="690" y="392" text-anchor="end">segaja</text></g>
+  <g id="bp-spoof" class="ru" hidden><path class="sat fake" d="${SAT}" transform="translate(668 110)"/><path class="sigf" d="M656 116L556 194"/><text class="lbl ru" x="690" y="142" text-anchor="end">võltssignaal</text></g>
+  <path class="body" d="M110 182L560 182Q608 186 616 200Q608 214 560 218L110 218Q100 210 100 200Q100 190 110 182Z"/>
+  <path class="body" d="M318 40L392 40L400 182L400 218L392 360L318 360L326 218L326 182Z"/>
+  <path class="body" d="M112 118L160 128L160 272L112 282Z"/>
+  ${part('tuurid', 9, '<path class="surf" d="M318 50L332 50L330 120L320 120Z"/><path class="surf" d="M318 350L332 350L330 280L320 280Z"/><path class="surf" d="M112 140L124 141L124 259L112 260Z"/>', 300, 86, 322, 86)}
+  ${part('mootor', 8, '<rect class="pt" x="116" y="187" width="46" height="26" rx="4"/><ellipse class="prop" cx="94" cy="200" rx="5" ry="44"/>', 140, 312, 139, 214)}
+  ${part('modem', 7, '<rect class="pt none" x="186" y="189" width="40" height="22" rx="3"/>', 206, 150, 206, 189)}
+  ${part('kytus', 6, '<rect class="pt" x="262" y="188" width="150" height="24" rx="11"/>', 262, 250, 280, 212)}
+  ${part('ins', 5, '<rect class="pt" x="428" y="188" width="26" height="24" rx="2"/>', 430, 252, 440, 212)}
+  ${part('arvuti', 4, '<rect class="pt" x="458" y="188" width="34" height="24" rx="2"/><g id="bp-wp"></g>', 478, 148, 476, 188)}
+  ${part('vastuvotja', 3, '<rect class="pt" x="496" y="190" width="20" height="20" rx="2"/>', 506, 252, 506, 210)}
+  ${part('antenn', 2, '<circle class="pt" cx="534" cy="200" r="11"/><g class="elems"><circle cx="534" cy="193" r="2.2"/><circle cx="540" cy="197" r="2.2"/><circle cx="538" cy="205" r="2.2"/><circle cx="530" cy="205" r="2.2"/><circle cx="528" cy="197" r="2.2"/></g>', 534, 148, 534, 189)}
+  ${part('lohkepea', 1, '<path class="pt warhead" d="M556 186L590 186Q606 190 610 200Q606 210 590 214L556 214Z"/>', 588, 148, 588, 186)}
+  ${part('kaamera', 10, '<circle class="pt none" cx="578" cy="226" r="7"/>', 600, 262, 582, 231)}
+  <g id="bp-hit" class="ru" hidden><path class="burst" d="M356 300l6 -14l4 12l10 -10l-2 14l12 2l-12 6l8 10l-14 -4l-2 12l-6 -12l-10 6l4 -12l-12 -2z"/></g>
 </svg>`;
 }
 
-// ---------- the topic ----------
+/** The list of parts beside the blueprint: number, name and the state while a flight plays. */
+function partsList() {
+  return '<ol class="partlist">' + PARTS.map((x) => `<li data-part="${x.id}" tabindex="0" role="button"><b>${x.n}</b><span><span class="pn">${x.title}</span><span class="ps" id="ps-${x.id}"></span></span></li>`).join('') + '</ol>';
+}
 
 /** The drift of a constant heading error, as text: deg in degrees, km flown. */
 export function driftKm(deg, km) { return (km * Math.sin(deg * Math.PI / 180)).toFixed(1).replace('.', ','); }
@@ -213,7 +223,7 @@ export function createChain(stage, ui) {
 export function createInside(stage, bar, ui) {
   const states = STATES.map((s) => Object.assign({ label: (SCENARIOS.find((x) => x.id === s.id) || {}).label || s.id }, s));
   setHtml(stage, `<div class="sees"><figure class="minimap"><svg id="mm" viewBox="0 0 ${f1(MW)} ${f1(MH)}" role="img" aria-label="Lihtsustatud kaart: drooni tegelik teekond ja koht, kus droon enda arvates on."><g>${baseMap()}</g><g id="mm-flight"></g><g id="mm-move"></g></svg><figcaption>${INSIDE.mapNote}</figcaption></figure>`
-    + `<div class="sees-main"><div class="parts">${insideSvg()}</div><dl class="readout" id="mx-read"></dl></div></div>`);
+    + `<div class="sees-main"><figure class="bp"><div class="parts">${blueprintSvg()}</div><figcaption>${PART_STATE.caption}</figcaption></figure>${partsList()}<dl class="readout" id="mx-read"></dl></div></div>`);
   setHtml(bar, `<div class="sees-bar"><div class="states" role="group" aria-label="Näidislend">${states.map((s) => `<button type="button" class="btn" data-state="${s.id}" aria-pressed="false">${s.label}</button>`).join('')}</div>`
     + `<div class="play"><button type="button" class="btn pri" id="mx-play" aria-pressed="false">${INSIDE.play}</button><input type="range" id="mx-t" min="0" max="100" step="10" value="0" aria-label="Lennu aeg"></div></div>`);
   const $ = (sel) => stage.querySelector(sel) || bar.querySelector(sel);
@@ -240,10 +250,7 @@ export function createInside(stage, bar, ui) {
     cur = { st, spec, run, wpAt, events, end: run.stats.endT, trail: run.frames.map((f) => P([f.d[0], f.d[1]])), believed: run.frames.map((f) => P([f.d[4], f.d[5]])) };
     t = Math.min(sc ? sc.start : 0, cur.end);
     setHtml($('#mm-flight'), flightMap(spec));
-    setHtml($('#in-mem-wp'), d.route.slice(0, -1).map((w, i) => {
-      const wrong = d.configError && d.configError.waypoint === i;
-      return `<g class="mwp${wrong ? ' wrong' : ''}" data-i="${i}"><circle cx="${288 + i * 22}" cy="196" r="7"/><text x="${288 + i * 22}" y="199.5" text-anchor="middle">${i + 1}</text></g>`;
-    }).join(''));
+    cur.wps = d.route.slice(0, -1).map((w, i) => ({ n: i + 1, wrong: !!(d.configError && d.configError.waypoint === i) }));
     const slider = $('#mx-t');
     slider.max = String(cur.end); slider.value = String(Math.round(t));
     for (const b of bar.querySelectorAll('[data-state]')) b.setAttribute('aria-pressed', b.dataset.state === st.id ? 'true' : 'false');
@@ -297,22 +304,32 @@ export function createInside(stage, bar, ui) {
 
   /** The parts of the drone and their state at this moment. */
   function drawParts(s, err, d) {
-    const live = s.flying, nav = live ? s.nav : 0;
+    const live = s.flying, nav = live ? s.nav : 0, hurt = live && s.mode === 2;
+    const cls = (id, name, on) => { const g = stage.querySelector('#bp-' + id); if (g) g.classList.toggle(name, on); };
+    const line = (id, text, warn) => { const el = stage.querySelector('#ps-' + id); if (el) { el.textContent = text; el.classList.toggle('warn', !!warn); } };
     // SVG elements have no hidden property; the attribute and the page's [hidden] rule do the work
-    $('#in-jam').toggleAttribute('hidden', !(live && nav === 1));
-    $('#in-spoof').toggleAttribute('hidden', !(live && nav === 2));
-    $('#in-hit').toggleAttribute('hidden', !(live && s.mode === 2));
-    $('#in-sats').classList.toggle('off', live && nav !== 0);
-    $('#in-rx').classList.toggle('bad', live && nav !== 0);
-    $('#in-rx-s').textContent = INSIDE.rx[nav];
-    $('#in-ins').classList.toggle('busy', live && nav === 1);
-    $('#in-ins-s').textContent = live && nav === 1 ? INSIDE.insDrift(err.toFixed(1).replace('.', ',')) : INSIDE.insNote;
-    $('#in-ctl').classList.toggle('bad', live && s.mode === 2);
+    stage.querySelector('#bp-jam').toggleAttribute('hidden', !(live && nav === 1));
+    stage.querySelector('#bp-spoof').toggleAttribute('hidden', !(live && nav === 2));
+    stage.querySelector('#bp-hit').toggleAttribute('hidden', !hurt);
+    stage.querySelector('#bp-sats').classList.toggle('off', live && nav !== 0);
+    cls('antenn', 'bad', live && nav !== 0); cls('vastuvotja', 'bad', live && nav !== 0);
+    cls('ins', 'busy', live && nav === 1); cls('tuurid', 'bad', hurt);
+    cls('arvuti', 'bad', live && (s.mode === 1 || hurt));
+    cls('mootor', 'busy', live);
     const wp = cur.wpAt[s.i], last = d.route.length - 1;
-    const pilot = !live ? INSIDE.pilot.ended : s.mode === 2 ? INSIDE.pilot.damaged : s.mode === 1 ? INSIDE.pilot.wander : wp >= last ? INSIDE.pilot.target : INSIDE.pilot.route(wp + 1);
-    $('#in-ap-s').textContent = pilot;
-    $('#in-ap').classList.toggle('bad', live && (s.mode === 1 || s.mode === 2));
-    for (const g of stage.querySelectorAll('.mwp')) g.classList.toggle('now', live && s.mode === 0 && Number(g.dataset.i) === wp);
+    const pilot = !live ? INSIDE.pilot.ended : hurt ? INSIDE.pilot.damaged : s.mode === 1 ? INSIDE.pilot.wander : wp >= last ? INSIDE.pilot.target : INSIDE.pilot.route(wp + 1);
+    line('lohkepea', '');
+    line('antenn', live ? PART_STATE.antenn[nav] : '', live && nav !== 0);
+    line('vastuvotja', live ? INSIDE.rx[nav] : '', live && nav !== 0);
+    line('arvuti', pilot, live && (s.mode === 1 || hurt));
+    line('ins', live && nav === 1 ? INSIDE.insDrift(err.toFixed(1).replace('.', ',')) : INSIDE.insNote);
+    line('kytus', '');
+    line('modem', PART_STATE.modem);
+    line('mootor', live ? PART_STATE.mootor.on : PART_STATE.mootor.off);
+    line('tuurid', hurt ? PART_STATE.tuurid.bad : PART_STATE.tuurid.ok, hurt);
+    line('kaamera', PART_STATE.kaamera);
+    // the waypoints in the flight computer: the one it flies to is filled, a wrong one is ringed
+    setHtml(stage.querySelector('#bp-wp'), cur.wps.map((w, i) => `<circle class="mwp${w.wrong ? ' wrong' : ''}${live && s.mode === 0 && wp === i ? ' now' : ''}" cx="${464 + i * 11}" cy="200" r="3.6"/>`).join(''));
   }
 
   function tick(now) {
@@ -336,7 +353,7 @@ export function createInside(stage, bar, ui) {
   $('#mx-play').addEventListener('click', () => setPlaying(!playing));
   $('#mx-t').addEventListener('input', (e) => { t = Number(e.target.value); draw(); });
   for (const g of stage.querySelectorAll('[data-part]')) {
-    const pick = () => ui.part(g.dataset.part);
+    const pick = () => { for (const x of stage.querySelectorAll('[data-part]')) x.classList.toggle('sel', x.dataset.part === g.dataset.part); ui.part(g.dataset.part); };
     g.addEventListener('click', pick);
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
   }
@@ -344,5 +361,7 @@ export function createInside(stage, bar, ui) {
   load('segamine');
   if (!reduced) setPlaying(true);
 
-  return { stop, start() { if (!reduced && cur && t < cur.end) setPlaying(true); }, get state() { return cur && cur.st; } };
+  return { stop, start() { if (!reduced && cur && t < cur.end) setPlaying(true); }, get state() { return cur && cur.st; },
+    /** Clear the selection of a part, when the panel goes back to the flight. */
+    unselect() { for (const x of stage.querySelectorAll('[data-part]')) x.classList.remove('sel'); } };
 }

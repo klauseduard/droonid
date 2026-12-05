@@ -14,7 +14,8 @@ export const TOPIC_TEXT = {
   toInside: '<p class="ui"><button type="button" class="btn" data-topic="sees">Drooni sees</button> Viis näidislendu drooni seest vaadatuna.</p>',
   claimsHint: 'Ajajoonel on iga väide ja vastus eraldi märk. Klõpsa märgil, et lugeda selle sisu.',
   claimsMap: 'Kaardil on mõõdetud lühim tee lähimast Ukraina alast Ust-Lugani.',
-  claimsStage: 'Klõpsa märgil, et lugeda väidet või vastust paremal.'
+  claimsStage: 'Klõpsa märgil, et lugeda väidet või vastust paremal.',
+  backToFlight: 'Lennu juurde'
 };
 
 /** The numbered parts of the chain. n: the number in the drawing. */
@@ -89,3 +90,30 @@ export const MEANS = [
 ];
 
 export const MEANS_TITLE = 'Mis drooni mõjutab ja kes seda teeb';
+
+/**
+ * The parts of the blueprint in «Drooni sees». n: the number in the drawing. The drawing is a general scheme, not a
+ * drawing of a model; the texts say which facts come from sources and which are the model's explanation.
+ */
+export const PARTS = [
+  { id: 'lohkepea', n: 1, title: 'Lõhkepea', html: '<p>Avalike andmete järgi kannab kaugmaa ründedroon 50–120 kilogrammi lõhkeainet. Ka peibutusdroonis võib olla lõhkelaeng: Rõuge vallast leitud Ukraina peibutusdroonist leidsid demineerijad kaitsepolitsei sõnul viis kilo lõhkeainet.</p>', src: ['liutyi', 'csis', 'tv3'] },
+  { id: 'antenn', n: 2, title: 'Satelliitnavigatsiooni antenn', html: `<p>${NAV_ANTENNA}</p>`, src: [] },
+  { id: 'vastuvotja', n: 3, title: 'Satelliitvastuvõtja', html: '<p>Vastuvõtja arvutab satelliitide signaalist drooni asukoha. Segamise korral jääb ta asukohata. Võltsimise korral annab ta vale asukoha, ja droon ei pruugi seda märgata. Segamise ja võltsimise eristus on selle mudeli lisatud selgitus.</p>', src: ['kv0412'] },
+  { id: 'arvuti', n: 4, title: 'Lennuarvuti ja teekonnapunktid', html: `<p>${NAV_PLAN} Lennuarvuti võrdleb drooni asukohta järgmise teekonnapunktiga ja juhib tüüre.</p><p>Kaitseministri sõnul võib droon eksida ka inimliku või tehnilise vea tõttu drooni seadistustes.</p>`, src: ['herem'] },
+  { id: 'ins', n: 5, title: 'Inertsiaalandur', html: `<p>${NAV_POSITION}</p><p>Transpordiameti lennutegevuse osakonna juhataja selgitas sama lennukite kohta: inertsiaalsüsteemides tekivad aja jooksul vead, mida tavaliselt parandatakse satelliitnavigatsiooni andmetega.</p>`, src: ['errNewsGNSS'] },
+  { id: 'kytus', n: 6, title: 'Kütusepaak', html: '<p>Kütusevaru määrab, kui kaugele droon lendab. Avalike andmete järgi lendavad kaugmaa ründedroonid 1000 kuni üle 2000 kilomeetri.</p>', src: ['liutyi2', 'fp1', 'csis'] },
+  { id: 'modem', n: 7, title: 'Raadiomodem', html: `<p>${NAV_LINK}</p><p>Võrdluseks: Ukraina õhuväe teatel on Venemaa droonide Shahed ja Gerbera rusudest leitud SIM-kaardiga modemeid.</p>`, src: ['rbcShahed'] },
+  { id: 'mootor', n: 8, title: 'Mootor ja propeller', html: '<p>Enamik kaugmaa ründedroone lendab kolbmootoriga kiirusega 150–185 km/h. Reaktiivmootoriga droon lendab kuni umbes 600 km/h.</p>', src: ['csis', 'liutyi2', 'geran5'] },
+  { id: 'tuurid', n: 9, title: 'Tüürid', html: '<p>Tüüride abil hoiab lennuarvuti drooni kursil. Kahjustatud droon ei pruugi enam kurssi hoida: mudelis kaldub ta siis kõrvale ja kukub mõne aja pärast alla. Kahjustatud drooni käitumine on mudeli oletus.</p>', src: ['herem'] },
+  { id: 'kaamera', n: 10, title: 'Kaamera (mõnel droonil)', html: '<p>Ukraina droonitootja Fire Point teatas 2026. aasta märtsis, et katsetab navigeerimisviisi, mis võrdleb kaamerapilti kaardiga ega vaja satelliitnavigatsiooni. Kas Eesti lähedalt lennanud droonidel oli kaamera, ei ole teada.</p>', src: ['armyFP'] }
+];
+
+/** The state lines of the parts while a flight plays. nav: 0 satellite fix, 1 jammed, 2 spoofed. */
+export const PART_STATE = {
+  antenn: { 0: 'võtab satelliitide signaali vastu', 1: 'segaja summutab signaali', 2: 'võtab vastu võltsitud signaali' },
+  modem: 'üldjuhul ei ole',
+  mootor: { on: 'töötab', off: 'lend on lõppenud' },
+  tuurid: { ok: 'hoiavad kurssi', bad: 'droon on kahjustatud' },
+  kaamera: 'mõnel droonil',
+  caption: 'Üldistatud skeem, mitte konkreetse mudeli joonis. Osade asukoht on skemaatiline. Klõpsa osal või numbril, et lugeda, mida see teeb.'
+};

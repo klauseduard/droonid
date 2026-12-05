@@ -7,7 +7,7 @@
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
 import { SIZES_NOTE, SIZES_SRC, SIZES_SVG, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
-import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, TOPIC_TEXT } from '../content/mechanism.js';
+import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT } from '../content/mechanism.js';
 import { TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
@@ -61,6 +61,13 @@ export function createTopics(stage, track, panel, handlers) {
     },
     bar() {},   // the inside view writes its own bar
     panel() {
+      const part = PARTS.find((x) => x.id === sel);
+      if (part) {
+        panel.show({ eyebrow: `Drooni sees · ${part.n}`, title: part.title,
+          html: part.html + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
+        bindPane({ step: () => pick(null) });
+        return;
+      }
       const st = sees.flight;
       if (!st) return;
       const { sigma, demo, kmh } = driftParams();
@@ -69,12 +76,13 @@ export function createTopics(stage, track, panel, handlers) {
         html: st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
           + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift,
         src: ['kv0412', 'herem'] });
+      bindPane({ part: (id) => pick(id) });
       const deg = document.getElementById('mx-deg');
       const out = () => { const v = Number(deg.value); document.getElementById('mx-deg-out').textContent = v + '°'; document.getElementById('mx-drift').textContent = DRIFT.result(v, driftKm(v, 100), driftKm(v, 300)); };
       deg.addEventListener('input', out);
       out();
     },
-    select() {}
+    select() { if (sel == null && live && live.unselect) live.unselect(); }
   };
 
   // ---------- «Droonitüübid» ----------
