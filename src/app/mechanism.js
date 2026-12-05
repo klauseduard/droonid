@@ -203,7 +203,21 @@ export function driftParams() {
  * Returns { select(n) } so that the panel can select a step too.
  */
 export function createChain(stage, ui) {
-  setHtml(stage, `<figure class="chain-fig"><div class="fig-scroll">${chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`);
+  // under the diagram, the demo flights that show the same steps moving on the map
+  const label = (id) => (SCENARIOS.find((x) => x.id === id) || {}).label || id;
+  setHtml(stage, `<div class="chain-stage"><figure class="chain-fig"><div class="fig-scroll">${chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`
+    + `<section class="chain-live"><h3>${CHAIN_LABELS.liveTitle}</h3><p class="stage-hint">${CHAIN_LABELS.liveHint}</p><p class="live-btns">${STATES.map((s) => `<button type="button" class="btn" data-open="${s.id}">${label(s.id)}</button>`).join('')}`
+    + `<button type="button" class="btn" data-inside>${CHAIN_LABELS.inside}</button></p></section></div>`);
+  for (const b of stage.querySelectorAll('[data-open]')) b.addEventListener('click', () => ui.open(b.dataset.open));
+  // the drawing uses only part of its 1000 × 330 canvas; crop the canvas to the drawing so that it fills the stage
+  const svg = stage.querySelector('svg.chain');
+  if (svg && svg.getBBox) {
+    try {
+      const b = svg.getBBox();
+      if (b.width > 100) svg.setAttribute('viewBox', `${(b.x - 12).toFixed(0)} ${(b.y - 12).toFixed(0)} ${(b.width + 24).toFixed(0)} ${(b.height + 24).toFixed(0)}`);
+    } catch { /* a hidden stage has no box; the full canvas is kept */ }
+  }
+  for (const b of stage.querySelectorAll('[data-inside]')) b.addEventListener('click', () => ui.inside());
   function select(n) {
     for (const g of stage.querySelectorAll('[data-step]')) g.classList.toggle('sel', Number(g.dataset.step) === n);
   }

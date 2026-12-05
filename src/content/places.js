@@ -1,6 +1,8 @@
 // Key places on the map and why each is there. A click on the mark opens this text as an infobox.
 // New public text: it needs the author's approval before a public release.
 
+import { UKRAINE } from './ukraine.js';
+
 export const PLACES = [
   { id: 'ustluga', p: [28.39, 59.68], icon: 'target', title: 'Ust-Luga',
     html: '<p>Sadam Soome lahe lõunakaldal, Eesti piirist umbes 30 kilomeetri kaugusel. Siin on gaasikondensaadi töötlemise tehas ning nafta ja naftasaaduste terminalid.</p><p>Venemaa kohalike võimude teatel rünnati sadamat 2026. aasta märtsis viiel ööl: 22., 25., 27., 29. ja 31. märtsil. Reutersi avaldatud satelliidipiltide järgi sai tules kahjustada kaheksa naftasaaduste mahutit ehk umbes veerand terminali mahutitest. Sadamat rünnati uuesti aprillis, augustis, septembris ja 11. novembril, mil tulekahju oli näha Ida-Virumaalt.</p><p>Mitu Eesti juhtumit langeb samale ööpäevale, mil rünnati Ust-Lugat: 25. märts, 27. märts ja 11. november.</p>',
@@ -20,7 +22,8 @@ export const PLACES = [
   { id: 'valdai', p: [33.3, 57.98], icon: 'poi', title: 'Valdai', portrait: true,
     html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümber 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni: peaaegu pool Moskva ja selle lähiümbruse tornide arvust.</p><p>Kaardil on Valdai sellepärast, et Ukraina droonide idapoolne tee möödub sellest kaitseväe avaldatud joonisel umbes 60 kilomeetri kauguselt. Õhutõrje on siia koondatud residentsi kaitseks. Tabamise tõenäosus selles ringis on mudeli oletus.</p>',
     caption: 'Foto: Kremlin.ru, CC BY 4.0',
-    src: ['meduzaValdai', 'kv0412', 'putinFoto'] }
+    src: ['meduzaValdai', 'kv0412', 'putinFoto'] },
+  UKRAINE.place
 ];
 
 /** Infobox texts for the dashed rings, by the `basis` of the zone. */

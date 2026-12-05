@@ -9,10 +9,12 @@ export const SHOOTDOWNS = [
       + '<p>Relvi ei ole ametlikult avaldatud. Poola ajaleht Rzeczpospolita kirjutas anonüümsele allikale viidates, et üks Poola F-16-lt lastud rakett AIM-120 kaotas juhtimise, ei lõhkenud ja kukkus Wyryki külas elumaja katusele.</p>',
     src: ['nl0910', 'meduzaAim'] },
   { id: 'ee260519', date: '2026-05-19', when: '19.05.2026', country: 'Eesti', result: 'alla', aircraft: 'Rumeenia F-16',
-    html: '<p>Kaitseväe teatel tulistasid Leedus paiknevad Rumeenia F-16 hävitajad Balti õhuturbe õppelennul kell 12.14 Põltsamaast lõuna pool drooni alla. Nad lasid ühe raketi. Droon oli kaitseväe hinnangul tõenäoliselt Ukraina päritolu.</p>'
+    html: '<p>Kaitseväe teatel tulistasid Leedus paiknevad Rumeenia F-16 hävitajad kell 12.14 Põltsamaast lõuna pool drooni alla. Nad lasid ühe raketi. Droon oli kaitseväe hinnangul tõenäoliselt Ukraina päritolu.</p>'
+      + '<p>Kas lend oli õppelend või häirelend, kirjeldavad ametlikud allikad eri moodi. Eesti kaitseväe teatel olid hävitajad Balti õhuturbe tavapärasel õppelennul. Rumeenia kaitseministeeriumi teatel saatis NATO õhuoperatsioonide keskus Uedemis kaks F-16 umbes kell 11 häirelennule. Läti relvajõudude teatel aktiveeriti Balti õhuturbe hävitajad pärast seda, kui Läti andurid olid veidi enne kella 11 märganud võimalikku ohtu. The Aviationisti sõnul olid hävitajad juba õppelennul, kui nad said uue ülesande.</p>'
+      + '<p>Kui see nii oli, oli selle allatulistamise suurim lisakulu tõenäoliselt rakett. See on mudeli järeldus, mitte allika väide.</p>'
       + '<p>Rumeenia kaitseministeerium nimetas raketti õhk-õhk-raketiks, kuid ei avaldanud selle tüüpi. Rumeenia väljaanne HotNews kirjutas juulis anonüümsetele sõjaväeallikatele viidates, et see oli AIM-9X.</p>'
       + '<p>Kaitseministri andmetel on 2026. aastal Eesti õhuruumi sisenenud 39 Ukraina drooni ja Eesti territooriumile on kukkunud kuus. Neist ainult see droon tulistati alla.</p>',
-    src: ['mil0519', 'mapn0519', 'hotnewsAim', 'err1202'] },
+    src: ['mil0519', 'mapn0519', 'nbs0519', 'avi0519', 'hotnewsAim', 'err1202'] },
   { id: 'lv260608', date: '2026-06-08', when: '08.06.2026', country: 'Läti', result: 'alla', aircraft: 'Prantsuse Rafale',
     html: '<p>Läti kaitseministeeriumi teatel tulistasid Balti õhuturbe hävitajad Latgale kohal alla võõra drooni, mis oli sattunud Lätti Venemaa elektroonilise sõjapidamise tõttu.</p>'
       + '<p>The Aviationisti andmetel olid need Prantsuse Rafale’id. Relva ei nimeta ükski allikas, mida selle mudeli jaoks loeti; levinud video näitab väljaande sõnul õhk-õhk-raketi laskmist.</p>',
@@ -32,17 +34,99 @@ export const SHOOTDOWNS = [
 ];
 
 export const DEFENCE = {
-  label: 'Allatulistamised',
-  hint: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
-  note: 'Relv on nimetatud ainult nii, nagu allikas selle nimetab. Ühegi allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti.',
+  label: 'Tõrje',
+  modes: [
+    { id: 'kihid', label: 'Eesti vahendid' },
+    { id: 'alla', label: 'Allatulistamised' },
+    { id: 'eelarve', label: 'Kaitse-eelarved' }
+  ],
+  hint: {
+    kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et kuulipilduja ja keskmaa raketisüsteem mahuksid ühele joonisele. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
+    alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
+    eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
+  },
+  note: {
+    kihid: 'Ulatus on tootja või kaitseväe avaldatud suurim tabamiskaugus ja -kõrgus; tegelik ulatus sõltub sihtmärgist ja ilmast. Asukohti joonis ei näita. Vahendid, mille ulatust allikad ei anna, on joonise all nimena.',
+    alla: 'Relv on nimetatud ainult nii, nagu allikas selle nimetab. Ühegi allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti.',
+    eelarve: 'Allikas: Rootsi rahu-uurimisinstituudi SIPRI andmebaas, 2026. aasta aprill. Venemaa ja Ukraina arvud on SIPRI hinnangud (heledam tulp). SIPRI märgib, et Poola arvust puuduvad mõned teiste ministeeriumide kaitsekulud ja Ukraina arv sisaldab pensione ja piirivalvet, kuid mitte välisabi. Ukraina tulp on joonisel lühendatud.'
+  },
+  status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
   axisLabel: 'Allatulistamised 2025–2026',
-  title: 'Millega droone alla tulistatakse',
-  html: '<p>Peaministri sõnul tegutsevad Eestis ja Leedus NATO Balti õhuturbe raames liitlaste hävitajad. Need hävitajad on tulistanud alla kõik droonid, mis selle mudeli allikate järgi on Balti riikide kohal alla tulistatud. Kõigil juhtudel, kus relv on teada, oli see õhk-õhk-rakett. Valitsuste avaldused, mida selle mudeli jaoks loeti, raketi tüüpi ei nimeta; meedia on anonüümsetele allikatele viidates nimetanud rakette AIM-9X ja AIM-120.</p>'
-    + '<h3>Mida see maksab</h3>'
-    + '<p>Ühe väljalennu ega allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot ja rakett AMRAAM (AIM-120) umbes 1,5 miljonit eurot. Võrdluseks maksab Yle andmetel maapealse õhutõrjesüsteemi IRIS-T rakett 400 000 eurot ja Ukrainas toodetud püüdurdroon Sting veidi üle 2000 euro. Need on ajakirjanike hinnangud, mitte valitsuste arvud, ja mudel neid kokku ei liida.</p>'
-    + '<h3>Eesti enda vahendid</h3>'
-    + '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuliüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
-  src: ['yleCost', 'michal0330', 'ewIris', 'heremJets']
+  layersLabel: 'Eesti tõrjevahendite ulatus: kaugus ja kõrgus',
+  budgetLabel: 'Kaitsekulud protsendina SKP-st',
+  axisDistance: 'kaugus (logaritmiline skaala)',
+  axisHeight: 'kõrgus',
+  band: 'alla 100 m: siin lendasid Eestisse sattunud droonid',
+  noReach: 'Ulatust allikad ei anna:',
+  back: 'Kõik riigid',
+  overview: {
+    kihid: { title: 'Millega Eesti droone tõrjub', html: '<p>Joonisel on Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad. Nende asukohti mudel ei näita.</p>' + '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuliüksus jõudis Ämarisse 22. juunil 2026.</p>' + '<p>Eestil endal hävitajaid ei ole. Kaitseväe sõnul kaitsevad Balti riikide õhuruumi liitlaste hävitajad, kes vahetuvad tavaliselt iga nelja kuu järel; vaata «Liitlaste hävitaja».</p>', src: ['michal0330', 'ewIris', 'milAmari'] },
+    alla: { title: 'Millega droone alla tulistatakse',
+      html: '<p>Peaministri sõnul tegutsevad Eestis ja Leedus NATO Balti õhuturbe raames liitlaste hävitajad. Need hävitajad on tulistanud alla kõik droonid, mis selle mudeli allikate järgi on Balti riikide kohal alla tulistatud. Kõigil juhtudel, kus relv on teada, oli see õhk-õhk-rakett. Valitsuste avaldused, mida selle mudeli jaoks loeti, raketi tüüpi ei nimeta; meedia on anonüümsetele allikatele viidates nimetanud rakette AIM-9X ja AIM-120.</p>'
+        + '<h3>Mida see maksab</h3>' + '<p>Ühe väljalennu ega allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot ja rakett AMRAAM (AIM-120) umbes 1,5 miljonit eurot. Võrdluseks maksab Yle andmetel maapealse õhutõrjesüsteemi IRIS-T rakett 400 000 eurot ja Ukrainas toodetud püüdurdroon Sting veidi üle 2000 euro. Need on ajakirjanike hinnangud, mitte valitsuste arvud, ja mudel neid kokku ei liida.</p>',
+      src: ['yleCost', 'michal0330'] },
+    eelarve: { title: 'Kui palju riigid kaitsele kulutavad',
+      html: '<p>Joonisel on Rootsi rahu-uurimisinstituudi SIPRI andmed 2025. aasta kohta. SIPRI arvutab kõigi riikide sõjalised kulud ühe meetodiga, ka Venemaa ja Ukraina omad; need kaks on SIPRI hinnangud. Sõjas olev Ukraina kulutas SIPRI hinnangul kaitsele ligi 40 protsenti oma SKP-st, Venemaa 7,5 protsenti.</p><p>Riikide endi 2026. aasta eelarvearvud on iga riigi kaardil. Need on arvutatud riigiti eri moodi ega ole omavahel täpselt võrreldavad.</p>',
+      src: ['sipriDb', 'sipriFact'] }
+  },
+  ownMeans: '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuliüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
+  ownMeansSrc: ['michal0330', 'ewIris', 'heremJets']
 };
 
-export function defenceSources() { return [...new Set([...SHOOTDOWNS.flatMap((s) => s.src), ...DEFENCE.src])]; }
+export const LAYERS = [
+  { id: 'iris', name: 'IRIS-T SLM', role: 'Keskmaa õhutõrjesüsteem', status: 'tarnimisel', reachKm: 40, heightKm: 20,
+    html: '<p>Kaitseväe andmetel tõrjub IRIS-T SLM lennukeid, helikoptereid ja tiibrakette kuni umbes 40 km kaugusel ja kuni 20 km kõrgusel. Kaitseinvesteeringute keskus hankis kolm tuliüksust; esimene jõudis Eestisse 22. juunil 2026, ülejäänud kaks jõuavad 2027. aastal. Õhuväe ülema sõnul võib operaatorite väljaõpe võtta kuid.</p><p>Soome Yle hinnangul maksab üks IRIS-T rakett umbes 400 000 eurot.</p>',
+    src: ['milIrisSlm', 'yleCost'] },
+  { id: 'mistral', name: 'Mistral', role: 'Lühimaa õhutõrjeraketisüsteem', status: 'kasutusel', reachKm: 8, heightKm: 6,
+    html: '<p>Mistral on kaitseväes kasutusel. Kaitseministeeriumi andmetel tabab see õhusihtmärke kuni kuue kilomeetri kaugusel. Tootja MBDA andmetel ulatub uusima versiooni Mistral 3 tabamiskaugus kuni 8 km ja -kõrgus kuni 6 km ning selle sihtmärkide hulka kuuluvad ka droonid. Joonisel on tootja arvud.</p><p>Eesti hangib Mistrali rakette koos Belgia, Küprose, Prantsusmaa ja Ungariga.</p>',
+    src: ['kmMistral', 'mbdaMistral', 'michal0330'] },
+  { id: 'piorun', name: 'Piorun', role: 'Õlalt lastav õhutõrjerakett', status: 'kasutusel', reachKm: 6.5, heightKm: 4,
+    html: '<p>Tootja MESKO andmetel tabab Piorun lennukeid, helikoptereid, droone ja tiibrakette 400 m kuni 6,5 km kaugusel ning 10 m kuni 4 km kõrgusel. Kaitseministeerium nimetas 2022. aastal, kui Eesti hankis Pioruni koos Poolaga, tabamiskauguseks kuni 8 km. Joonisel on tootja arvud.</p><p>2026. aastal lisandub kaitseministeeriumi teatel uusi lasuseadmeid ja laskemoona. 2026. aasta märtsis kasutati Piorunit Rutja õppusel sihtmärkdroonide hävitamiseks.</p>',
+    src: ['mesko', 'kmPiorun', 'kmIris', 'milRutja26'] },
+  { id: 'kahur', name: '23 mm õhutõrjekahur', role: 'Õhutõrjekahur', status: 'kasutusel',
+    html: '<p>Peaministri sõnul on kaitseväel droonide tõrjeks 23 mm õhutõrjekahurid. Nende ulatust ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    src: ['michal0330'] },
+  { id: 'kuulipilduja', name: '12,7 mm kuulipilduja', role: 'Raskekuulipilduja', status: 'kasutusel',
+    html: '<p>Peaministri sõnul on kaitseväel droonide tõrjeks 12,7 mm kuulipildujad. Soome Yle andmetel maksab üks padrun umbes viis eurot. Ulatust ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    src: ['michal0330', 'yleCost'] },
+  { id: 'puudur', name: 'Püüdurdroonid', role: 'Droonid teiste droonide tõrjeks', status: 'katsetamisel',
+    html: '<p>Kaitsevägi katsetas 2026. aasta märtsis Rutja õppusel püüdurdroone Alta Ares, TYTAN ja Origin Blaze. Õhuseiretiiva ülema major Tõnis Pärna sõnul on eesmärk liita kõik lähiajal saabuvad droonitõrjesüsteemid üheks keskselt juhitud süsteemiks.</p><p>Politsei- ja piirivalveamet kasutab kagupiiril pehmeid vahendeid. Ameti esindaja sõnul on need eelkõige püüdurdroonid, võrgupüssid ja raadiosidesegajad; lõhkemoonaga vahendid jäävad kaitseväele.</p>',
+    src: ['milRutja26', 'ppaErr'] },
+  { id: 'seire', name: 'Drooniseire kagupiiril', role: 'Droonide avastamine', status: 'kasutusel',
+    html: '<p>ERR-i andmetel sai politsei- ja piirivalveamet 2026. aasta juulis kagupiiril valmis esimesed lõigud, kus droone avastatakse ja tõrjutakse. Selleks on umbes 20 miljonit eurot, millest 16,4 miljonit tuleb Euroopa Liidult.</p>',
+    src: ['ppaErr'] },
+  { id: 'havitaja', name: 'Liitlaste hävitaja', role: 'NATO Balti õhukaitsemissioon', status: 'liitlased',
+    html: '<p>Eestil endal hävitajaid ei ole. Kaitseväe sõnul kaitsevad Balti riikide õhuruumi liitlaste hävitajad, kes vahetuvad tavaliselt iga nelja kuu järel ja on valmis õhku tõusma ööpäev läbi. Hävitaja ei ole seotud ühe kohaga, seepärast ei ole sellel joonisel ulatust.</p>'
+      + '<h3>Millega hävitaja drooni alla tulistab</h3><p>Kõigil Balti riikide juhtudel, kus relv on teada, oli see õhk-õhk-rakett. 2025. aasta Rutja õppusel hävitasid Hollandi F-35-d kaitseväe teatel sihtmärkdroone rakettidega AIM-9. Air & Space Forces Magazine’i andmetel on AIM-9 infrapunajuhtimisega rakett, umbes 2,9 m pikk ja 13 cm läbimõõduga. AIM-120 on radarijuhtimisega ja umbes 3,7 m pikk. Soome Yle hinnangul maksab AIM-120 umbes 1,5 miljonit eurot; Rumeenia väljaande HotNews hinnangul AIM-9X 400 000 kuni 500 000 dollarit.</p>'
+      + '<h3>Mida maksab lend</h3><p>Balti riikide või liitlaste ametlikku lennutunni hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Saksa valitsus vastas Bundestagile 2017. aastal, et Saksa valvepaari lennud on osa aastasest lennutundide mahust ja seepärast lisakulu ei tekita; Eurofighter kulutab tunnis keskmiselt umbes 3,5 tonni kütust. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot.</p>',
+    src: ['milAmari', 'milRutja25', 'asfAim9', 'asfAim120', 'yleCost', 'hotnewsAim', 'bt18'] },
+  { id: 'kerg', name: 'Kerged reaktiivlennukid', role: 'Kavandatav droonitõrje', status: 'kavas',
+    html: '<p>Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
+    src: ['heremJets'] }
+];
+
+/** SIPRI, 2025: share of GDP and current US$; Russia and Ukraine are SIPRI estimates. national: each government's own
+ *  figure for 2026, which is not comparable across countries. */
+export const BUDGETS = {
+  rows: [
+    { id: 'b-ee', country: 'Eesti', side: 'ee', pct: 3.37, usd: '1,58 mld USD',
+      html: '<p>SIPRI andmetel olid Eesti sõjalised kulud 2025. aastal 1,58 miljardit dollarit ehk 3,4 protsenti SKP-st.</p><p>Kaitseministeeriumi teatel on 2026. aasta kaitsekulud 2,4 miljardit eurot ehk 5,43 protsenti SKP-st.</p>', src: ['sipriDb', 'kmIris'] },
+    { id: 'b-lv', country: 'Läti', side: 'ee', pct: 3.61, usd: '1,73 mld USD',
+      html: '<p>SIPRI andmetel olid Läti sõjalised kulud 2025. aastal 1,73 miljardit dollarit ehk 3,6 protsenti SKP-st.</p><p>Läti kaitseministeeriumi teatel on 2026. aasta riigikaitse eelarve 2,16 miljardit eurot ehk 4,91 protsenti SKP-st.</p>', src: ['sipriDb', 'lvMod26'] },
+    { id: 'b-lt', country: 'Leedu', side: 'ee', pct: 3.08, usd: '2,95 mld USD',
+      html: '<p>SIPRI andmetel olid Leedu sõjalised kulud 2025. aastal 2,95 miljardit dollarit ehk 3,1 protsenti SKP-st.</p><p>LRT andmetel on Leedu 2026. aasta eelarves kaitsekulud 4,8 miljardit eurot ehk 5,38 protsenti SKP-st.</p>', src: ['sipriDb', 'lrt26'] },
+    { id: 'b-fi', country: 'Soome', side: 'ee', pct: 2.57, usd: '8,08 mld USD',
+      html: '<p>SIPRI andmetel olid Soome sõjalised kulud 2025. aastal 8,08 miljardit dollarit ehk 2,6 protsenti SKP-st. Soome valitsuse 2026. aasta arvu ei leidunud allikates, mida selle mudeli jaoks loeti.</p>', src: ['sipriDb'] },
+    { id: 'b-pl', country: 'Poola', side: 'ee', pct: 4.50, usd: '46,8 mld USD',
+      html: '<p>SIPRI andmetel olid Poola sõjalised kulud 2025. aastal 46,8 miljardit dollarit ehk 4,5 protsenti SKP-st. SIPRI märgib, et sellest arvust puuduvad mõned teiste ministeeriumide kaitsekulud.</p><p>Poola valitsuse 2026. aasta eelarve eelnõus on julgeolekule 200 miljardit zlotti ehk 4,81 protsenti SKP-st.</p>', src: ['sipriDb', 'plBudget26'] },
+    { id: 'b-ru', country: 'Venemaa', side: 'ru', pct: 7.50, usd: '190 mld USD', est: true,
+      html: '<p>SIPRI hinnangul olid Venemaa sõjalised kulud 2025. aastal 190 miljardit dollarit ehk 7,5 protsenti SKP-st.</p><p>SIPRI analüüsi järgi on Venemaa 2026. aasta eelarveseaduses peatükis «Riigikaitse» 12 121 miljardit rubla. SIPRI hinnangul on kavandatud sõjalised kulud kokku 14,9 triljonit rubla ehk 6,3 protsenti SKP-st.</p>', src: ['sipriDb', 'sipriRu26'] },
+    { id: 'b-ua', country: 'Ukraina', side: 'ua', pct: 39.56, usd: '84,1 mld USD', est: true,
+      html: '<p>SIPRI hinnangul olid Ukraina sõjalised kulud 2025. aastal 84,1 miljardit dollarit ehk ligi 40 protsenti SKP-st. SIPRI märgib, et arv sisaldab pensione, poolsõjaväelisi üksusi ja piirivalvet, kuid mitte välisabi.</p><p>Ukraina kaitseministeeriumi teatel kasvavad 2026. aasta julgeoleku- ja kaitsekulud 4,4 triljoni grivnani.</p>', src: ['sipriDb', 'modUa26'] }
+  ]
+};
+
+export function defenceSources() {
+  return [...new Set([...SHOOTDOWNS.flatMap((s) => s.src), ...Object.values(DEFENCE.overview).flatMap((o) => o.src), ...DEFENCE.ownMeansSrc,
+    ...LAYERS.flatMap((l) => l.src), ...BUDGETS.rows.flatMap((r) => r.src)])];
+}

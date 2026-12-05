@@ -225,6 +225,17 @@ details.more>div{margin-top:8px}
 .inc-list button:hover{background:var(--plate)}
 .inc-list button[aria-pressed="true"]{background:color-mix(in srgb,var(--pick) 12%,var(--paper))}
 .inc-list button span:first-child{font:12px var(--font-mono);color:var(--muted);padding-top:2px}
+.float{position:absolute;left:12px;top:12px;z-index:6;width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--plate);border:1.5px solid var(--pick);border-radius:var(--radius-md);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.float[hidden]{display:none}
+.float-head{position:relative;cursor:move;padding:9px 40px 7px 12px;border-bottom:1px solid var(--line);touch-action:none;user-select:none}
+.float.moving .float-head{cursor:grabbing}
+.float-head .eyebrow{margin:0 0 2px}
+.float-title{font:800 17px/1.2 var(--font-display);margin:0}
+.float-x{position:absolute;right:6px;top:6px;width:30px;height:30px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:600 18px/1 var(--font-display);cursor:pointer}
+.float-body{overflow:auto;padding:10px 12px 12px;font:15px/1.45 var(--font-display)}
+.float-body p{margin:0 0 8px}
+.float-body .src{font:12px/1.5 var(--font-mono);color:var(--muted)}
+@media (max-width:860px){.float{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55%}.float-head{cursor:default}}
 .picked{border:1px solid var(--pick);border-radius:var(--radius-md);background:var(--plate);padding:10px 12px;margin:0 0 14px}
 .picked p{font-family:var(--font-display);font-size:15px;line-height:1.45;margin:0}
 .picked p+p{margin-top:6px}
@@ -263,7 +274,7 @@ details.more>div{margin-top:8px}
 .targets.static li{cursor:default}
 
 /* «Lennu kulg» */
-.chain-fig{margin:0 auto;max-width:1180px}
+.chain-fig{margin:0 auto;max-width:1400px}
 .chain-fig figcaption{font:13px/1.4 var(--font-display);color:var(--muted);margin-top:6px}
 svg.chain .num{cursor:pointer}
 svg.chain .num:hover circle,svg.chain .num:focus-visible circle{fill:var(--violet)}
@@ -494,3 +505,40 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
 .cmp.shots .shot.mööda{fill:var(--paper)}
 .cmp.shots .mdl{cursor:pointer}
 .cmp.shots .mdl.sel .shot{stroke-width:4}
+.term{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline dotted var(--pick);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+.term:hover,.term:focus-visible{color:var(--pick)}
+.term-pop{position:fixed;z-index:50;width:min(340px,calc(100vw - 16px));max-height:min(60vh,420px);overflow:auto;background:var(--plate);border:1.5px solid var(--pick);border-radius:var(--radius-md);box-shadow:0 8px 28px rgba(0,0,0,.2);padding:10px 12px;font:14.5px/1.45 var(--font-display)}
+.term-pop[hidden]{display:none}
+.term-pop h3{font:800 16px/1.2 var(--font-display);margin:0 32px 6px 0}
+.term-pop p{margin:0 0 8px}
+.term-pop .ex{color:var(--muted);font-size:13.5px}
+.term-x{position:absolute;right:6px;top:6px;width:28px;height:28px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font:600 17px/1 var(--font-display);cursor:pointer}
+.cmp.months .grid{stroke:var(--line)}
+.cmp.months .axis{stroke:var(--ink);stroke-width:1.5}
+.cmp.months .tick{stroke:var(--muted)}
+.cmp.months .note-dot{fill:var(--ink)}
+.cmp.months .hit{fill:transparent}
+.cmp.months .mdl{cursor:pointer}
+.cmp.months .mdl.sel .bar{fill:var(--pick)}
+.cmp.shots .shot.ua{fill:var(--violet);stroke:var(--violet)}
+.cmp.layers .axis{stroke:var(--ink);stroke-width:1.5}
+.cmp.layers .tick{stroke:var(--muted)}
+.cmp.layers .band{fill:var(--alert);opacity:.12}
+.cmp.layers .band-t{font:12px var(--font-mono);fill:var(--alert)}
+.cmp.layers .dome{fill:var(--teal);fill-opacity:.16;stroke:var(--teal);stroke-width:1.5}
+.cmp.layers .dome.tarnimisel{stroke-dasharray:6 4}
+.cmp.layers .chip-r{fill:var(--plate);stroke:var(--teal);stroke-width:1.5}
+.cmp.layers .chip-r.liitlased{stroke:var(--violet)}
+.cmp.layers .chip-r.katsetamisel,.cmp.layers .chip-r.kavas{stroke-dasharray:5 4}
+.cmp.layers .row{font:600 13px var(--font-display);fill:var(--muted)}
+.cmp.layers .mdl{cursor:pointer}
+.cmp.layers .mdl.sel .dome,.cmp.layers .mdl.sel .chip-r{stroke:var(--pick);stroke-width:3}
+.cmp.bars .cut{stroke:var(--paper);stroke-width:4}
+.cmp.layers .lead{stroke:var(--muted);fill:none}
+.topic>.chain-stage{margin-top:auto;margin-bottom:auto}
+.chain-stage{display:flex;flex-direction:column;gap:22px}
+svg.chain{font-size:15px}
+.chain-live{max-width:1400px;margin:0 auto;width:100%;border-top:1px solid var(--line);padding-top:14px}
+.chain-live h3{font:800 17px/1.2 var(--font-display);margin:0 0 6px}
+.live-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.chain-stage>.chain-fig{width:100%}

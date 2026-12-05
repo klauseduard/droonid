@@ -30,6 +30,9 @@ import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
 import { createPanel } from './panel.js';
+import { createFloatCard } from './floatcard.js';
+import { initTerms } from './glossary.js';
+import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
@@ -39,7 +42,7 @@ const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0
   topic: 'kulg', gulfPanel: null, listener: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
-let mapView = null, border = null, panel = null, topics = null;
+let mapView = null, border = null, panel = null, topics = null, float = null;
 const MAP_VIEWS = ['euroopa', 'regioon', 'eesti'];
 
 function fail(message) { const el = $('fail'); el.textContent = message; el.hidden = false; }
@@ -113,7 +116,9 @@ function showAbroad(keepScroll) {
   const v = VIEWS.euroopa, a = state.abroad, esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const srcOf = (m) => m.src.map((k) => (SOURCES[k].u ? `<a href="${SOURCES[k].u}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
   const m = ABROAD.find((x) => x.id === a.selected);
-  const picked = m ? `<div class="picked"><p><b>${esc(m.when)} ${COUNTRY_NAME[m.country]}, ${esc(m.place)}.</b> ${esc(m.text)}</p><p class="src">${ORIGIN_NAME[m.origin]} · ${RESULT_NAME[m.result]} · ${srcOf(m)}</p></div>` : '';
+  // the chosen incident opens in the card over the map, so that the list here keeps its place
+  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${ORIGIN_NAME[m.origin]} · ${RESULT_NAME[m.result]}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
+  else float.hide();
   let list = '<div class="inc-list">';
   for (const c of Object.keys(COUNTRY_NAME)) {
     const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin]);
@@ -122,7 +127,7 @@ function showAbroad(keepScroll) {
     for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${ORIGIN_NAME[r.origin]}, ${RESULT_NAME[r.result]}</span></button></li>`;
     list += '</ul></details>';
   }
-  panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: picked + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
+  panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: v.html + list + '</div>' + v.after, src: v.src, keepScroll });
 }
 
 function selectAbroad(id) {
@@ -133,7 +138,7 @@ function selectAbroad(id) {
   mapView.setAbroad({ selected: a.selected, show: a.show });
   if (m) mapView.reveal(m.p);
   drawAbroadTimeline();
-  showAbroad(false);
+  showAbroad(true);
   panel.select('selgitus');
 }
 
@@ -183,7 +188,8 @@ function statsHtml() {
   }
   if (state.spec.scripted && !state.spec.scripted.alerts.length) return '';
   if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(s.shotDown, s.shotDown === 1 ? 'droon tulistati alla' : 'drooni tulistati alla') + '</div>';
-  return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
+  return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennuaeg mudeli alguspunktist') + '</div>'
+    + '<p class="ui note">Näidislend algab Venemaal Läti piiri lähedal. Kogu lennuaeg Ukrainast oleneb stardikohast ja on mitu tundi pikem.</p>';
 }
 
 function showReadout() {
@@ -363,6 +369,7 @@ function showView(view, keepCamera) {
   $('clock').hidden = scene || topic || !state.run;
   if (scene || topic || view === 'euroopa' || !state.run) $('notice').hidden = true; else noticeKey = null;
   if (!topic) topics.hide();
+  if (view !== 'euroopa' && float) float.hide();
   if (scene || topic) setPlaying(false);
   if (border && !scene) { border.play(false); border.show(false); }
   hear();
@@ -559,6 +566,11 @@ function buildLegend() {
 
 function start() {
   buildMenus();
+  initTerms((id) => go('teema', id));
+  // a button in a map infobox opens a topic, as the same button does in the panel
+  document.addEventListener('click', (e) => { const b = e.target.closest('.maplibregl-popup [data-topic]'); if (b) go('teema', b.dataset.topic); });
+  // closing the card clears the chosen incident, as a second click on its line does
+  float = createFloatCard($('float'), () => { if (state.abroad.selected) selectAbroad(state.abroad.selected); });
   panel = createPanel({
     onJump: (t) => { state.t = t; render(); },
     onScenario: (id) => go('lend', id),
@@ -583,13 +595,14 @@ function start() {
       go('kaart', 'euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources()]
+      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || [])]
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     topics = createTopics($('topic'), $('track'), panel, {
+      onTopic: (id) => go('teema', id),
       onScenario: (id) => go('lend', id),
       onMap: (id) => go('kaart', id),
       runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; }

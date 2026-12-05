@@ -533,6 +533,246 @@ export const SOURCES = {
     "t": "The Moscow Times, 09.03.2026: Mobile Internet Outages Hit St. Petersburg After Days of Disruptions in Moscow",
     "u": "https://www.themoscowtimes.com/2026/03/10/mobile-internet-outages-hit-st-petersburg-after-days-of-disruptions-in-moscow"
   },
+  "milAmari": {
+    "s": "Kaitsevägi: Ämari lennubaas",
+    "t": "Kaitsevägi: Ämari Air Base (kaitseväe veebileht, vaadatud 05.12.2026)",
+    "u": "https://mil.ee/en/air-force/the-amari-air-base/"
+  },
+  "natoBap": {
+    "s": "NATO: NATO Air Defence",
+    "t": "NATO: NATO Air Defence (teemaleht, vaadatud 05.12.2026)",
+    "u": "https://www.nato.int/cps/en/natohq/topics_132685.htm"
+  },
+  "milTurk": {
+    "s": "Kaitsevägi, 07.2026",
+    "t": "Kaitsevägi, 07.2026: Turkish Air Force took over the NATO Baltic air defence mission in Estonian airspace",
+    "u": "https://mil.ee/en/news/turkish-air-force-took-over-the-nato-baltic-air-defence-mission-in-estonian-airspace/"
+  },
+  "milIrisSlm": {
+    "s": "Kaitsevägi, 22.06.2026",
+    "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",
+    "u": "https://mil.ee/en/news/medium-range-air-defence-missile-systems-iris-t-slm-arrive-in-the-estonian-air-force/"
+  },
+  "kmIris": {
+    "s": "Kaitseministeerium, 10.02.2026",
+    "t": "Kaitseministeerium, 10.02.2026: Estonia’s defence capabilities will be strengthened this year with a medium-range air defence system",
+    "u": "https://kaitseministeerium.ee/en/news/estonias-defence-capabilities-will-be-strengthened-year-medium-range-air-defence-system"
+  },
+  "kmMistral": {
+    "s": "Kaitseministeerium, 20.06.2023",
+    "t": "Kaitseministeerium, 20.06.2023: Estonia Signs Five-Way Cooperation Agreement for the Acquisition of Air Defence Missiles",
+    "u": "https://kaitseministeerium.ee/en/news/estonia-signs-five-way-cooperation-agreement-acquisition-air-defence-missiles"
+  },
+  "mbdaMistral": {
+    "s": "MBDA: Mistral 3",
+    "t": "MBDA: Mistral 3 datasheet (2023, PDF)",
+    "u": "https://www.mbda-systems.com/sites/mbda/files/2024-07/2023%20Mistral%203%20datasheet.pdf"
+  },
+  "mesko": {
+    "s": "MESKO: Piorun",
+    "t": "MESKO: PIORUN MANPADS (tootja tooteleht)",
+    "u": "https://mesko.com.pl/en/product/piorun-manpads"
+  },
+  "kmPiorun": {
+    "s": "Kaitseministeerium, 07.09.2022",
+    "t": "Kaitseministeerium, 07.09.2022: Estonia and Poland to jointly procure short range air defence systems",
+    "u": "https://kaitseministeerium.ee/en/news/estonia-and-poland-jointly-procure-short-range-air-defence-systems"
+  },
+  "milRutja26": {
+    "s": "Kaitsevägi, 03.2026",
+    "t": "Kaitsevägi, 03.2026: The Estonian Defence Forces practiced repelling unmanned aerial vehicles in Rutja together with Allied forces",
+    "u": "https://mil.ee/en/news/the-estonian-defence-forces-practiced-repelling-unmanned-aerial-vehicles-in-rutja-together-with-allied-forces/"
+  },
+  "milRutja25": {
+    "s": "Kaitsevägi, 03.2025",
+    "t": "Kaitsevägi, 03.2025: The Royal Netherlands Air Force F-35 Fighter Jets Practice Drone Defense on the Coast of Rutja",
+    "u": "https://mil.ee/en/news/the-royal-netherlands-air-force-f-35-fighter-jets-practice-drone-defense-on-the-coast-of-rutja/"
+  },
+  "ppaErr": {
+    "s": "ERR, 16.07.2026",
+    "t": "ERR, 16.07.2026: PPA sai kagupiiril valmis esimesed droonitõrje võimega lõigud",
+    "u": "https://www.err.ee/1610078920/ppa-sai-kagupiiril-valmis-esimesed-droonitorje-voimega-loigud"
+  },
+  "asfAim9": {
+    "s": "Air & Space Forces Magazine: AIM-9",
+    "t": "Air & Space Forces Magazine: AIM-9 Sidewinder (relvade andmeleht)",
+    "u": "https://www.airandspaceforces.com/weapons-platforms/aim-9/"
+  },
+  "asfAim120": {
+    "s": "Air & Space Forces Magazine: AIM-120",
+    "t": "Air & Space Forces Magazine: AIM-120 Advanced Medium-Range Air-to-Air Missile (AMRAAM)",
+    "u": "https://www.airandspaceforces.com/weapons/aim-120/"
+  },
+  "bt18": {
+    "s": "Bundestag, 15.08.2017",
+    "t": "Saksa valitsuse vastus Bundestagile, trükis 18/13321, 15.08.2017 (saksa keeles, PDF)",
+    "u": "https://dserver.bundestag.de/btd/18/133/1813321.pdf"
+  },
+  "avi0519": {
+    "s": "The Aviationist, 19.05.2026",
+    "t": "The Aviationist, 19.05.2026: Romanian F-16s Shoot Down Rogue Drone in Estonian Airspace",
+    "u": "https://theaviationist.com/2026/05/19/romanian-f-16s-shoot-down-rogue-drone-in-estonian-airspace/"
+  },
+  "sipriDb": {
+    "s": "SIPRI, 04.2026",
+    "t": "SIPRI Military Expenditure Database, 1949–2025, versioon 1.2 (27.04.2026, Excel)",
+    "u": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx"
+  },
+  "sipriFact": {
+    "s": "SIPRI, 04.2026",
+    "t": "SIPRI Fact Sheet, 04.2026: Trends in World Military Expenditure, 2025 (PDF)",
+    "u": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf"
+  },
+  "sipriRu26": {
+    "s": "SIPRI, 03.2026",
+    "t": "SIPRI Insights on Peace and Security 2026/01: Russia’s military budget for 2026 (PDF)",
+    "u": "https://www.sipri.org/sites/default/files/2026-03/2026_01_russias_military_budget_for_2026.pdf"
+  },
+  "lvMod26": {
+    "s": "Läti kaitseministeerium, 12.2025",
+    "t": "Läti kaitseministeerium, 12.2025: Saeima Adopts the Defence Budget for 2026 in Final Reading",
+    "u": "https://www.mod.gov.lv/en/news/saeima-adopts-defence-budget-2026-final-reading"
+  },
+  "lrt26": {
+    "s": "LRT, 11.12.2025",
+    "t": "LRT, 11.12.2025: Lithuanian Seimas approves 2026 budget with record military spending",
+    "u": "https://www.lrt.lt/en/news-in-english/19/2772232/lithuanian-seimas-approves-2026-budget-with-record-military-spending"
+  },
+  "plBudget26": {
+    "s": "Poola peaministri kantselei, 28.08.2025",
+    "t": "Poola peaministri kantselei, 28.08.2025: Bezpieczeństwo, wsparcie rodzin i ambitne inwestycje – rząd przyjął budżet 2026 (poola keeles)",
+    "u": "https://www.gov.pl/web/premier/bezpieczenstwo-wsparcie-rodzin-i-ambitne-inwestycje--rzad-przyjal-budzet-2026"
+  },
+  "modUa26": {
+    "s": "Ukraina kaitseministeerium, 10.06.2026",
+    "t": "Ukraina kaitseministeerium, 10.06.2026: Defense and security expenditures increased by UAH 1.56 trillion",
+    "u": "https://mod.gov.ua/en/news/defense-and-security-expenditures-increased-by-uah-1-56-trillion"
+  },
+  "unRes": {
+    "s": "ÜRO Peaassamblee, 02.03.2022",
+    "t": "ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine",
+    "u": "https://documents.un.org/doc/undoc/gen/n22/293/36/pdf/n2229336.pdf"
+  },
+  "unVote": {
+    "s": "UN News, 02.03.2022",
+    "t": "UN News, 02.03.2022: General Assembly resolution demands end to Russian offensive in Ukraine",
+    "u": "https://news.un.org/en/story/2022/03/1113152"
+  },
+  "isis2024": {
+    "s": "ISIS, 09.2024",
+    "t": "Institute for Science and International Security, 26.09.2024: Update: Alabuga’s Production Rate of Shahed 136 Drones",
+    "u": "https://isis-online.org/isis-reports/update-alabugas-production-rate-of-shahed-136-drones"
+  },
+  "isis2025": {
+    "s": "ISIS, 03.2025",
+    "t": "Institute for Science and International Security, 05.03.2025: Updated Analysis of Russian Shahed 136 Deployment Against Ukraine",
+    "u": "https://isis-online.org/isis-reports/detail/updated-analysis-of-russian-shahed-136-deployment-against-ukraine"
+  },
+  "isisSep26": {
+    "s": "ISIS, 10.2026",
+    "t": "Institute for Science and International Security, 13.10.2026: September 2026 Updated Analysis of Russian Shahed-type UAV Deployment Against Ukraine (PDF)",
+    "u": "https://isis-online.org/uploads/isis-reports/documents/September_2026-Updated-Analysis-of-Russian-Shahed-type-UAVs-Deployment-Against-Ukraine.pdf"
+  },
+  "isisOct26": {
+    "s": "ISIS, 11.2026",
+    "t": "Institute for Science and International Security, 10.11.2026: Monthly Analysis of Russian Shahed 136 Deployment Against Ukraine – Updated",
+    "u": "https://isis-online.org/isis-reports/monthly-analysis-of-russian-shahed-136-deployment-against-ukraine-updated"
+  },
+  "afpSep25": {
+    "s": "The Moscow Times (AFP), 01.10.2025",
+    "t": "The Moscow Times, 01.10.2025: Russia intensified drone, missile strikes on Ukraine in September – AFP analysis",
+    "u": "https://www.themoscowtimes.com/2025/10/01/russia-intensified-drone-missile-strikes-on-ukraine-in-september-afp-analysis-a90680"
+  },
+  "afpApr26": {
+    "s": "The Moscow Times (AFP), 01.05.2026",
+    "t": "The Moscow Times, 01.05.2026: Russia fired record number of drones at Ukraine in April – AFP analysis",
+    "u": "https://www.themoscowtimes.com/2026/05/01/russia-fired-record-number-of-drones-at-ukraine-in-april-afp-analysis-a92664"
+  },
+  "up0709": {
+    "s": "Ukrainska Pravda, 09.07.2025",
+    "t": "Ukrainska Pravda, 09.07.2025: Biggest attack since full-scale invasion began: Russia launches over 740 drones and missiles on Ukraine",
+    "u": "https://www.pravda.com.ua/eng/news/2025/07/09/7520862/"
+  },
+  "up0907": {
+    "s": "Ukrainska Pravda, 07.09.2025",
+    "t": "Ukrainska Pravda, 07.09.2025: New drone record: Russia launches over 800 UAVs and 13 missiles on Ukraine, 751 targets downed",
+    "u": "https://www.pravda.com.ua/eng/news/2025/09/07/7529693/"
+  },
+  "mil948": {
+    "s": "Militarnyi, 24.03.2026",
+    "t": "Militarnyi, 24.03.2026: Russia Launched Record 948 Drones at Ukraine in a Single Day, 906 Shot Down",
+    "u": "https://militarnyi.com/en/news/russia-record-948-drones-ukraine-single-day/"
+  },
+  "modMar26": {
+    "s": "Ukraina kaitseministeerium, 03.04.2026",
+    "t": "Ukraina kaitseministeerium, 03.04.2026: Ukraine’s air defense intercepted over 90% of drones in March",
+    "u": "https://mod.gov.ua/en/news/ukraine-s-air-defense-intercepted-over-90-of-drones-in-march"
+  },
+  "u24Oct26": {
+    "s": "UNITED24 Media, 02.11.2026",
+    "t": "UNITED24 Media, 02.11.2026: Ukraine Neutralizes Nearly 5,000 Russian Shahed Drones in October, General Staff Says",
+    "u": "https://united24media.com/war-in-ukraine/ukraine-neutralizes-nearly-5000-russian-shahed-drones-in-october-general-staff-says-24013"
+  },
+  "upIhnat": {
+    "s": "Ukrainska Pravda, 02.11.2026",
+    "t": "Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones against Ukraine in October",
+    "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060826/"
+  },
+  "hrmmu2025": {
+    "s": "ÜRO Ukrainas, 12.01.2026",
+    "t": "ÜRO Ukrainas (inimõiguste seiremissioon HRMMU), 12.01.2026: 2025 deadliest year for civilians in Ukraine since 2022",
+    "u": "https://ukraine.un.org/en/308241-2025-deadliest-year-civilians-ukraine-2022-un-human-rights-monitors-find"
+  },
+  "hrmmuJan26": {
+    "s": "ÜRO Ukrainas, 13.02.2026",
+    "t": "ÜRO Ukrainas (HRMMU), 13.02.2026: Energy attacks amid unusually harsh winter are exposing Ukraine’s civilians to extreme hardship",
+    "u": "https://ukraine.un.org/en/310140-energy-attacks-amid-unusually-harsh-winter-are-exposing-ukraine%E2%80%99s-civilians-extreme-hardship"
+  },
+  "hrmmuOct26": {
+    "s": "HRMMU, 11.2026",
+    "t": "ÜRO inimõiguste seiremissioon Ukrainas: Protection of civilians in Ukraine, October 2026 (PDF)",
+    "u": "https://ukraine.ohchr.org/sites/default/files/2026-11/Ukraine%20-%20protection%20of%20civilians%20in%20armed%20conflict%20%28October%29_ENG.pdf"
+  },
+  "zel0628": {
+    "s": "Ukrainska Pravda, 28.06.2026",
+    "t": "Ukrainska Pravda, 28.06.2026: Zelenskyy: “Long-range sanctions” hit two more Russian oil refineries",
+    "u": "https://www.pravda.com.ua/eng/news/2026/06/28/8041449/"
+  },
+  "kp59997": {
+    "s": "Kyiv Post, 12.09.2025",
+    "t": "Kyiv Post, 12.09.2025: SBU Drones Torch Primorsk, Russia’s Biggest Oil Hub",
+    "u": "https://www.kyivpost.com/post/59997"
+  },
+  "up0325": {
+    "s": "Ukrainska Pravda, 25.03.2026",
+    "t": "Ukrainska Pravda, 25.03.2026: Drone attack on Leningrad Oblast in Russia sparks fire at major Baltic port",
+    "u": "https://www.pravda.com.ua/eng/news/2026/03/25/8027045/"
+  },
+  "mt0901": {
+    "s": "The Moscow Times, 01.09.2026",
+    "t": "The Moscow Times, 01.09.2026: Ukrainian drone attack sparks fire at Ust-Luga port",
+    "u": "https://www.themoscowtimes.com/2026/09/01/ukrainian-drone-attack-sparks-fire-at-ust-luga-port-a93612"
+  },
+  "mex1110": {
+    "s": "The Maritime Executive, 10.11.2026",
+    "t": "The Maritime Executive, 10.11.2026: Video: Ukrainian Strike Causes Major Fire at Russian Oil Port of Ust-Luga",
+    "u": "https://maritime-executive.com/article/video-ukrainian-strike-causes-major-fire-at-russian-oil-port-of-ust-luga"
+  },
+  "mod1227": {
+    "s": "Ukraina kaitseministeerium, 27.12.2025",
+    "t": "Ukraina kaitseministeerium, 27.12.2025: $45 billion from partners, over 3 million strike drones, more Ukrainian weapons: key Ministry of Defence highlights",
+    "u": "https://mod.gov.ua/en/news/45-billion-from-partners-over-3-million-strike-drones-more-ukrainian-weapons-key-ministry-of-defence-highlights"
+  },
+  "brave1": {
+    "s": "Ukraina kaitseministeerium, 06.11.2026",
+    "t": "Ukraina kaitseministeerium, 06.11.2026: Brave1 Ukraine defense tech cluster and how it works",
+    "u": "https://mod.gov.ua/en/explainers/brave1-ukraine-defense-tech-cluster"
+  },
+  "up0223": {
+    "s": "Ukrainska Pravda, 23.02.2026",
+    "t": "Ukrainska Pravda, 23.02.2026: Interceptor drones down one in three Russian drones – Ukraine’s Air Force",
+    "u": "https://www.pravda.com.ua/eng/news/2026/02/23/8022299/"
+  },
   "lvAlert": {
     "s": "LV portāls, 22.05.2026",
     "t": "LV portāls, 22.05.2026: Gaisa apdraudējuma gadījumos turpmāk izmantos divu līmeņu šūnu apraides paziņojumus (läti keeles)",

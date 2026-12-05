@@ -1,0 +1,78 @@
+// «Ukraina»: two modes, chosen in the bar:
+//   rynnakud  Russia's drones over Ukraine month by month, January 2024 to October 2026; a click on a bar opens the
+//             month, with what else the sources say about it
+//   loogid    Ukraine's strikes on the Russian oil ports on the Gulf of Finland on a time axis; a click opens what each
+//             side reported
+//
+// Invariant: every bar is one published monthly figure of MONTHLY; nothing is interpolated or estimated.
+
+import { MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
+import { setHtml } from './html.js';
+
+export function createUkraine(stage, bar, ui) {
+  let mode = 'rynnakud', sel = null;
+  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.label}">${UKRAINE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
+  for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });
+
+  const pickable = (id, label, inner, x, y) => `<g class="mdl${id === sel ? ' sel' : ''}" data-pick="${id}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">${inner}</g>`;
+  const monthLabel = (m) => `${UKRAINE.monthName[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
+
+  /** One bar per month; a month with more in its sources has a dot above its bar. */
+  function drawMonths() {
+    const W = 1000, H = 340, x0 = 70, x1 = 980, y0 = 290, y1 = 30, vmax = 9000;
+    const step = (x1 - x0) / MONTHLY.length, w = step * 0.72;
+    const Y = (n) => y0 - (y0 - y1) * n / vmax;
+    let h = `<svg class="cmp months" viewBox="0 0 ${W} ${H}" role="group" aria-label="${UKRAINE.axisLabel}">`;
+    for (const n of [0, 2000, 4000, 6000, 8000]) h += `<path class="grid" d="M${x0} ${Y(n)}H${x1}"/><text class="dim" x="${x0 - 8}" y="${Y(n) + 4}" text-anchor="end">${n.toLocaleString('et-EE')}</text>`;
+    MONTHLY.forEach((m, i) => {
+      const x = x0 + i * step + (step - w) / 2, y = Y(m.n), note = MONTH_NOTES[m.month];
+      const inner = `<rect class="bar ru" x="0" y="${y - y0}" width="${w}" height="${y0 - y}"/>`
+        + (note ? `<circle class="note-dot" cx="${w / 2}" cy="${y - y0 - 9}" r="4"/>` : '')
+        + `<rect class="hit" x="${-(step - w) / 2}" y="${y1 - y0}" width="${step}" height="${y0 - y1}"/>`;
+      h += pickable(m.id, `${monthLabel(m.month)}: ${m.n}`, inner, x, y0);
+      if (m.month.endsWith('-01')) h += `<path class="tick" d="M${x0 + i * step} ${y0}v8"/><text class="dim" x="${x0 + i * step + 4}" y="${y0 + 24}">${m.month.slice(0, 4)}</text>`;
+    });
+    h += `<path class="axis" d="M${x0} ${y0}H${x1}"/>`;
+    return h + '</svg>';
+  }
+
+  /** The port strikes on a time axis from August 2025 to December 2026. */
+  function drawStrikes() {
+    const W = 1000, H = 250, x0 = 60, x1 = 960, AX = 125;
+    const t0 = Date.parse('2025-08-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
+    const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${UKRAINE.strikesLabel}"><path class="axis" d="M${x0} ${AX}H${x1}"/>`;
+    for (let y = 2025, m = 8; y < 2027; m === 12 ? (y++, m = 1) : m++) {
+      const x = X(`${y}-${String(m).padStart(2, '0')}-01`);
+      h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === 1 || (y === 2025 && m === 8) ? `<text class="dim" x="${x + 3}" y="${AX + 30}">${y}</text>` : '');
+    }
+    PORT_STRIKES.forEach((s, i) => {
+      const up = i % 2 === 0;
+      const inner = `<path class="stem" d="M0 ${up ? -12 : 12}V${up ? -40 : 34}"/><circle class="shot ua" r="9"/>`
+        + `<text class="nm" y="${up ? -64 : 52}" text-anchor="middle">${s.when}</text>`
+        + `<text class="dim" y="${up ? -48 : 68}" text-anchor="middle">${s.place}</text>`;
+      h += pickable(s.id, `${s.when} ${s.place}`, inner, X(s.date), AX);
+    });
+    return h + '</svg>';
+  }
+
+  function draw() {
+    for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
+    const body = mode === 'rynnakud' ? drawMonths() : drawStrikes();
+    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${UKRAINE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${UKRAINE.note[mode]}</p></div>`);
+    for (const g of stage.querySelectorAll('[data-pick]')) {
+      const go = () => ui.pick(g.dataset.pick === sel ? null : g.dataset.pick);
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    }
+  }
+
+  draw();
+  return {
+    stop() {},
+    start() {},
+    select(id) { sel = id; for (const g of stage.querySelectorAll('[data-pick]')) g.classList.toggle('sel', g.dataset.pick === id); },
+    get mode() { return mode; },
+    monthLabel
+  };
+}

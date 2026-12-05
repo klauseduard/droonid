@@ -14,9 +14,11 @@ export const FLIGHT_GROUPS = { 'Näidislend': 'Näidislennud', 'Rekonstruktsioon
 
 /** «Teemad»: views that draw on the stage and show their text in the panel when the reader clicks something. */
 export const TOPICS = [
+  { id: 'ukraina', label: 'Ukraina', hint: 'Venemaa sõda ja droonirünnakud, Ukraina vastulöögid' },
   { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
   { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine' },
   { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
+  { id: 'torje', label: 'Tõrje', hint: 'Eesti vahendid, allatulistamised ja kulud' },
   { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' }
 ];
 

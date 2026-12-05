@@ -34,7 +34,7 @@ export const VIEWS = {
 <p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
 <p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
-<p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
+<p>Menüüst «Lennud» saad valida näidislennu, rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
@@ -43,7 +43,7 @@ export const VIEWS = {
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Need on võetud kaitseväe avaldatud jooniselt. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang sellele, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
+<p>Laiad violetsed nooled on kantud üle kaitseväe joonisel ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi järeldab seda Venemaa õhutõrjepositsioonide paigutusest ja õhuhäirete järjestusest: Venemaa ootab ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonid on kaitseväe sõnul ohustanud Lõuna-Eestit, tulles Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
       + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe avaldatud jooniselt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
@@ -63,7 +63,7 @@ export const VIEWS = {
 };
 
 /**
- * What the menu «Näita» offers. camera: the area to show and a pitch. start: where playback begins, in seconds.
+ * What the menu «Lennud» offers. camera: the area to show and a pitch. start: where playback begins, in seconds.
  * The texts of the demos state what is forced, because a forced fault must not read as a finding.
  */
 export const SCENARIOS = [

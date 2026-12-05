@@ -94,15 +94,14 @@ export const COMPARE = {
     { id: 'kiirus', label: 'Kiirus' },
     { id: 'kaugus', label: 'Lennukaugus' },
     { id: 'lohkepea', label: 'Lõhkepea' },
-    { id: 'hind', label: 'Hind' },
-    { id: 'torje', label: 'Allatulistamised' }
+    { id: 'hind', label: 'Hind' }
   ],
   hint: {
     mudelid: 'Droonid samas mõõtkavas. Klõpsa droonil, et näha selle andmeid.',
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks lähimast Ukraina alast Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust lähimast Ukraina alast Ust-Lugani. Tegelik teekond on sirgest pikem.',
     lohkepea: 'Lõhkepea mass.',
-    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati, on näha vaates «Allatulistamised».'
+    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati ja mida Eestil endal on, on teemas «Tõrje».'
   },
   rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroon' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },

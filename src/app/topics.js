@@ -13,17 +13,25 @@ import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
-import { DEFENCE, SHOOTDOWNS, defenceSources } from '../content/defence.js';
+import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
+import { createDefence } from './defence.js';
+import { MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
+import { createUkraine } from './ukraine.js';
 
 const uniq = (a) => [...new Set(a)];
+/** The ISIS report that gives the figure of a month. */
+const UKRAINE_MONTH_SRC = (m) => [m <= '2024-08' ? 'isis2024' : m <= '2024-12' ? 'isis2025' : m <= '2026-09' ? 'isisSep26' : 'isisOct26'];
 const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
 
 /**
  * stage: the element that replaces the map; track: the bar's track; panel: the panel of main.js.
- * handlers: { onScenario(id), onMap(id), runDemo(id) -> { spec, run } }
+ * handlers: { onScenario(id), onMap(id), onTopic(id), runDemo(id) -> { spec, run } }
  */
 export function createTopics(stage, track, panel, handlers) {
-  let current = null, sel = null, live = null, cmpMode = 'mudelid';
+  // every text of a topic leaves unlinked the terms that lead back to the same topic
+  const shown = panel;
+  panel = Object.assign(Object.create(shown), { show: (c) => shown.show({ ...c, topic: current }) });
+  let current = null, sel = null, live = null, defMode = 'kihid', uaMode = 'rynnakud';
   const pane = () => document.getElementById('pane-selgitus');
   const topicLabel = (id) => (TOPICS.find((t) => t.id === id) || {}).label;
 
@@ -34,7 +42,7 @@ export function createTopics(stage, track, panel, handlers) {
 
   // ---------- «Lennu kulg» ----------
   const kulg = {
-    stage() { live = createChain(stage, { step: (n) => pick(n) }); },
+    stage() { live = createChain(stage, { step: (n) => pick(n), open: (id) => handlers.onScenario(id), inside: () => handlers.onTopic('sees') }); },
     bar() {
       setHtml(track, `<div class="steps-bar" role="group" aria-label="Lennu kulg">${CHAIN.map((c) => `<button type="button" class="btn" data-step="${c.n}" aria-pressed="${c.n === sel}"><b>${c.n}</b> ${c.title}</button>`).join('')}</div>`);
       for (const b of track.querySelectorAll('[data-step]')) b.addEventListener('click', () => pick(Number(b.dataset.step)));
@@ -90,25 +98,9 @@ export function createTopics(stage, track, panel, handlers) {
 
   // ---------- «Droonitüübid» ----------
   const tyybid = {
-    stage() {
-      cmpMode = 'mudelid';
-      // the panel follows the mode only where its overview changes: into and out of «Allatulistamised»
-      live = createCompare(stage, track, { model: (id) => pick(id), mode: (m) => { const was = cmpMode; cmpMode = m; if (m === 'torje' || was === 'torje') pick(null); } });
-    },
+    stage() { live = createCompare(stage, track, { model: (id) => pick(id), mode: () => {} }); },
     bar() {},   // the comparison writes its own bar
     panel() {
-      const shot = SHOOTDOWNS.find((x) => x.id === sel);
-      if (shot) {
-        const i = SHOOTDOWNS.indexOf(shot);
-        panel.show({ eyebrow: `${DEFENCE.label} · ${shot.country}`, title: `${shot.when}: ${shot.aircraft}`,
-          html: shot.html + navButtons(i + 1, SHOOTDOWNS.length), src: shot.src });
-        bindPane({ step: (n) => pick(n === 'all' ? null : SHOOTDOWNS[Number(n) - 1].id) });
-        return;
-      }
-      if (cmpMode === 'torje') {
-        panel.show({ eyebrow: `Droonitüübid · ${DEFENCE.label}`, title: DEFENCE.title, html: DEFENCE.html, src: defenceSources() });
-        return;
-      }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
@@ -163,7 +155,75 @@ export function createTopics(stage, track, panel, handlers) {
     select() { drawClaims(); }
   };
 
-  const TOPIC = { kulg, sees, tyybid, suudistused };
+  // ---------- «Tõrje» ----------
+  const torje = {
+    stage() {
+      defMode = 'kihid';
+      live = createDefence(stage, track, { pick: (id) => pick(id), mode: (m) => { defMode = m; pick(null); } });
+    },
+    bar() {},   // the defence view writes its own bar
+    panel() {
+      const shot = SHOOTDOWNS.find((x) => x.id === sel);
+      if (shot) {
+        const i = SHOOTDOWNS.indexOf(shot);
+        panel.show({ eyebrow: `${DEFENCE.label} · ${DEFENCE.modes.find((m) => m.id === 'alla').label}`, title: `${shot.when}: ${shot.aircraft}`,
+          html: shot.html + navButtons(i + 1, SHOOTDOWNS.length), src: shot.src });
+        bindPane({ step: (n) => pick(n === 'all' ? null : SHOOTDOWNS[Number(n) - 1].id) });
+        return;
+      }
+      const layer = LAYERS.find((x) => x.id === sel);
+      if (layer) {
+        const i = LAYERS.indexOf(layer);
+        panel.show({ eyebrow: `${DEFENCE.label} · ${DEFENCE.status[layer.status]}`, title: layer.name,
+          html: `<p class="task">${layer.role}</p>` + layer.html + navButtons(i + 1, LAYERS.length), src: layer.src });
+        bindPane({ step: (n) => pick(n === 'all' ? null : LAYERS[Number(n) - 1].id) });
+        return;
+      }
+      const row = BUDGETS.rows.find((x) => x.id === sel);
+      if (row) {
+        panel.show({ eyebrow: `${DEFENCE.label} · ${DEFENCE.modes.find((m) => m.id === 'eelarve').label}`, title: row.country,
+          html: row.html + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${DEFENCE.back}</button></p>`, src: row.src });
+        bindPane({ step: () => pick(null) });
+        return;
+      }
+      const o = DEFENCE.overview[defMode];
+      panel.show({ eyebrow: `Teema · ${DEFENCE.label}`, title: o.title, html: o.html, src: o.src });
+    },
+    select() { if (live && live.select) live.select(sel); }
+  };
+
+  // ---------- «Ukraina» ----------
+  const ukraina = {
+    stage() {
+      uaMode = 'rynnakud';
+      live = createUkraine(stage, track, { pick: (id) => pick(id), mode: (m) => { uaMode = m; pick(null); } });
+    },
+    bar() {},   // the Ukraine view writes its own bar
+    panel() {
+      const m = MONTHLY.find((x) => x.id === sel);
+      if (m) {
+        const i = MONTHLY.indexOf(m), note = MONTH_NOTES[m.month];
+        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes[0].label}`, title: live.monthLabel(m.month),
+          html: UKRAINE.monthCard(m.n) + (note ? note.html : '') + navButtons(i + 1, MONTHLY.length), src: [...(note ? note.src : []), ...UKRAINE_MONTH_SRC(m.month)] });
+        bindPane({ step: (n) => pick(n === 'all' ? null : MONTHLY[Number(n) - 1].id) });
+        return;
+      }
+      const s = PORT_STRIKES.find((x) => x.id === sel);
+      if (s) {
+        const i = PORT_STRIKES.indexOf(s);
+        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes[1].label}`, title: `${s.when}: ${s.place}`,
+          html: s.html + navButtons(i + 1, PORT_STRIKES.length), src: s.src });
+        bindPane({ step: (n) => pick(n === 'all' ? null : PORT_STRIKES[Number(n) - 1].id) });
+        return;
+      }
+      const o = UKRAINE.overview[uaMode];
+      panel.show({ eyebrow: `Teema · ${UKRAINE.label}`, title: o.title, html: o.html, src: o.src });
+      bindPane({});
+    },
+    select() { if (live && live.select) live.select(sel); }
+  };
+
+  const TOPIC = { ukraina, kulg, sees, tyybid, torje, suudistused };
 
   /** Previous, next and back to the overview; n counts from 1. */
   function navButtons(n, count) {
@@ -243,5 +303,5 @@ export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...defenceSources()]);
+  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...defenceSources(), ...ukraineSources()]);
 }

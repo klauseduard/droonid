@@ -4,6 +4,7 @@ import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
 import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
+import { closeTerm, linkTerms } from './glossary.js';
 import { NEIGHBOURS } from '../content/neighbours.js';
 
 const $ = (id) => document.getElementById(id);
@@ -66,6 +67,7 @@ export function createPanel(handlers) {
     }
     h += `<h3>${ASSUME.guessedTitle}</h3><p class="ui">${ASSUME.guessedIntro}</p><ul class="srclist">` + guessed.map((p) => `<li>${num(p)}</li>`).join('') + '</ul>';
     $('pane-reeglid').innerHTML = h;
+    linkTerms($('pane-reeglid'));
   })();
   (function sources() {
     const used = new Set(['herem', 'kv0412', 'osm', 'ne']);
@@ -88,7 +90,7 @@ export function createPanel(handlers) {
   function renderLog() {
     const pane = $('pane-sundmused');
     if (!logRun) {
-      pane.innerHTML = '<p class="eyebrow">Sündmused</p><h2>Lennu sündmused</h2><p class="ui">Sündmused ilmuvad siia, kui valid menüüst «Näita» näidislennu, rekonstruktsiooni või läbimängu.</p>';
+      pane.innerHTML = '<p class="eyebrow">Sündmused</p><h2>Lennu sündmused</h2><p class="ui">Sündmused ilmuvad siia, kui valid menüüst «Lennud» näidislennu, rekonstruktsiooni või läbimängu.</p>';
       logItems = [];
       return;
     }
@@ -126,6 +128,8 @@ export function createPanel(handlers) {
     show(c) {
       $('pane-selgitus').innerHTML = `<p class="eyebrow">${esc(c.eyebrow || '')}</p><h2>${esc(c.title)}</h2>${c.html}${srcLine(c.src)}`;
       if (!c.keepScroll) $('pane-selgitus').scrollTop = 0;
+      closeTerm();
+      linkTerms($('pane-selgitus'), c.topic);
       for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
       for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
       for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));

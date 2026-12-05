@@ -9,7 +9,7 @@ import { DEMOS } from '../src/sim/scenarios.js';
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
   assert.deepEqual(MAPS.map((m) => m.id), ['euroopa', 'regioon', 'laht', 'eesti', 'piiriala']);
-  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'sees', 'tyybid', 'suudistused']);
+  assert.deepEqual(TOPICS.map((t) => t.id), ['ukraina', 'kulg', 'sees', 'tyybid', 'torje', 'suudistused']);
   // every flight has a group heading, a view of the map and a camera; the maps are not flights
   const flights = SCENARIOS.filter((s) => s.group);
   assert.equal(flights.length, 10);   // five demo flights, four reconstructions, one free run
@@ -80,5 +80,17 @@ test('every shoot-down names sources that exist and has a known result', async (
     assert.ok(x.result === 'alla' || x.result === 'mööda', x.id);
     for (const k of x.src) assert.ok(SOURCES[k], `${x.id}: source ${k} is missing`);
   }
-  for (const k of DEFENCE.src) assert.ok(SOURCES[k], `source ${k} is missing`);
+  const { defenceSources } = await import('../src/content/defence.js');
+  for (const k of defenceSources()) assert.ok(SOURCES[k], `source ${k} is missing`);
+  assert.ok(!JSON.stringify(DEFENCE).includes('TODO'), 'a text of the defence topic is unfinished');
+});
+
+test('no text names a menu that the page does not have', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dirs = ['src/content', 'src/app'];
+  const names = new Set(Object.values(MENU_LABEL));
+  for (const d of dirs) for (const f of readdirSync(new URL(`../${d}/`, import.meta.url)).filter((n) => n.endsWith('.js'))) {
+    const text = readFileSync(new URL(`../${d}/${f}`, import.meta.url), 'utf8');
+    for (const m of text.matchAll(/menüüst «([^»]+)»/g)) assert.ok(names.has(m[1]), `${d}/${f} names the menu «${m[1]}»`);
+  }
 });

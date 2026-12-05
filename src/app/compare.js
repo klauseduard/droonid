@@ -1,16 +1,14 @@
-// «Droonitüübid»: the models side by side. Six modes, chosen in the bar:
+// «Droonitüübid»: the models side by side. Five modes, chosen in the bar:
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
 //   lohkepea  warhead mass
 //   hind      unit price, beside an interceptor drone and two air-to-air missiles, on a logarithmic scale
-//   torje     the shoot-downs over the Baltic states and Poland on a time axis; a click opens what was used
 //
 // Invariant: every bar and every time is computed from one published figure of MODELS and drawn only when the
 // figure exists; a missing figure is drawn as «andmed puuduvad», never estimated.
 
 import { MODELS, COMPARE } from '../content/models.js';
-import { DEFENCE, SHOOTDOWNS } from '../content/defence.js';
 import { PARAMS } from '../sim/rules.js';
 import { setHtml } from './html.js';
 
@@ -150,36 +148,6 @@ export function createCompare(stage, bar, ui) {
     raf = requestAnimationFrame(tick);
   }
 
-  /** «Allatulistamised»: one mark per shoot-down or attempt on a time axis. A filled ring is a drone shot down, an
-   *  empty ring a miss. The axis is broken between October 2025 and March 2026, where nothing happened, so that the
-   *  2026 marks get the width; labels alternate above and below the axis so that close dates do not overlap. */
-  function drawShootdowns() {
-    const W = 1000, H = 330, x0 = 60, x1 = 960, AX = 165;
-    const day = (iso) => Date.parse(iso + 'T00:00:00Z');
-    // two pieces of the axis: [from, to] in time onto [a, b] in pixels
-    const parts = [{ from: day('2025-08-15'), to: day('2025-10-15'), a: x0, b: x0 + 110 },
-      { from: day('2026-03-01'), to: day('2027-01-01'), a: x0 + 170, b: x1 }];
-    const X = (iso) => { const t = day(iso), q = parts.find((r) => t < r.to) || parts[1]; return q.a + (q.b - q.a) * (t - q.from) / (q.to - q.from); };
-    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.axisLabel}">`;
-    for (const q of parts) h += `<path class="axis" d="M${q.a} ${AX}H${q.b}"/>`;
-    h += `<path class="axis" d="M${x0 + 128} ${AX + 8}l8 -16M${x0 + 144} ${AX + 8}l8 -16"/>`;   // the break
-    for (const [y, m0, m1] of [[2025, 9, 10], [2026, 3, 12]]) {
-      for (let m = m0; m <= m1; m++) {
-        const x = X(`${y}-${String(m).padStart(2, '0')}-01`);
-        h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === m0 ? `<text class="dim" x="${x + 3}" y="${AX + 34}">${y}</text>` : '');
-      }
-    }
-    SHOOTDOWNS.forEach((s, i) => {
-      const x = X(s.date), up = i % 2 === 0;
-      const inner = `<path class="stem" d="M0 ${up ? -12 : 12}V${up ? -48 : 40}"/><circle class="shot ${s.result}" r="9"/>`
-        + `<text class="nm" y="${up ? -94 : 58}" text-anchor="middle">${s.when}</text>`
-        + `<text class="dim" y="${up ? -78 : 74}" text-anchor="middle">${s.country}</text>`
-        + `<text class="dim" y="${up ? -62 : 90}" text-anchor="middle">${s.aircraft}</text>`;
-      h += `<g class="mdl${s.id === sel ? ' sel' : ''}" data-model="${s.id}" tabindex="0" role="button" aria-label="${s.when} ${s.country}, ${s.aircraft}" transform="translate(${x} ${AX})">${inner}</g>`;
-    });
-    return h + '</svg>';
-  }
-
   function draw() {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
@@ -188,10 +156,8 @@ export function createCompare(stage, bar, ui) {
       : mode === 'kiirus' ? drawSpeed()
         : mode === 'kaugus' ? drawBars('range', 'km', COMPARE.toTarget, COMPARE.toTargetLabel)
           : mode === 'lohkepea' ? drawBars('warhead', 'kg')
-            : mode === 'hind' ? drawBars('price', COMPARE.priceUnit, null, null, null, true)
-              : drawShootdowns();
-    const hint = mode === 'torje' ? DEFENCE.hint : COMPARE.hint[mode], note = mode === 'torje' ? DEFENCE.note : COMPARE.note;
-    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${hint}</p><div class="fig-scroll">${body}</div><p class="note">${note}</p></div>`);
+            : drawBars('price', COMPARE.priceUnit, null, null, null, true);
+    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${COMPARE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${COMPARE.note}</p></div>`);
     for (const g of stage.querySelectorAll('[data-model]')) {
       const go = () => ui.model(g.dataset.model === sel ? null : g.dataset.model);
       g.addEventListener('click', go);
