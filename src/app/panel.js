@@ -4,6 +4,7 @@ import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
 import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
+import { NEIGHBOURS } from '../content/neighbours.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,7 +40,9 @@ export function createPanel(handlers) {
     + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
     + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
     + '<li><button type="button" data-incident="i0824"><b>24. august, Aakre.</b> Rusud leiti hiljem; sisenemise aega ei teata, seetõttu ei saanud õhuvägi teavitust anda.</button></li>'
-    + '</ul><h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC);
+    + '</ul><h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
+    + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
+    + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join('');
   $('pane-ohuteavitus').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;

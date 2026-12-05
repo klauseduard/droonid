@@ -403,6 +403,91 @@ export const SOURCES = {
     "t": "Militarnyi, 11.09.2025: Shooting Down Russian Drones in Poland Cost NATO Millions",
     "u": "https://militarnyi.com/en/news/shooting-down-russian-drones-in-poland-cost-nato-millions/"
   },
+  "lvAlert": {
+    "s": "LV portāls, 22.05.2026",
+    "t": "LV portāls, 22.05.2026: Gaisa apdraudējuma gadījumos turpmāk izmantos divu līmeņu šūnu apraides paziņojumus (läti keeles)",
+    "u": "https://lvportals.lv/dienaskartiba/390116-gaisa-apdraudejuma-gadijumos-turpmak-izmantos-divu-limenu-sunu-apraides-pazinojumus-2026"
+  },
+  "nbs0519": {
+    "s": "Läti relvajõud, 19.05.2026",
+    "t": "Läti relvajõud, 19.05.2026: Press Conference Provides Information on the Situation in Latvian Airspace on May 19 up to 5:00 p.m.",
+    "u": "https://www.mil.lv/lv/node/7082"
+  },
+  "bnnRezekne": {
+    "s": "BNN, 08.05.2026",
+    "t": "BNN, 08.05.2026: Latvian Prime Minister sharply criticizes Defence Minister",
+    "u": "https://bnn-news.com/latvian-prime-minister-sharply-criticizes-defence-minister-2-billion-euros-budget-demands-greater-responsibility-280030"
+  },
+  "lrtLevels": {
+    "s": "LRT, 10.11.2026",
+    "t": "LRT, 10.11.2026: Oro pavojus atšaukiamas visoje Lietuvoje (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3007328/druskininku-lazdiju-r-marijampoles-apskrityse-raudonas-signalas-alytaus-geltonas"
+  },
+  "lrtSirens": {
+    "s": "LRT, 19.10.2026",
+    "t": "LRT, 19.10.2026: PAGD: dėl dronų pavojaus sekmadienį buvo pasirengta aktyvuoti sirenas (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3087102/pagd-del-dronu-pavojaus-sekmadieni-buvo-pasirengta-aktyvuoti-sirenas"
+  },
+  "lrt0915": {
+    "s": "LRT, 15.09.2026",
+    "t": "LRT, 15.09.2026: Lietuvoje numuštas dronas – kas vyko praėjusią parą? (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3053257/lrt-trumpai-lietuvoje-numustas-dronas-kas-vyko-praejusia-para"
+  },
+  "lrt1018": {
+    "s": "LRT, 18.10.2026",
+    "t": "LRT, 18.10.2026: „Tai nepriimtina“: kodėl įspėjimai nesiųsti daliai Lietuvos, kur galimai skrido dronas? (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3086038/tai-nepriimtina-kodel-ispejimai-nesiusti-daliai-lietuvos-kur-galimai-skrido-dronas"
+  },
+  "lrt0520": {
+    "s": "LRT, 20.05.2026",
+    "t": "LRT, 20.05.2026: Dėl įtariamo drono paskelbtas pavojus dviem valandoms sutrikdė Pietryčių Lietuvos gyvenimą (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2934181/del-itariamo-drono-paskelbtas-pavojus-dviem-valandoms-sutrikde-pietryciu-lietuvos-gyvenima"
+  },
+  "helDrone": {
+    "s": "Helsingi linn, 15.05.2026",
+    "t": "Helsingi linn, 15.05.2026: Yöllä annettu droonihälytys purettu (soome keeles)",
+    "u": "https://www.hel.fi/fi/uutiset/yolla-annettu-droonihalytys-purettu-kaupungin-kaikki-palvelut-toimivat-normaalisti"
+  },
+  "yle0515": {
+    "s": "Yle, 15.05.2026",
+    "t": "Yle, 15.05.2026: Drooniuhan vaaratiedottaminen ei toiminut kunnolla (soome keeles)",
+    "u": "https://yle.fi/a/74-20226095"
+  },
+  "fiAlert": {
+    "s": "Mobiili.fi, 09.11.2026",
+    "t": "Mobiili.fi, 09.11.2026: 24. marraskuuta puhelimesi pitäisi pirahtaa – näin Fi-Alert-vaaratiedotejärjestelmä tulee käyttöön (soome keeles)",
+    "u": "https://mobiili.fi/2026/11/09/24-marraskuuta-puhelimesi-pitaisi-pirahtaa-nain-fi-alert-vaaratiedotejarjestelma-tulee-kayttoon/"
+  },
+  "plRcb": {
+    "s": "Poola siseministeerium, 2025",
+    "t": "Poola siseministeerium (Kujawsko-Pomorski vojevoodkonna kaudu): MSWiA informuje: alerty i syreny na straży Twojego bezpieczeństwa (poola keeles)",
+    "u": "https://www.gov.pl/web/uw-kujawsko-pomorski/mswia-informuje-alerty-i-syreny-na-strazy-twojego-bezpieczenstwa"
+  },
+  "plPowiat": {
+    "s": "Spider’s Web, 10.08.2026",
+    "t": "Spider’s Web, 10.08.2026: Alerty RCB nie działają. Traktujemy je jak spam i chcemy zmian (poola keeles)",
+    "u": "https://spidersweb.pl/2026/08/alert-rcb-niezadowolenie.html"
+  },
+  "plTexts": {
+    "s": "Spider’s Web, 18.09.2026",
+    "t": "Spider’s Web, 18.09.2026: Trzy razy „UWAGA!” oznacza najgorsze. RCB zmienia treść SMS-ów o rosyjskich atakach (poola keeles)",
+    "u": "https://spidersweb.pl/2026/09/alert-rcb-trzy-nowe-wersje.html"
+  },
+  "rmf1016": {
+    "s": "RMF24, 16.10.2026",
+    "t": "RMF24, 16.10.2026: Alert RCB dla Lubelszczyzny. Operuje polskie lotnictwo (poola keeles)",
+    "u": "https://www.rmf24.pl/regiony/lublin/news-alert-rcb-dla-lubelszczyzny-operuje-polskie-lotnictwo,nIdn,1022216"
+  },
+  "kprm0730": {
+    "s": "Poola peaministri kantselei, 30.07.2026",
+    "t": "Poola peaministri kantselei, 30.07.2026: Wojsko w każdej chwili było gotowe do zestrzelenia pocisku (poola keeles)",
+    "u": "https://www.gov.pl/web/premier/wojsko-w-kazdej-chwili-bylo-gotowe-do-zestrzelenia-pocisku"
+  },
+  "plCb": {
+    "s": "Telepolis, 14.10.2026",
+    "t": "Telepolis, 14.10.2026: Telefony zawyją u Polaków. Cell Broadcast staje się faktem (poola keeles)",
+    "u": "https://www.telepolis.pl/tech/sprzet/cell-broadcast-list-intencyjny"
+  },
   "errKiviselg": {
     "s": "ERR, 27.03.2026",
     "t": "ERR, 27.03.2026: Kiviselg: Venemaa tegi sel nädalal Ukrainale kogu sõja suurima õhurünnaku",

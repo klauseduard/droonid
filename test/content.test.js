@@ -64,3 +64,12 @@ test('every number of the simulation is either sourced or an assumption', async 
   const { PARAMS } = await import('../src/sim/rules.js');
   for (const [k, p] of Object.entries(PARAMS)) assert.ok(p.basis === 'allikas' || p.basis === 'oletus', `${k}: ${p.basis}`);
 });
+
+test('every block on the neighbouring countries names sources that exist', async () => {
+  const { NEIGHBOURS } = await import('../src/content/neighbours.js');
+  assert.equal(NEIGHBOURS.countries.length, 4);
+  for (const c of NEIGHBOURS.countries) {
+    assert.ok(c.src.length > 0, c.id);
+    for (const k of c.src) assert.ok(SOURCES[k], `${c.id}: source ${k} is missing`);
+  }
+});
