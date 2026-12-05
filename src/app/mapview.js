@@ -19,6 +19,22 @@ export const CAMERAS = {
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
 const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
+/**
+ * How far the reader can move. The centre of the view stays inside CENTRE_BOX, and the widest view is the Regioon
+ * view plus a small margin: outside these limits the map shows only neighbours that the model says nothing about,
+ * and, farther out, the cut edge of its data. MapLibre's own maxBounds does not work on the globe projection, so
+ * the centre is clamped in transformCameraUpdate.
+ */
+const CENTRE_BOX = [17, 49, 41, 62.5];
+const ZOOM_OUT_MARGIN = 0.35;
+/**
+ * Zoom limits are kept as a ground scale, not as a zoom number. At a fixed zoom a Mercator-style map magnifies more
+ * the farther north its centre lies, and the globe projection of MapLibre applies its own minZoom differently on
+ * different code paths. scaleOf() turns a zoom at a latitude into the zoom that shows the same kilometres per pixel
+ * at the equator; the limits compare that value.
+ */
+const scaleOf = (zoom, lat) => zoom - Math.log2(Math.cos(lat * Math.PI / 180));
+const MAX_SCALE = scaleOf(9, 58.5);   // closer than zoom 9 over Estonia, Natural Earth's generalised coastline stops being a map
 
 const fc = (features) => ({ type: 'FeatureCollection', features });
 const feat = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties });
@@ -172,9 +188,24 @@ export function createMapView(container, geo, handlers = {}) {
   const map = new maplibregl.Map({
     container, style: buildStyle(colors, Object.assign({}, data, dyn)),
     bounds: [[b0[0], b0[1]], [b0[2], b0[3]]], fitBoundsOptions: { padding: PADDING }, pitch: 0, bearing: 0,
-    minZoom: 3.5, maxZoom: 10.5, maxPitch: 62, attributionControl: false, renderWorldCopies: false,
-    maxBounds: [[-4, 38], [62, 73]]
+    minZoom: 1, maxZoom: 12, maxPitch: 60, attributionControl: false, renderWorldCopies: false
   });
+  let minScale = 0;
+  map.transformCameraUpdate = (next) => {
+    const c = next.center, out = {};
+    const lng = Math.max(CENTRE_BOX[0], Math.min(CENTRE_BOX[2], c.lng)), lat = Math.max(CENTRE_BOX[1], Math.min(CENTRE_BOX[3], c.lat));
+    if (lng !== c.lng || lat !== c.lat) out.center = new maplibregl.LngLat(lng, lat);
+    const k = Math.log2(Math.cos(lat * Math.PI / 180));   // zoom at this latitude = scale + k
+    const zoom = Math.max(minScale + k, Math.min(MAX_SCALE + k, next.zoom));
+    if (zoom !== next.zoom) out.zoom = zoom;
+    return out;
+  };
+  /** The widest view follows the size of the stage: the Regioon view must fit, with a small margin around it. */
+  function limitZoom() {
+    const b = CAMERAS.regioon.box, cam = map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: PADDING, bearing: 0 });
+    if (cam && Number.isFinite(cam.zoom)) minScale = scaleOf(cam.zoom - ZOOM_OUT_MARGIN, cam.center.lat);
+  }
+  limitZoom();
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
   map.on('styleimagemissing', (e) => {
     const c = icons[e.id] || patterns[e.id];
@@ -239,7 +270,7 @@ export function createMapView(container, geo, handlers = {}) {
   // Data that was set before the style finished loading went into `dyn` only; hand it to the sources now.
   map.on('load', () => {
     for (const id of Object.keys(dyn)) { const s = map.getSource(id); if (s) s.setData(dyn[id]); }
-    applyToggles(); refreshLabels();
+    applyToggles(); refreshLabels(); limitZoom();
     if (handlers.onReady) handlers.onReady();
   });
   map.on('click', 'incidents', (e) => { if (e.features && e.features[0] && handlers.onIncident) handlers.onIncident(e.features[0].properties.id); });
@@ -351,12 +382,12 @@ export function createMapView(container, geo, handlers = {}) {
   return {
     map,
     setRun, renderFrame,
-    resize() { map.resize(); },
+    resize() { map.resize(); limitZoom(); },
     /** Move the camera so that the box [west, south, east, north] is visible. */
     fly({ box, pitch }) {
       const cam = map.cameraForBounds([[box[0], box[1]], [box[2], box[3]]], { padding: PADDING, bearing: 0 });
       if (!cam) return;
-      const to = { center: cam.center, zoom: Math.min(cam.zoom, 9), pitch: pitch || 0, bearing: 0 };
+      const to = { center: cam.center, zoom: cam.zoom, pitch: pitch || 0, bearing: 0 };
       if (reduced) map.jumpTo(to); else map.flyTo(Object.assign(to, { duration: 1400, essential: true }));
     },
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */

@@ -88,7 +88,9 @@ export function createBorderScene(root, canvas, labelBox, onState) {
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 500);
   const controls = new THREE.OrbitControls(camera, canvas);
-  controls.enableDamping = false; controls.maxPolarAngle = Math.PI / 2 - 0.03; controls.minDistance = 8; controls.maxDistance = 220;
+  controls.enableDamping = false; controls.maxPolarAngle = Math.PI / 2 - 0.03; controls.minDistance = 14; controls.maxDistance = 220;
+  // The reader may turn and zoom the scene, not slide it away: without a fixed centre the ground is easily lost.
+  controls.enablePan = false;
   let scene, dynamic, dish, labels = [], named = {}, colors, needs = true, raf = 0, visible = false, lastT = 0, sized = false;
 
   /** A point above the ground at (east, north): hM metres up, plus a small lift in scene units for things drawn on the ground. */
@@ -300,6 +302,8 @@ export function createBorderScene(root, canvas, labelBox, onState) {
     const k = Math.max(1, 1.45 / Math.max(0.5, camera.aspect));
     if (state.cam === 'kald') { camera.fov = 34; camera.position.set(-20 * k, 34 * k, 60 * k); controls.target.set(0, -1.5, 1); }
     else if (state.cam === 'pealt') { camera.fov = 34; camera.position.set(0, 86 * k, 0.8); controls.target.set(0, -1.5, 0); }
+    // zooming out stops at one and a half times the opening distance, where the whole ground is still readable
+    if (!follow) controls.maxDistance = camera.position.distanceTo(controls.target) * 1.5;
     camera.updateProjectionMatrix();
     controls.update();
     needs = true;
