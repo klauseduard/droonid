@@ -1,4 +1,5 @@
-// «Droonitüübid»: the models side by side. Five modes, chosen in the bar:
+// «Droonitüübid»: the drone classes and the models side by side. Six modes, chosen in the bar:
+//   klassid   the six classes of drones by task, as cards; a click opens the class and its models in the panel
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
@@ -9,6 +10,7 @@
 // figure exists; a missing figure is drawn as «andmed puuduvad», never estimated.
 
 import { MODELS, COMPARE } from '../content/models.js';
+import { TYPES, TYPES_NOTE } from '../content/dronetypes.js';
 import { PARAMS } from '../sim/rules.js';
 import { setHtml } from './html.js';
 
@@ -46,7 +48,7 @@ function silhouette(m, s) {
  * Returns { stop, select(id) }.
  */
 export function createCompare(stage, bar, ui) {
-  let mode = 'mudelid', sel = null, raf = 0;
+  let mode = 'klassid', sel = null, raf = 0;
   const models = MODELS;
   const shown = (key) => models.filter((m) => m[key] && m[key].v != null);
 
@@ -57,6 +59,12 @@ export function createCompare(stage, bar, ui) {
 
   const origin = (m) => `<tspan class="o ${m.origin}">${COMPARE.origin[m.origin]}</tspan>`;
   const pickable = (m, inner, x, y) => `<g class="mdl${m.id === sel ? ' sel' : ''}" data-model="${m.id}" tabindex="0" role="button" aria-label="${m.name}" transform="translate(${x} ${y})">${inner}</g>`;
+
+  /** The six classes of drones by task, each a card with the author's drawing; id cls-0 … cls-5 in the order of TYPES. */
+  function drawClasses() {
+    return `<div class="cls-grid">${TYPES.map((t, i) => `<div class="cls-card mdl${'cls-' + i === sel ? ' sel' : ''}" data-model="cls-${i}" tabindex="0" role="button" aria-label="${t.name}">`
+      + `<div class="cls-sv">${t.svg}</div><p class="task">${t.task}</p><h3>${t.name}</h3></div>`).join('')}</div>`;
+  }
 
   /** The silhouettes at one scale in rows: Ukrainian, Russian, and an interceptor for comparison. Each row is as tall
    *  as its widest wingspan, so that no drawing reaches into the next row. */
@@ -152,12 +160,14 @@ export function createCompare(stage, bar, ui) {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     bar.querySelector('#cmp-play').hidden = mode !== 'kiirus';
-    const body = mode === 'mudelid' ? drawModels()
+    const body = mode === 'klassid' ? drawClasses()
+      : mode === 'mudelid' ? drawModels()
       : mode === 'kiirus' ? drawSpeed()
         : mode === 'kaugus' ? drawBars('range', 'km', COMPARE.toTarget, COMPARE.toTargetLabel)
           : mode === 'lohkepea' ? drawBars('warhead', 'kg')
             : drawBars('price', COMPARE.priceUnit, null, null, null, true);
-    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${COMPARE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${COMPARE.note}</p></div>`);
+    const note = mode === 'klassid' ? TYPES_NOTE : COMPARE.note;
+    setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${COMPARE.hint[mode]}</p>${mode === 'klassid' ? body : `<div class="fig-scroll">${body}</div>`}<p class="note">${note}</p></div>`);
     for (const g of stage.querySelectorAll('[data-model]')) {
       const go = () => ui.model(g.dataset.model === sel ? null : g.dataset.model);
       g.addEventListener('click', go);

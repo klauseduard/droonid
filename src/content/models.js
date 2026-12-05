@@ -90,6 +90,7 @@ export function modelSources() { return [...new Set(MODELS.flatMap((m) => m.src)
 /** The texts of the comparison view. */
 export const COMPARE = {
   modes: [
+    { id: 'klassid', label: 'Ülesanded' },
     { id: 'mudelid', label: 'Mudelid' },
     { id: 'kiirus', label: 'Kiirus' },
     { id: 'kaugus', label: 'Lennukaugus' },
@@ -97,6 +98,7 @@ export const COMPARE = {
     { id: 'hind', label: 'Hind' }
   ],
   hint: {
+    klassid: 'Kuus droonitüüpi ülesande järgi. Klõpsa tüübil, et lugeda, mida see teeb ja millised mudelid sellesse kuuluvad.',
     mudelid: 'Droonid samas mõõtkavas. Klõpsa droonil, et näha selle andmeid.',
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks lähimast Ukraina alast Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust lähimast Ukraina alast Ust-Lugani. Tegelik teekond on sirgest pikem.',
@@ -117,5 +119,7 @@ export const COMPARE = {
   panelHint: 'Klõpsa joonisel droonil, et näha selle andmeid. Joonise all saab valida, mida võrrelda.',
   tasksTitle: 'Kuus tüüpi ülesande järgi',
   back: 'Kõik droonid',
+  classModels: 'Mudelid selles võrdluses',
+  classNoModels: 'Seda tüüpi mudeleid selles võrdluses ei ole.',
   card: { engine: 'Mootor', speed: 'Kiirus', range: 'Lennukaugus', warhead: 'Lõhkepea', size: 'Tiivaulatus × pikkus', price: 'Hind' }
 };

@@ -101,6 +101,14 @@ export function createTopics(stage, track, panel, handlers) {
     stage() { live = createCompare(stage, track, { model: (id) => pick(id), mode: () => {} }); },
     bar() {},   // the comparison writes its own bar
     panel() {
+      if (sel && sel.startsWith('cls-')) {
+        const i = Number(sel.slice(4)), t = TYPES[i];
+        const models = MODELS.filter((m) => m.role.toLowerCase().includes(t.name.toLowerCase()));
+        const list = models.length ? `<h3>${COMPARE.classModels}</h3><p class="ui">${models.map((m) => `<button type="button" class="btn" data-cmpmodel="${m.id}">${m.name}</button>`).join(' ')}</p>` : `<p class="ui note">${COMPARE.classNoModels}</p>`;
+        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + list + navButtons(i + 1, TYPES.length), src: TYPES_SRC });
+        bindPane({ step: (n) => pick(n === 'all' ? null : 'cls-' + (Number(n) - 1)), cmpmodel: (id) => pick(id) });
+        return;
+      }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
@@ -108,10 +116,9 @@ export function createTopics(stage, track, panel, handlers) {
         bindPane({ step: () => pick(null) });
         return;
       }
-      const tasks = '<ul class="tasks">' + TYPES.map((c) => `<li><div class="sv">${c.svg}</div><div><p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div></li>`).join('') + '</ul>';
       const more = TYPES_MORE.map((x) => `<h3>${x.title[0].toUpperCase() + x.title.slice(1)}</h3>${x.html}`).join('');
       panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet.',
-        html: TYPES_INTRO + `<p class="ui">${COMPARE.panelHint}</p><h3>${COMPARE.tasksTitle}</h3>` + tasks + `<p class="ui note">${TYPES_NOTE}</p>` + more,
+        html: TYPES_INTRO + `<p class="ui">${COMPARE.panelHint}</p>` + more,
         src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((x) => x.src), ...modelSources()]) });
     },
     select() { if (live && live.select) live.select(sel); }
