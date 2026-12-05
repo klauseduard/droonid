@@ -50,7 +50,7 @@ export const DEFENCE = {
     alla: 'Relv on nimetatud ainult nii, nagu allikas selle nimetab. Ühegi allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti.',
     eelarve: 'Allikas: Stockholmi rahu-uuringute instituudi SIPRI andmebaas, 2026. aasta aprill. Venemaa ja Ukraina arvud on SIPRI hinnangud (heledam tulp). SIPRI märgib, et Poola arvust puuduvad mõned teiste ministeeriumide kaitsekulud ja Ukraina arv sisaldab pensione ja piirivalvet, kuid mitte välisabi. Ukraina tulp on joonisel lühendatud.'
   },
-  status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
+  status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kaalumisel: 'kaalumisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
   axisLabel: 'Allatulistamised 2025–2026',
   layersLabel: 'Eesti tõrjevahendite ulatus: kaugus ja kõrgus',
   budgetLabel: 'Sõjalised kulud protsendina SKP-st',
@@ -100,7 +100,7 @@ export const LAYERS = [
       + '<h3>Millega hävitaja drooni alla tulistab</h3><p>Kõigil juhtudel Balti riikide kohal, kus relv on teada, oli see õhk-õhk-rakett. 2025. aasta Rutja õppusel hävitasid Hollandi F-35-d kaitseväe teatel sihtmärkdroone rakettidega AIM-9. Air & Space Forces Magazine’i andmetel on AIM-9 infrapunajuhtimisega rakett, umbes 2,9 m pikk ja 13 cm läbimõõduga. AIM-120 on radarijuhtimisega ja umbes 3,7 m pikk. Soome Yle hinnangul maksab AIM-120 umbes 1,5 miljonit eurot; Rumeenia väljaande HotNews hinnangul AIM-9X 400 000 kuni 500 000 dollarit.</p>'
       + '<h3>Mida maksab lend</h3><p>Balti riikide või liitlaste ametlikku lennutunni hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Saksa valitsus vastas Bundestagile 2017. aastal, et Saksa valvepaari lennud on osa aasta lennutundide mahust ja seepärast lisakulu ei tekita; Eurofighter kulutab tunnis keskmiselt umbes 3,5 tonni kütust. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot.</p>',
     src: ['milAmari', 'milRutja25', 'asfAim9', 'asfAim120', 'yleCost', 'hotnewsAim', 'bt18'] },
-  { id: 'kerg', name: 'Kerged reaktiivlennukid', role: 'Kavandatav droonitõrje', status: 'kavas',
+  { id: 'kerg', name: 'Kerged reaktiivlennukid', role: 'Kaalutav droonitõrje', status: 'kaalumisel',
     html: '<p>Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
     src: ['heremJets'] }
 ];

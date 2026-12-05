@@ -64,7 +64,7 @@ export const UKRAINE = {
   overview: {
     rynnakud: { title: 'Venemaa sõda Ukraina vastu',
       html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. 2. märtsil 2022 mõistis ÜRO Peaassamblee resolutsioonis ES-11/1 selle hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki, vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. 35 riiki jäi erapooletuks.</p>'
-        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP andmetel on Venemaa alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist ning 2026. aasta jaanuarist septembrini 53 335.</p>'
+        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP kirjutas 2025. aasta oktoobris, et Venemaa oli alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist ning 2026. aasta jaanuarist septembrini 53 335.</p>'
         + '<h3>Tsiviilohvrid ja energiataristu</h3>'
         + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. Missiooni sõnul kasvas tsiviilohvrite arv, sest Venemaa relvajõud hakkasid alates 2025. aasta juunist kaugrelvi järsult rohkem kasutama. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
         + '<p>2026. aasta jaanuaris kahjustasid Venemaa rünnakud missiooni andmetel energiataristut vähemalt 17 piirkonnas ja Kiievis. Kiievis jäi pärast elektrijaamade tabamist korduvalt ilma keskkütteta ligi 6000 kortermaja.</p>'
@@ -80,7 +80,7 @@ export const UKRAINE = {
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
-    html: '<p>AFP andmetel ründab Venemaa oma sõjas Ukraina vastu Ukrainat kaugdroonidega igal ööl; 2025. aastal oli neid Ukraina õhuväe aruannetes USA uurimisinstituudi ISIS kokkuarvutuse järgi 54 538. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
+    html: '<p>Venemaa ründab oma sõjas Ukraina vastu Ukrainat kaugdroonidega. AFP kirjutas 2025. aasta oktoobris, et seda oli tehtud igal ööl alates 10. maist. USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
     src: ['unRes', 'afpSep25', 'isisSep26'] }
 };
 

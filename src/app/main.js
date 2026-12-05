@@ -193,7 +193,7 @@ function statsHtml() {
   if (state.spec.scripted && !state.spec.scripted.alerts.length) return '';
   if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(s.shotDown, s.shotDown === 1 ? 'droon tulistati alla' : 'drooni tulistati alla') + '</div>';
   return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennuaeg näidislennu algusest') + '</div>'
-    + '<p class="ui note">Näidislend algab Venemaal Läti piiri lähedal. Kogu lennuaeg Ukrainast oleneb stardikohast ja on mitu tundi pikem.</p>';
+    + '<p class="ui note">Näidislend algab Venemaal Pihkva oblastis, umbes 65 km kaugusel Läti piirist. Kogu lennuaeg Ukrainast oleneb stardikohast ja on mitu tundi pikem.</p>';
 }
 
 function showReadout() {

@@ -16,8 +16,9 @@ const SKIP = 'a,button,summary,h1,h2,h3,label,svg,.src,.eyebrow,.ex,table th,.te
 
 let pop = null, onTopic = null;
 
-/** Link the first appearance of each term inside root. skipTopic: terms that lead to this topic are not linked. */
-export function linkTerms(root, skipTopic) {
+/** Link the first appearance of each term inside root. here: the topic now open; an explanation that would lead to it
+ *  leaves out its «Loe edasi» button. */
+export function linkTerms(root, here) {
   const seen = new Set();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => (n.parentElement && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT)
@@ -28,7 +29,7 @@ export function linkTerms(root, skipTopic) {
     const node = queue.shift();
     let best = null;
     for (const { g, re } of PATTERNS) {
-      if (seen.has(g.id) || g.topic === skipTopic) continue;
+      if (seen.has(g.id)) continue;
       const m = node.nodeValue.match(re);
       if (m && (!best || m.index < best.m.index)) best = { g, m };
     }
@@ -38,6 +39,7 @@ export function linkTerms(root, skipTopic) {
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'term'; btn.dataset.term = g.id; btn.textContent = m[0];
     btn.setAttribute('aria-haspopup', 'dialog');
+    if (here) btn.dataset.here = here;
     node.nodeValue = node.nodeValue.slice(0, m.index);
     node.after(btn, rest);
     seen.add(g.id);
@@ -59,7 +61,7 @@ function open(btn) {
       if (t && onTopic) { close(); onTopic(t.dataset.termTopic); }
     });
   }
-  const topic = TOPICS.find((t) => t.id === g.topic);
+  const topic = g.topic !== btn.dataset.here ? TOPICS.find((t) => t.id === g.topic) : null;
   setHtml(pop, `<h3>${g.title}</h3><button type="button" class="term-x" aria-label="${GLOSSARY_TEXT.close}">×</button>${g.html}`
     + (topic ? `<p><button type="button" class="btn" data-term-topic="${topic.id}">${GLOSSARY_TEXT.more(topic.label)}</button></p>` : '') + srcLine(g.src));
   pop.setAttribute('aria-label', g.title);

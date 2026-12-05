@@ -12,6 +12,7 @@ import { ABROAD } from '../content/abroad.js';
 import { PLACES, ZONE_INFO } from '../content/places.js';
 import { GULF_GROUPS, GULF_PLACES } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
+import { linkTerms } from './glossary.js';
 import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
@@ -333,6 +334,8 @@ export function createMapView(container, geo, handlers = {}) {
     const src = (info.src || []).map((k) => (SOURCES[k].u ? `<a href="${esc(SOURCES[k].u)}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
     const img = info.portrait ? `<figure class="info-fig"><img src="${portrait}" alt="" width="60" height="75"><figcaption>${esc(info.caption)}</figcaption></figure>` : '';
     popup.setLngLat(at).setHTML(`<div class="info"><h3>${esc(info.title)}</h3>${img}${info.html}${src ? `<p class="src">Allikad: ${src}</p>` : ''}</div>`).addTo(map);
+    const box = popup.getElement() && popup.getElement().querySelector('.info');
+    if (box) linkTerms(box);
   }
   map.on('click', (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
