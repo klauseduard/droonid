@@ -62,7 +62,11 @@ test('a damaged drone comes down on Estonian land', () => {
 test('11 November: entry near Krabi, fighters in the air, no fire', () => {
   const r = run('nov11');
   const enter = r.events.find((e) => e.type === 'enter-ee');
-  assert.ok(distKm(enter.p, [26.834, 57.609]) < 10, 'entry near Krabi');
+  assert.ok(distKm(enter.p, [26.834, 57.609]) < 5, 'entry near Krabi');
+  assert.equal(r.events.filter((e) => e.type === 'enter-ee').length, 1, 'one entry');
+  assert.equal(r.events.filter((e) => e.type === 'exit-ee').length, 1, 'one exit');
+  const meet = r.events.find((e) => e.type === 'intercept'), lost = r.events.filter((e) => e.type === 'track-lost' && e.t > meet.t && e.t < r.events.find((e) => e.type === 'escort-ended').t);
+  assert.equal(lost.length, 0, 'the track holds while fighters fly beside the drone');
   assert.ok(types(r).includes('intercept'));
   assert.ok(!types(r).includes('shot-down') && !types(r).includes('fire-missed'));
   assert.equal(r.drones[0].status, STATUS.LEFT);

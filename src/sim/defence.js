@@ -70,6 +70,8 @@ export function makeDefence(world, P, rng, opts = {}) {
   return {
     fighters,
     alertedCounties: () => [...alerts.keys()],
+    /** Ids of the drones that a fighter is flying beside. */
+    escorted: () => new Set(fighters.filter((f) => f.state === 'shadow' && f.droneId != null).map((f) => f.droneId)),
     /** emit(type, drone or null, extra). dronesById: Map of id -> drone. */
     update(t, dt, picture, dronesById, emit) {
       // --- threat alerts ---
@@ -141,7 +143,9 @@ export function makeDefence(world, P, rng, opts = {}) {
           if (t >= f.nextPassT && drone.inEE) {
             f.nextPassT = t + P.passS;
             const reasons = fireBlockers(world, P, drone);
-            if (reasons.length) {
+            if (reasons.includes('valjas')) {
+              // just across the border, inside the one-minute margin of the exit rule: nothing to decide
+            } else if (reasons.length) {
               const key = reasons.join(',');
               if (key !== f.lastReasons) { f.lastReasons = key; emit('no-fire', drone, { reasons, base: f.name }); }
             } else {

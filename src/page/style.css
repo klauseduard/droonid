@@ -91,7 +91,10 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .bar-row{display:flex;flex-wrap:wrap;gap:var(--gap-xs) var(--gap-md);align-items:center}
 .transport,.scene-ctl{display:flex;flex-wrap:wrap;gap:var(--gap-xs);align-items:center}
 .app[data-view="piiriala"] .pick[for="scenario"]{display:none}
-.track{margin-top:8px;min-width:0}
+/* On a narrow screen the timeline keeps a readable width and scrolls sideways inside its own box. */
+.track{margin-top:8px;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.track>*{min-width:600px}
+.track>.sliders{min-width:0}
 .track svg{display:block;width:100%;height:auto;overflow:visible}
 .track text{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
 .track .tick{stroke:var(--line);stroke-width:1}

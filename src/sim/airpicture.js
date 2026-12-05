@@ -3,7 +3,8 @@
 // Invariant: a track is the last measurement plus a prediction. While the drone is seen, the track sits on it. While
 // it is not seen, the track moves on at the last known course and speed, so it drifts away from a drone that turns.
 // The model has no radar positions. A drone at or above lowAltM is seen whenever it is in the covered area; a lower
-// one alternates between seen and hidden stretches of random length (rule 'radar').
+// one alternates between seen and hidden stretches of random length (rule 'radar'). A drone with a fighter beside it
+// is always seen.
 
 import { destination } from './geo.js';
 import { STATUS } from './drone.js';
@@ -28,8 +29,8 @@ export function makeAirPicture(world, P, rng) {
   return {
     tracks: () => tracks.values(),
     get: (droneId) => tracks.get(droneId),
-    /** Update all tracks at time t. emit(type, drone, extra). */
-    scan(t, drones, emit) {
+    /** Update all tracks at time t. emit(type, drone, extra). escorted: ids of drones that a fighter is flying beside. */
+    scan(t, drones, emit, escorted) {
       const dt = lastT == null ? 0 : t - lastT;
       lastT = t;
       for (const d of drones) {
@@ -38,7 +39,7 @@ export function makeAirPicture(world, P, rng) {
           if (tr) tracks.delete(d.id);
           continue;
         }
-        if (seenNow(d, t)) {
+        if ((escorted && escorted.has(d.id)) || seenNow(d, t)) {
           if (!tr) {
             tr = { id: ++serial, droneId: d.id, firstT: t, firm: true };
             tracks.set(d.id, tr);

@@ -66,10 +66,11 @@ function showReadout() {
   const fire = s.fire === 'kaugel' ? `droon on laskeulatusest väljas (${km(s.gunKm)})`
     : s.fire === 'lubatud' ? '<span class="ok">suund on lubatud</span>'
       : `<span class="no">tulistada ei tohi</span>: ${s.fire === 'vene' ? 'droon on Venemaa suunas' : 'drooni taga on küla'}`;
+  const fall = s.fire === 'kaugel' ? '' : ` Mürsk, mis drooni ei taba, lendab edasi ${s.fire === 'kula' ? 'küla poole' : s.fire === 'vene' ? 'Venemaa poole' : 'ja kukub alale, kus ei ole asustust'}.`;
   el.innerHTML = '<div class="readout">'
     + `<div><b>Droon</b><span>${s.inEstonia ? 'Eesti kohal' : 'Venemaa kohal'}, ${s.altM} m kõrgusel, lennu ${Math.round(s.minute)}. minut</span></div>`
     + `<div><b>Radar</b><span>${radar}. Kaugus ${km(s.radarKm)}, antenn ${s.antennaM} m.</span></div>`
-    + `<div><b>Kahur</b><span>${fire}.</span></div></div>`;
+    + `<div><b>Kahur</b><span>${fire}.${fall}</span></div></div>`;
 }
 
 // ---------- the bar: timeline, scrubber, sliders ----------
@@ -119,7 +120,7 @@ function drawRunTimeline() {
     h += `<line x1="${X(e.t)}" y1="${tall ? 4 : 10}" x2="${X(e.t)}" y2="22" stroke="var(${MARK_COLOR[cls]})" stroke-width="${tall ? 2.2 : 1.4}"/>`;
   }
   h += '</svg><label class="scrub"><input type="range" id="scrub" min="0" max="' + end + '" step="10" value="' + Math.round(state.t) + '" aria-label="Lennu aeg"></label>';
-  $('track').innerHTML = h;
+  $('track').innerHTML = '<div>' + h + '</div>';
   $('scrub').addEventListener('input', (e) => { state.t = Number(e.target.value); render(); });
 }
 

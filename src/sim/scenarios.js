@@ -100,12 +100,16 @@ export const DEMOS = {
 
 /**
  * 11 November 2026: a drone that had flown over Lithuania and Latvia entered Estonia near Krabi and went on towards
- * Russia. The path is the one the source page draws from public reports; it is approximate. Altitude and speed are
- * not published; the model uses its defaults. The minister said that allied fighters were airborne before the drones
+ * Russia. The path follows the one that the source page draws from public reports, which is approximate. Between
+ * Krabi and Russia it is moved by up to 6 km, so that it crosses the border once on the way in and once on the way
+ * out: the page's straight line clips two corners of the border and would read as three separate entries.
+ * Altitude and speed are not published; the model uses its defaults. The minister said that allied fighters were airborne before the drones
  * entered, so the scenario puts the Ämari pair in the air early.
  */
+export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [24.75, 56.2], [26.72, 57.5], [26.87, 57.64], [27.3, 57.7], [27.56, 57.76], [28.2, 57.9], [29.2, 58.2]];
+
 export function nov11Scenario() {
-  const path = [[24.15, 53.5], [23.97, 54.02], [24.75, 56.2], [26.834, 57.609], [28.2, 57.95], [29.2, 58.2]];
+  const path = NOV11_PATH;
   return {
     id: 'nov11', kind: 'reconstruction', seed: 11, zones: [], bounds: [20, 52.5, 33, 61],
     early: { amari: { airborneAtS: 2.6 * 3600, hold: [26.2, 58.05] } },

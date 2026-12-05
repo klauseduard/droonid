@@ -15,7 +15,7 @@ import { palette } from './theme.js';
 import { hatch } from './icons.js';
 import { dropM, hasLineOfSight, minVisibleAltM } from '../sim/horizon.js';
 
-const THREE = window.THREE;
+const THREE = globalThis.THREE;
 export const EXAGGERATION = 40;
 const V = EXAGGERATION / 1000;          // scene units (km) per metre of height
 
@@ -64,10 +64,14 @@ export function assess(p, altM, antennaM) {
   const gunKm = Math.hypot(p[0] - GUN.x, p[1] - GUN.y);
   const ang = Math.atan2(p[1] - GUN.y, p[0] - GUN.x) * 180 / Math.PI;   // in (-180, 180]; both forbidden sectors lie inside that range
   const hit = FORBIDDEN.find((s) => ang >= s.a0 && ang <= s.a1);
+  // A shell that misses flies on to the limit of the gun's range, in the direction of the drone. Schematic.
+  const g = Math.max(gunKm, 0.01);
+  const fall = [GUN.x + (p[0] - GUN.x) / g * GUN.rangeKm, GUN.y + (p[1] - GUN.y) / g * GUN.rangeKm];
   return {
     radarKm: dKm, seen, hiddenBy: seen ? null : overHorizon ? 'horisont' : 'mets',
     inEstonia: p[0] < borderX(p[1]),
-    gunKm, inRange: gunKm <= GUN.rangeKm, fire: gunKm > GUN.rangeKm ? 'kaugel' : hit ? hit.why : 'lubatud'
+    gunKm, inRange: gunKm <= GUN.rangeKm, fire: gunKm > GUN.rangeKm ? 'kaugel' : hit ? hit.why : 'lubatud',
+    fall
   };
 }
 
@@ -253,7 +257,18 @@ export function createBorderScene(root, canvas, labelBox, onState) {
     dynamic.add(drone);
     dynamic.add(lineOf([P(d.p[0], d.p[1]), here], c.violet, [0.12, 0.2]));
     dynamic.add(lineOf([top, here], s.seen ? c.teal : c.muted, s.seen ? null : [0.35, 0.35]));
-    if (s.inRange) dynamic.add(lineOf([P(GUN.x, GUN.y, 0, 0.5), here], s.fire === 'lubatud' ? c.teal : c.alert, s.fire === 'lubatud' ? null : [0.3, 0.25]));
+    if (s.inRange) {
+      // the path of a shell: up through the drone and down again beyond it
+      const col = s.fire === 'lubatud' ? c.teal : c.alert, arc = [];
+      // a parabola from the gun through the drone to the limit of the range
+      const g = Math.min(Math.max(s.gunKm, 0.9), GUN.rangeKm - 0.9) / GUN.rangeKm, top = state.altM / (4 * g * (1 - g));
+      for (let k = 0; k <= 40; k++) { const t = k / 40; arc.push(P(GUN.x + (s.fall[0] - GUN.x) * t, GUN.y + (s.fall[1] - GUN.y) * t, 4 * top * t * (1 - t), 0.3 * (1 - t))); }
+      dynamic.add(lineOf(arc, col, s.fire === 'lubatud' ? null : [0.3, 0.25]));
+      const ring = [];
+      for (let k = 0; k <= 24; k++) ring.push(P(s.fall[0] + 0.5 * Math.cos(k * Math.PI / 12), s.fall[1] + 0.5 * Math.sin(k * Math.PI / 12), 0, 0.1));
+      dynamic.add(lineOf(ring, col));
+    }
+    state.dir = [d.p[0] - GUN.x, d.p[1] - GUN.y];
     if (state.debris) {
       const pts = [], ex = d.p[0] + d.dir[0] * 2.4, ey = d.p[1] + d.dir[1] * 2.4;
       for (let j = 0; j <= 40; j++) {
@@ -293,7 +308,14 @@ export function createBorderScene(root, canvas, labelBox, onState) {
   function followCamera() {
     if (dish) dish.visible = state.cam !== 'radar';
     if (state.cam === 'radar') { camera.fov = 22; camera.position.copy(state.top); camera.lookAt(state.here); }
-    else if (state.cam === 'laskur') { camera.fov = 50; camera.position.copy(P(GUN.x, GUN.y, 0, 0.75)); camera.lookAt(state.here); }
+    else if (state.cam === 'laskur') {
+      // From behind and above the gun, along the direction to the drone. A view through the gun sight would show only
+      // sky: with heights exaggerated 40 times the drone stands almost overhead.
+      const len = Math.hypot(state.dir[0], state.dir[1]) || 1, ux = state.dir[0] / len, uy = state.dir[1] / len;
+      camera.fov = 38;
+      camera.position.copy(P(GUN.x - ux * 15, GUN.y - uy * 15, 0, 9));
+      camera.lookAt(P(GUN.x + ux * 9, GUN.y + uy * 9, 0, 0));
+    }
     else return;
     camera.updateProjectionMatrix();
   }

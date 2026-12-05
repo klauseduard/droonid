@@ -79,7 +79,7 @@ export function runScenario(world, scenario) {
       }
     }
     if (step % scanEvery === 0) {
-      picture.scan(t, drones, emit);
+      picture.scan(t, drones, emit, defence.escorted());
       const before = drones.map((d) => d.status);
       defence.update(t, dt * scanEvery, picture, byId, emit);
       drones.forEach((d, i) => {

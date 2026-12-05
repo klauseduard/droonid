@@ -8,10 +8,10 @@ import { BANDS, BASES, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js
 import { angDiff, bearingDeg, densify, destination, distKm, interpolate } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
+import { NOV11_PATH } from '../sim/scenarios.js';
 
-const maplibregl = window.maplibregl;
+const maplibregl = globalThis.maplibregl;
 const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m data
-const NOV11_TRACK = [[24.15, 53.5], [23.97, 54.02], [24.75, 56.2], [26.834, 57.609], [28.2, 57.95]];
 
 /** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
 export const CAMERAS = {
@@ -70,7 +70,7 @@ function staticData(geo) {
     'bands': fc(Object.values(BANDS).map((band) => feat({ type: 'Polygon', coordinates: [ribbon(band, 24)] }))),
     'measure': fc([line(measure)]),
     'ticks': fc(ticks),
-    'nov11': fc([line(NOV11_TRACK)]),
+    'nov11': fc([line(NOV11_PATH.slice(0, -1))]),
     'places': fc(places)
   };
 }
@@ -133,7 +133,7 @@ const CROWDED = new Set(['Jõhvi', 'Sillamäe', 'Kohtla-Järve', 'Valga']);
 /** Labels: [text, lon, lat, class, minZoom, maxZoom, anchor]. */
 function labelList() {
   const L = [
-    ['Eesti', 25.6, 58.8, 'country home', 0, 6.2], ['Läti', 25.4, 56.9, 'country', 0, 7.5], ['Leedu', 23.9, 55.35, 'country', 0, 7.5],
+    ['Eesti', 25.6, 58.8, 'country home', 0, 6.2], ['Läti', 25.4, 56.9, 'country', 0, 6.2], ['Leedu', 23.9, 55.35, 'country', 0, 7.5],
     ['Valgevene', 28.0, 53.5, 'country', 0, 7.5], ['Ukraina', 31.5, 49.7, 'country', 0, 7.5], ['Venemaa', 33.6, 57.0, 'country', 0, 6.2],
     ['Venemaa', 28.75, 58.3, 'country', 6.2, 20], ['Soome', 26.2, 62.2, 'country', 0, 7.5], ['Poola', 20.5, 52.3, 'country', 0, 7.5],
     ['Rootsi', 15.6, 60.2, 'country', 0, 7.5], ['Läti', 25.6, 57.2, 'country', 6.2, 20],

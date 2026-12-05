@@ -17,7 +17,8 @@ export const VIEWS = {
     title: 'Kaheksa nimeliselt teada juhtumit',
     html: `<p>Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval ja kuus on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida ta oma postituses nimetab. Kõiki kahtteist päeva ja iga päeva droonide arvu ta ei nimeta, seega ei ole kaardil 39 drooni.</p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
-<p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>`
+<p>Menüüst «Näita» saad valida näidislennu, 11. novembri rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
+<p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; täpsemalt vahekaardil «Allikad».</p>`
       + box('Kohad, kuupäevad ja juhtumite liigid: kaitseministri postitus. Juhtumite kirjeldused: lehe ' + PAGE_NAME + ' tekst ja selle allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'osm', 'ne']
@@ -36,9 +37,9 @@ export const VIEWS = {
     html: `<p>See maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti, paremal Venemaa; droon põikab mõneks minutiks üle piiri.</p>
 <p>Kõrgused on 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha. Sama palju on suurendatud maakera kumerus: maapind vajub radarist eemaldudes allapoole, 40 kilomeetri kaugusel 94 meetrit.</p>
 <p>Drooni lennujoon on pidev seal, kus radaril on otsenähtavus, ja katkendlik seal, kus mets või maakera kumerus jääb vahele. Muuda lennukõrgust ja antenni kõrgust ning vaata, kuidas nähtavad lõigud muutuvad. Radari vaade näitab sama antenni kõrguselt.</p>
-<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Laskuri vaade näitab, mis jääb drooni taha.</p>`,
+<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Kaar näitab, kuhu kukuks mürsk, mis drooni ei taba. Laskuri vaade näitab sama kahuri tagant.</p>`,
     after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti ei lase Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestav 4/3 Maa raadiuse mudel on radaritehnikas tavaline.',
-      'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Rusude langemisala on tingmärk.', 'Välja mõeldud'),
+      'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
     src: ['herem']
   }
 };
