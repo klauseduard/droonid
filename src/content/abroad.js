@@ -571,9 +571,11 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "shot",
-    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud Vene drooni Gerbera-2, mis oli presidendi sõnul suunatud Ukraina vastu.",
+    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.",
     "src": [
-      "wBalt"
+      "lrtArmy26",
+      "lrtPres26",
+      "lrtExpl26"
     ]
   },
   {

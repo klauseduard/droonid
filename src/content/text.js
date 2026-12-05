@@ -105,6 +105,24 @@ export const SCENARIOS = [
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
         'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
     src: ['herem', 'err1111', 'wBalt', 'wList'] },
+  { id: 'mai19', group: 'Rekonstruktsioon', label: '19. mai, Põltsamaa: droon tulistati alla', view: 'eesti', camera: { box: [24.6, 56.6, 28.6, 59.1], pitch: 20 }, speed: 60, start: 0,
+    title: '19. mai, Põltsamaa',
+    html: `<p>19. mail tulistas liitlaste hävitaja esimest korda Eesti kohal drooni alla. Kaitseväe teatel sisenes tõenäoliselt Ukraina droon keskpäeva paiku Venemaa suunalt Kagu-Eestisse ja liikus Kesk-Eesti poole. Kell 12.14 tabas seda Põltsamaast lõuna pool Rumeenia hävitaja F-16 rakett. Rusud kukkusid Põltsamaa valda Kablakülla ja keegi viga ei saanud. Selles, kui kaugele elumajast rusud kukkusid, allikad lahknevad: 30 meetrist sadade meetriteni.</p>
+<p>Hävitajad olid juba õhus. Läti relvajõudude teatel tulid esimesed märgid ohust umbes kell 11 ja Leedus Šiauliais paiknevad Rumeenia lennukid saadeti Läti idapiiri äärde, kust nad suunati põhja. Piloot rääkis hiljem, et nägi drooni radaril kohe Eestisse sisenemisel, kuid leidis selle uuesti ja tuvastas alles 33 minutit hiljem. Õhuväe ülema sõnul peab rahuajal enne iga lasku sihtmärki oma silmaga nägema.</p>
+<p>Miks seekord tulistati? Toonase kaitseministri sõnul hinnati, kui ohtlik on droon asulatele ja kas kaasnevad kahjud jäävad väikseks. 25. märtsil Auveres drooni alla ei tulistatud: õhuväe ülema sõnul liikus see Vene piirile liiga lähedal ja jõudis korstnani liiga kiiresti.</p>
+<p>Kaitseväe teatel sisenes droon Eestisse Venemaa tugeva elektroonilise sõjapidamise, sealhulgas GPS-signaali segamise tingimustes. Ukraina kaitseminister vabandas juhtunu pärast.</p>`
+      + box('Sisenemine Kagu-Eestis Venemaa suunalt, suund Kesk-Eesti poole, üks rakett, kellaaeg 12.14, Rumeenia F-16 Šiauliaist: kaitseväe teade 19.05.2026. Esimesed märgid kell 11 ja hävitajate suunamine: Läti ringhääling. 33 minutit: piloodi sõnad Rumeenia kaitseministeeriumi vahendusel. Ohuteavitus kell 12.00 kuues maakonnas, tuvastamise nõue, kukkumiskoht, kaalutlused: ERR.',
+        'Piiriületuse koht ja teekond Põltsamaani: allikad nimetavad ainult Kagu-Eestit, Võrtsjärve ja Põltsamaa ümbrust. Sisenemise aeg: kaitseväe «keskpäeva paiku» ja piloodi 33 minutit ei sobi omavahel. Mudel järgib piloodi ajavahet, mistõttu droon siseneb kaardil umbes kell 11.40 ja ohuteavitus tuleb pärast seda. Kiirus 240 km/h tuleneb sellest ajast ja oletatud teekonnast. Hävitajate teekond: teada on, et nad tulid Läti poolt, et nende müra kuuldi Võrtsjärve läänekaldal ja et üks neist lendas vahetult enne plahvatust Põltsamaa poolt järve suunas.'),
+    src: ['mil1905', 'errKukkus', 'errRiskid', 'lsm1905', 'digiPiloot', 'sakala1905', 'errValge'] },
+  { id: 'lt2609', group: 'Rekonstruktsioon', label: '15. september, Leedu: Vene tüüpi droon tulistati alla', view: 'regioon', camera: { box: [22.4, 53.7, 27.4, 56.1], pitch: 20 }, speed: 60, start: 0,
+    title: '15. september, Leedu',
+    html: `<p>Ööl vastu 15. septembrit 2026 tulistas liitlaste hävitaja esimest korda drooni alla ka Leedu kohal. Enne keskööd märkasid Leedu radarid Valgevene poolt lähenevat objekti. See lendas Vilniusest lõuna poolt mööda, üle Lentvarise ja Trakai rajooni, ning jõudis Kaišiadoryse rajooni lõunaossa Kaunase veehoidla lähedale. Umbes kell 00.20 tabas seda Pratkūnai küla juures Šiauliaist õhku tõusnud Itaalia hävitaja Eurofighter rakett. Leedu riikliku kriisijuhtimiskeskuse juhi sõnul kestis kõik umbes pool tundi.</p>
+<p>Rusudest leiti lõhkeaine, mis tehti kahjutuks. Kannatanutest ega kahjust ei teatatud. Droon kukkus põllule mõne kilomeetri kaugusel Kruonise pumphüdroelektrijaamast; Leedu õhuväe ülema sõnul ei ole andmeid, et droon oleks olnud suunatud elektrijaama pihta.</p>
+<p>Kelle droon see oli? Presidendi sõnul oli see esialgsetel andmetel Gerbera tüüpi ja tõenäoliselt Vene droon, mis oli mõeldud Ukraina vastu ja mille Ukraina elektroonilise võitluse vahendid kursilt kõrvale viisid. Samal päeval ütles president ka, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult, et hoida ühiskonda pinges. Kaitseminister kinnitas 17. septembril, et droon oli Vene oma ja selle sihtmärk oli Ukrainas; peaminister ütles samal päeval, et selgust veel ei ole. Uurimise lõpptulemust ei olnud mudeli koostamise ajaks avaldatud.</p>
+<p>Nagu 19. mail Eestis, tulistati ka siin alles siis, kui hävitaja oli sihtmärgi tuvastanud. Leedu õhuväe ülema sõnul tiheda asustuse kohal drooni alla ei tulistata.</p>`
+      + box('Kellaajad, teekond Vilniusest lõuna poolt üle Lentvarise ja Trakai rajooni, allatulistamise koht ja hävitajad: Leedu relvajõudude ja kriisijuhtimiskeskuse teated. Lõhkeaine ja hinnangud drooni päritolule: kaitseministri, presidendi ja peaministri sõnad.',
+        'Piiriületuse koht ja aeg: neid ei ole avaldatud. Kiirus 200 km/h tuleneb poolest tunnist ja oletatud teekonnast; ametlikku arvu ei ole. Lennukõrgus. Hävitajate teekond Šiauliaist. Raketi tüüpi ja laskude arvu ei ole avaldatud.'),
+    src: ['lrtArmy26', 'lrtShort26', 'dienaLT26', 'lrtExpl26', 'lrtTv26', 'tv3Matutis26', 'lrtPres26', 'tv3Pres26', 'lrtKaunas26', 'lrtPM26'] },
   { id: 'lt2507', group: 'Rekonstruktsioon', label: '28. juuli 2025, Vilnius: Vene tüüpi droon', view: 'regioon', camera: { box: [22.4, 53.7, 27.4, 55.9], pitch: 20 }, speed: 60, start: 0,
     title: '28. juuli 2025, Vilnius',
     html: `<p>Selle juhtumi droon ei olnud Ukraina oma. 28. juuli hommikul sisenes Valgevenest Leetu Vene tüüpi droon Gerbera ja lendas üle Vilniuse, kus elanikud kuulsid umbes kell 5 madalalt lendava drooni heli. Droon lendas Leedu kohal üle 100 kilomeetri ja kukkus Jonava rajoonis Gaižiūnai sõjaväe harjutusväljale.</p>
@@ -125,6 +143,18 @@ export const SCENARIOS = [
 
 /** Statements of sources that a reconstruction shows at a fixed moment. */
 const NOTES = {
+  'alg-valgevene': 'Rekonstruktsioon algab: droon on Valgevene kohal ja lendab Leedu poole.',
+  'alg-venemaa': 'Rekonstruktsioon algab: droon on Venemaa kohal ja lendab Eesti kagunurga poole.',
+  'mai19-latvia': 'Läti relvajõudude teatel tulid esimesed märgid ohust umbes kell 11. Leedus Šiauliais paiknevad Rumeenia hävitajad F-16 saadeti Läti idapiiri äärde.',
+  'mai19-havitajad': 'Hävitajad suunati Läti idapiiri äärest põhja, Eestisse sisenenud drooni poole. Nende teekond kaardil on oletus.',
+  'mai19-teavitus': 'Kell 12.00 saadeti ohuteavitus: võimalik õhuoht Tartu-, Jõgeva-, Viljandi-, Valga-, Võru- ja Põlvamaal.',
+  'mai19-tuvastus': 'Piloot leidis drooni uuesti ja tuvastas selle oma silmaga. Õhuväe ülema sõnul ei tohi rahuajal tulistada ainult radaripildi põhjal.',
+  'mai19-rusud': 'Kell 12.14 tabas drooni üks rakett. Rusud kukkusid Põltsamaa valda Kablakülla; keegi viga ei saanud.',
+  'lt2609-radar': 'Enne keskööd märkasid Leedu radarid Valgevene poolt lähenevat objekti. Valgevene sellest ette ei teatanud.',
+  'lt2609-piir': 'Droon ületas piiri kesköö paiku. Ületamise kohta ei ole avaldatud; koht kaardil on oletus.',
+  'lt2609-havitajad': 'Šiauliai õhuväebaasist tõusis häire peale õhku kaks Itaalia hävitajat Eurofighter. Nende teekond kaardil on oletus.',
+  'lt2609-teavitus': 'Umbes kell 00.10 said Vilniuse maakonna elanikud teate tõenäolise õhuohu kohta. Teade tühistati kell 00.30.',
+  'lt2609-rusud': 'Umbes kell 00.20 tabas drooni Pratkūnai küla juures hävitaja rakett. Rusudest leiti lõhkeaine, mis tehti kahjutuks.',
   'nov11-havitajad': 'Türgi hävitajad olid Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ooteala asukoht kaardil on tinglik.',
   'nov11-teavitus': 'Sel ööl anti ohuteavitus kaheksas maakonnas: Lääne-Virumaal, Ida-Virumaal, Jõgevamaal, Viljandimaal, Tartumaal, Valgamaal, Põlvamaal ja Võrumaal.',
   'nov11-leedu': 'Droon sisenes Valgevenest Leetu Druskininkai suunas.',
@@ -157,7 +187,7 @@ export function eventText(e, many) {
   const dGen = many && e.drone != null ? `drooni ${e.drone + 1}` : 'drooni';
   switch (e.type) {
     case 'launch':
-      if (e.scripted) return { html: 'Rekonstruktsioon algab: droon on Valgevene kohal ja lendab Leedu poole.' };   // true of both reconstructions
+      if (e.scripted) return { html: NOTES[e.key] || 'Rekonstruktsioon algab.' };
       return many ? null : { html: e.configError ? `${d} startis. Ühes teekonnapunktis on viga.` : `${d} startis.` };
     case 'jam': return { html: `${d} jõudis segamisalasse ja kaotas satelliitnavigatsiooni signaali.`, cls: 'ru' };
     case 'spoof': return { html: `${d} sai võltsitud asukoha, nihe ${e.offsetKm} km.`, cls: 'ru' };

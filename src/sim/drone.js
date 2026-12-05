@@ -14,7 +14,7 @@ export const MODE = { ROUTE: 0, WANDER: 1, DAMAGED: 2, SCRIPT: 3 };
  * spec: { start, route: [[lon, lat], ...] ending at the target, launchT, altM, speedKmh, rangeKm, kind, jet,
  *         force: { spoof: [eastKm, northKm], noSpoof, biasDeg, reacquire: 'reseek' | 'wander', wanderHeading,
  *                  wanderMin, damageAtS, damageHeading, fallAfterMin, steady, immune },
- *         script: { path: [[lon, lat], ...], end: 'left' | 'crash' | 'stop' } }
+ *         script: { path: [[lon, lat], ...], end: 'left' | 'crash' | 'stop' | 'shot', by: base name, startKey: note key } }
  * A scripted drone follows its path exactly; it is used for reconstructions, where the path is drawn from reports.
  */
 export function makeDrone(id, spec) {
@@ -56,7 +56,7 @@ export function stepDrone(d, t, dt, env) {
   if (d.status === STATUS.WAITING) {
     if (t < d.launchT) return;
     d.status = STATUS.FLYING;
-    env.emit('launch', d, d.configError ? { configError: true } : d.script ? { scripted: true } : undefined);
+    env.emit('launch', d, d.configError ? { configError: true } : d.script ? { scripted: true, key: d.script.startKey || null } : undefined);
   }
   if (d.status !== STATUS.FLYING) return;
   const stepKm = d.speedKmh / 3600 * dt;
@@ -67,6 +67,7 @@ export function stepDrone(d, t, dt, env) {
     d.pos = a.point; d.est = a.point.slice(); d.heading = d.hdgCmd = a.bearing;
     if (d.flownKm >= d.scriptLen) {
       if (d.script.end === 'crash') finish(d, t, STATUS.CRASHED, 'script', env, 'crash');
+      else if (d.script.end === 'shot') finish(d, t, STATUS.SHOTDOWN, 'fighter', env, 'shot-down', { base: d.script.by || null });
       else if (d.script.end === 'stop') finish(d, t, STATUS.LEFT, 'script', env, 'script-end');   // the sources say no more
       else finish(d, t, STATUS.LEFT, 'script', env, 'left');
     }

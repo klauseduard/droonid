@@ -2,7 +2,7 @@
 // Everything here works from the air picture (tracks), never from the true drone positions, with one exception:
 // a fighter that has reached a drone sees it and follows it directly.
 
-import { angDiff, bearingDeg, destination, distKm, norm360, R2D } from './geo.js';
+import { along, angDiff, bearingDeg, destination, distKm, lineLengthKm, norm360, R2D } from './geo.js';
 import { STATUS } from './drone.js';
 import { BASES } from './world.js';
 
@@ -61,7 +61,13 @@ export function makeDefence(world, P, rng, opts = {}) {
     for (const c of scripted.alerts || []) alerts.set(c, Infinity);
     const f = fighters[0];
     if (scripted.hold) { f.hold = scripted.hold; f.forced = true; f.state = 'transit'; f.pos = destination(scripted.hold, 270, HOLD_KM); }
+    // A fighter that follows a drawn path: { base: id, path, startS, kmh }. It is not shown before startS.
+    if (scripted.fighter) {
+      const g = fighters.find((x) => x.id === scripted.fighter.base);
+      g.script = Object.assign({ lenKm: lineLengthKm(scripted.fighter.path) }, scripted.fighter);
+    }
   }
+  let now = 0;
   const speedKmS = P.fighterKmh / 3600, loiterKmS = P.loiterKmh / 3600;
 
   // Beside a slow drone a fighter cannot hold position, and it does not orbit the drone either. It makes passes:
@@ -190,12 +196,23 @@ export function makeDefence(world, P, rng, opts = {}) {
 
   return {
     fighters,
-    alertedCounties: () => [...alerts.keys()],
+    alertedCounties: () => (scripted && scripted.alertFromS != null && now < scripted.alertFromS ? [] : [...alerts.keys()]),
     /** Ids of the drones that a fighter is flying beside. */
     escorted: () => new Set(fighters.filter((f) => f.state === 'shadow' && f.droneId != null).map((f) => f.droneId)),
     /** emit(type, drone or null, extra). dronesById: Map of id -> drone. */
     update(t, dt, picture, dronesById, emit) {
-      if (scripted) { for (const f of fighters) if (f.state === 'transit') idle(f, dt); return; }
+      now = t;
+      if (scripted) {
+        for (const f of fighters) {
+          if (!f.script) { if (f.state === 'transit') idle(f, dt); continue; }
+          if (t < f.script.startS) continue;
+          const km = (t - f.script.startS) * f.script.kmh / 3600;
+          f.state = 'transit';
+          if (km < f.script.lenKm) { const a = along(f.script.path, km); f.pos = a.point; f.heading = a.bearing; }
+          else { if (!f.circle) startCircle(f, destination(f.pos, f.heading + 90, HOLD_KM), HOLD_KM); circleStep(f, f.circle.c, f.circle.r, dt); }
+        }
+        return;
+      }
       // --- threat alerts ---
       const fresh = [];
       const threats = [];

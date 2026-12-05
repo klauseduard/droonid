@@ -198,3 +198,32 @@ test('every rule names its basis and has a list of sources', async () => {
     if (r.basis === 'allikas') assert.ok(r.src.length > 0, `${r.id}: a sourced rule without a source`);
   }
 });
+
+test('the two shoot-downs follow their sources: times, places, and a fighter that keeps flying', () => {
+  const clock = (spec, t) => ((t + spec.clock0S) % 86400 + 86400) % 86400;
+  const may = buildScenario('mai19'), r = runScenario(world, may);
+  const shot = last(r, 'shot-down'), entry = r.events.find((e) => e.type === 'enter-ee');
+  assert.equal(clock(may, shot.t), 12 * 3600 + 14 * 60);                       // 12:14, Defence Forces
+  assert.ok(Math.abs((shot.t - entry.t) / 60 - 33) <= 2, 'about 33 minutes from entry to the hit (the pilot)');
+  assert.equal(shot.county, 'Jõgevamaa');
+  assert.equal(world.countyAt(entry.p), 'Võrumaa');
+  const before = r.frames.find((f) => clock(may, f.t) === 11 * 3600 + 59 * 60), at = r.frames.find((f) => clock(may, f.t) === 12 * 3600 + 60);
+  assert.equal(before.alerts.length, 0);
+  assert.equal(at.alerts.length, 6);
+
+  const lt = buildScenario('lt2609'), q = runScenario(world, lt), hit = last(q, 'shot-down');
+  assert.equal(clock(lt, hit.t), 20 * 60);                                     // about 00:20
+  assert.ok(distKm(hit.p, [24.42, 54.87]) < 2);
+  assert.equal(q.stats.enteredEE, 0);
+
+  for (const run2 of [r, q]) {
+    let prev = null;
+    for (const f of run2.frames) {
+      const g = f.fighters.find((x) => x[3] === 'transit');
+      if (!g) { prev = null; continue; }
+      assert.ok(!world.inRussia([g[0], g[1]]));
+      if (prev) { const kmh = distKm(prev, [g[0], g[1]]) / run2.dtS * 3600; assert.ok(kmh > 220 && kmh < 1000, `fighter at ${kmh.toFixed(0)} km/h`); }
+      prev = [g[0], g[1]];
+    }
+  }
+});

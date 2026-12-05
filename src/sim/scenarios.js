@@ -8,7 +8,7 @@
 import { makeRng } from './rng.js';
 import { PARAMS } from './rules.js';
 import { BANDS, LAUNCH, TARGETS, ZONES } from './world.js';
-import { bearingDeg, destination, lineLengthKm, offsetKm } from './geo.js';
+import { along, bearingDeg, destination, distKm as distanceBetween, lineLengthKm, offsetKm } from './geo.js';
 
 const val = (k, overrides) => (overrides && k in overrides ? overrides[k] : PARAMS[k].value);
 
@@ -156,7 +156,7 @@ export function nov11Scenario() {
         { t: at(6), key: 'nov11-birzai', p: path[6], icon: 'miss' }
       ]
     },
-    drones: [{ start: path[0], script: { path, end: 'stop' }, launchT: 0, altM: 80, speedKmh: NOV11_KMH, rangeKm: 2000, kind: 'strike', label: '11.11' }]
+    drones: [{ start: path[0], script: { path, end: 'stop', startKey: 'alg-valgevene' }, launchT: 0, altM: 80, speedKmh: NOV11_KMH, rangeKm: 2000, kind: 'strike', label: '11.11' }]
   };
 }
 
@@ -190,11 +190,116 @@ export function lt2507Scenario() {
         { t: at(3) + 10, key: 'lt2507-leid', p: path[3] }
       ]
     },
-    drones: [{ start: path[0], script: { path, end: 'crash' }, launchT: 0, altM: 60, speedKmh: kmh, rangeKm: 2000, kind: 'strike', origin: 'ru', label: '28.07.2025' }]
+    drones: [{ start: path[0], script: { path, end: 'crash', startKey: 'alg-valgevene' }, launchT: 0, altM: 60, speedKmh: kmh, rangeKm: 2000, kind: 'strike', origin: 'ru', label: '28.07.2025' }]
+  };
+}
+
+/** Points on a turn that starts at p on heading h and sweeps `sweep` degrees (positive: to the right) on radius rKm. */
+function turnFrom(p, h, sweep, rKm, n = 14) {
+  const side = Math.sign(sweep), c = destination(p, h + 90 * side, rKm), out = [];
+  for (let k = 1; k <= n; k++) out.push(destination(c, h - 90 * side + sweep * k / n, rKm));
+  return out;
+}
+const tenS = (s) => Math.round(s / 10) * 10;
+
+/**
+ * 19 May 2026: the first drone that an allied fighter shot down over Estonia. Scripted from sources.
+ *
+ * Stated (Defence Forces release 19.05.2026; ERR; LSM; the pilot through the Romanian Ministry of Defence):
+ *   the drone, probably Ukrainian, entered from the Russian side in south-eastern Estonia "around noon", heading
+ *   towards central Estonia; two Romanian F-16 from Šiauliai, already airborne, were sent north from Latvia's eastern
+ *   border, where the first indications had come at about 11:00; the pilot saw the drone on radar at its entry and
+ *   found it again 33 minutes later; alert at 12:00 in six counties; one missile, fired south of Põltsamaa; hit at
+ *   12:14 between Lake Võrtsjärv and Põltsamaa; debris at Kablaküla; fighter noise west of the lake, and one
+ *   fighter seen flying from Põltsamaa towards the lake about a minute before the bang.
+ * Assumed: the crossing place and the whole line; the entry time (the pilot's 33 minutes, not "around noon", because
+ *   14 minutes for 130 km would need 560 km/h); hence the speed, 240 km/h; the fighters' whole path.
+ */
+const MAY19_PATH = [[27.95, 57.72], [26.1, 58.36], [26.04, 58.6]];
+const MAY19_COUNTIES = ['Tartumaa', 'Jõgevamaa', 'Viljandimaa', 'Valgamaa', 'Võrumaa', 'Põlvamaa'];
+
+export function may19Scenario() {
+  const path = MAY19_PATH, kmh = 240, jetKmh = 600;
+  const shotT = tenS(lineLengthKm(path) / kmh * 3600), clock0S = 12 * 3600 + 14 * 60 - shotT;
+  // the fighters: north from Latvia past the western shore of the lake, along the drone's track and past it, a turn
+  // near Põltsamaa, and back towards the lake
+  const q = [26.03, 58.7], hq = bearingDeg(path[1], q);
+  const arc = turnFrom(q, hq, -197, 4), out = hq - 197;
+  const fire = destination(arc[arc.length - 1], out, 9);
+  const before = [[26.75, 56.75], [26.3, 57.6], [25.92, 58.15], path[1], q, ...arc, fire];
+  const fighterPath = [...before, destination(fire, out, 22)];
+  const startS = tenS(shotT - lineLengthKm(before) / jetKmh * 3600);
+  // the fighter passes the drone on the leg north of the lake: the moment when the pilot can identify it
+  const lakeKm = lineLengthKm(before.slice(0, 4));
+  let seenT = startS;
+  for (let t = startS; t < shotT; t += 10) {
+    const fKm = (t - startS) * jetKmh / 3600, dKm = t * kmh / 3600;
+    if (fKm > lakeKm && distanceBetween(along(before, fKm).point, along(path, dKm).point) < 2.5) { seenT = t; break; }
+  }
+  return {
+    id: 'mai19', kind: 'reconstruction', seed: 19, zones: [], bounds: [20, 55, 30, 61],
+    clock0S, listener: { name: 'Põltsamaa vald', p: [26.01, 58.585] },
+    scripted: {
+      alerts: MAY19_COUNTIES, alertFromS: 12 * 3600 - clock0S,
+      fighter: { base: 'siauliai', path: fighterPath, startS, kmh: jetKmh },
+      notes: [
+        { t: 0, key: 'mai19-latvia' },
+        { t: startS, key: 'mai19-havitajad', p: before[0] },
+        { t: 12 * 3600 - clock0S, key: 'mai19-teavitus' },
+        { t: seenT, key: 'mai19-tuvastus', p: along(path, seenT * kmh / 3600).point },
+        { t: shotT + 10, key: 'mai19-rusud', p: path[2] }
+      ]
+    },
+    drones: [{ start: path[0], script: { path, end: 'shot', by: 'Šiauliai', startKey: 'alg-venemaa' }, launchT: 0, altM: 300, speedKmh: kmh, rangeKm: 2000, kind: 'strike', label: '19.05' }]
+  };
+}
+
+/**
+ * 15 September 2026: Italian Eurofighters shoot down a Gerbera-type drone over Lithuania. Scripted from sources.
+ *
+ * Stated (Lithuanian Armed Forces, the crisis centre NKVC, ministers and the president, through LRT, Diena, TV3):
+ *   radar saw an object approaching from Belarus before midnight; it passed south of Vilnius, over Lentvaris and
+ *   Trakai district, into the south of Kaišiadorys district near the Kaunas Reservoir; "a good half hour" in all;
+ *   yellow alert to Vilnius county at about 00:10, cancelled at 00:30; two Eurofighters scrambled from Šiauliai;
+ *   a missile; shot down at about 00:20 near Pratkūnai; an explosive was found in the debris and neutralised.
+ * Assumed: the crossing place and time; the line between the named places; the speed, 200 km/h, which follows from
+ *   the half hour; the altitude; the fighters' path.
+ */
+const LT2609_PATH = [[26.3, 54.36], [25.75, 54.45], [25.3, 54.58], [25.05, 54.64], [24.42, 54.87]];
+
+export function lt2609Scenario() {
+  const path = LT2609_PATH, kmh = 200, jetKmh = 600;
+  const at = (vertex) => tenS(lineLengthKm(path.slice(0, vertex + 1)) / kmh * 3600);
+  const shotT = at(4), clock0S = 24 * 3600 + 20 * 60 - shotT;
+  // the fighters: from Šiauliai to a point east of Lentvaris, a turn in behind the drone, and after it along its track
+  const hTrack = bearingDeg(path[3], path[4]);
+  const join = destination(path[3], hTrack + 180, 6), turnStart = destination(destination(join, hTrack + 90, 10), hTrack + 180, 0);
+  const arc = turnFrom(turnStart, hTrack + 180, -180, 5);
+  const fire = destination(path[4], hTrack + 180, 3);
+  const before = [[23.395, 55.894], destination(turnStart, hTrack, 30), turnStart, ...arc, fire];
+  const fighterPath = [...before, destination(path[4], hTrack, 15)];
+  const startS = tenS(shotT - lineLengthKm(before) / jetKmh * 3600);
+  return {
+    id: 'lt2609', kind: 'reconstruction', seed: 15, zones: [], bounds: [20, 52.5, 30, 57.5],
+    clock0S, listener: { name: 'Lentvaris', p: [25.05, 54.64] },
+    scripted: {
+      alerts: [],
+      fighter: { base: 'siauliai', path: fighterPath, startS, kmh: jetKmh },
+      notes: [
+        { t: 0, key: 'lt2609-radar' },
+        { t: at(1), key: 'lt2609-piir', p: path[1] },
+        { t: startS, key: 'lt2609-havitajad', p: before[0] },
+        { t: 24 * 3600 + 10 * 60 - clock0S, key: 'lt2609-teavitus', p: path[2] },
+        { t: shotT + 10, key: 'lt2609-rusud', p: path[4] }
+      ]
+    },
+    drones: [{ start: path[0], script: { path, end: 'shot', by: 'Šiauliai', startKey: 'alg-valgevene' }, launchT: 0, altM: 150, speedKmh: kmh, rangeKm: 2000, kind: 'strike', origin: 'ru', label: '15.09.2026' }]
   };
 }
 
 export function buildScenario(name, opts) {
+  if (name === 'mai19') return may19Scenario();
+  if (name === 'lt2609') return lt2609Scenario();
   if (name === 'lt2507') return lt2507Scenario();
   if (name === 'wave') return waveScenario(opts);
   if (name === 'nov11') return nov11Scenario();

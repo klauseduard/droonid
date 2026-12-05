@@ -119,12 +119,39 @@ const abroad = INC.map((m, k) => {
     country: m.c, place: m.p, p: [m.lo, m.la], origin: m.o, result: m.r, text: m.t, src: m.s.split(' ')
   };
 });
+// One entry is corrected after reading the primary sources: officials said "Gerbera type", and the president's
+// attribution was hedged ("most likely").
+{
+  const e = abroad.find((x) => x.when === '15.09.2026' && x.country === 'LT');
+  if (!e || !e.text.includes('Gerbera-2')) throw new Error('the entry of 15.09.2026 in Lithuania has changed; check the correction');
+  e.text = 'Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.';
+  e.src = ['lrtArmy26', 'lrtPres26', 'lrtExpl26'];
+}
 
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);
 const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
 SRC.osm = { s: 'OpenStreetMap', t: 'Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL', u: 'https://www.openstreetmap.org/copyright' };
 SRC.meduzaValdai = { s: 'Meduza, 26.10.2026 (Raadio Vaba Euroopa)', t: 'Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50', u: 'https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts' };
 SRC.putinFoto = { s: 'Kremlin.ru (foto)', t: 'Foto Valdai teabekastis: Venemaa presidendi pressi- ja infoteenistus (kremlin.ru), CC BY 4.0, Wikimedia Commonsi kaudu', u: 'https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg' };
+// 19 May 2026, Estonia
+SRC.mil1905 = { s: 'Kaitsevägi, 19.05.2026', t: 'Kaitsevägi, 19.05.2026: Rumeenia hävitaja lasi Eesti õhuruumis alla mehitamata õhuvahendi', u: 'https://mil.ee/uudised/rumeenia-havitaja-lasi-eesti-ohuruumis-alla-mehitamata-ohuvahendi/' };
+SRC.errKukkus = { s: 'ERR, 19.05.2026', t: 'ERR, 19.05.2026: Eestis allatulistatud droon kukkus Põltsamaa vallas põllu äärde', u: 'https://www.err.ee/1610027854/eestis-allatulistatud-droon-kukkus-poltsamaa-vallas-pollu-aarde' };
+SRC.errRiskid = { s: 'ERR, 19.05.2026', t: 'ERR, 19.05.2026: Pevkur: drooni alla laskmisel riskid alati jäävad', u: 'https://www.err.ee/1610028472/pevkur-drooni-alla-laskmisel-riskid-alati-jaavad' };
+SRC.lsm1905 = { s: 'LSM, 19.05.2026', t: 'LSM (Läti ringhääling), 19.05.2026: Air threats detected over Latvia and Estonia', u: 'https://eng.lsm.lv/article/society/defence/19.05.2026-air-threats-detected-over-latvia-and-estonia.a647542/' };
+SRC.digiPiloot = { s: 'Digi24, mai 2026', t: 'Digi24, mai 2026: Rumeenia F-16 piloodi kirjeldus drooni allatulistamisest Eestis, Rumeenia kaitseministeeriumi vahendusel (rumeenia keeles)', u: 'https://www.digi24.ro/stiri/actualitate/este-un-sentiment-foarte-placut-sa-vezi-cum-pleaca-o-racheta-marturia-pilotului-roman-de-f-16-care-a-doborat-o-drona-in-estonia-3782185' };
+SRC.sakala1905 = { s: 'Sakala, 19.05.2026', t: 'Sakala, 19.05.2026: Hävitajad lasid üle Võrtsjärve lennanud drooni alla', u: 'https://sakala.postimees.ee/8473800/havitajad-lasid-ule-vortsjarve-lennanud-drooni-alla' };
+SRC.errValge = { s: 'ERR, 25.03.2026', t: 'ERR, 25.03.2026: Õhuväe ülem: drooni ei võetud maha, sest see oli Vene piirile liiga lähedal', u: 'https://www.err.ee/1609977624/ohuvae-ulem-drooni-ei-voetud-maha-sest-see-oli-vene-piirile-liiga-lahedal' };
+// 15 September 2026, Lithuania. The Lithuanian headlines are described, not quoted.
+SRC.lrtArmy26 = { s: 'LRT, 15.09.2026', t: 'LRT, 15.09.2026: Leedu relvajõudude teade pärast keskööd allatulistatud drooni kohta (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3053001/lietuvos-kariuomene-apie-po-vidurnakcio-numusta-drona-su-isvadomis-neskubesime' };
+SRC.lrtShort26 = { s: 'LRT, 15.09.2026', t: 'LRT, 15.09.2026: ülevaade ööpäeva sündmustest pärast drooni allatulistamist (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3053257/lrt-trumpai-lietuvoje-numustas-dronas-kas-vyko-praejusia-para' };
+SRC.dienaLT26 = { s: 'Diena.lt, 15.09.2026', t: 'Diena.lt (ELTA), 15.09.2026: kriisijuhtimiskeskuse juht Leetu lennanud droonist: see kestis umbes hea pool tundi (leedu keeles)', u: 'https://diena.lt/naujienos/lietuva/salies-pulsas/nkvc-vadovas-apie-i-lietuva-iskridusi-drona-tai-truko-apie-gera-pusvalandi-1774747' };
+SRC.lrtExpl26 = { s: 'LRT, 15.09.2026', t: 'LRT, 15.09.2026: kaitseminister: allatulistatud droonis oli lõhkeaine, see tehti kahjutuks (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3053359/ministra-pasieke-naujausia-zinia-numustas-dronas-buvo-su-sprogmeniu-jis-neutralizuotas' };
+SRC.lrtTv26 = { s: 'LRT, 15.09.2026', t: 'LRT, 15.09.2026: telesaate ülevaade drooni allatulistamisest, õhuväe ülema ja kaitseministri selgitused (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3053544/numusus-bepiloti-lietuva-ir-lenkija-zada-sutelkti-pajegas-tirdamos-dronu-incidentus' };
+SRC.tv3Matutis26 = { s: 'TV3, 15.09.2026', t: 'TV3, 15.09.2026: Leedu õhuväe ülema selgitused drooni allatulistamise kohta (leedu keeles)', u: 'https://www.tv3.lt/1551423' };
+SRC.lrtPres26 = { s: 'LRT, 16.09.2026', t: 'LRT, 16.09.2026: Nausėda: drone shot down over Lithuania was Russian Gerbera headed for Ukraine', u: 'https://www.lrt.lt/en/news-in-english/19/3054232/nauseda-drone-shot-down-over-lithuania-was-russian-gerbera-headed-for-ukraine' };
+SRC.tv3Pres26 = { s: 'TV3, 16.09.2026', t: 'TV3, 16.09.2026: president õhuruumi rikkumistest: droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult (leedu keeles)', u: 'https://www.tv3.lt/naujiena/lietuva/prezidentas-apie-oro-erdves-pazeidimus-dronams-galbut-samoningai-leidziama-nukrypti-nuo-kurso-n1551969' };
+SRC.lrtKaunas26 = { s: 'LRT, 17.09.2026', t: 'LRT, 17.09.2026: kaitseminister: Kaišiadoryse rajoonis allatulistatud droon oli Vene oma, kuid selle sihtmärk ei olnud Leedu (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3055419/kaunas-kaisiadoriu-rajone-numustas-dronas-buvo-rusiskas-taciau-jo-taikinys-ne-lietuva' };
+SRC.lrtPM26 = { s: 'LRT, 17.09.2026', t: 'LRT, 17.09.2026: peaminister: on oletus, et elektroonilise võitluse vahendid muutsid drooni teekonda (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3055233/premjeras-yra-prielaida-kad-elektromagnetines-kovos-priemones-pakeite-drono-trajektorija' };
 SRC.aerotimeLT = { s: 'AeroTime, 06.08.2025', t: 'AeroTime, 06.08.2025: Russian drone that overflew Lithuania carried explosives', u: 'https://www.aerotime.aero/articles/russian-drone-overflew-vilnius-with-explosives-lithuania-urges-nato-response' };
 SRC.lrtLT = { s: 'LRT, 17.09.2025', t: 'LRT, 17.09.2025: Lithuania: Russian drones that fell in July likely entered airspace accidentally', u: 'https://www.lrt.lt/en/news-in-english/19/2681175/lithuania-russian-drones-that-fell-in-july-likely-entered-airspace-accidentally' };
 SRC.ne = { s: 'Natural Earth', t: 'Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand', u: 'https://www.naturalearthdata.com' };
