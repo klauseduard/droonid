@@ -887,6 +887,26 @@ export const ABROAD = [
     ]
   },
   {
+    "id": "b15",
+    "when": "01.12.2025",
+    "date": "2025-12-01",
+    "country": "IE",
+    "place": "Dublini lähedal merel",
+    "p": [
+      -6.05,
+      53.38
+    ],
+    "origin": "unk",
+    "result": "seen",
+    "text": "Peaminister Martini sõnul nähti pärast president Zelenskõi lennuki maandumist Dublini ranniku lähedal patrullinud mereväelaeva juures mõnda tundmatut drooni. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli maandunud tükk aega varem; asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. Ametlikes avaldustes, mida selle mudeli jaoks loeti, ei nimetatud seda mõrvakatseks. 2026. aasta märtsis ütles justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.",
+    "src": [
+      "journalIE",
+      "it1210",
+      "rnzIE",
+      "it0330"
+    ]
+  },
+  {
     "id": "b14",
     "when": "04.08.2026",
     "date": "2026-08-04",
@@ -920,5 +940,6 @@ export const COUNTRY_NAME = {
   "DK": "Taani",
   "BE": "Belgia",
   "NL": "Holland",
-  "DE": "Saksamaa"
+  "DE": "Saksamaa",
+  "IE": "Iirimaa"
 };

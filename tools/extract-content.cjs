@@ -277,6 +277,8 @@ abroad.push(
     text: 'Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.', src: ['aj1013'] },
   { id: 'b13', when: '02.10.2025', date: '2025-10-02', country: 'DE', place: 'Müncheni lennujaam', p: [11.79, 48.35], origin: 'unk', result: 'seen',
     text: 'Lennujaama juures ja territooriumil nähti droone; lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.', src: ['munichAp'] },
+  { id: 'b15', when: '01.12.2025', date: '2025-12-01', country: 'IE', place: 'Dublini lähedal merel', p: [-6.05, 53.38], origin: 'unk', result: 'seen',
+    text: 'Peaminister Martini sõnul nähti pärast president Zelenskõi lennuki maandumist Dublini ranniku lähedal patrullinud mereväelaeva juures mõnda tundmatut drooni. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli maandunud tükk aega varem; asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. Ametlikes avaldustes, mida selle mudeli jaoks loeti, ei nimetatud seda mõrvakatseks. 2026. aasta märtsis ütles justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.', src: ['journalIE', 'it1210', 'rnzIE', 'it0330'] },
   { id: 'b14', when: '04.08.2026', date: '2026-08-04', country: 'DE', place: 'Leipzigi-Halle lennujaam', p: [12.24, 51.43], origin: 'ru', result: 'found',
     text: 'Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad lennujaama ründamise katses ja teatas Venemaa konsulaadi sulgemisest.', src: ['zdfLeipzig', 'pbsLeipzig'] }
 );
@@ -386,6 +388,13 @@ SRC.pbsLeipzig = { s: 'PBS NewsHour (AP), 01.09.2026', t: 'PBS NewsHour (AP), 01
 SRC.bnnSpruds = { s: 'BNN (LETA), 10.05.2026', t: 'BNN (LETA), 10.05.2026: Latvian Defence Minister Sprūds resigns from office', u: 'https://bnn-news.com/latvian-defence-minister-spruds-resigns-from-office-280039' };
 SRC.aj0528 = { s: 'Al Jazeera, 28.05.2026', t: 'Al Jazeera, 28.05.2026: Latvia parliament approves new gov’t after drone dispute toppled coalition', u: 'https://www.aljazeera.com/news/2026/5/28/latvia-parliament-approves-new-govt-after-drone-dispute-toppled-coalition' };
 SRC.mk0528 = { s: 'Läti valitsus, 29.05.2026', t: 'Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office', u: 'https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office' };
+// Ireland, December 2025; NATO's spending goal
+SRC.journalIE = { s: 'The Journal, 04.12.2025', t: 'The Journal, 04.12.2025: Four unidentified military-style drones breached no-fly zone to target Zelenskyy’s arrival in Dublin', u: 'https://www.thejournal.ie/article.php?id=6893104' };
+SRC.it1210 = { s: 'The Irish Times, 10.12.2025', t: 'The Irish Times, 10.12.2025: Taoiseach on the drones near Dublin during Zelenskiy’s visit', u: 'https://www.irishtimes.com/ireland/2025/12/10/volodymyr-zelenskiy-dublin-bay-drones-russia-micheal-martin' };
+SRC.rnzIE = { s: 'RNZ (Reuters), 12.2025', t: 'RNZ (Reuters), 12.2025: Drones did not threaten Ukrainian president’s aircraft, Irish PM says', u: 'https://www.rnz.co.nz/news/world/581479/drones-did-not-threaten-ukrainian-president-s-aircraft-irish-pm-says' };
+SRC.it0330 = { s: 'The Irish Times, 30.03.2026', t: 'The Irish Times, 30.03.2026: Investigation fails to determine origin of drones around Zelenskiy’s Dublin flight', u: 'https://www.irishtimes.com/crime-law/2026/03/30/investigation-fails-to-determine-origin-of-drones-around-zelenskiys-dublin-flight/' };
+SRC.natoHague = { s: 'NATO, 25.06.2025', t: 'NATO: The Hague Summit Declaration, 25.06.2025', u: 'https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration' };
+SRC.nato26 = { s: 'NATO, 07.2026', t: 'NATO: Defence Investment of NATO Countries (2014–2026), andmed 3.07.2026 seisuga (PDF)', u: 'https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf' };
 // Ukraine (src/content/ukraine.js)
 SRC.pbs1012 = { s: 'PBS NewsHour (AP), 12.10.2022', t: 'PBS NewsHour (AP), 12.10.2022: United Nations demands Russia reverse ‘illegal’ annexations of Ukraine regions', u: 'https://www.pbs.org/newshour/world/united-nations-demands-russia-reverse-illegal-annexations-of-ukraine-regions' };
 SRC.unRes = { s: 'ÜRO Peaassamblee, 02.03.2022', t: 'ÜRO Peaassamblee resolutsioon ES-11/1, 02.03.2022: Aggression against Ukraine', u: 'https://documents.un.org/doc/undoc/gen/n22/293/36/pdf/n2229336.pdf' };
@@ -517,6 +526,6 @@ fs.writeFileSync(path.join(ROOT, 'src/content/abroad.js'),
 
 export const ABROAD = ${js(abroad)};
 
-export const COUNTRY_NAME = ${js(Object.assign({}, CNAME, CNAME.DE ? {} : { DE: 'Saksamaa' }))};
+export const COUNTRY_NAME = ${js(Object.assign({}, CNAME, CNAME.DE ? {} : { DE: 'Saksamaa' }, CNAME.IE ? {} : { IE: 'Iirimaa' }))};
 `);
 console.log(inc.length + ' incidents, ' + abroad.length + ' incidents abroad, ' + Object.keys(SRC).length + ' sources');

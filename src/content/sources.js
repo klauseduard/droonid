@@ -738,6 +738,36 @@ export const SOURCES = {
     "t": "Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office",
     "u": "https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office"
   },
+  "journalIE": {
+    "s": "The Journal, 04.12.2025",
+    "t": "The Journal, 04.12.2025: Four unidentified military-style drones breached no-fly zone to target Zelenskyy’s arrival in Dublin",
+    "u": "https://www.thejournal.ie/article.php?id=6893104"
+  },
+  "it1210": {
+    "s": "The Irish Times, 10.12.2025",
+    "t": "The Irish Times, 10.12.2025: Taoiseach on the drones near Dublin during Zelenskiy’s visit",
+    "u": "https://www.irishtimes.com/ireland/2025/12/10/volodymyr-zelenskiy-dublin-bay-drones-russia-micheal-martin"
+  },
+  "rnzIE": {
+    "s": "RNZ (Reuters), 12.2025",
+    "t": "RNZ (Reuters), 12.2025: Drones did not threaten Ukrainian president’s aircraft, Irish PM says",
+    "u": "https://www.rnz.co.nz/news/world/581479/drones-did-not-threaten-ukrainian-president-s-aircraft-irish-pm-says"
+  },
+  "it0330": {
+    "s": "The Irish Times, 30.03.2026",
+    "t": "The Irish Times, 30.03.2026: Investigation fails to determine origin of drones around Zelenskiy’s Dublin flight",
+    "u": "https://www.irishtimes.com/crime-law/2026/03/30/investigation-fails-to-determine-origin-of-drones-around-zelenskiys-dublin-flight/"
+  },
+  "natoHague": {
+    "s": "NATO, 25.06.2025",
+    "t": "NATO: The Hague Summit Declaration, 25.06.2025",
+    "u": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration"
+  },
+  "nato26": {
+    "s": "NATO, 07.2026",
+    "t": "NATO: Defence Investment of NATO Countries (2014–2026), andmed 3.07.2026 seisuga (PDF)",
+    "u": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf"
+  },
   "pbs1012": {
     "s": "PBS NewsHour (AP), 12.10.2022",
     "t": "PBS NewsHour (AP), 12.10.2022: United Nations demands Russia reverse ‘illegal’ annexations of Ukraine regions",

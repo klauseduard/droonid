@@ -22,7 +22,7 @@ const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m d
 
 /** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
 export const CAMERAS = {
-  euroopa: { box: [3, 39.6, 39.2, 62], pitch: 0 },
+  euroopa: { box: [-9, 39.6, 39.2, 62], pitch: 0 },
   laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
@@ -39,7 +39,7 @@ const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
  */
 const EXTENTS = {
   regioon: { centre: [17, 49, 41, 62.5], widest: 'regioon' },
-  euroopa: { centre: [5, 40.5, 40, 62.5], widest: 'euroopa' },
+  euroopa: { centre: [-4, 40.5, 40, 62.5], widest: 'euroopa' },
   ukraina: { centre: [21, 43.5, 41.5, 53.5], widest: 'ukraina' }
 };
 const ZOOM_OUT_MARGIN = 0.35;
@@ -184,7 +184,7 @@ function labelList() {
   ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center', only: cls === 'target' || cls === 'base' || cls === 'note' || cls === 'measure' ? 'kodu' : null }));
   // countries that matter only on the widest view
   for (const [text, lon, lat] of [['Rumeenia', 24.9, 45.9], ['Moldova', 28.6, 47.25], ['Bulgaaria', 25.2, 42.7], ['Türgi', 32.5, 40.7], ['Horvaatia', 16.2, 45.4],
-    ['Ungari', 19.4, 47.1], ['Saksamaa', 10.3, 51.1], ['Taani', 9.3, 56.1], ['Holland', 5.6, 52.5], ['Belgia', 4.6, 50.6], ['Norra', 9.5, 61.2], ['Tšehhi', 15.3, 49.8], ['Serbia', 20.8, 44.0]]) {
+    ['Ungari', 19.4, 47.1], ['Saksamaa', 10.3, 51.1], ['Taani', 9.3, 56.1], ['Holland', 5.6, 52.5], ['Iirimaa', -8.0, 53.2], ['Suurbritannia', -1.8, 52.6], ['Belgia', 4.6, 50.6], ['Norra', 9.5, 61.2], ['Tšehhi', 15.3, 49.8], ['Serbia', 20.8, 44.0]]) {
     L.push({ text, p: [lon, lat], cls: 'country', z0: 0, z1: 7.5, anchor: 'center', only: 'euroopa' });
   }
   // the Ukraine view: a few cities and the seas, for orientation
