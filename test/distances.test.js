@@ -60,3 +60,18 @@ test('Crimea is drawn as part of Ukraine (UN General Assembly resolution 68/262)
     assert.ok(!inside(p, country('RU').geometry), `${name} is in Russia`);
   }
 });
+
+test('the texts on the occupied area give the date and the share of the map data', async () => {
+  const { UA_AREAS } = await import('../src/content/ukraine.js');
+  const { UA_KEY, VIEWS } = await import('../src/content/text.js');
+  const occ = geo.region.ukraine.occupied;
+  const ringArea = (r) => { let a = 0; for (let i = 0; i < r.length - 1; i++) { const [x1, y1] = r[i], [x2, y2] = r[i + 1]; a += (x2 - x1) * Math.PI / 180 * (2 + Math.sin(y1 * Math.PI / 180) + Math.sin(y2 * Math.PI / 180)); } return Math.abs(a / 2); };
+  const area = (g) => polys(g).reduce((s, p) => s + ringArea(p[0]) - p.slice(1).reduce((h, r) => h + ringArea(r), 0), 0);
+  const share = Math.round(100 * area(occ.geometry) / area(country('UA').geometry));
+  const [y, m, d] = occ.properties.date.split('-').map(Number);
+  const month = ['jaanuaril', 'veebruaril', 'märtsil', 'aprillil', 'mail', 'juunil', 'juulil', 'augustil', 'septembril', 'oktoobril', 'novembril', 'detsembril'][m - 1];
+  const when = `${d}. ${month} ${y}`;
+  assert.ok(UA_AREAS.okup.html.includes(when), `the text of the occupied area does not give ${when}`);
+  assert.ok(UA_KEY.includes(when), `the key does not give ${when}`);
+  for (const t of [UA_AREAS.okup.html, VIEWS.ukraina.html]) assert.ok(t.includes(`umbes ${share} protsenti`), `a text does not give ${share} per cent`);
+});

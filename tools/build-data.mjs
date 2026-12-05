@@ -5,6 +5,7 @@
 //   node_modules/world-atlas/countries-50m.json and countries-10m.json (Natural Earth admin-0, as TopoJSON)
 //   data/raw/ne_10m_lakes.geojson (Natural Earth)
 //   data/raw/ne_10m_admin_1_states_provinces.geojson (Natural Earth): the Leningrad oblast, for the distances in the claims
+//   data/raw/viina-control-latest.csv, viina-gn_UA_tess.geojson (VIINA, ODbL): the occupied area of the Ukraine view
 //   data/raw/osm-ee.json, data/raw/osm-county-*.json (OpenStreetMap boundaries through Nominatim)
 //   tools/fetch-raw.mjs downloads the files in data/raw/, which is not committed.
 //
@@ -317,14 +318,29 @@ const merge = (isos) => {
   const polys = isos.map(byIso).map((g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates));
   return clipGeometry({ type: 'MultiPolygon', coordinates: polygonClipping.union(...polys) }, REGION_BOX, 2);
 };
+// The occupied area: the union of the cells of all populated places that VIINA marks RU on its latest day. VIINA's
+// status is a majority vote of five sources; the cells are drawn around places, so the edge is not the line of contact.
+const viinaRows = fs.readFileSync(path.join(ROOT, 'data/raw/viina-control-latest.csv'), 'utf8').trim().split('\n');
+const vHead = viinaRows[0].split(','), vId = vHead.indexOf('geonameid'), vDate = vHead.indexOf('date'), vStatus = vHead.indexOf('status');
+if (vId < 0 || vDate < 0 || vStatus < 0) throw new Error('VIINA columns have changed: ' + viinaRows[0]);
+const vRows = viinaRows.slice(1).map((l) => l.split(','));
+const viinaDate = vRows[0][vDate];
+const ruIds = new Set(vRows.filter((r) => r[vStatus] === 'RU').map((r) => String(Math.round(Number(r[vId])))));
+const cellRound = (x) => Math.round(x * 200) / 200;   // 0.005°: shared edges meet exactly, and the union stays fast
+const ruCells = read('data/raw/viina-gn_UA_tess.geojson').features
+  .filter((f) => ruIds.has(String(Math.round(f.properties.geonameid))))
+  .map((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((poly) => poly.map((ring) => ring.map(([x, y]) => [cellRound(x), cellRound(y)]))));
+let occupiedRaw = [];
+for (let i = 0; i < ruCells.length; i += 200) occupiedRaw = polygonClipping.union(occupiedRaw, ...ruCells.slice(i, i + 200));
 const ukraine = {
+  occupied: { type: 'Feature', properties: { id: 'okup', date: `${viinaDate.slice(0, 4)}-${viinaDate.slice(4, 6)}-${viinaDate.slice(6, 8)}`, places: ruIds.size }, geometry: clipGeometry({ type: 'MultiPolygon', coordinates: occupiedRaw }, REGION_BOX, 2) },
   crimea: { type: 'Feature', properties: { id: 'krimm' }, geometry: merge(['UA-43', 'UA-40']) },
   claimed: { type: 'Feature', properties: { id: 'annekt' }, geometry: merge(['UA-14', 'UA-09', 'UA-23', 'UA-65']) }
 };
 
 const fc = (features) => ({ type: 'FeatureCollection', features });
 const out = {
-  note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL.',
+  note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL. Occupied area of Ukraine: contains information from VIINA, which is made available here under the Open Database License (ODbL).',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
   region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: regionOutlines(), leningrad, ukraine },

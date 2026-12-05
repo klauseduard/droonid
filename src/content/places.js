@@ -1,7 +1,7 @@
 // Key places on the map and why each is there. A click on the mark opens this text as an infobox.
 // New public text: it needs the author's approval before a public release.
 
-import { UKRAINE } from './ukraine.js';
+import { UKRAINE, UA_PLACES } from './ukraine.js';
 
 export const PLACES = [
   { id: 'ustluga', p: [28.39, 59.68], icon: 'target', title: 'Ust-Luga',
@@ -23,7 +23,8 @@ export const PLACES = [
     html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümber 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni: peaaegu pool Moskva ja selle lähiümbruse tornide arvust.</p><p>Kaardil on Valdai sellepärast, et Ukraina droonide idapoolne tee möödub sellest kaitseväe avaldatud joonisel umbes 60 kilomeetri kauguselt. Õhutõrje on siia koondatud residentsi kaitseks. Tabamise tõenäosus selles ringis on mudeli oletus.</p>',
     caption: 'Foto: Kremlin.ru, CC BY 4.0',
     src: ['meduzaValdai', 'kv0412', 'putinFoto'] },
-  UKRAINE.place
+  UKRAINE.place,
+  ...UA_PLACES
 ];
 
 /** Infobox texts for the dashed rings, by the `basis` of the zone. */

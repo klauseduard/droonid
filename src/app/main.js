@@ -371,7 +371,7 @@ function showView(view, keepCamera) {
   syncMenus();
   const scene = view === 'piiriala', topic = view === 'teema';
   $('map').hidden = scene || topic; $('border').hidden = !scene; $('topic').hidden = !topic;
-  $('legend').hidden = scene || topic; $('credit').hidden = scene || topic;
+  $('legend').hidden = scene || topic; $('credit').hidden = scene || topic; $('credit-viina').hidden = view !== 'ukraina';
   $('clock').hidden = scene || topic || !state.run;
   if (scene || topic || view === 'euroopa' || !state.run) $('notice').hidden = true; else noticeKey = null;
   if (!topic) topics.hide();
@@ -556,7 +556,8 @@ function buildLegend() {
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
-    uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--amber) 32%,var(--plate))" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
+    uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--amber) 36%,var(--plate))" stroke="var(--amber)" stroke-width="1.6"/></svg>',
+    uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--amber)" stroke-width="1.3"/></svg>'
   };
   for (const [key, text, where] of LEGEND) {

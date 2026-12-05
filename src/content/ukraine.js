@@ -68,15 +68,21 @@ export const UKRAINE = {
         + '<h3>Tsiviilohvrid ja energiataristu</h3>'
         + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. Missiooni sõnul kasvas tsiviilohvrite arv, sest Venemaa relvajõud hakkasid alates 2025. aasta juunist kaugrelvi järsult rohkem kasutama. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
         + '<p>2026. aasta jaanuaris kahjustasid Venemaa rünnakud missiooni andmetel energiataristut vähemalt 17 piirkonnas ja Kiievis. Kiievis jäi pärast elektrijaamade tabamist korduvalt ilma keskkütteta ligi 6000 kortermaja.</p>'
-        + '<p>Sama missioon toob ära ka Venemaa ametivõimude teated: nende sõnul hukkus 2026. aasta oktoobris Venemaal vähemalt 59 ja sai viga 402 inimest. Missioon ei ole saanud enamikku neist väidetest kontrollida.</p>',
-      src: ['unRes', 'unVote', 'afpSep25', 'isisSep26', 'hrmmu2025', 'hrmmuJan26', 'hrmmuOct26'] },
+        + '<p>Sama missioon toob ära ka Venemaa ametivõimude teated: nende sõnul hukkus 2026. aasta oktoobris Venemaal vähemalt 59 ja sai viga 402 inimest. Missioon ei ole saanud enamikku neist väidetest kontrollida.</p>'
+        + '<h3>Sõjaväelaste kaotused</h3>'
+        + '<p>Kumbki pool ei avalda oma kaotusi täielikult. Sõltumatu väljaanne Mediazona on koos BBC venekeelse teenistusega nime järgi kindlaks teinud 289 000 hukkunud Venemaa sõjaväelast (23. novembri 2026 seisuga); see on alampiir, sest kõiki surmasid ei avaldata. Mediazona ja Meduza hindavad lekkinud registriandmete põhjal Venemaa hukkunute arvuks üle 700 000. President Zelenskõi ütles 2026. aasta veebruaris, et ametlikult on hukkunud 55 000 Ukraina sõdurit ja palju on teadmata kadunud. USA uurimiskeskuse CSIS hinnangul hukkus 2022. aasta veebruarist kuni 2026. aasta alguseni kuni 325 000 Venemaa sõdurit ning 2022. aasta veebruarist 2025. aasta detsembrini 100 000 kuni 140 000 Ukraina sõdurit.</p>'
+        + '<h3>Majanduslik kahju</h3>'
+        + '<p>Ukraina valitsuse, Maailmapanga, Euroopa Komisjoni ja ÜRO ühise hinnangu järgi oli otsene kahju 2025. aasta lõpuks üle 195 miljardi dollari ja taastamiseks kulub järgmise kümne aasta jooksul ligi 588 miljardit dollarit. Maailmapanga andmetel kahanes Ukraina SKP 2022. aastal 29,1 protsenti.</p>',
+      src: ['unRes', 'unVote', 'afpSep25', 'isisSep26', 'hrmmu2025', 'hrmmuJan26', 'hrmmuOct26', 'zonaLosses', 'zel55', 'csisGrinding', 'wbRdna5', 'wbGdp'] },
     loogid: { title: 'Miks Ukraina droonid lendavad Eesti lähedale',
       html: '<p>Ukraina vastab rünnakutele löökidega Venemaa sõjatööstusele ja naftasektorile. President Zelenskõi nimetab neid «kaugsanktsioonideks» ja ütleb, et iga selline löök vähendab Venemaa sõjamasina ressursse. SBU allikas ütles Kyiv Postile, et löögid takistavad naftadollarite jõudmist agressori eelarvesse.</p>'
         + '<p>Venemaa suured naftasadamad Ust-Luga ja Primorsk asuvad Soome lahe ääres, Eesti lähedal. Teel nende sadamate poole on osa Ukraina droone sattunud Eestisse.</p>'
         + '<p class="ui"><button type="button" class="btn" data-map="laht">Soome laht</button> Sihtmärgid kaardil.</p>'
         + '<h3>Ukraina oma droonid</h3>'
-        + '<p>Ukraina kaitseministeeriumi andmetel sai Ukraina armee 2025. aastal 3 miljonit FPV-drooni ning 2026. aasta novembri seisuga toodab Ukraina umbes 10 miljonit drooni aastas. Ukraina mehitamata õhukaitsesüsteemide ülema sõnul tulistati 2026. aasta veebruaris püüdurdroonidega alla iga kolmas hävitatud Venemaa droon.</p>',
-      src: ['zel0628', 'kp59997', 'mod1227', 'brave1', 'up0223'] }
+        + '<p>Ukraina kaitseministeeriumi andmetel sai Ukraina armee 2025. aastal 3 miljonit FPV-drooni ning 2026. aasta novembri seisuga toodab Ukraina umbes 10 miljonit drooni aastas. Ukraina mehitamata õhukaitsesüsteemide ülema sõnul tulistati 2026. aasta veebruaris püüdurdroonidega alla iga kolmas hävitatud Venemaa droon.</p>'
+        + '<h3>Ukraina tegevus väljaspool Ukrainat ja Venemaad</h3>'
+        + '<p>AP andmetel aitab Ukraina Pärsia lahe riike Iraani droonide tõrjel; president Zelenskõi teatas 2026. aasta märtsis, et Ukraina on sõlminud Saudi Araabia ja Katariga kümneaastased julgeolekulepped. Venemaa transpordiministeerium süüdistas 2026. aasta märtsis Ukraina meredroone gaasitankeri Arctic Metagaz uputamises Vahemerel; Ukraina ametnikud seda AP andmetel kohe ei kommenteerinud. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Malis abistab umbes 15 Ukraina droonispetsialisti kohalikke relvarühmitusi Venemaa Aafrika korpuse vastu; Ukraina ametlikult seda ei kinnitanud. Mali katkestas 2024. aastal suhted Ukrainaga, süüdistades Ukrainat osalemises relvarühmituste rünnakus.</p>',
+      src: ['zel0628', 'kp59997', 'mod1227', 'brave1', 'up0223', 'fortuneGulf', 'apMetagaz', 'u24Mali', 'kiMali'] }
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
@@ -86,6 +92,9 @@ export const UKRAINE = {
 
 /** The two areas of the map «Ukraina». They are administrative borders, not the line of contact. */
 export const UA_AREAS = {
+  okup: { title: 'Venemaa kontrolli all olev ala',
+    html: '<p>Värv näitab asulaid, mis on VIINA andmebaasi järgi 4. detsembril 2026 Venemaa kontrolli all. VIINA (Georgetowni ülikool) võtab iga asula kohta viie allika hinnangu, Wikipedia kaardid, oma uudisteandmed, DeepStateMap, ISW ja UAControlMap, ning valib enamuse otsuse. Ala on koostatud asulate ümbrusest, seega ei ole selle serv täpne rindejoon.</p><p>Selle mudeli arvutuse järgi on see umbes 20 protsenti Ukraina territooriumist. Russia Mattersi andmetel kontrollis Venemaa DeepStateMapi põhjal 29. novembril 2026 umbes 19 protsenti Ukrainast, sealhulgas Krimmi.</p>',
+    src: ['viina', 'rmDec26'] },
   krimm: { title: 'Krimm',
     html: '<p>Venemaa annekteeris Krimmi poolsaare 2014. aastal. ÜRO Peaassamblee võttis samal aastal vastu resolutsiooni, mis kinnitab Ukraina territoriaalset terviklikkust ja kuulutab annekteerimiseni viinud referendumi ebaseaduslikuks; poolt hääletas 100 riiki, vastu 11 ja 58 jäi erapooletuks. Selle mudeli kaardid näitavad Krimmi Ukraina osana.</p>',
     src: ['pbs1012'] },
@@ -94,7 +103,20 @@ export const UA_AREAS = {
     src: ['pbs1012'] }
 };
 
+/** Places of the map «Ukraina», at the level of a city. The air war's facilities in Russia lie outside the map and are
+ *  described in the panel text of the view. */
+export const UA_PLACES = [
+  { id: 'ua-kyiv', p: [30.52, 50.45], icon: 'poi', view: 'ukraina', title: 'Kiiev: soojuselektrijaamad',
+    html: '<p>ÜRO inimõiguste seiremissiooni andmetel ründasid Venemaa relvajõud 2025. aasta oktoobrist 2026. aasta märtsini Kiievi kolme suurt soojuselektrijaama vähemalt 40 korda. Ligi 95 protsenti Kiievi kolmest miljonist elanikust saab sooja kaugküttest.</p>', src: ['hrmmuEnergy'] },
+  { id: 'ua-kharkiv', p: [36.23, 49.99], icon: 'poi', view: 'ukraina', title: 'Harkiv',
+    html: '<p>ÜRO inimõiguste seiremissiooni andmetel tabati Harkivi soojuselektrijaama nr 5 2025. aasta oktoobrist 2026. aasta veebruarini vähemalt kuus korda. 2026. aasta oktoobris hukkus Harkivis missiooni andmetel 19 tsiviilisikut ja sai viga 129.</p>', src: ['hrmmuEnergy', 'hrmmuOct26'] },
+  { id: 'ua-zaes', p: [34.66, 47.50], icon: 'poi', view: 'ukraina', title: 'Zaporižžja tuumaelektrijaam',
+    html: '<p>Venemaa okupeeritud tuumaelektrijaam Enerhodaris. Rahvusvahelise Aatomienergiaagentuuri andmetel kaotas jaam 2026. aasta augustis 26. korda sõja jooksul välise toite ja jäi lootma varudiislitele.</p>', src: ['ansZnpp'] },
+  { id: 'ua-kherson', p: [32.62, 46.64], icon: 'poi', view: 'ukraina', title: 'Herson',
+    html: '<p>ÜRO inimõiguste seiremissiooni andmetel ründasid Venemaa relvajõud Hersoni linna soojuselektrijaama 2025. aasta novembrist 2026. aasta veebruarini vähemalt kaheksa korda. 14. mail 2026 ründasid kaks lühimaadrooni Hersonis 20 minuti jooksul kahel korral ÜRO sõidukit.</p>', src: ['hrmmuEnergy'] }
+];
+
 export function ukraineSources() {
   return [...new Set([...MONTHLY_SRC, ...Object.values(MONTH_NOTES).flatMap((x) => x.src), ...PORT_STRIKES.flatMap((s) => s.src),
-    ...Object.values(UKRAINE.overview).flatMap((o) => o.src), ...UKRAINE.place.src, ...Object.values(UA_AREAS).flatMap((x) => x.src)])];
+    ...Object.values(UKRAINE.overview).flatMap((o) => o.src), ...UKRAINE.place.src, ...Object.values(UA_AREAS).flatMap((x) => x.src), ...UA_PLACES.flatMap((x) => x.src)])];
 }

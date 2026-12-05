@@ -543,4 +543,4 @@ svg.chain{font-size:15px}
 .live-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .chain-stage>.chain-fig{width:100%}
 .unit-toggle{display:flex;gap:8px;margin:0 0 8px}
-.ua-key{font:13.5px/1.45 var(--font-display);color:var(--muted);margin:4px 0;max-width:110ch}
+.ua-key{font:13.5px/1.45 var(--font-display);color:var(--muted);margin:4px 0;max-width:min(110ch,100%)}

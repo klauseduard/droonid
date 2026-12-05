@@ -738,6 +738,91 @@ export const SOURCES = {
     "t": "Läti valitsus, 29.05.2026: Government led by Andris Kulbergs assumes office",
     "u": "https://www.mk.gov.lv/en/article/government-led-andris-kulbergs-assumes-office"
   },
+  "viina": {
+    "s": "VIINA, 04.12.2026",
+    "t": "Zhukov, Yuri ja Natalie Ayers (2023): VIINA 2.0: Violent Incident Information from News Articles on the 2022 Russian Invasion of Ukraine. Georgetowni ülikool (andmed 4.12.2026, ODbL)",
+    "u": "https://github.com/zhukovyuri/VIINA"
+  },
+  "rmDec26": {
+    "s": "Russia Matters, 02.12.2026",
+    "t": "Russia Matters, 02.12.2026: Russia-Ukraine War Report Card",
+    "u": "https://www.russiamatters.org/news/russia-ukraine-war-report-card/russia-ukraine-war-report-card-dec-2-2026"
+  },
+  "hrmmuEnergy": {
+    "s": "ÜRO Ukrainas, 29.06.2026",
+    "t": "ÜRO inimõiguste seiremissioon Ukrainas, 29.06.2026: rünnakud energiataristule detsember 2025 – mai 2026 (PDF)",
+    "u": "https://ukraine.un.org/sites/default/files/2026-06/2026-06-29%20PR44.pdf"
+  },
+  "ansZnpp": {
+    "s": "ANS Nuclear Newswire, 09.09.2026",
+    "t": "ANS Nuclear Newswire, 09.09.2026: Zaporizhzhia restores off-site power following IAEA-brokered local ceasefire",
+    "u": "https://www.ans.org/news/2026-09-09/article-8377/zaporizhzhia-restores-offsite-power-following-iaeabrokered-local-ceasefire/"
+  },
+  "csisYelabuga": {
+    "s": "CSIS, 09.03.2026",
+    "t": "CSIS Beyond Parallel, 09.03.2026: A Closer Look at the Yelabuga UAV Factory",
+    "u": "https://beyondparallel.csis.org/a-closer-look-at-the-yelabuga-uav-factory/"
+  },
+  "kiEngels": {
+    "s": "Kyiv Independent, 16.07.2026",
+    "t": "Kyiv Independent, 16.07.2026: Russia’s Engels air base reportedly struck in Ukrainian drone attack",
+    "u": "https://kyivindependent.com/russias-engels-air-base-reportedly-struck-in-ukrainian-drone-attack/"
+  },
+  "kiSpider": {
+    "s": "Kyiv Independent, 06.2025",
+    "t": "Kyiv Independent, 06.2025: Operation Spiderweb — everything we know about Ukraine’s attack on Russia’s heavy bombers",
+    "u": "https://kyivindependent.com/operation-spiderweb-everything-we-know-about-ukraines-audacious-attack-on-russias-heavy-bombers"
+  },
+  "meduzaSpider": {
+    "s": "Meduza, 03.06.2025",
+    "t": "Meduza, 03.06.2025: The impact of Spiderweb",
+    "u": "https://meduza.io/en/feature/2025/06/03/the-impact-of-spiderweb"
+  },
+  "zonaLosses": {
+    "s": "Mediazona, 23.11.2026",
+    "t": "Mediazona, 23.11.2026: Russian losses in the war with Ukraine (Mediazona ja BBC venekeelne teenistus)",
+    "u": "https://en.zona.media/article/2026/11/23/casualties_eng-trl"
+  },
+  "zel55": {
+    "s": "Kyiv Independent, 02.2026",
+    "t": "Kyiv Independent, 02.2026: At least 55,000 Ukrainian soldiers killed in Russia’s war, with many more missing, Zelensky tells French media",
+    "u": "https://kyivindependent.com/at-least-55-000-ukrainian-soldiers-killed-in-russias-war-with-many-more-missing-zelensky-tells-french-media"
+  },
+  "csisGrinding": {
+    "s": "CSIS, 27.01.2026",
+    "t": "CSIS, 27.01.2026: Russia’s Grinding War in Ukraine",
+    "u": "https://www.csis.org/analysis/russias-grinding-war-ukraine"
+  },
+  "wbRdna5": {
+    "s": "Maailmapank, 23.02.2026",
+    "t": "Maailmapank, 23.02.2026: Updated Ukraine Recovery and Reconstruction Needs Assessment Released (RDNA5)",
+    "u": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
+  },
+  "wbGdp": {
+    "s": "Maailmapank, 30.11.2023",
+    "t": "Maailmapank, 30.11.2023: The World Bank and Ukraine: Laying the Groundwork for Reconstruction in the Midst of War",
+    "u": "https://www.worldbank.org/en/results/2023/11/30/the-world-bank-and-ukraine-laying-the-groundwork-for-reconstruction-in-the-midst-of-war"
+  },
+  "fortuneGulf": {
+    "s": "Fortune (AP), 28.03.2026",
+    "t": "Fortune (AP), 28.03.2026: Ukraine looks to leverage its help to Gulf states fighting Iran drones in exchange for interceptors",
+    "u": "https://fortune.com/2026/03/28/ukraine-zelenskyy-arab-gulf-iranian-drones-interceptors-russian-missiles/"
+  },
+  "apMetagaz": {
+    "s": "NY1 (AP), 04.03.2026",
+    "t": "NY1 (AP), 04.03.2026: Russia blames Ukrainian sea drones for attacking tanker that sank in the Mediterranean",
+    "u": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/03/04/russia-blames-ukrainian-sea-drones-for-attacking-tanker-that-sank-in-the-mediterranean"
+  },
+  "u24Mali": {
+    "s": "UNITED24 Media, 12.09.2026",
+    "t": "UNITED24 Media, 12.09.2026: Ukraine reportedly opens new drone front against Russia in Africa (CNN-i andmetel)",
+    "u": "https://united24media.com/world/ukraine-reportedly-opens-new-drone-front-against-russia-in-africa-22506"
+  },
+  "kiMali": {
+    "s": "Kyiv Independent, 08.2024",
+    "t": "Kyiv Independent, 08.2024: Mali breaks diplomatic ties with Ukraine",
+    "u": "https://kyivindependent.com/mali-breaks-diplomatic-ties-with-ukraine/"
+  },
   "journalIE": {
     "s": "The Journal, 04.12.2025",
     "t": "The Journal, 04.12.2025: Four unidentified military-style drones breached no-fly zone to target Zelenskyy’s arrival in Dublin",

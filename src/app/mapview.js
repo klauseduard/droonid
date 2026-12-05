@@ -103,7 +103,7 @@ function staticData(geo) {
     'ticks': fc(ticks),
     'nov11': fc([line(NOV11_PATH.slice(0, -1))]),
     'places': fc(places),
-    'ua-areas': fc([geo.region.ukraine.crimea, geo.region.ukraine.claimed])
+    'ua-areas': fc([geo.region.ukraine.claimed, geo.region.ukraine.occupied, geo.region.ukraine.crimea])
   };
 }
 
@@ -127,10 +127,12 @@ function buildStyle(c, data) {
       { id: 'region-land', type: 'fill', source: 'region-countries', paint: { 'fill-color': ['match', ['get', 'a2'], 'EE', c.landEE, 'RU', c.landRU, 'UA', c.landUA, c.land], 'fill-antialias': false } },
       { id: 'region-lakes', type: 'fill', source: 'region-lakes', maxzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
       { id: 'region-lines', type: 'line', source: 'region-lines', maxzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.8 } },
-      // the Ukraine view: Crimea filled (occupied since 2014), the four claimed oblasts hatched (borders, not the front)
-      { id: 'ua-areas-fill', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'id'], 'krimm', 0.3, 0.02] } },
+      // the Ukraine view: the occupied area filled (VIINA, by populated places), Crimea and the four claimed oblasts as
+      // outlines, the oblasts also hatched (their borders, not the front)
+      { id: 'ua-areas-fill', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'id'], 'okup', 0.34, 0.01] } },
       { id: 'ua-areas-hatch', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'annekt'], paint: { 'fill-pattern': 'hatch-amber' } },
-      { id: 'ua-areas-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 1.3, 'line-dasharray': [3, 2] } },
+      { id: 'ua-areas-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['!=', ['get', 'id'], 'okup'], paint: { 'line-color': c.amber, 'line-width': 1.3, 'line-dasharray': [3, 2] } },
+      { id: 'ua-occupied-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'okup'], paint: { 'line-color': c.amber, 'line-width': 1.6 } },
       { id: 'detail-sea', type: 'fill', source: 'detail-sea', minzoom: DETAIL_Z, paint: { 'fill-color': c.water, 'fill-antialias': false } },
       { id: 'detail-land', type: 'fill', source: 'detail-countries', minzoom: DETAIL_Z, paint: { 'fill-color': landBy, 'fill-antialias': false } },
       { id: 'ee-land', type: 'fill', source: 'ee-land', minzoom: DETAIL_Z, paint: { 'fill-color': c.landEE, 'fill-antialias': false } },
@@ -313,7 +315,7 @@ export function createMapView(container, geo, handlers = {}) {
     vis('incidents', incidentsVisible);
     vis('abroad', abroadState.visible);
     vis('zones-fill', !abroadState.visible && !showUkraine); vis('zones-line', !abroadState.visible && !showUkraine); vis('places', !abroadState.visible);
-    for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line']) vis(id, showUkraine);
+    for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
@@ -361,8 +363,10 @@ export function createMapView(container, geo, handlers = {}) {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
     if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
-    const area = showUkraine && map.queryRenderedFeatures(e.point, { layers: ['ua-areas-fill'] })[0];
-    if (area && UA_AREAS[area.properties.id]) { infobox(UA_AREAS[area.properties.id], e.lngLat); return; }
+    // inside Crimea its own text; elsewhere the occupied area before the oblast borders
+    const hits = showUkraine ? map.queryRenderedFeatures(e.point, { layers: ['ua-areas-fill'] }).map((f) => f.properties.id) : [];
+    const area = ['krimm', 'okup', 'annekt'].find((id) => hits.includes(id));
+    if (area && UA_AREAS[area]) { infobox(UA_AREAS[area], e.lngLat); return; }
     const zone = map.queryRenderedFeatures(e.point, { layers: ['zones-fill'] })[0];
     if (!zone) { popup.remove(); return; }
     if (zone.properties.id === 'z-valdai') { const pl = PLACES.find((x) => x.id === 'valdai'); infobox(pl, pl.p); return; }
