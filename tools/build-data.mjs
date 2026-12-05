@@ -207,6 +207,26 @@ function outlines(topo, box, digits, skip = () => false) {
 const region = countries('node_modules/world-atlas/countries-50m.json', REGION_BOX, 2);
 const detail = countries('node_modules/world-atlas/countries-10m.json', DETAIL_BOX, 3);
 
+// Crimea. Natural Earth's default countries draw the peninsula as Russia, the situation on the ground since 2014. UN
+// General Assembly resolution 68/262 affirms Ukraine's territorial integrity within its internationally recognised
+// borders, and this model draws Crimea as Ukraine; the occupation is shown as its own layer. The peninsula is a
+// separate polygon of Russia's MultiPolygon (no land joins it to Russia), so it moves whole.
+{
+  const ru = region.features.find((f) => f.properties.a2 === 'RU'), ua = region.features.find((f) => f.properties.a2 === 'UA');
+  const k = ru.geometry.coordinates.findIndex((poly) => inRing(34.10, 44.95, poly[0]));   // Simferopol
+  if (k < 0) throw new Error('Crimea is no longer a polygon of Russia in the source data; check the Crimea rule');
+  ua.geometry.coordinates.push(ru.geometry.coordinates.splice(k, 1)[0]);
+}
+/** Borders of the region without the line that the source draws across the Perekop isthmus between Crimea and
+ *  mainland Ukraine: the border of Russia and Ukraine is kept only where it lies north of 46.5° N. */
+function regionOutlines() {
+  const ruua = (a, b) => (a === 643 && b === 804) || (a === 804 && b === 643);
+  const rest = outlines(region.topo, REGION_BOX, 2, ruua);
+  const m = mesh(region.topo, region.topo.objects.countries, (a, b) => ruua(Number(a.id), Number(b.id)));
+  const land = m.coordinates.flatMap((l) => clipLine(l, REGION_BOX, 2)).filter((l) => Math.max(...l.map((q) => q[1])) > 46.5);
+  return [...rest, ...land];
+}
+
 const lakesRaw = read('data/raw/ne_10m_lakes.geojson').features;
 function lakes(box, digits, maxRank) {
   const out = [];
@@ -293,7 +313,7 @@ const out = {
   note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL.',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
-  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: outlines(region.topo, REGION_BOX, 2), leningrad },
+  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: regionOutlines(), leningrad },
   detail: {
     countries: fc(detail.features),
     // without Estonia's borders with Russia and Latvia, which come from OpenStreetMap below

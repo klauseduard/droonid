@@ -142,6 +142,11 @@ come from OpenStreetMap through Nominatim (© OpenStreetMap contributors,
 ODbL). Natural Earth alone is too coarse here: it puts the centre of Narva on
 the Russian side of the border.
 
+Natural Earth's default countries draw Crimea as part of Russia, the situation on
+the ground since 2014. `tools/build-data.mjs` moves the peninsula to Ukraine,
+because UN General Assembly resolution 68/262 affirms Ukraine's territorial
+integrity; a test checks that Simferopol and Sevastopol lie in Ukraine.
+
 ## Known limits
 
 - MapLibre GL JS is pinned to 5.24.1. Version 6 ships as ES modules with a

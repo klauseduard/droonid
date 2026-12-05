@@ -53,6 +53,9 @@ export const DEFENCE = {
   status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kaalumisel: 'kaalumisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
   axisLabel: 'Allatulistamised 2025–2026',
   layersLabel: 'Eesti tõrjevahendite ulatus: kaugus ja kõrgus',
+  units: [{ id: 'pct', label: 'Osakaal SKP-st' }, { id: 'usd', label: 'Summa dollarites' }],
+  unitLabel: 'Ühik',
+  budgetUsdLabel: 'Sõjalised kulud miljardites USA dollarites, logaritmiline skaala',
   budgetLabel: 'Sõjalised kulud protsendina SKP-st',
   axisDistance: 'kaugus (logaritmiline skaala)',
   axisHeight: 'kõrgus (logaritmiline skaala)',
@@ -109,19 +112,19 @@ export const LAYERS = [
  *  figure for 2026, which is not comparable across countries. */
 export const BUDGETS = {
   rows: [
-    { id: 'b-ee', country: 'Eesti', side: 'ee', pct: 3.37, usd: '1,58 mld USD',
+    { id: 'b-ee', usdBn: 1.576, country: 'Eesti', side: 'ee', pct: 3.37, usd: '1,58 mld USD',
       html: '<p>SIPRI andmetel olid Eesti sõjalised kulud 2025. aastal 1,58 miljardit dollarit ehk 3,4 protsenti SKP-st.</p><p>Kaitseministeeriumi teatel on 2026. aasta kaitsekulud 2,4 miljardit eurot ehk 5,43 protsenti SKP-st.</p>', src: ['sipriDb', 'kmIris'] },
-    { id: 'b-lv', country: 'Läti', side: 'ee', pct: 3.61, usd: '1,73 mld USD',
+    { id: 'b-lv', usdBn: 1.732, country: 'Läti', side: 'ee', pct: 3.61, usd: '1,73 mld USD',
       html: '<p>SIPRI andmetel olid Läti sõjalised kulud 2025. aastal 1,73 miljardit dollarit ehk 3,6 protsenti SKP-st.</p><p>Läti kaitseministeeriumi teatel on 2026. aasta riigikaitse eelarve 2,16 miljardit eurot ehk 4,91 protsenti SKP-st.</p>', src: ['sipriDb', 'lvMod26'] },
-    { id: 'b-lt', country: 'Leedu', side: 'ee', pct: 3.08, usd: '2,95 mld USD',
+    { id: 'b-lt', usdBn: 2.952, country: 'Leedu', side: 'ee', pct: 3.08, usd: '2,95 mld USD',
       html: '<p>SIPRI andmetel olid Leedu sõjalised kulud 2025. aastal 2,95 miljardit dollarit ehk 3,1 protsenti SKP-st.</p><p>LRT andmetel on Leedu 2026. aasta eelarves kaitsekulud 4,8 miljardit eurot ehk 5,38 protsenti SKP-st.</p>', src: ['sipriDb', 'lrt26'] },
-    { id: 'b-fi', country: 'Soome', side: 'ee', pct: 2.57, usd: '8,08 mld USD',
+    { id: 'b-fi', usdBn: 8.082, country: 'Soome', side: 'ee', pct: 2.57, usd: '8,08 mld USD',
       html: '<p>SIPRI andmetel olid Soome sõjalised kulud 2025. aastal 8,08 miljardit dollarit ehk 2,6 protsenti SKP-st. Soome valitsuse 2026. aasta arvu ei leidunud allikates, mida selle mudeli jaoks loeti.</p>', src: ['sipriDb'] },
-    { id: 'b-pl', country: 'Poola', side: 'ee', pct: 4.50, usd: '46,8 mld USD',
+    { id: 'b-pl', usdBn: 46.76, country: 'Poola', side: 'ee', pct: 4.50, usd: '46,8 mld USD',
       html: '<p>SIPRI andmetel olid Poola sõjalised kulud 2025. aastal 46,8 miljardit dollarit ehk 4,5 protsenti SKP-st. SIPRI märgib, et sellest arvust puuduvad mõned teiste ministeeriumide kaitsekulud.</p><p>Poola valitsuse 2026. aasta eelarve eelnõus on julgeolekule 200 miljardit zlotti ehk 4,81 protsenti SKP-st.</p>', src: ['sipriDb', 'plBudget26'] },
-    { id: 'b-ru', country: 'Venemaa', side: 'ru', pct: 7.50, usd: '190 mld USD', est: true,
+    { id: 'b-ru', usdBn: 190.4, country: 'Venemaa', side: 'ru', pct: 7.50, usd: '190 mld USD', est: true,
       html: '<p>SIPRI hinnangul olid Venemaa sõjalised kulud 2025. aastal 190 miljardit dollarit ehk 7,5 protsenti SKP-st.</p><p>SIPRI analüüsi järgi on Venemaa 2026. aasta eelarveseaduses peatükis «Riigikaitse» 12 121 miljardit rubla. SIPRI hinnangul on kavandatud sõjalised kulud kokku 14,9 triljonit rubla ehk 6,3 protsenti SKP-st.</p>', src: ['sipriDb', 'sipriRu26'] },
-    { id: 'b-ua', country: 'Ukraina', side: 'ua', pct: 39.56, usd: '84,1 mld USD', est: true,
+    { id: 'b-ua', usdBn: 84.11, country: 'Ukraina', side: 'ua', pct: 39.56, usd: '84,1 mld USD', est: true,
       html: '<p>SIPRI hinnangul olid Ukraina sõjalised kulud 2025. aastal 84,1 miljardit dollarit ehk ligi 40 protsenti SKP-st. SIPRI märgib, et arv sisaldab pensione, poolsõjaväelisi üksusi ja piirivalvet, kuid mitte välisabi.</p><p>Ukraina kaitseministeeriumi teatel kasvavad 2026. aasta julgeoleku- ja kaitsekulud 4,4 triljoni grivnani.</p>', src: ['sipriDb', 'modUa26'] }
   ]
 };

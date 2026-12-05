@@ -12,7 +12,7 @@ import { setHtml } from './html.js';
 const fmt = (v, d = 0) => v.toFixed(d).replace('.', ',');
 
 export function createDefence(stage, bar, ui) {
-  let mode = 'kihid', sel = null;
+  let mode = 'kihid', sel = null, unit = 'pct';
   const modes = DEFENCE.modes.filter((m) => m.id !== 'eelarve' || BUDGETS.rows.length);
   setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${DEFENCE.label}">${modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });
@@ -88,28 +88,34 @@ export function createDefence(stage, bar, ui) {
     return h + '</svg>';
   }
 
-  /** Defence spending as a share of GDP, one bar per country, from one compiler for all. A bar beyond the axis (Ukraine,
-   *  about 40 per cent) is cut at its end and marked with a break, so that the others stay readable. */
+  /** Military expenditure, one bar per country, from one compiler for all, either as a share of GDP or as an amount in
+   *  US dollars. The share axis runs to 10 % and a bar beyond it (Ukraine, about 40 %) is cut and marked with a break;
+   *  the amount axis is logarithmic, because Russia spends over a hundred times what Estonia spends. A reference line
+   *  shows NATO's goal where DEFENCE.goal gives one. */
   function drawBudgets() {
-    const rows = BUDGETS.rows, rowH = 34, x0 = 160, x1 = 760, cap = 10;
-    const X = (v) => x0 + (x1 - x0) * Math.min(v, cap) / cap;
-    let h = `<svg class="cmp bars" viewBox="0 0 1000 ${rows.length * rowH + 60}" role="group" aria-label="${DEFENCE.budgetLabel}">`;
-    for (const v of [0, 2, 4, 6, 8, 10]) h += `<path class="tick" d="M${X(v)} 14V${rows.length * rowH + 24}"/><text class="dim" x="${X(v)}" y="${rows.length * rowH + 42}" text-anchor="middle">${v} %</text>`;
+    const rows = BUDGETS.rows, rowH = 34, x0 = 160, x1 = 760, H = rows.length * rowH + 60;
+    const pct = unit === 'pct', cap = 10, L0 = 0, L1 = Math.log10(300);
+    const X = pct ? (v) => x0 + (x1 - x0) * Math.min(v, cap) / cap : (v) => x0 + (x1 - x0) * (Math.log10(Math.max(v, 1)) - L0) / (L1 - L0);
+    let h = `<svg class="cmp bars" viewBox="0 0 1000 ${H}" role="group" aria-label="${pct ? DEFENCE.budgetLabel : DEFENCE.budgetUsdLabel}">`;
+    const ticks = pct ? [0, 2, 4, 6, 8, 10].map((v) => [v, `${v} %`]) : [1, 3, 10, 30, 100, 300].map((v) => [v, `${v} mld`]);
+    for (const [v, t] of ticks) h += `<path class="tick" d="M${X(v)} 14V${rows.length * rowH + 24}"/><text class="dim" x="${X(v)}" y="${rows.length * rowH + 42}" text-anchor="middle">${t}</text>`;
+    if (pct && DEFENCE.goal) h += `<path class="ref" d="M${X(DEFENCE.goal.pct)} 8V${rows.length * rowH + 28}"/><text class="reft" x="${X(DEFENCE.goal.pct) + 6}" y="${rows.length * rowH + 56}">${DEFENCE.goal.label}</text>`;
     rows.forEach((r, i) => {
-      const y = 20 + i * rowH, cut = r.pct > cap, xe = cut ? x1 + 40 : X(r.pct);
+      const y = 20 + i * rowH, v = pct ? r.pct : r.usdBn, cut = pct && v > cap, xe = cut ? x1 + 40 : X(v);
       const inner = `<text class="nm" x="${x0 - 12}" y="${y + 15}" text-anchor="end">${r.country}</text>`
         + `<rect class="bar ${r.side}${r.est ? ' est' : ''}" x="${x0}" y="${y + 3}" width="${Math.max(2, xe - x0)}" height="18"/>`
         + (cut ? `<path class="cut" d="M${x1 + 8} ${y + 26}l8 -28M${x1 + 18} ${y + 26}l8 -28"/>` : '')
-        + `<text class="val" x="${xe + 8}" y="${y + 16}">${fmt(r.pct, 1)} %  ·  ${r.usd}</text>`;
-      h += pickable(r.id, `${r.country}: ${fmt(r.pct, 1)} %`, inner, 0, 0);
+        + `<text class="val" x="${xe + 8}" y="${y + 16}">${pct ? `${fmt(r.pct, 1)} %  ·  ${r.usd}` : `${r.usd}  ·  ${fmt(r.pct, 1)} %`}</text>`;
+      h += pickable(r.id, `${r.country}: ${fmt(r.pct, 1)} %, ${r.usd}`, inner, 0, 0);
     });
-    return h + '</svg>';
+    return `<p class="unit-toggle" role="group" aria-label="${DEFENCE.unitLabel}">${DEFENCE.units.map((u) => `<button type="button" class="btn" data-unit="${u.id}" aria-pressed="${u.id === unit}">${u.label}</button>`).join('')}</p>` + h + '</svg>';
   }
 
   function draw() {
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     const body = mode === 'kihid' ? drawLayers() : mode === 'alla' ? drawShootdowns() : drawBudgets();
     setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${DEFENCE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${DEFENCE.note[mode]}</p></div>`);
+    for (const b of stage.querySelectorAll('[data-unit]')) b.addEventListener('click', () => { unit = b.dataset.unit; draw(); });
     for (const g of stage.querySelectorAll('[data-pick]')) {
       const go = () => ui.pick(g.dataset.pick === sel ? null : g.dataset.pick);
       g.addEventListener('click', go);

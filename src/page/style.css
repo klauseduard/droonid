@@ -542,3 +542,4 @@ svg.chain{font-size:15px}
 .chain-live h3{font:800 17px/1.2 var(--font-display);margin:0 0 6px}
 .live-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .chain-stage>.chain-fig{width:100%}
+.unit-toggle{display:flex;gap:8px;margin:0 0 8px}

@@ -53,3 +53,10 @@ test('the checklist line on distance names both shortest lines', () => {
   assert.ok(CLAIM_CHECK.includes('umbes 860 kilomeetrit'));
   assert.ok(CLAIM_CHECK.includes('umbes 880 kilomeetrit'));
 });
+
+test('Crimea is drawn as part of Ukraine (UN General Assembly resolution 68/262)', () => {
+  for (const [name, p] of [['Simferopol', [34.10, 44.95]], ['Sevastopol', [33.52, 44.60]]]) {
+    assert.ok(inside(p, country('UA').geometry), `${name} is not in Ukraine`);
+    assert.ok(!inside(p, country('RU').geometry), `${name} is in Russia`);
+  }
+});
