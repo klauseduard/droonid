@@ -8,7 +8,7 @@ import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function srcLine(keys) {
+export function srcLine(keys) {
   if (!keys || !keys.length) return '';
   const items = keys.map((k) => { const s = SOURCES[k]; return s.u ? `<a href="${esc(s.u)}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)); });
   return `<p class="src">Allikad: ${items.join(' · ')}</p>`;
@@ -124,6 +124,7 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
       for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
       for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-topic]')) b.addEventListener('click', () => handlers.onTopic(b.dataset.topic));
     },
     /** clock: how a time in seconds is written, for runs that show the time of day. */
     setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },

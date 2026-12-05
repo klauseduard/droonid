@@ -87,7 +87,7 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
   a = html.indexOf('<summary>Lisateave: mida saab väite kohta kontrollida</summary>'); b = html.indexOf('<p class="x-src"', a);
   let check = html.slice(html.indexOf('<div class="x-body">', a) + 20, b).replace(/ style="[^"]*"/g, '').replace(/\n\s+/g, '\n').trim();
   check = check.replace('Osa väitest saab võrrelda selle lehe joonistega.', 'Osa väitest saab võrrelda kaardi ja arvudega.')
-    .replace(' (joonis 3)', ' (peen violetne joon kaardil)').replace(' (joonis 1)', '').replace(' (joonis 2)', '')
+    .replace(' (joonis 3)', '').replace(' (joonis 1)', '').replace(' (joonis 2)', '')
     .replace('<ol class="x-list">', '<ol class="checks">').replace(/<li><b>\d<\/b><span>/g, '<li>').replace(/<\/span><\/li>/g, '</li>');
   if (/joonis|lehe/i.test(check + opening + after.join(''))) throw new Error('the accusation text still refers to the page');
   // the last paragraph is about the opposite claim; the page shows it among the claims about Russia
@@ -185,11 +185,22 @@ export const ROUGE_TRACK = ${js(rouge)};
   a = html.indexOf('<summary>Lisateave: kuidas kaugdroon teab, kus ta on</summary>'); b = html.indexOf('</details>', a);
   const paras = html.slice(a, b).match(/<p>[\s\S]*?<\/p>/g);
   if (!paras || paras.length !== 3) throw new Error('expected three paragraphs on navigation');
+  // the same text in parts, for the topic that explains the chain from programming to target
+  const inner = (x) => x.replace(/^<p>/, '').replace(/<\/p>$/, '').trim();
+  const first = inner(paras[0]), cut = first.indexOf('Tuhande kilomeetri');
+  if (!first.startsWith('Kaugmaa ründedroon ei ole kaugjuhitav lennuk.') || cut < 0) throw new Error('the first paragraph on navigation has changed');
+  if (!inner(paras[1]).startsWith('Oma asukoha saab droon kahest allikast.') || !inner(paras[2]).startsWith('Segamise vastu')) throw new Error('the paragraphs on navigation have changed');
   fs.writeFileSync(path.join(ROOT, 'src/content/navigation.js'),
 `// How a long-range drone knows where it is. The author's text, copied from reference/page.html by
 // tools/extract-content.cjs. Background knowledge; the page gives no separate source for it.
 
 export const NAV_HOW = ${js(paras.join('\n'))};
+
+/** The same text in parts: the route, the link, the two sources of position, the antennas against jamming. */
+export const NAV_PLAN = ${js(first.slice(0, cut).trim())};
+export const NAV_LINK = ${js(first.slice(cut).trim())};
+export const NAV_POSITION = ${js(inner(paras[1]))};
+export const NAV_ANTENNA = ${js(inner(paras[2]))};
 `);
 }
 

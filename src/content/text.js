@@ -7,14 +7,13 @@ export function hm(t) {
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 }
 
-import { NAV_HOW } from './navigation.js';
 import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
 
 // Background texts that open on request under the commentary of the border scene.
 const SENSORS_MORE = `${SENSORS_PLAN}<details class="more"><summary>Taust: millega veel droone avastatakse</summary><div>${SENSORS.html}</div></details><details class="more"><summary>Näide: Rõuge droon ja katkev radarijälg</summary><div>${ROUGE_TRACK.html}</div></details>`;
 
-// A background text that opens on request, under the commentary of the flights that it explains.
-const NAV_MORE = `<details class="more"><summary>Taust: kuidas kaugdroon teab, kus ta on</summary><div>${NAV_HOW}<p class="ui">Näidislennus on mõlemad asukohad näha: täisjoonega droon on seal, kus ta tegelikult lendab, ja katkendjoonega kujutis seal, kus ta enda arvates on.</p></div></details>`;
+// A link to the topic that explains these flights from inside the drone, in the reading view «Selgitused».
+const NAV_MORE = '<p class="ui"><button type="button" class="btn" data-topic="mehhanism">Kuidas droon teab, kus ta on</button> Sama lend drooni seest vaadatuna.</p>';
 
 const box = (yes, no, noLabel = 'Oletus') =>
   `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;
@@ -69,9 +68,7 @@ export const VIEWS = {
  */
 export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
-  { id: 'suudistused', group: null, label: 'Süüdistused: väited ja nende kontroll' },
-  { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja Soome seisukoht' },
-  { id: 'tyybid', group: null, label: 'Droonitüübid' },
+  { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja juhtumid Soomes' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>

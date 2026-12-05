@@ -16,6 +16,8 @@
       <button type="button" class="btn" data-view="regioon" aria-pressed="false">Regioon</button>
       <button type="button" class="btn" data-view="eesti" aria-pressed="true">Eesti</button>
       <button type="button" class="btn" data-view="piiriala" aria-pressed="false">Piiriala</button>
+      <span class="views-sep" aria-hidden="true"></span>
+      <button type="button" class="btn" data-view="selgitused" aria-pressed="false">Selgitused</button>
     </nav>
   </header>
 
@@ -37,6 +39,11 @@
     </details>
     <p class="credit" id="credit">Kaart: Natural Earth · © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
     <p class="fail" id="fail" hidden></p>
+  </section>
+
+  <section class="doc" id="doc" aria-label="Selgitused" hidden>
+    <nav class="doc-nav" id="doc-nav" aria-label="Teemad"></nav>
+    <article class="doc-body" id="doc-body"></article>
   </section>
 
   <section class="bar" aria-label="Ajajoon ja juhtimine">
