@@ -79,6 +79,23 @@ test('fighters never enter Russia', () => {
   }
 });
 
+test('an airborne fighter never stands still or flies slower than its minimum speed', () => {
+  const P = params();
+  for (const name of ['nov11', 'segamine', 'tabamus', 'seadistus']) {
+    const r = run(name);
+    for (let k = 1; k < r.frames.length; k++) {
+      const a = r.frames[k - 1].fighters, b = r.frames[k].fighters;
+      for (let i = 0; i < a.length; i++) {
+        const air = (s) => s === 'transit' || s === 'shadow' || s === 'return';
+        if (!air(a[i][3]) || !air(b[i][3])) continue;
+        const kmh = distKm([a[i][0], a[i][1]], [b[i][0], b[i][1]]) / r.dtS * 3600;
+        assert.ok(kmh >= P.fighterMinKmh, `${name}: fighter ${i} at ${Math.round(kmh)} km/h, t=${r.frames[k].t}, ${a[i][3]} -> ${b[i][3]}`);
+        assert.ok(kmh <= 1.9 * P.fighterKmh, `${name}: fighter ${i} jumps at ${Math.round(kmh)} km/h, t=${r.frames[k].t}, ${a[i][3]} -> ${b[i][3]}`);
+      }
+    }
+  }
+});
+
 test('rules of fire', () => {
   const P = params();
   const d = (pos, heading, alt) => ({ pos, heading, alt });

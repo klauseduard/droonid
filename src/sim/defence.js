@@ -2,7 +2,7 @@
 // Everything here works from the air picture (tracks), never from the true drone positions, with one exception:
 // a fighter that has reached a drone sees it and follows it directly.
 
-import { bearingDeg, destination, distKm } from './geo.js';
+import { bearingDeg, destination, distKm, norm360, R2D } from './geo.js';
 import { STATUS } from './drone.js';
 import { BASES } from './world.js';
 
@@ -32,6 +32,8 @@ export function fireBlockers(world, P, drone) {
   return reasons;
 }
 
+const HOLD_KM = 8;          // radius of the circle that a waiting fighter flies
+const NEAR_KM = 3;          // a fighter starts to circle this close to the last known place of a track
 const ESCORT_END_S = 180;   // a fighter leaves a drone that has been outside Estonia for this long
 const SEARCH_END_S = 300;   // a fighter gives up on a track that has not pointed at Estonia for this long
 const RELEASE_S = 900;      // a released drone is not picked up again before this time has passed
@@ -43,27 +45,88 @@ export function makeDefence(world, P, rng, opts = {}) {
   const fighters = Object.entries(BASES).map(([id, b]) => ({
     id, name: b.name, base: b.p, pos: b.p.slice(), heading: 0,
     state: 'ground',          // ground | scramble | transit | shadow | return
-    readyT: 0, droneId: null, lastKnown: null, lostT: null, outT: null, nextPassT: 0, lastReasons: '', hold: null, forced: false
+    readyT: 0, droneId: null, lastKnown: null, lostT: null, outT: null, nextPassT: 0, lastReasons: '', hold: null, forced: false,
+    circle: null, phase: 0, anchor: null
   }));
   for (const f of fighters) {
     const early = opts.early && opts.early[f.id];
     if (early) { f.state = 'scramble'; f.readyT = early.airborneAtS; f.hold = early.hold; f.forced = true; }
   }
-  const speedKmS = P.fighterKmh / 3600;
+  const speedKmS = P.fighterKmh / 3600, loiterKmS = P.loiterKmh / 3600;
+  // Beside a drone the fighter flies one circle per pass (rule 'kiirusevahe').
+  const passKm = loiterKmS * P.passS / (2 * Math.PI);
 
-  /** Fly towards a point. A fighter never enters Russia: at the border it stays where it is. */
-  function fly(f, to, dt) {
+  // Invariant: an airborne fighter always moves. It cannot hover, so wherever it has to wait (at its holding point,
+  // at the last known place of a track, at the Russian border, beside a slow drone) it flies a circle.
+
+  /**
+   * Fly towards a point and stop stopKm short of it. Returns 'moving', 'arrived', or 'blocked' when the next step
+   * would lead into Russia; a blocked fighter has not moved.
+   */
+  function fly(f, to, dt, stopKm = 0) {
     const d = distKm(f.pos, to), step = speedKmS * dt;
-    if (d > 0.01) f.heading = bearingDeg(f.pos, to);
-    const next = d <= step ? to.slice() : destination(f.pos, f.heading, step);
-    if (world.inRussia(next)) return false;
+    if (d <= stopKm + 0.01) return 'arrived';
+    f.heading = bearingDeg(f.pos, to);
+    const go = Math.min(step, d - stopKm);
+    const next = go >= d ? to.slice() : destination(f.pos, f.heading, go);
+    if (world.inRussia(next)) return 'blocked';
     f.pos = next;
-    return d <= step;
+    return go >= d - stopKm - 0.01 ? 'arrived' : 'moving';
+  }
+
+  /**
+   * A centre for a circle of radius r that stays out of Russia: the wanted centre, moved towards the fighter's base
+   * in steps of 1 km until the land border is more than r + 0.5 km away and 24 points of the circle are clear (the
+   * second test covers Russian waters, which the border line does not include).
+   */
+  function clearCentre(f, centre, r) {
+    let c = centre;
+    for (let k = 0; k < 60; k++) {
+      let clear = !world.inRussia(c) && world.distToRussiaKm(c) > r + 0.5;
+      for (let a = 0; a < 360 && clear; a += 15) if (world.inRussia(destination(c, a, r))) clear = false;
+      if (clear) return c;
+      c = destination(c, bearingDeg(c, f.base), 1);
+    }
+    return c;
+  }
+
+  /** Begin a clockwise circle of radius r, entered at the point nearest to the fighter's present place. */
+  function startCircle(f, centre, r) {
+    const c = clearCentre(f, centre, r);
+    f.circle = { c, r };
+    f.phase = distKm(c, f.pos) > 0.01 ? bearingDeg(c, f.pos) : f.heading + 180;
+  }
+
+  /** Advance along a circle around a centre that clearCentre() has approved. */
+  function circleStep(f, centre, r, dt) {
+    const turn = loiterKmS * dt / r * R2D;
+    let p = destination(centre, norm360(f.phase + turn), r);
+    if (world.inRussia(p)) { f.phase = norm360(f.phase - turn); p = destination(centre, f.phase, r); }   // between two tested points: turn back
+    else f.phase = norm360(f.phase + turn);
+    f.pos = p; f.heading = norm360(f.phase + 90);
+  }
+
+  /** Go to a point and circle there; near a border that bars the way, circle on this side of it. */
+  function goAndWait(f, goal, r, dt) {
+    if (f.circle) {
+      // leave the circle when the goal has moved away from it and the way is open
+      if (distKm(goal, f.circle.c) > 2.5 * f.circle.r && !world.inRussia(goal)) f.circle = null;
+      else { circleStep(f, f.circle.c, f.circle.r, dt); return; }
+    }
+    const how = fly(f, goal, dt, r);
+    if (how === 'arrived') startCircle(f, goal, r);
+    else if (how === 'blocked') startCircle(f, destination(f.pos, bearingDeg(f.pos, f.base), HOLD_KM), HOLD_KM);
+  }
+
+  /** The movement of a fighter that has no drone: home to its base, or to its holding point. */
+  function idle(f, dt) {
+    if (f.state === 'return') { if (fly(f, f.base, dt) === 'arrived') { f.state = 'ground'; f.heading = 0; } }
+    else if (f.hold) goAndWait(f, f.hold, HOLD_KM, dt);
   }
 
   function release(f, drone, t) {
     if (drone) released.set(drone.id, t);
-    f.droneId = null; f.lastKnown = null; f.lostT = null; f.outT = null;
+    f.droneId = null; f.lastKnown = null; f.lostT = null; f.outT = null; f.circle = null; f.anchor = null;
     f.state = f.hold ? 'transit' : 'return';
   }
 
@@ -116,12 +179,14 @@ export function makeDefence(world, P, rng, opts = {}) {
         if (f.state === 'scramble') {
           if (t >= f.readyT) { f.state = 'transit'; emit('airborne', null, { base: f.name }); }
         } else if (f.state === 'transit') {
-          if (drone && drone.status !== STATUS.FLYING) { release(f, null, t); continue; }
+          if (drone && drone.status !== STATUS.FLYING) { release(f, null, t); idle(f, dt); continue; }
           const goal = f.lastKnown || f.hold;
-          if (!goal) { f.state = 'return'; continue; }
-          fly(f, goal, dt);
+          if (!goal) { f.state = 'return'; idle(f, dt); continue; }
+          goAndWait(f, goal, f.lastKnown ? NEAR_KM : HOLD_KM, dt);
           if (drone && distKm(f.pos, drone.pos) < 4) {
             f.state = 'shadow'; f.nextPassT = t; f.lastReasons = ''; f.outT = null;
+            f.circle = null; f.anchor = clearCentre(f, drone.pos, passKm);
+            f.phase = distKm(f.anchor, f.pos) > 0.01 ? bearingDeg(f.anchor, f.pos) : f.heading + 180;
             emit('intercept', drone, { base: f.name });
           } else if (f.droneId != null && !threatIds.has(f.droneId)) {
             // No track, or a track that no longer points at Estonia.
@@ -129,15 +194,29 @@ export function makeDefence(world, P, rng, opts = {}) {
             if (t - f.lostT > SEARCH_END_S) { release(f, drone, t); emit('search-ended', null, { base: f.name }); }
           }
         } else if (f.state === 'shadow') {
-          if (!drone || drone.status !== STATUS.FLYING) { release(f, null, t); continue; }
+          if (!drone || drone.status !== STATUS.FLYING) { release(f, null, t); idle(f, dt); continue; }
+          // The fighter circles the drone, because it cannot fly as slowly as the drone does. Over Russia the drone
+          // is out of reach, and the fighter keeps circling the last place where it could follow.
           const overRussia = world.inRussia(drone.pos);
-          if (!overRussia) { f.pos = drone.pos.slice(); f.heading = drone.heading; }
+          if (drone.speedKmh >= P.fighterMinKmh) {
+            // a fast drone: the fighter flies alongside, and circles on this side of the border when the drone leaves
+            if (!overRussia) { f.pos = drone.pos.slice(); f.heading = drone.heading; f.circle = null; }
+            else { if (!f.circle) startCircle(f, destination(f.pos, bearingDeg(f.pos, f.base), HOLD_KM), HOLD_KM); circleStep(f, f.circle.c, f.circle.r, dt); }
+          } else {
+            // The centre of the circle follows the drone, never faster than the drone flies, so that the fighter's
+            // own speed over the ground stays well above its minimum.
+            const want = overRussia ? f.anchor : clearCentre(f, drone.pos, passKm);
+            const gap = distKm(f.anchor, want), reach = drone.speedKmh / 3600 * dt;
+            f.anchor = gap <= reach ? want : destination(f.anchor, bearingDeg(f.anchor, want), reach);
+            circleStep(f, f.anchor, passKm, dt);
+          }
           // Before the first entry the fighter waits beside the drone over allied territory.
           if (drone.inEE) f.outT = null;
           else if ((drone.eeEntries > 0 || overRussia) && f.outT == null) f.outT = t;
           if (f.outT != null && t - f.outT >= ESCORT_END_S) {
             emit('escort-ended', drone, { base: f.name });
             release(f, drone, t);
+            idle(f, dt);
             continue;
           }
           if (t >= f.nextPassT && drone.inEE) {
@@ -157,9 +236,7 @@ export function makeDefence(world, P, rng, opts = {}) {
               } else emit('fire-missed', drone, { base: f.name });
             }
           }
-        } else if (f.state === 'return') {
-          if (fly(f, f.base, dt)) { f.state = 'ground'; f.heading = 0; }
-        }
+        } else if (f.state === 'return') idle(f, dt);
       }
     }
   };

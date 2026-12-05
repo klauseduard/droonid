@@ -26,11 +26,12 @@ export const VIEWS = {
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani 857 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi: otse Ukrainast ja üle Valgevene territooriumi. Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Mõlemad on tinglikud, sest täpseid teekondi ja seadmete asukohti ei avaldata.</p>
+<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. Muud kinnitust Valgevene kohal lendamisele selle mudeli koostamisel ei leidunud.</p>
+<p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ja seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges sealt 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Skeemi idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Lähenemissuunad ja kolm katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Kaugused on mõõdetud mööda kera pinda.',
+      + box('Lähenemissuunad ja kolm suurt katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Valdai õhutõrje: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
         'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärgi lähikaitse on mudeli oletus.'),
-    src: ['kv0412', 'herem', 'ne']
+    src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
     title: 'Miks radar ei näe ja miks ei tulistata',
@@ -94,12 +95,12 @@ export const SCENARIOS = [
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud nad ohutult tulistada: kaitseminister, ERR 11.11.2026.',
         'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate ooteala Lõuna-Eesti kohal ja nende õhkutõusu aeg.'),
     src: ['herem', 'err1111'] },
-  { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Ust-Lugale', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
+  { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Soome lahe äärde', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
-    html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga sadama suunas. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng on erinev.</p>
+    html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng on erinev.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
       + box('Põhjused, miks droon eksib; kuni 80 protsenti droonidest peatab õhutõrje; Eesti ohuteavituse ja tulistamise piirangud: kaitseministri postitus ja kaitseväe artikkel.',
-        'Kõik tõenäosused ja suurused. Need on loetletud vahekaardil «Reeglid».'),
+        'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Reeglid». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }
 ];
 

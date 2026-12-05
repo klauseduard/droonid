@@ -56,7 +56,7 @@ export const RULES = [
     text: 'Üle 500 meetri kõrgusel lendavat drooni on raketiga suhteliselt turvaline hävitada. 100 meetri kõrgusel või madalamal lõhkev rakett saadab oma hävitava toime ka maapinna suunas, seega mudelis nii madalal ei tulistata.' },
   { id: 'kiirusevahe', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Kiiruste vahe',
-    text: 'Hävitaja väikseim kiirus on kaitseministri näites 220 km/h ja drooni kiirus 150 km/h. Hävitaja ei saa drooni kannul püsida, vaid möödub sellest ja peab tegema uue ringi. Mudelis on iga möödalend üks võimalus; ringi kestus on oletus.' },
+    text: 'Hävitaja väikseim kiirus on kaitseministri näites 220 km/h ja drooni kiirus 150 km/h. Hävitaja ei saa drooni kannul püsida, vaid möödub sellest ja peab tegema uue ringi. Mudelis lendab hävitaja drooni ümber ringe ja iga ring on üks võimalus tulistada. Ka oodates lendab hävitaja ringe, sest õhus paigal seista ta ei saa. Ringi kestus ja kiirus on oletused.' },
   { id: 'soojus', group: 'tuli', basis: 'allikas', src: ['herem'], numbers: 'oletus',
     title: 'Soojusjälg',
     text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Mudelis on kolbmootoriga drooni tabamise tõenäosus seetõttu väike; arv on oletus.' },
@@ -105,6 +105,7 @@ export const PARAMS = {
 
   scrambleS:       { value: 600,  unit: 's',     basis: 'oletus',  label: 'Hävitajate õhkutõusu aeg' },
   fighterKmh:      { value: 900,  unit: 'km/h',  basis: 'oletus',  label: 'Hävitaja kiirus teel' },
+  loiterKmh:       { value: 450,  unit: 'km/h',  basis: 'oletus',  label: 'Hävitaja kiirus oodates ja drooni juures' },
   fighterMinKmh:   { value: 220,  unit: 'km/h',  basis: 'allikas', label: 'Hävitaja väikseim kiirus' },
   passS:           { value: 120,  unit: 's',     basis: 'oletus',  label: 'Uue möödalennu ringi kestus' },
   fireSafetyKm:    { value: 40,   unit: 'km',    basis: 'oletus',  label: 'Mööda lennanud raketi ohuala' },

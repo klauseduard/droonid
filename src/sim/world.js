@@ -27,15 +27,19 @@ export const LAUNCH = { west: [29.3, 51.3], east: [34.0, 51.85] };
 
 /**
  * Russian air defence and jamming. The first three are the dashed rings of the Defence Forces scheme (conditional
- * positions, 70 km radius as drawn on the source page). The zone at the target is an assumption of this model.
+ * positions, 70 km radius as drawn on the source page). The zones at the two ports are an assumption of this model.
+ * Valdai is background from public reports: RFE/RL counted about 50 air defence towers within 50 km of the
+ * presidential residence there (Meduza, 26.10.2026). It lies beside the eastern approach and is drawn small, because
+ * it protects a residence and says little about the routes.
  * adPerMin is the chance per minute that a drone inside is hit; see the rule 'kineetiline'.
  */
 export const ZONES = [
   { id: 'z-polotsk', c: [29.1, 55.2], rKm: 70, jam: true, spoof: true, adPerMin: 0.007, basis: 'skeem' },
   { id: 'z-smolensk', c: [33.7, 55.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.007, basis: 'skeem' },
-  { id: 'z-peterburi', c: [30.3, 59.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.03, basis: 'skeem' },
-  { id: 'z-ustluga', c: [28.39, 59.68], rKm: 35, jam: true, spoof: true, adPerMin: 0.085, basis: 'oletus' },
-  { id: 'z-primorsk', c: [28.61, 60.37], rKm: 35, jam: true, spoof: true, adPerMin: 0.085, basis: 'oletus' }
+  { id: 'z-peterburi', c: [30.3, 59.5], rKm: 70, jam: true, spoof: true, adPerMin: 0.012, basis: 'skeem' },
+  { id: 'z-ustluga', c: [28.39, 59.68], rKm: 35, jam: true, spoof: true, adPerMin: 0.075, basis: 'oletus' },
+  { id: 'z-primorsk', c: [28.61, 60.37], rKm: 35, jam: true, spoof: true, adPerMin: 0.075, basis: 'oletus' },
+  { id: 'z-valdai', c: [33.3, 57.98], rKm: 50, jam: true, spoof: false, adPerMin: 0.12, basis: 'taust', name: 'Valdai' }
 ];
 
 /** Baltic Air Policing bases. */

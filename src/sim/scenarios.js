@@ -20,21 +20,36 @@ function shifted(band, km) {
   });
 }
 
+/** How a mixed wave divides between the targets, and which share of each target's drones takes the eastern approach. */
+const TARGET_SHARE = [['ustluga', 0.55], ['primorsk', 0.25], ['peterburi', 0.2]];
+const EAST_SHARE = { ustluga: 0.3, primorsk: 0.6, peterburi: 1 };
+
 /**
- * A wave of drones towards the ports on the Gulf of Finland.
- * opts: { seed, count, target: 'ustluga' | 'primorsk' | 'peterburi' | 'mixed', jetShare, highShare, launchSpanMin, params, jamming }
+ * The route of one drone: along one of the two approach directions of the scheme, then to the target. A drone for
+ * Ust-Luga on the eastern approach leaves it at 58.3° N and turns west.
+ */
+function routeFor(targetId, band, sideKm) {
+  const along = band === 'east' && targetId === 'ustluga' ? BANDS.east.slice(0, 8) : BANDS[band];
+  return shifted(along, sideKm).concat([TARGETS[targetId].p]);
+}
+
+/**
+ * A wave of drones towards the targets on the Gulf of Finland, on both approach directions of the scheme.
+ * opts: { seed, count, target: 'mixed' | 'ustluga' | 'primorsk' | 'peterburi', jetShare, highShare, launchSpanMin, params, jamming }
  * jamming scales the radius of every zone (1 = as drawn, 0 = no zones).
+ * Which target a drone has and which approach it takes are assumptions; the scheme shows the two directions only.
  */
 export function waveScenario(opts = {}) {
-  const o = Object.assign({ seed: 1, count: 40, target: 'ustluga', jetShare: 0, highShare: 0.2, launchSpanMin: 90, jamming: 1 }, opts);
+  const o = Object.assign({ seed: 1, count: 40, target: 'mixed', jetShare: 0, highShare: 0.2, launchSpanMin: 90, jamming: 1 }, opts);
   const rng = makeRng(o.seed * 7919 + 13);
   const P = o.params || {};
   const drones = [];
   for (let i = 0; i < o.count; i++) {
-    const targetId = o.target === 'mixed' ? rng.pick(['ustluga', 'ustluga', 'primorsk', 'peterburi']) : o.target;
-    const band = targetId === 'peterburi' ? 'east' : 'west';
+    let targetId = o.target;
+    if (targetId === 'mixed') { let u = rng.next(); targetId = TARGET_SHARE.find(([, share]) => (u -= share) < 0)[0]; }
+    const band = rng.chance(EAST_SHARE[targetId]) ? 'east' : 'west';
     const side = rng.normal() * 12;
-    const route = shifted(BANDS[band], side).concat([TARGETS[targetId].p]);
+    const route = routeFor(targetId, band, side);
     let configError = null;
     if (rng.chance(val('pConfigError', P))) {
       const k = 2 + Math.floor(rng.next() * (route.length - 4));
@@ -49,7 +64,7 @@ export function waveScenario(opts = {}) {
       route, launchT: Math.round(rng.range(0, o.launchSpanMin * 60) / 10) * 10,
       altM: high ? Math.round(rng.range(200, 900) / 10) * 10 : Math.round(rng.range(50, 95) / 5) * 5,
       speedKmh: jet ? val('jetSpeedKmh', P) : val('speedKmh', P),
-      rangeKm: val('rangeKm', P), kind: rng.chance(0.3) ? 'decoy' : 'strike', jet, configError
+      rangeKm: val('rangeKm', P), kind: rng.chance(0.3) ? 'decoy' : 'strike', jet, configError, targetId, band
     });
   }
   drones.sort((a, b) => a.launchT - b.launchT);

@@ -253,6 +253,11 @@ export const SOURCES = {
     "t": "Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL",
     "u": "https://www.openstreetmap.org/copyright"
   },
+  "meduzaValdai": {
+    "s": "Meduza, 26.10.2026 (Raadio Vaba Euroopa)",
+    "t": "Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50",
+    "u": "https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts"
+  },
   "ne": {
     "s": "Natural Earth",
     "t": "Rannajooned, järved ja riikide piirjooned: Natural Earth, avalik omand",

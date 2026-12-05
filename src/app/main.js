@@ -18,7 +18,7 @@ import { onThemeChange } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 37, border: null };
+const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 27, border: null };
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null;
 
@@ -287,7 +287,7 @@ function start() {
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident });
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onReady: () => { if (state.run) render(); } });
   } catch (err) {
     fail('Kaarti ei saanud avada: brauser ei luba WebGL-i kasutada või kaarditeek jäi laadimata.');
     showFallback();
@@ -322,5 +322,5 @@ function showFallback() {
 }
 
 // exported for tests in the browser console
-window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText };
+window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText, map: () => mapView && mapView.map };
 start();

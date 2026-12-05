@@ -107,8 +107,8 @@ function buildStyle(c, data) {
       { id: 'limit', type: 'line', source: 'limit', minzoom: DETAIL_Z, paint: { 'line-color': c.teal, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
       { id: 'border-ru', type: 'line', source: 'border-ru', minzoom: DETAIL_Z, paint: { 'line-color': c.ink, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
       { id: 'bands', type: 'fill', source: 'bands', paint: { 'fill-color': c.violet, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.17, 6.4, 0.07] } },
-      { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': 0.09 } },
-      { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': 1.4, 'line-dasharray': [4, 3] } },
+      { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
+      { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
       sym('ticks', 'ticks', { maxzoom: 6.4 }),
       { id: 'nov11', type: 'line', source: 'nov11', paint: { 'line-color': c.muted, 'line-width': 1.6, 'line-dasharray': [3, 3] } },
@@ -141,6 +141,7 @@ function labelList() {
     ['Vilnius', 25.28, 54.69, 'town big', 4.2, 20, 'left'], ['Helsingi', 24.94, 60.17, 'town big', 4.2, 20, 'right'], ['Moskva', 37.62, 55.75, 'town big', 3.8, 20, 'left'],
     ['Pihkva', 28.33, 57.82, 'town big', 5.6, 20, 'left'], ['857 km', 30.1, 56.3, 'measure', 3.9, 6.4, 'left'],
     ['Ust-Luga', 28.39, 59.68, 'target', 0, 20, 'left'], ['Primorsk', 28.61, 60.37, 'target', 0, 20, 'left'], ['Peterburi', 30.31, 59.94, 'target', 0, 20, 'left'],
+    ['Valdai', 33.3, 57.98, 'note', 4.2, 7.5],
     ['Ämari', 24.21, 59.26, 'base', 5.8, 20, 'bottom'], ['Šiauliai', 23.395, 55.894, 'base', 4.6, 20, 'bottom']
   ].map(([text, lon, lat, cls, z0, z1, anchor]) => ({ text, p: [lon, lat], cls, z0, z1, anchor: anchor || 'center' }));
   for (const t of TOWNS) {
@@ -164,7 +165,7 @@ export function createMapView(container, geo, handlers = {}) {
 
   // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.
   dyn.incidents = incidentFeatures();
-  dyn.zones = zoneFeatures(ZONES.filter((z) => z.basis === 'skeem'));
+  dyn.zones = zoneFeatures(ZONES.filter((z) => z.basis !== 'oletus'));
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const b0 = CAMERAS.eesti.box;
@@ -235,7 +236,12 @@ export function createMapView(container, geo, handlers = {}) {
     return fc(out);
   }
 
-  map.on('load', () => { applyToggles(); refreshLabels(); });
+  // Data that was set before the style finished loading went into `dyn` only; hand it to the sources now.
+  map.on('load', () => {
+    for (const id of Object.keys(dyn)) { const s = map.getSource(id); if (s) s.setData(dyn[id]); }
+    applyToggles(); refreshLabels();
+    if (handlers.onReady) handlers.onReady();
+  });
   map.on('click', 'incidents', (e) => { if (e.features && e.features[0] && handlers.onIncident) handlers.onIncident(e.features[0].properties.id); });
   map.on('mouseenter', 'incidents', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'incidents', () => { map.getCanvas().style.cursor = ''; });
@@ -320,7 +326,7 @@ export function createMapView(container, geo, handlers = {}) {
     run = r; trailKey = -1; markKey = -1;
     if (!r) {
       for (const id of ['plan', 'trails', 'links', 'tracklinks', 'marks', 'ghosts', 'tracks', 'drones', 'fighters']) setData(id, EMPTY);
-      setData('zones', zoneFeatures(ZONES.filter((z) => z.basis === 'skeem')));
+      setData('zones', zoneFeatures(ZONES.filter((z) => z.basis !== 'oletus')));
       if (alerted) { alerted = ''; applyToggles(); }
       return;
     }
@@ -356,7 +362,8 @@ export function createMapView(container, geo, handlers = {}) {
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
     setLayers({ scheme, nov11, incidents }) {
       showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
-      whenReady(() => { applyToggles(); refreshLabels(); });
+      refreshLabels();
+      whenReady(applyToggles);
     },
     selectIncident(id) {
       selectedIncident = id;
