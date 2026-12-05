@@ -11,6 +11,8 @@ import { runScenario } from '../sim/sim.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD, COUNTRY_NAME } from '../content/abroad.js';
+import { createSound } from './sound.js';
+import { heardAt, pickListener } from '../sim/listener.js';
 import { CLAIMS, CLAIM_AFTER, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
@@ -23,7 +25,7 @@ const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
   abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' },
-  claim: null,
+  claim: null, listener: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null;
@@ -285,6 +287,24 @@ function drawBar() {
 // ---------- playback ----------
 
 let lastNow = 0, rafId = 0;
+
+// ---------- sound ----------
+let sound = null;
+/** Show or hide the listener and the note beside the button, to match the state of the sound. */
+function syncSound() {
+  const on = !!(sound && sound.on), l = state.listener;
+  $('sound').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('sound').disabled = !l;
+  $('sound').title = l ? '' : 'Selles lennus ei lenda droon ühegi kuulaja lähedalt mööda';
+  mapView.setListener(on && state.run ? l : null);
+  $('sound-note').hidden = !(on && l);
+  if (on && l) $('sound-note').textContent = 'Sünteesitud heli, mitte salvestis. Kostab nii, nagu kuulaja seisaks ' + (l.name ? 'kaardil märgitud kohas (' + l.name + ').' : 'kaardil märgitud kohas.');
+}
+function hear() {
+  if (!sound || !sound.on) return;
+  const audible = state.playing && state.run && state.listener && state.view !== 'piiriala';
+  sound.update(audible ? heardAt(state.run, state.t, state.listener.p, state.run.P) : [], !!audible, audible ? state.run.P : null);
+}
 /** A time of the run as the reader sees it: the time of day where the scenario knows it, otherwise time since the start. */
 function clockText(t) { return state.clock0 == null ? hm(t) : hm(((t + state.clock0) % 86400 + 86400) % 86400); }
 
@@ -308,6 +328,7 @@ function render() {
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);
   panel.setTime(state.t);
+  hear();
 }
 function tick(now) {
   rafId = 0;
@@ -324,6 +345,7 @@ function setPlaying(on) {
   $('play').setAttribute('aria-pressed', state.playing ? 'true' : 'false');
   $('play').textContent = state.playing ? 'Peata' : 'Esita';
   if (state.playing && !rafId) { lastNow = performance.now(); rafId = requestAnimationFrame(tick); }
+  hear();
 }
 
 // ---------- state changes ----------
@@ -334,6 +356,7 @@ function setView(view, keepCamera) {
   if (state.scenario === 'suudistused' && view !== 'regioon') { state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; }
   if (view === 'euroopa' && state.run) { setPlaying(false); state.scenario = 'juhtumid'; $('scenario').value = 'juhtumid'; state.run = null; state.spec = null; mapView.setRun(null); panel.setRun(null); }
   state.view = view;
+  hear();
   $('app').dataset.view = view;
   for (const b of document.querySelectorAll('.views .btn')) b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
   const scene = view === 'piiriala';
@@ -387,7 +410,8 @@ function setScenario(id) {
   state.scenario = id;
   $('scenario').value = id;
   if (id === 'juhtumid' || id === 'suudistused') {
-    state.run = null; state.spec = null; state.clock0 = null;
+    state.run = null; state.spec = null; state.clock0 = null; state.listener = null;
+    syncSound();
     mapView.setRun(null);
     panel.setRun(null);
     setView(id === 'suudistused' ? 'regioon' : state.view === 'piiriala' ? 'eesti' : state.view);
@@ -401,6 +425,9 @@ function setScenario(id) {
   state.t = Math.min(sc.start, state.run.stats.endT);
   state.speed = sc.speed; $('speed').value = String(sc.speed);
   mapView.setRun(state.run, state.spec);
+  state.listener = pickListener(world, state.run, state.spec);
+  if (sound && sound.on && !state.listener) sound.stop();
+  syncSound();
   const entry = state.run.events.find((e) => e.type === 'enter-ee');
   state.clock0 = state.spec.clock0S != null ? state.spec.clock0S : state.spec.clockAtEntryS != null && entry ? state.spec.clockAtEntryS - entry.t : null;
   noticeKey = null;
@@ -482,6 +509,12 @@ function start() {
   select.addEventListener('change', () => setScenario(select.value));
   for (const b of document.querySelectorAll('.views .btn')) b.addEventListener('click', () => setView(b.dataset.view));
   $('play').addEventListener('click', () => setPlaying(!state.playing));
+  $('sound').addEventListener('click', () => {
+    if (!sound) sound = createSound();
+    if (sound.on) sound.stop(); else if (!sound.start()) { $('sound').disabled = true; $('sound').title = 'See brauser ei võimalda heli esitada'; return; }
+    syncSound();
+    hear();
+  });
   $('speed').addEventListener('change', (e) => { state.speed = Number(e.target.value); });
   $('again').addEventListener('click', () => { state.seed++; setScenario('wave'); });
   $('notice-more').addEventListener('click', () => panel.select('ohuteavitus'));
@@ -522,5 +555,5 @@ function showFallback() {
 }
 
 // exported for tests in the browser console
-window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText, map: () => mapView && mapView.map };
+window.__droonid = { state, world, setScenario, setView, EXAGGERATION, eventText, map: () => mapView && mapView.map, sound: () => sound };
 start();

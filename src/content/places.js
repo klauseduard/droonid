@@ -9,7 +9,7 @@ export const PLACES = [
     html: '<p>Naftasadam Soome lahe põhjakaldal, Eesti piirist umbes 100 kilomeetri kaugusel. Ukraina ründas seda koos Ust-Lugaga 23.–25. märtsil 2026.</p>',
     src: ['wBalt'] },
   { id: 'peterburi', p: [30.31, 59.94], icon: 'target', title: 'Peterburi',
-    html: '<p>Kaitseväe skeemi idapoolne lähenemissuund viib Peterburi poole. 18. oktoobril 2026 plahvatas Leedus Ukraina droon, mis kuulus Leedu kaitseministri sõnul Peterburi piirkonna rünnakusse.</p>',
+    html: '<p>Kaitseväe avaldatud joonisel on Ukraina droonidel Venemaa sihtmärkideni kaks teed; idapoolne viib Peterburi poole. 18. oktoobril 2026 plahvatas Leedus Ukraina droon, mis kuulus Leedu kaitseministri sõnul Peterburi piirkonna rünnakusse.</p>',
     src: ['kv0412', 'lrt'] },
   { id: 'amari', p: [24.21, 59.26], icon: 'base', title: 'Ämari',
     html: '<p>Õhuväe lennubaas Harjumaal. NATO liitlaste hävitajad valvavad Balti riikide õhuruumi rotatsiooni korras siit ja Leedust Šiauliaist.</p><p>19. mail 2026 tulistas Balti õhuturbe Rumeenia F-16 Põltsamaa vallas alla drooni. See oli esimene allatulistamine Eesti kohal.</p>',
@@ -18,7 +18,7 @@ export const PLACES = [
     html: '<p>Leedu õhuväe lennubaas ja teine Balti õhuturbe baas. 15. septembril 2026 tulistas Balti õhuturbe Itaalia Eurofighter Leedus alla Valgevenest tulnud Vene drooni Gerbera-2.</p>',
     src: ['wBalt'] },
   { id: 'valdai', p: [33.3, 57.98], icon: 'poi', title: 'Valdai', portrait: true,
-    html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümber 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni: peaaegu pool Moskva ja selle lähiümbruse tornide arvust.</p><p>Kaardil on Valdai sellepärast, et kaitseväe skeemi idapoolne lähenemissuund möödub sellest umbes 60 kilomeetri kauguselt. Õhutõrje on siia koondatud residentsi kaitseks. Tabamise tõenäosus selles ringis on mudeli oletus.</p>',
+    html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümber 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni: peaaegu pool Moskva ja selle lähiümbruse tornide arvust.</p><p>Kaardil on Valdai sellepärast, et Ukraina droonide idapoolne tee möödub sellest kaitseväe avaldatud joonisel umbes 60 kilomeetri kauguselt. Õhutõrje on siia koondatud residentsi kaitseks. Tabamise tõenäosus selles ringis on mudeli oletus.</p>',
     caption: 'Foto: Kremlin.ru, CC BY 4.0',
     src: ['meduzaValdai', 'kv0412', 'putinFoto'] }
 ];
@@ -26,10 +26,10 @@ export const PLACES = [
 /** Infobox texts for the dashed rings, by the `basis` of the zone. */
 export const ZONE_INFO = {
   skeem: { title: 'Venemaa õhutõrje ja segamine',
-    html: '<p>Katkendring kaitseväe skeemilt «Drooniintsidendid 2026». Asukoht ja suurus on tinglikud, sest seadmete täpseid asukohti ei avaldata.</p><p>Mudelis kaotab droon sellises ringis satelliitnavigatsiooni signaali ja võib saada tabamuse. Tabamise tõenäosus on oletus.</p>',
+    html: '<p>Katkendring kaitseväe avaldatud jooniselt «Drooniintsidendid 2026». Asukoht ja suurus on tinglikud, sest seadmete täpseid asukohti ei avaldata.</p><p>Mudelis kaotab droon sellises ringis satelliitnavigatsiooni signaali ja võib saada tabamuse. Tabamise tõenäosus on oletus.</p>',
     src: ['kv0412'] },
   'z-polotsk': { title: 'Segamine Valgevene kohal',
-    html: '<p>Katkendring kaitseväe skeemilt «Drooniintsidendid 2026». Skeemil asub see Valgevenes; asukoht ja suurus on tinglikud.</p><p>Mudelis kaotab droon siin satelliitnavigatsiooni signaali. Tabamusi mudel siia ei paiguta, sest ükski allikas ei ütle, et droone Valgevene kohal alla tulistatakse.</p>',
+    html: '<p>Katkendring kaitseväe avaldatud jooniselt «Drooniintsidendid 2026». Joonisel asub see Valgevenes; asukoht ja suurus on tinglikud.</p><p>Mudelis kaotab droon siin satelliitnavigatsiooni signaali. Tabamusi mudel siia ei paiguta, sest ükski allikas ei ütle, et droone Valgevene kohal alla tulistatakse.</p>',
     src: ['kv0412'] },
   oletus: { title: 'Sihtmärgi lähikaitse',
     html: '<p>See ring on mudeli oletus: sadamat, mida korduvalt rünnatakse, kaitstakse õhutõrje ja segamisega. Asukoht, suurus ja tabamise tõenäosus on oletused.</p>',

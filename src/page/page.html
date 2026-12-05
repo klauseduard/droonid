@@ -48,12 +48,15 @@
         <button type="button" class="btn pri" id="play" aria-pressed="false">Esita</button>
         <label class="pick" for="speed">Kiirus
           <select id="speed">
+            <option value="1">Tegelik kiirus</option>
             <option value="60">1 min sekundis</option>
             <option value="300">5 min sekundis</option>
             <option value="900">15 min sekundis</option>
           </select>
         </label>
+        <button type="button" class="btn" id="sound" aria-pressed="false">Heli</button>
         <button type="button" class="btn" id="again" hidden>Uus läbimäng</button>
+        <span class="sound-note" id="sound-note" hidden></span>
       </div>
       <div class="scene-ctl" id="scene-ctl" hidden>
         <button type="button" class="btn pri" id="scene-play" aria-pressed="false">Esita</button>

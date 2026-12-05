@@ -180,6 +180,7 @@ export function lt2507Scenario() {
   const at = (vertex) => Math.round(lineLengthKm(path.slice(0, vertex + 1)) / kmh * 3600 / 10) * 10;
   return {
     id: 'lt2507', kind: 'reconstruction', seed: 7, zones: [], bounds: [20, 52.5, 30, 57.5],
+    listener: { name: 'Vilnius', p: [25.28, 54.69] },
     clock0S: 5 * 3600 - at(2),   // over Vilnius at about 05:00
     scripted: {
       alerts: [],

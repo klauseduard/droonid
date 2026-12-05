@@ -60,7 +60,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 39` and `fail 0`.
+Success ends with `pass 41` and `fail 0`.
 
 Build the page:
 
@@ -123,6 +123,9 @@ the Russian side of the border.
 - Beside a slow drone a fighter flies a racetrack that travels with the
   drone. The speed, the leg length and the turn radius are assumptions; no
   source describes the pattern that the pilots flew.
+- The sound is synthesised in the browser (`src/app/sound.js`) and is off until
+  the reader turns it on. It is no recording of any drone. Pitch, timbre and
+  the distance at which a drone stops being audible are assumptions.
 - Text labels on the map are DOM elements and do not avoid each other. Labels
   appear by zoom level instead.
 

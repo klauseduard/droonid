@@ -35,11 +35,11 @@ export const VIEWS = {
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang sellele, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
-<p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Skeemi idapoolne nool möödub sellest lääne poolt.</p>
+<p>Laiad violetsed nooled näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Need on võetud kaitseväe avaldatud jooniselt. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang sellele, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
+<p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe skeemilt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
-        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Skeemi läänepoolseim ring asub Valgevenes; seal droone mudelis ainult segatakse, kuid ei tabata.'),
+      + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe avaldatud jooniselt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Joonise läänepoolseim ring asub Valgevenes; seal droone mudelis ainult segatakse, kuid ei tabata.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
@@ -65,7 +65,7 @@ export const SCENARIOS = [
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
 <p>Sinakasroheline romb on jälg Eesti õhupildis. Droon lendab 80 meetri kõrgusel, seetõttu on ta nähtav ainult lõiguti. Vahepeal liigub romb edasi ennustuse järgi.</p>`
-      + box('Lähenemissuund: kaitseväe skeem. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseministri postitus.',
+      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseministri postitus.',
         'Teekonnapunktid, lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
     src: ['kv0412', 'herem'] },
   { id: 'seadistus', group: 'Näidislend', label: 'Vale teekonnapunkt', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
@@ -215,7 +215,7 @@ export const LEGEND = [
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
   ['target', 'sihtmärk', 'kaart lend'],
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend'],
-  ['band', 'lähenemissuund kaitseväe skeemil', 'kaart lend'],
+  ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend'],
   ['limit', 'territoriaalmere piir', 'kaart lend'],
   ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
   ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],

@@ -255,6 +255,12 @@ export function createMapView(container, geo, handlers = {}) {
     el.className = 'lbl inc sel'; el.hidden = true;
     return { el, marker: new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -14] }).setLngLat([25, 55]).addTo(map) };
   })();
+  // where the sound is heard from; shown only while sound is on
+  const listenerLabel = (() => {
+    const el = document.createElement('div');
+    el.className = 'lbl listener'; el.hidden = true;
+    return { el, marker: new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat([25, 58]).addTo(map) };
+  })();
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
@@ -447,6 +453,11 @@ export function createMapView(container, geo, handlers = {}) {
   return {
     map,
     setRun, renderFrame,
+    /** l: { name, p } or null. */
+    setListener(l) {
+      listenerLabel.el.hidden = !l;
+      if (l) { listenerLabel.el.textContent = l.name ? 'Kuulaja · ' + l.name : 'Kuulaja'; listenerLabel.marker.setLngLat(l.p); }
+    },
     resize() { map.resize(); limitZoom(); },
     /** Bring a point into view if it is outside the picture or near its edge; the zoom stays as it is. */
     reveal(p) {

@@ -170,3 +170,31 @@ test('28 July 2025: the script passes Vilnius at about 05:00 and ends at GaiÅ¾iÅ
   assert.equal(r.stats.enteredEE, 0);
   assert.equal(types(r).filter((t) => ['scramble', 'alert', 'intercept', 'shot-down'].includes(t)).length, 0);
 });
+
+test('the listener stands where a drone passes, and hears it approach and then leave', async () => {
+  const { pickListener, heardAt } = await import('../src/sim/listener.js');
+  const spec = buildScenario('lt2507'), r = runScenario(world, spec), l = pickListener(world, r, spec);
+  assert.equal(l.name, 'Vilnius');
+  const t = r.events.find((e) => e.key === 'lt2507-vilnius').t;
+  const before = heardAt(r, t - 60, l.p, r.P)[0], at = heardAt(r, t, l.p, r.P)[0], after = heardAt(r, t + 60, l.p, r.P)[0];
+  assert.ok(at.km < 0.6, `closest ${at.km.toFixed(2)} km`);
+  assert.equal(before.kind, 'small');
+  assert.ok(before.closingMs > 30 && after.closingMs < -30, `closing ${before.closingMs.toFixed(0)} then ${after.closingMs.toFixed(0)} m/s`);
+  assert.equal(heardAt(r, t - 600, l.p, r.P).length, 0);   // 27 km away: silence
+  for (const name of ['segamine', 'nov11', 'wave']) {
+    const s = buildScenario(name, { seed: 127, count: 40 }), run2 = runScenario(world, s), where = pickListener(world, run2, s);
+    assert.ok(where && world.overLand(where.p) && !world.inRussia(where.p), name);
+    let heard = 0;
+    for (const f of run2.frames) if (heardAt(run2, f.t, where.p, run2.P).length) heard++;
+    assert.ok(heard > 0, `${name}: nothing is ever heard at the listener`);
+  }
+});
+
+test('every rule names its basis and has a list of sources', async () => {
+  const { RULES } = await import('../src/sim/rules.js');
+  for (const r of RULES) {
+    assert.ok(['allikas', 'taust', 'oletus'].includes(r.basis), r.id);
+    assert.ok(Array.isArray(r.src), `${r.id}: src must be a list`);
+    if (r.basis === 'allikas') assert.ok(r.src.length > 0, `${r.id}: a sourced rule without a source`);
+  }
+});

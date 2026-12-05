@@ -81,6 +81,9 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .lbl.inc{font:600 12px var(--font-display);color:var(--violet)}
 .lbl.inc.sel{color:var(--pick)}
 .lbl.note{color:var(--muted);font-size:11px}
+.lbl.listener{font-weight:600;display:flex;align-items:center;gap:5px}
+.lbl.listener::before{content:'';width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;background:var(--plate);box-sizing:content-box}
+.sound-note{font:12.5px/1.35 var(--font-display);color:var(--muted);max-width:44ch}
 .lbl.measure{color:var(--violet);font-weight:600}
 .lbl.claim{color:var(--amber);font-weight:600}
 .maplibregl-popup-content{background:var(--plate);color:var(--ink);border:1px solid var(--ink);border-radius:var(--radius-md);box-shadow:none;padding:12px 14px 12px;font-family:var(--font-display);max-height:min(330px,46vh);overflow-y:auto}
