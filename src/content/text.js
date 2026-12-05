@@ -26,11 +26,11 @@ export const VIEWS = {
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang selle kohta, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
+<p>Laiad violetsed nooled on lähenemissuunad kaitseväe skeemi järgi. Kaitseväe sõnul näitavad Venemaa õhutõrjepositsioonide paigutus ja õhuhäirete järjestus, et ohtu oodatakse otse Ukrainast ja üle Valgevene territooriumi. See on hinnang sellele, kust Venemaa ohtu ootab. Kavandatud teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Eksinud droonide kohta ütleb kaitsevägi, et Lõuna-Eestit on ohustanud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Skeemi idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Skeemil näidatud lähenemissuunad ja kolm suurt katkendringi: kaitseväe skeem «Drooniintsidendid 2026», kantud üle lehelt ' + PAGE_NAME + '. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
-        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Skeemi läänepoolseim ring asub Valgevenes; seal mudel droone ainult segab, mitte ei taba.'),
+      + box('Kaitseväe skeem «Drooniintsidendid 2026» näitab lähenemissuundi ja kolme suurt katkendringi; need on kantud üle lehelt ' + PAGE_NAME + '. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+        'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Skeemi läänepoolseim ring asub Valgevenes; seal droone mudelis ainult segatakse, kuid ei tabata.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
@@ -91,7 +91,7 @@ export const SCENARIOS = [
     title: '11. november, Krabi',
     html: `<p>Droon lendas üle Leedu ja Läti ning sisenes Eesti õhuruumi Krabi piirkonnast. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
 <p>Teekond on joonistatud avalike teadete põhjal ja on ligikaudne. Drooni lennukõrgust ja kiirust ei ole avaldatud; mudel kasutab 80 meetrit ja 150 km/h. Nii kestab ülelend mudelis 19 minutit, kuigi kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h; sellisel kiirusel kestaks sama ülelend 5–12 minutit.</p>
-<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. Esimene põhjus, madal lennukõrgus, tuleneb oletatud 80 meetrist. See on mudeli arvutus, mitte toimunu kirjeldus.</p>`
+<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. Üks põhjus, madal lennukõrgus, tuleneb oletatud 80 meetrist. See on mudeli arvutus, mitte toimunu kirjeldus.</p>`
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Sama öö droonide kohta ütles kaitseminister, et liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud neid ohutult alla tulistada (ERR, 11.11.2026). Allikast ei selgu, kas see käib ka Krabi drooni kohta.',
         'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate baas (Ämari), ooteala Lõuna-Eesti kohal ja õhkutõusu aeg.'),
     src: ['herem', 'err1111'] },
@@ -99,7 +99,7 @@ export const SCENARIOS = [
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
-      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab Venemaa ja Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudelis peatab Venemaa õhutõrje keskmiselt umbes 70 protsenti.',
+      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudelis peatab Venemaa õhutõrje keskmiselt umbes 70 protsenti.',
         'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Reeglid». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }
 ];
