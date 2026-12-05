@@ -69,7 +69,7 @@ function showCommentary() {
 function showTypes() {
   let cards = '<div class="types">';
   for (const c of TYPES) cards += `<div class="type">${c.svg}<p class="task">${c.task}</p><h3>${c.name}</h3><p>${c.text}</p><p class="ex">${c.examples}</p></div>`;
-  cards += `</div><p class="ui">${TYPES_NOTE}</p><p class="ui">Kaardi all on kolm drooni, inimene ja FPV-droon samas mõõtkavas. ${SIZES_NOTE}</p>`;
+  cards += `</div><p class="ui">${TYPES_NOTE}</p><p class="ui">Kaardi all on samas mõõtkavas kolm suuremat drooni, inimene ja FPV-droon. ${SIZES_NOTE}</p>`;
   const more = TYPES_MORE.map((m) => `<details class="more"><summary>Taust: ${m.title}</summary><div>${m.html}</div></details>`).join('');
   panel.show({ eyebrow: 'Taust · avalikud allikad', title: 'Droonil on sõjas mitu ülesannet.', html: TYPES_INTRO + cards + more,
     src: [...new Set([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src)])] });
@@ -81,7 +81,7 @@ function showGulf() {
   const strip = (h) => h.replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '');
   let list = '<h3>Sihtmärgid</h3><ul class="targets">';
   for (const p of targets) list += `<li data-place="${p.id}"><b>${p.title}</b> ${strip(p.html)}</li>`;
-  list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome kaardil tähistavad sinna kukkunud droone.</p>';
+  list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome alal tähistavad sinna kukkunud droone.</p>';
   const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src), ...GULF_FINLAND_SRC])];
   panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Droonid on teel Venemaa naftasadamate ja tehaste poole.',
     html: GULF_TARGETS_INTRO + list + GULF_COUNT + GULF_FINLAND, src });

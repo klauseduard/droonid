@@ -27,9 +27,9 @@ export const GULF_PLACES = [
     html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi.</p>',
     src: ['milMorozov'] },
   { id: 'naro', kind: 'target', p: [26.98, 60.0], icon: 'hit', title: 'Suursaare lähedal, 11. november 2026', label: 'Suursaar',
-    html: '<p>Ust-Luga rünnaku ajal ründas Ukraina julgeolekuteenistus Soome lahel Vene raketikorvetti Naro-Fominsk. Kaitseväe diviisi ülema asetäitja sõnul sai laev mitu tabamust, pardal oli hukkunuid ja vigastatuid ning laev ei suutnud omal jõul edasi liikuda. Soome kaitsevägi kinnitas rünnakut.</p><p>Samal ööl viibis Soome õhuruumis umbes viis minutit droon, mida Soome uurib kui võimalikku õhuruumi rikkumist.</p>',
+    html: '<p>Ust-Lugale tehtud rünnaku ajal ründas Ukraina julgeolekuteenistus Soome lahel Vene raketikorvetti Naro-Fominsk. Eesti kaitseväe diviisi ülema asetäitja sõnul sai laev mitu tabamust, pardal oli hukkunuid ja vigastatuid ning laev ei suutnud omal jõul edasi liikuda. Soome kaitsevägi kinnitas rünnakut.</p><p>Samal ööl viibis Soome õhuruumis umbes viis minutit droon; Soome uurib juhtumit kui võimalikku õhuruumi rikkumist.</p>',
     src: ['errKalmus', 'yle1211', 'yle1111'] },
-  { id: 'sparta', kind: 'target', p: [26.36, 60.0], icon: 'hit', title: 'Vaindloost põhjas, 21. november 2026', label: 'Sparta II',
+  { id: 'sparta', kind: 'target', p: [26.36, 60.0], icon: 'hit', title: 'Vaindloost põhja pool, 21. november 2026', label: 'Sparta II',
     html: '<p>Vene kaubalaev Sparta II sai droonirünnakus kahjustada ja süttis. Politsei- ja piirivalveameti teatel toimusid plahvatused Eesti majandusvööndis rahvusvahelisel laevateel, Vaindloo saarest 11 meremiili põhja pool; laev triivis seejärel Soome vetesse.</p><p>Ukraina president kinnitas 24. novembril, et rünnaku korraldas Ukraina.</p>',
     src: ['errSparta', 'kiSparta'] },
   // --- Finland ---
@@ -48,39 +48,39 @@ export const GULF_PLACES = [
 /** One text for the four drones of spring 2026; the marks with group 'fi-kevad' open it. */
 export const GULF_GROUPS = {
   'fi-kevad': {
-    html: '<p>2026. aasta kevadel kukkus Soomes alla neli Ukraina drooni: 29. märtsil Kouvolast põhja pool ja Luumäkil, 31. märtsil Parikkalas ja 11. aprillil Iittis.</p><p>Soome keskkriminaalpolitsei ja piirivalve uurimise järgi pärinesid droonid Ukrainast ja neid ei olnud suunatud Soome. Nende eksimist mõjutasid satelliitnavigatsiooni segamine ja ilm. Uurimine lõpetati septembris.</p>',
+    html: '<p>2026. aasta kevadel kukkus Soomes alla neli Ukraina drooni: 29. märtsil Kouvolast põhja pool ja Luumäkil, 31. märtsil Parikkalas ning 11. aprillil Iittis.</p><p>Soome keskkriminaalpolitsei ja piirivalve uurimise järgi pärinesid droonid Ukrainast ja neid ei olnud suunatud Soome. Nende eksimist mõjutasid satelliitnavigatsiooni segamine ja ilm. Uurimine lõpetati septembris.</p>',
     src: ['mtvKRP']
   }
 };
 
 /** Finland's position, and the claims about it that the sources do not support. */
 export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
-<p>Soome seisukohal on märtsist saadik kolm osa, mida peaminister ja kaitseminister on korranud.</p>
+<p>Soome seisukoht koosneb märtsist saadik kolmest osast, mida peaminister ja kaitseminister on korranud.</p>
 <ol class="checks">
 <li><b>Ukrainal on õigus end kaitsta.</b> Peaminister kordas seda ka 21. novembril, päeval, mil Soome lahel sai droonirünnakus kahjustada Vene kaubalaev.</li>
 <li><b>Soome ei osale Ukraina operatsioonides ja Soome õhuruumi kasutamine nendeks on keelatud.</b> Kaitseminister ütles 4. mail, et Ukraina peab oma operatsioone kavandama nii, et droonide eksimise oht Venemaa segamise korral väheneks.</li>
-<li><b>Soome territooriumile eksinud droonid on lubamatud.</b> Kaitseminister nimetas neid taunitavaks ja ütles, et Soome on seda Ukrainale väga selgelt öelnud.</li>
+<li><b>Droonide eksimine Soome territooriumile on lubamatu.</b> Kaitseminister nimetas seda taunitavaks ja ütles, et Soome on seda Ukrainale väga selgelt öelnud.</li>
 </ol>
 <p>Novembris lisandus neljas osa. Pärast seda, kui Ukraina oli rünnanud Suursaare lähedal Vene sõjalaeva, ütles kaitseminister, et Soome on Ukrainale rääkinud, kui tundlik on kitsas Soome laht keskkonna ja tsiviillaevanduse ohutuse seisukohalt. 21. novembril nimetas ta päeva sündmusi sammuks tõsisemas suunas ja lisas, et ka see tuleneb Venemaa agressioonisõjast. Ukrainal on tema sõnul õigus end täiel määral kaitsta ja Soome toetab Ukrainat, kuid Soome lahel on riske ja ohte, millega tuleb arvestada.</p>
 <p>Pärast 24. novembrit ei leidunud selle mudeli koostamisel ühtegi uut seisukohavõttu presidendilt, peaministrilt ega ministritelt.</p>
 <h3>Mida Soome ei ole öelnud</h3>
 <ol class="checks">
-<li><b>«Soome mõistis Ukraina rünnakud hukka.»</b> Ei. Taunitavaks nimetas kaitseminister Soome territooriumile eksinud droone, mitte rünnakuid Venemaa sihtmärkidele.</li>
+<li><b>«Soome mõistis Ukraina rünnakud hukka.»</b> Ei. Taunitavaks nimetas kaitseminister droonide eksimist Soome territooriumile, mitte rünnakuid Venemaa sihtmärkidele.</li>
 <li><b>«Soome nõudis, et Ukraina lõpetaks rünnakud Soome lähedal.»</b> Sellist nõuet allikates ei ole. Välisminister ütles märtsis, et Soome ei esita Ukrainale nõudmisi selle kohta, milliseid sihtmärke Ukraina Venemaal ründab.</li>
 <li><b>«Soome avas õhuruumi» või «droonid stardivad Soomest».</b> Soome kaitsepolitsei nimetas aprillis tõele mittevastavaks väidet, et Soome on lubanud droone oma territooriumilt välja saata.</li>
 <li><b>«Venemaa suunab droone Soome sihilikult.»</b> President ütles 26. mail, et ei pea seda usutavaks. Uurijad nimetasid eksimise põhjustena segamist ja ilma; tahtlikkust nad ei tuvastanud.</li>
-<li><b>«Soome ei saa droone alla tulistada.»</b> Väide on täpsem: rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi.</li>
+<li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi.</li>
 <li><b>«15. mail lendas Uusimaa kohal Ukraina droon.»</b> Sel ööl anti Uusimaal ohuteade, kuid ametkondade teatel ühtegi eksinud drooni Soome ei jõudnud.</li>
 </ol>`;
 
 export const GULF_FINLAND_SRC = ['mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505'];
 
 /** What the drones aim at. The list of targets itself is built from the marks. */
-export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Venemaa loodeosa sihtmärkideni. Enamik sihtmärke kuulub nafta väljaveo ahelasse: sadamad, kus nafta ja naftasaadused laevadele laaditakse, ja tehas, kus naftat töödeldakse. Kaitseväe luurekeskuse ülema sõnul veab Venemaa Ust-Luga ja Primorski sadama kaudu välja 40 kuni 50 protsenti oma toornaftasaadustest.</p>
+export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Venemaa loodeosa sihtmärkideni. Enamik sihtmärke kuulub nafta väljaveo ahelasse: sadamad, kus nafta ja naftasaadused laevadele laaditakse, ja tehas, kus naftat töödeldakse. Kaitseväe luurekeskuse ülema sõnul ekspordib Venemaa Ust-Luga ja Primorski sadama kaudu «40 kuni 50 protsenti toornaftasaadusi».</p>
 <p>Ukraina põhjendab rünnakuid sellega, et nafta müügist saadav tulu rahastab sõda. Eesti peaminister ütles 25. märtsil sama: need on sadamad, mille kaudu Venemaa veab välja energiakandjaid ja saab raha sõja pidamiseks.</p>
-<p>Alates juunist on Ukraina teatanud ka rünnakutest sõjalistele sihtmärkidele: Kroonlinna mereväebaasile, lõhkeainetehasele ja novembris Balti laevastiku laevale Soome lahel. Mitut neist tabamustest ei ole Venemaa kinnitanud.</p>`;
+<p>Ukraina on teatanud ka rünnakutest sõjalistele sihtmärkidele: piirivalve jäämurdjale Viiburis, Kroonlinna mereväebaasile, lõhkeainetehasele ja novembris Balti laevastiku laevale Soome lahel. Mitut neist tabamustest ei ole Venemaa kinnitanud.</p>`;
 
 export const GULF_COUNT = `<h3>Kui palju droone</h3>
-<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Ühtegi koguarvu ei ole avaldatud. Olemas on Leningradi oblasti kuberneri teated selle kohta, mitu drooni ühel ööl alla tulistati: näiteks 150 ööl vastu 11. novembrit. Need on Venemaa väited allatulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
+<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Ühtegi koguarvu ei ole avaldatud. Olemas on Leningradi oblasti kuberneri teated selle kohta, mitu drooni ühel ööl alla tulistati: näiteks 150 ööl vastu 11. novembrit. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
 export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'herem', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111'];
