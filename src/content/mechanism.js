@@ -15,7 +15,8 @@ export const TOPIC_TEXT = {
   claimsHint: 'Ajajoonel on iga väide ja vastus eraldi märk. Klõpsa märgil, et lugeda väidet või vastust.',
   claimsMap: 'Kaardil on mõõdetud lühim tee lähimast Ukraina alast Ust-Lugani.',
   claimsStage: 'Klõpsa märgil, et avada väide või vastus.',
-  backToFlight: 'Lennu juurde'
+  backToFlight: 'Lennu juurde',
+  toTypes: '<p class="ui"><button type="button" class="btn" data-topic="tyybid">Droonitüübid</button> Joonis on kõigi tüüpide üldistatud skeem, sest nende navigeerimise põhimõte on sama. Tüüpide mõõtmed, mootorid ja lõhkepead on vaates «Droonitüübid»; erinevused osade vahel on kirjas iga osa juures.</p>'
 };
 
 /** The numbered parts of the chain. n: the number in the drawing. */

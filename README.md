@@ -47,7 +47,8 @@ is not material of the Ministry of Defence or of the Defence Forces.
 Every rule of the simulation names its origin in `src/sim/rules.js`: a
 statement of the minister or of the Defence Forces (`allikas`), background
 (`taust`), or an assumption of this model (`oletus`). The page shows the same
-list under «Reeglid». Real drone routes, radar positions and air defence
+list under «Eeldused», which also counts how many of the numbers come from a
+source (3 of 42) and lists the guessed numbers apart. Real drone routes, radar positions and air defence
 positions are not published, and the model does not contain them.
 
 A run is therefore an illustration of mechanisms. The numbers that decide how
@@ -113,8 +114,8 @@ node tools/sweep.mjs 40 40
 ```
 
 Rebuild the map data. The first command downloads the raw inputs into
-`data/raw/`, which is not committed; it sends 16 requests to Nominatim, 1.5 s
-apart.
+`data/raw/`, which is not committed; it downloads two Natural Earth files from
+GitHub (one of 41 MB) and sends 16 requests to Nominatim, 1.5 s apart.
 
 ```
 node tools/fetch-raw.mjs

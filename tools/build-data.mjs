@@ -4,6 +4,7 @@
 // Inputs
 //   node_modules/world-atlas/countries-50m.json and countries-10m.json (Natural Earth admin-0, as TopoJSON)
 //   data/raw/ne_10m_lakes.geojson (Natural Earth)
+//   data/raw/ne_10m_admin_1_states_provinces.geojson (Natural Earth): the Leningrad oblast, for the distances in the claims
 //   data/raw/osm-ee.json, data/raw/osm-county-*.json (OpenStreetMap boundaries through Nominatim)
 //   tools/fetch-raw.mjs downloads the files in data/raw/, which is not committed.
 //
@@ -282,12 +283,17 @@ function splitBoundary(ring) {
 }
 const boundary = splitBoundary(eeRing);
 
+// Leningrad oblast at 1:10m, for the distances that the claims view compares with a Russian official's figure
+const lenRaw = read('data/raw/ne_10m_admin_1_states_provinces.geojson').features.find((f) => f.properties.iso_3166_2 === 'RU-LEN');
+if (!lenRaw) throw new Error('Leningrad oblast (RU-LEN) not found in the admin-1 file');
+const leningrad = { type: 'Feature', properties: { iso: 'RU-LEN' }, geometry: clipGeometry(lenRaw.geometry, REGION_BOX, 2) };
+
 const fc = (features) => ({ type: 'FeatureCollection', features });
 const out = {
   note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL.',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
-  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: outlines(region.topo, REGION_BOX, 2) },
+  region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: outlines(region.topo, REGION_BOX, 2), leningrad },
   detail: {
     countries: fc(detail.features),
     // without Estonia's borders with Russia and Latvia, which come from OpenStreetMap below

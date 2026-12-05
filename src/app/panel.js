@@ -1,8 +1,8 @@
-// The panel beside the map: commentary, the event log of a run, the rules of the model, and the sources.
+// The panel beside the map: commentary, the event log of a run, the assumptions of the model, and the sources.
 
 import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
+import { ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
 import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,20 +47,21 @@ export function createPanel(handlers) {
     else if (b.dataset.incident) handlers.onIncidentOpen(b.dataset.incident);
   });
   (function rules() {
-    let h = '<p class="eyebrow">Mudeli reeglid</p><h2>Mida mudel eeldab</h2>'
-      + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
+    const params = Object.values(PARAMS);
+    const sourced = params.filter((p) => p.basis !== 'oletus'), guessed = params.filter((p) => p.basis === 'oletus');
+    const num = (p) => `${esc(p.label)}: <b>${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}</b>`;
+    const list = sourced.map((p) => `${esc(p.label.toLowerCase())} ${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}`).join('; ');
+    let h = `<p class="eyebrow">${ASSUME.eyebrow}</p><h2>${ASSUME.title}</h2>` + ASSUME.summary(params.length, sourced.length, guessed.length, list);
+    h += `<h3>${ASSUME.sourcedTitle}</h3><ul class="srclist">` + sourced.map((p) => `<li>${num(p)} <span class="chip ${p.basis}">${BASIS_LABEL[p.basis]}</span></li>`).join('') + '</ul>';
+    h += `<h3>${ASSUME.mechTitle}</h3><p class="ui">${ASSUME.mechIntro}</p>`;
     for (const g of ['droon', 'eesti', 'tuli']) {
       h += `<h3>${GROUP_TITLE[g]}</h3>`;
       for (const r of RULES.filter((x) => x.group === g)) {
         h += `<div class="rule"><h3>${esc(r.title)} <span class="chip ${r.basis}">${BASIS_LABEL[r.basis]}</span>${r.numbers ? ` <span class="chip oletus">arvud: oletus</span>` : ''}</h3><p>${esc(r.text)}</p>${srcLine(r.src)}</div>`;
       }
     }
-    h += '<h3>Arvud</h3><p class="ui">Kõik suurused, mida mudel kasutab. Oletused on valitud nii, et mehhanismid oleksid näha; need ei ole mõõdetud.</p><ul class="srclist">';
-    for (const k of Object.keys(PARAMS)) {
-      const p = PARAMS[k];
-      h += `<li>${esc(p.label)}: <b>${String(p.value).replace('.', ',')}${p.unit ? ' ' + esc(p.unit) : ''}</b> <span class="chip ${p.basis}">${BASIS_LABEL[p.basis]}</span></li>`;
-    }
-    $('pane-reeglid').innerHTML = h + '</ul>';
+    h += `<h3>${ASSUME.guessedTitle}</h3><p class="ui">${ASSUME.guessedIntro}</p><ul class="srclist">` + guessed.map((p) => `<li>${num(p)}</li>`).join('') + '</ul>';
+    $('pane-reeglid').innerHTML = h;
   })();
   (function sources() {
     const used = new Set(['herem', 'kv0412', 'osm', 'ne']);

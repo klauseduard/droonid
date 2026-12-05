@@ -248,6 +248,7 @@ details.more>div{margin-top:8px}
 .topic-scroll{max-width:1180px;margin:0 auto}
 .stage-hint{font:13.5px/1.4 var(--font-display);color:var(--muted);margin:0 0 8px}
 .topic .note{font:13.5px/1.45 var(--font-display);color:var(--muted)}
+.claim-note{color:var(--muted)}
 .fig{margin:14px 0 18px}
 .fig figcaption{font:13.5px/1.45 var(--font-display);color:var(--muted);margin-top:6px;max-width:90ch}
 .fig-scroll{overflow-x:auto;overflow-y:hidden}

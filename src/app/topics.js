@@ -76,7 +76,7 @@ export function createTopics(stage, track, panel, handlers) {
       const drift = `<h3>${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><p class="ui note">${DRIFT.note(sigma, demo, kmh)}</p></div>`;
       panel.show({ eyebrow: 'Teema · Drooni sees', title: st.label,
         html: st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
-          + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift,
+          + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift + TOPIC_TEXT.toTypes,
         src: ['kv0412', 'herem'] });
       bindPane({ part: (id) => pick(id) });
       const deg = document.getElementById('mx-deg');
@@ -133,7 +133,7 @@ export function createTopics(stage, track, panel, handlers) {
       const i = CLAIMS.findIndex((c) => c.id === sel);
       if (i >= 0) {
         const c = CLAIMS[i];
-        panel.show({ eyebrow: `Süüdistused · ${c.when}`, title: ACTOR[c.actor], html: `<p>${c.text}</p>` + navButtons(i + 1, CLAIMS.length), src: uniq([...CLAIM_SRC]) });
+        panel.show({ eyebrow: `Süüdistused · ${c.when}`, title: ACTOR[c.actor], html: `<p>${c.text}${c.note ? ` <span class="claim-note">(${c.note})</span>` : ''}</p>` + navButtons(i + 1, CLAIMS.length), src: uniq([...CLAIM_SRC]) });
         bindPane({ step: (n) => pick(n === 'all' ? null : CLAIMS[Number(n) - 1].id) });
         return;
       }

@@ -2,6 +2,7 @@
 // Download the raw inputs of tools/build-data.mjs into data/raw/ (not committed). Run with: node tools/fetch-raw.mjs
 //
 //   Natural Earth 1:10m lakes                    public domain, https://www.naturalearthdata.com
+//   Natural Earth 1:10m admin-1 regions (41 MB)  public domain; only the Leningrad oblast is used
 //   OpenStreetMap boundary of Estonia (relation 79510) and of the 15 counties, through Nominatim
 //                                                © OpenStreetMap contributors, ODbL 1.0
 // Nominatim allows one request per second; this script waits 1.5 s between requests. Existing files are kept.
@@ -29,6 +30,7 @@ async function get(url, file) {
 
 fs.mkdirSync(RAW, { recursive: true });
 await get(NE + 'ne_10m_lakes.geojson', 'ne_10m_lakes.geojson');
+await get(NE + 'ne_10m_admin_1_states_provinces.geojson', 'ne_10m_admin_1_states_provinces.geojson');
 if (await get(NOMINATIM + '&country=Estonia&featureType=country&polygon_threshold=0.0003', 'osm-ee.json')) await sleep(1500);
 for (const c of COUNTIES) {
   const q = encodeURIComponent(c + ' maakond');

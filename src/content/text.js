@@ -147,7 +147,7 @@ export const SCENARIOS = [
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
       + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudelis peatab Venemaa õhutõrje keskmiselt umbes 70 protsenti.',
-        'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Reeglid». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
+        'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Eeldused». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }
 ];
 
@@ -275,6 +275,18 @@ export const LEGEND = [
 export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };
 
 export const GROUP_TITLE = { droon: 'Droon', eesti: 'Eesti õhupilt ja ohuteavitus', tuli: 'Tulistamise piirangud' };
+
+// the tab «Eeldused»: what the simulation assumes. The counts are computed from PARAMS in panel.js.
+export const ASSUME = {
+  eyebrow: 'Mudeli eeldused',
+  title: 'Mida mudel eeldab',
+  summary: (n, sourced, guessed, list) => `<p>Läbimängud kasutavad ${n} arvu. Allikast pärineb neist ${sourced}: ${list}. Ülejäänud ${guessed} on selle mudeli oletused, näiteks pöördekiirus, segamise suunaviga ja tabamise tõenäosus. Oletused on valitud nii, et mehhanismid oleksid näha; neid ei ole mõõdetud. Seepärast ei ole ükski läbimängu tulemus hinnang tegelikkusele.</p>`,
+  mechTitle: 'Mehhanismid',
+  mechIntro: 'Iga mehhanismi juures on kirjas, millest see lähtub. «Allikas» tähendab, et mehhanism kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita. «Arvud: oletus» tähendab, et mehhanism on allikast, kuid selle arvud on oletatud.',
+  sourcedTitle: 'Allikast pärit arvud',
+  guessedTitle: 'Oletatud arvud',
+  guessedIntro: 'Need arvud on selle mudeli valik. Ükski allikas neid ei anna.'
+};
 
 // ---------- the accusations view: text of this model, beside the author's text in claims.js ----------
 
