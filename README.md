@@ -97,7 +97,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 55` and `fail 0`.
+Success ends with `pass 57` and `fail 0`.
 
 Build the page:
 
@@ -127,7 +127,8 @@ node tools/sweep.mjs 40 40
 
 Rebuild the map data. The first command downloads the raw inputs into
 `data/raw/`, which is not committed; it downloads two Natural Earth files from
-GitHub (one of 41 MB) and sends 16 requests to Nominatim, 1.5 s apart.
+GitHub (one of 41 MB) and two VIINA files (35 MB and 32 MB), and sends 16
+requests to Nominatim, 1.5 s apart. It needs the system command `unzip`.
 
 ```
 node tools/fetch-raw.mjs
@@ -146,6 +147,15 @@ Natural Earth's default countries draw Crimea as part of Russia, the situation o
 the ground since 2014. `tools/build-data.mjs` moves the peninsula to Ukraine,
 because UN General Assembly resolution 68/262 affirms Ukraine's territorial
 integrity; a test checks that Simferopol and Sevastopol lie in Ukraine.
+
+The occupied area on the map «Ukraina» contains information from VIINA
+(Zhukov and Ayers, Georgetown University, https://github.com/zhukovyuri/VIINA),
+which is made available under the Open Database License (ODbL 1.0). VIINA gives
+a daily control status for each populated place; the model joins the cells of
+the places marked as Russian-controlled on VIINA's latest day. Under the
+share-alike term of the ODbL, the derived area in `data/geo.json`
+(`region.ukraine.occupied`) is offered under the ODbL as well. The four oblasts
+and Crimea are drawn from Natural Earth's public-domain admin-1 file.
 
 ## Known limits
 
