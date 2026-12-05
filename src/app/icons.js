@@ -145,6 +145,7 @@ export function makeIcons(c) {
     'wreck-ee': cross(c.alert, c.plate),
     'gone': cross(c.amber, c.plate),
     'hit': burst(c.amber, c.plate),
+    'miss': burst(c.teal, c.plate),
     'tick': disc(3.2, c.plate, c.violet, 1.6)
   };
   for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }

@@ -8,7 +8,7 @@
 import { makeRng } from './rng.js';
 import { PARAMS } from './rules.js';
 import { BANDS, LAUNCH, TARGETS, ZONES } from './world.js';
-import { bearingDeg, destination, offsetKm } from './geo.js';
+import { bearingDeg, destination, lineLengthKm, offsetKm } from './geo.js';
 
 const val = (k, overrides) => (overrides && k in overrides ? overrides[k] : PARAMS[k].value);
 
@@ -114,21 +114,49 @@ export const DEMOS = {
 // ---------- reconstruction ----------
 
 /**
- * 11 November 2026: a drone that had flown over Lithuania and Latvia entered Estonia near Krabi and went on towards
- * Russia. The path follows the one that the source page draws from public reports, which is approximate. Between
- * Krabi and Russia it is moved by up to 6 km, so that it crosses the border once on the way in and once on the way
- * out: the page's straight line clips two corners of the border and would read as three separate entries.
- * Altitude and speed are not published; the model uses its defaults. The minister said that allied fighters were airborne before the drones
- * entered, so the scenario puts the Ämari pair in the air early.
+ * The night of 11 November 2026. A reconstruction shows only what sources describe, so nothing here is computed by
+ * the rules of the model: no air picture, no alert rule, no interception.
+ *
+ * What the sources say:
+ *   minister's post                   the drone flew over Lithuania and Latvia and entered Estonia from the Krabi area
+ *   minister, ERR 11.11.2026          about 03:30, from the direction of Latvia, in Estonian airspace for a very short
+ *                                     time, moving towards Russia; Turkish fighters were airborne over Estonia before
+ *                                     any drone entered; no drone was shot down
+ *   Wikipedia, citing LRT 11.11.2026  entered Lithuania from Belarus towards Druskininkai, then Marijampolė, Kaunas,
+ *                                     Panevėžys, Pasvalys, then Latvia; fighters tried to shoot it down near Biržai
+ *   Wikipedia list (citation unread)  an Italian Eurofighter fired one missile, which missed; the drone "subsequently
+ *                                     returned to Russian airspace"
+ *   Wikipedia, citing ERR 11.11.2026  threat alerts in eight Estonian counties that night
+ * No source read for this model reports that the drone crashed, and none says that fighters approached it over Estonia.
+ *
+ * Assumptions: the exact line between the named towns and through Latvia and Estonia (it crosses the border once on
+ * the way in and once on the way out); the speed, 400 km/h, taken from the Defence Forces' range of 250–600 km/h,
+ * because at the minister's example speed of 150 km/h the crossing would last 19 minutes, which is not "very short";
+ * the place where the fighters wait. The path stops shortly after the border, because no source describes the rest.
  */
-export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [24.75, 56.2], [26.72, 57.5], [26.87, 57.64], [27.3, 57.7], [27.56, 57.76], [28.2, 57.9], [29.2, 58.2]];
+export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [23.35, 54.56], [23.9, 54.9], [24.36, 55.73], [24.4, 56.06], [24.75, 56.2],
+  [26.72, 57.5], [26.87, 57.64], [27.3, 57.7], [27.56, 57.76], [27.82, 57.817]];
+const NOV11_KMH = 400;
+const NOV11_COUNTIES = ['Lääne-Virumaa', 'Ida-Virumaa', 'Jõgevamaa', 'Viljandimaa', 'Tartumaa', 'Valgamaa', 'Põlvamaa', 'Võrumaa'];
 
 export function nov11Scenario() {
   const path = NOV11_PATH;
+  const at = (vertex) => Math.round(lineLengthKm(path.slice(0, vertex + 1)) / NOV11_KMH * 3600 / 10) * 10;
   return {
     id: 'nov11', kind: 'reconstruction', seed: 11, zones: [], bounds: [20, 52.5, 33, 61],
-    early: { amari: { airborneAtS: 2.6 * 3600, hold: [26.2, 58.05] } },
-    drones: [{ start: path[0], script: { path, end: 'left' }, launchT: 0, altM: 80, speedKmh: 150, rangeKm: 2000, kind: 'strike', label: '11.11' }]
+    // local time when the drone enters Estonia; the page shows clock times counted back and forward from it
+    clockAtEntryS: 3.5 * 3600,
+    scripted: {
+      alerts: NOV11_COUNTIES,
+      hold: [25.9, 58.35],
+      notes: [
+        { t: 0, key: 'nov11-havitajad' },
+        { t: 0, key: 'nov11-teavitus' },
+        { t: at(1), key: 'nov11-leedu', p: path[1] },
+        { t: at(6), key: 'nov11-birzai', p: path[6], icon: 'miss' }
+      ]
+    },
+    drones: [{ start: path[0], script: { path, end: 'stop' }, launchT: 0, altM: 80, speedKmh: NOV11_KMH, rangeKm: 2000, kind: 'strike', label: '11.11' }]
   };
 }
 

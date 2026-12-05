@@ -404,7 +404,8 @@ export function createMapView(container, geo, handlers = {}) {
     });
     r.trailStep = n > 1 ? 12 : 3;
     const iconOf = (e) => (e.type === 'hit-target' ? 'hit' : e.type === 'destroyed' ? 'gone' : e.where && e.where !== 'outside' ? 'wreck-ee' : 'wreck');
-    r.finals = r.events.filter((e) => ['crash', 'destroyed', 'hit-target', 'shot-down'].includes(e.type)).map((e) => ({ t: e.t, p: e.p, icon: iconOf(e) }));
+    r.finals = r.events.filter((e) => ['crash', 'destroyed', 'hit-target', 'shot-down'].includes(e.type) || (e.type === 'note' && e.icon && e.p))
+      .map((e) => ({ t: e.t, p: e.p, icon: e.type === 'note' ? e.icon : iconOf(e) }));
     setData('zones', zoneFeatures(scenario.zones || []));
     const plans = [];
     if (n === 1) {

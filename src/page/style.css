@@ -54,6 +54,10 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
   text-shadow:0 0 3px var(--plate),0 0 3px var(--plate),0 0 3px var(--plate)}
 .border-labels span.big{font:600 13px var(--font-mono);letter-spacing:.12em;color:var(--muted)}
 .clock{position:absolute;top:10px;left:var(--gutter-l);font:600 14px var(--font-mono);background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 9px;font-variant-numeric:tabular-nums}
+.notice{position:absolute;left:var(--gutter-l);top:48px;max-width:min(330px,calc(100% - 32px));background:var(--plate);border:1.5px solid var(--alert);border-radius:var(--radius-md);padding:9px 12px 10px;font-size:14.5px;line-height:1.4}
+.notice p{margin:0 0 4px}
+.notice b{color:var(--alert)}
+.notice .btn{margin-top:4px;font-size:13.5px;padding:4px 10px}
 .legend{position:absolute;right:10px;top:10px;max-width:min(300px,calc(100% - 20px));background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-md);font-size:13.5px}
 .legend summary{cursor:pointer;padding:6px 10px;font:600 13px var(--font-display);list-style:none}
 .legend summary::-webkit-details-marker{display:none}
@@ -141,6 +145,12 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .log li.now{background:color-mix(in srgb,var(--pick) 12%,var(--paper))}
 .log time{font:12.5px var(--font-mono);color:var(--muted);padding-top:1px;font-variant-numeric:tabular-nums}
 .log .ee{color:var(--teal);font-weight:600} .log .ru{color:var(--amber)} .log .al{color:var(--alert);font-weight:600}
+.cards{display:grid;gap:10px;margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--plate);padding:10px 12px 12px}
+.card h3{margin:2px 0 6px;font-size:17px}
+.card p{font-family:var(--font-display);font-size:15px;line-height:1.45;margin:0 0 6px;max-width:none}
+.card p.ex{color:var(--muted);margin-bottom:0}
+.card .eyebrow{margin:0 !important}
 .inc-list{margin:12px 0 0}
 .inc-list details{border-top:1px solid var(--line)}
 .inc-list summary{cursor:pointer;padding:8px 0;font:600 15px var(--font-display);display:flex;justify-content:space-between;gap:10px}

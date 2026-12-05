@@ -9,7 +9,7 @@ import { makeAirPicture } from './airpicture.js';
 import { makeDefence } from './defence.js';
 
 const EXIT_STEPS = 6;
-const FINAL = new Set(['crash', 'destroyed', 'hit-target', 'left', 'shot-down']);
+const FINAL = new Set(['crash', 'destroyed', 'hit-target', 'left', 'shot-down', 'script-end']);
 
 /** Values per drone in a frame: lon, lat, heading, altitude, believed lon, believed lat. */
 export const FRAME_STRIDE = 6;
@@ -41,7 +41,9 @@ export function runScenario(world, scenario) {
     inBounds(p) { return p[0] >= bounds[0] && p[0] <= bounds[2] && p[1] >= bounds[1] && p[1] <= bounds[3]; }
   };
   const picture = makeAirPicture(world, P, rng);
-  const defence = makeDefence(world, P, rng, { early: scenario.early });
+  const scripted = scenario.scripted || null;
+  const notes = scripted ? (scripted.notes || []).map((x) => Object.assign({ done: false }, x)) : [];
+  const defence = makeDefence(world, P, rng, { early: scenario.early, scripted });
   const frames = [];
   const dt = P.dtS, scanEvery = Math.max(1, Math.round(P.scanS / dt));
   const n = drones.length;
@@ -78,8 +80,10 @@ export function runScenario(world, scenario) {
         }
       }
     }
+    for (const note of notes) if (!note.done && t >= note.t) { note.done = true; events.push({ t, type: 'note', drone: null, p: note.p || null, key: note.key, icon: note.icon || null }); }
     if (step % scanEvery === 0) {
-      picture.scan(t, drones, emit, defence.escorted());
+      // a reconstruction has no computed air picture
+      if (!scripted) picture.scan(t, drones, emit, defence.escorted());
       const before = drones.map((d) => d.status);
       defence.update(t, dt * scanEvery, picture, byId, emit);
       drones.forEach((d, i) => {

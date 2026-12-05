@@ -21,7 +21,8 @@ import { onThemeChange } from './theme.js';
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
-  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' } };
+  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' },
+  clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null;
 
@@ -126,6 +127,7 @@ function statsHtml() {
       + cell(s.crashed, 'kukkus alla või sukeldus mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
       + `<p class="ui">Läbimäng nr ${state.seed}. Nupp «Uus läbimäng» annab teistsuguse tulemuse; sageli ei jõua Eestisse ükski droon.</p>`;
   }
+  if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(0, 'drooni tulistati alla') + '</div>';
   return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(s.alerts, s.alerts === 1 ? 'ohuteavitus' : 'ohuteavitust') + cell(hm(s.endT - 600), 'lennu kestus') + '</div>';
 }
 
@@ -180,8 +182,10 @@ function drawRunTimeline() {
   const run = state.run, end = run.stats.endT, W = 1000, x0 = 8, x1 = 992, X = (t) => x0 + (x1 - x0) * t / end;
   const entered = new Set(run.drones.filter((d) => d.eeEntries > 0).map((d) => d.id)), many = run.drones.length > 1;
   let h = `<svg viewBox="0 0 ${W} 40" aria-hidden="true"><line class="axis" x1="${x0}" y1="22" x2="${x1}" y2="22"/>`;
-  const stepH = end > 5 * 3600 ? 3600 : 1800;
-  for (let t = 0; t <= end; t += stepH) h += `<line class="tick" x1="${X(t)}" y1="17" x2="${X(t)}" y2="27"/><text x="${X(t)}" y="38" text-anchor="${t === 0 ? 'start' : 'middle'}">${hm(t)}</text>`;
+  const stepH = end > 5 * 3600 ? 3600 : end > 2 * 3600 ? 1800 : 900;
+  // with a clock time the ticks stand on round times of day, so the first one is not at the start of the run
+  const first = state.clock0 == null ? 0 : (stepH - state.clock0 % stepH) % stepH;
+  for (let t = first; t <= end; t += stepH) h += `<line class="tick" x1="${X(t)}" y1="17" x2="${X(t)}" y2="27"/><text x="${X(t)}" y="38" text-anchor="${t === 0 ? 'start' : 'middle'}">${clockText(t)}</text>`;
   for (const e of run.events) {
     const cls = TIMELINE_MARKS[e.type];
     if (!cls) continue;
@@ -225,10 +229,26 @@ function drawBar() {
 // ---------- playback ----------
 
 let lastNow = 0, rafId = 0;
+/** A time of the run as the reader sees it: the time of day where the scenario knows it, otherwise time since the start. */
+function clockText(t) { return state.clock0 == null ? hm(t) : hm(((t + state.clock0) % 86400 + 86400) % 86400); }
+
+let noticeKey = null;
+function showNotice() {
+  const f = state.run.frames[Math.max(0, Math.min(state.run.frames.length - 1, Math.floor(state.t / state.run.dtS)))];
+  const key = f.alerts.join('|');
+  if (key === noticeKey) return;
+  noticeKey = key;
+  $('notice').hidden = !f.alerts.length;
+  $('notice-where').textContent = f.alerts.slice().sort().join(', ');
+  // in a reconstruction the alert is the one that was given that night; in the other flights the model's rule gives it
+  $('notice-title').textContent = state.spec && state.spec.scripted ? 'Ohuteavitus sel ööl' : 'Ohuteavitus mudelis';
+}
+
 function render() {
   if (!state.run) return;
   mapView.renderFrame(state.t);
-  $('clock').textContent = 'Lennu algusest ' + hm(state.t);
+  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Kell ' + clockText(state.t) + ' (ligikaudne)';
+  showNotice();
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);
   panel.setTime(state.t);
@@ -262,6 +282,7 @@ function setView(view, keepCamera) {
   $('map').hidden = scene; $('border').hidden = !scene;
   $('legend').hidden = scene; $('credit').hidden = scene;
   $('clock').hidden = scene || !state.run;
+  if (scene || view === 'euroopa' || !state.run) $('notice').hidden = true; else noticeKey = null;
   if (scene) {
     setPlaying(false);
     try {
@@ -306,7 +327,7 @@ function setScenario(id) {
   state.scenario = id;
   $('scenario').value = id;
   if (id === 'juhtumid') {
-    state.run = null; state.spec = null;
+    state.run = null; state.spec = null; state.clock0 = null;
     mapView.setRun(null);
     panel.setRun(null);
     setView(state.view === 'piiriala' ? 'eesti' : state.view);
@@ -319,7 +340,10 @@ function setScenario(id) {
   state.t = Math.min(sc.start, state.run.stats.endT);
   state.speed = sc.speed; $('speed').value = String(sc.speed);
   mapView.setRun(state.run, state.spec);
-  panel.setRun(state.run);
+  const entry = state.run.events.find((e) => e.type === 'enter-ee');
+  state.clock0 = state.spec.clockAtEntryS != null && entry ? state.spec.clockAtEntryS - entry.t : null;
+  noticeKey = null;
+  panel.setRun(state.run, clockText);
   setView(sc.view, true);
   mapView.fly(sc.camera);
   panel.select('selgitus');
@@ -381,6 +405,7 @@ function start() {
   $('play').addEventListener('click', () => setPlaying(!state.playing));
   $('speed').addEventListener('change', (e) => { state.speed = Number(e.target.value); });
   $('again').addEventListener('click', () => { state.seed++; setScenario('wave'); });
+  $('notice-more').addEventListener('click', () => panel.select('ohuteavitus'));
   $('scene-play').addEventListener('click', () => {
     const on = $('scene-play').getAttribute('aria-pressed') !== 'true';
     border.play(on);

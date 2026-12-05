@@ -53,6 +53,13 @@ export function makeDefence(world, P, rng, opts = {}) {
     const early = opts.early && opts.early[f.id];
     if (early) { f.state = 'scramble'; f.readyT = early.airborneAtS; f.hold = early.hold; f.forced = true; }
   }
+  // A reconstruction: fixed alerts, and one pair that is already in the air and only waits. Nothing is decided here.
+  const scripted = opts.scripted || null;
+  if (scripted) {
+    for (const c of scripted.alerts || []) alerts.set(c, Infinity);
+    const f = fighters[0];
+    if (scripted.hold) { f.hold = scripted.hold; f.forced = true; f.state = 'transit'; f.pos = destination(scripted.hold, 270, HOLD_KM); }
+  }
   const speedKmS = P.fighterKmh / 3600, loiterKmS = P.loiterKmh / 3600;
   // Beside a drone the fighter flies one circle per pass (rule 'kiirusevahe').
   const passKm = loiterKmS * P.passS / (2 * Math.PI);
@@ -138,6 +145,7 @@ export function makeDefence(world, P, rng, opts = {}) {
     escorted: () => new Set(fighters.filter((f) => f.state === 'shadow' && f.droneId != null).map((f) => f.droneId)),
     /** emit(type, drone or null, extra). dronesById: Map of id -> drone. */
     update(t, dt, picture, dronesById, emit) {
+      if (scripted) { for (const f of fighters) if (f.state === 'transit') idle(f, dt); return; }
       // --- threat alerts ---
       const fresh = [];
       const threats = [];

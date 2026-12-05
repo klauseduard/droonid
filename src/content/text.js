@@ -94,14 +94,14 @@ export const SCENARIOS = [
       + box('Venemaa õhutõrje kineetiline mõju on üks võimalikest põhjustest: kaitseministri postitus.',
         'Tabamuse koht, drooni uus suund ja lennuaeg pärast tabamust on ette antud.'),
     src: ['herem'] },
-  { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [23.6, 56.5, 29.4, 58.9], pitch: 20 }, speed: 300, start: 9300,
+  { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [22.6, 53.4, 29.4, 59.3], pitch: 20 }, speed: 300, start: 0,
     title: '11. november, Krabi',
-    html: `<p>Droon lendas üle Leedu ja Läti ning sisenes Eesti õhuruumi Krabi piirkonnast. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
-<p>Teekond on joonistatud avalike teadete põhjal ja on ligikaudne. Drooni lennukõrgust ja kiirust ei ole avaldatud; mudel kasutab 80 meetrit ja 150 km/h. Nii kestab ülelend mudelis 19 minutit, kuigi kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega. Kaitsevägi nimetab eksinud drooni kiiruseks 250–600 km/h; sellisel kiirusel kestaks sama ülelend 5–12 minutit.</p>
-<p>Kõike muud arvutab mudel oma reeglite järgi: millal droon on õhupildis, milline maakond saab ohuteavituse ja miks hävitaja ei tulista. Üks põhjus, madal lennukõrgus, tuleneb oletatud 80 meetrist. See on mudeli arvutus, mitte toimunu kirjeldus.</p>`
-      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Sama öö droonide kohta ütles kaitseminister, et liitlaste hävitajad olid õhus enne, kui droonid Eesti õhuruumi sisenesid, kuid Venemaa piiri lähedal ei saanud neid ohutult alla tulistada (ERR, 11.11.2026). Allikast ei selgu, kas see käib ka Krabi drooni kohta.',
-        'Teekonna täpne kulg, lennukõrgus ja kiirus. Hävitajate baas (Ämari), ooteala Lõuna-Eesti kohal ja õhkutõusu aeg.'),
-    src: ['herem', 'err1111'] },
+    html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnast Eesti õhuruumi. Kaitseministri sõnul oli droon seal väga lühikest aega ja liikus Venemaa suunas. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
+<p>Leedu kohal püüdsid liitlaste hävitajad drooni alla tulistada. Wikipedia koondloendi järgi tulistas Itaalia hävitaja Biržai lähedal raketi, mis ei tabanud. Eesti kohal olid Türgi hävitajad õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ühtegi drooni alla ei tulistatud: kaitseministri sõnul ei olnud droonid piisavalt turvalises kohas, sest Venemaa piiri lähedal oleks tulistamine tähendanud laskmist Venemaa territooriumile.</p>
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad; mudeli reeglid siin midagi ei arvuta. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Ka drooni edasist lendu allikad ei kirjelda. Wikipedia koondloendi järgi naasis droon Venemaa õhuruumi; kukkumisest ei teata ükski allikas, mida mudeli koostamisel loeti.</p>`
+      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
+        'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
+    src: ['herem', 'err1111', 'wBalt', 'wList'] },
   { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Soome lahe äärde', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
@@ -110,6 +110,14 @@ export const SCENARIOS = [
         'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Reeglid». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }
 ];
+
+/** Statements of sources that a reconstruction shows at a fixed moment. */
+const NOTES = {
+  'nov11-havitajad': 'Türgi hävitajad on Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi siseneb. Ooteala asukoht kaardil on tinglik.',
+  'nov11-teavitus': 'Sel ööl anti ohuteavitus kaheksas maakonnas: Lääne-Virumaal, Ida-Virumaal, Jõgevamaal, Viljandimaal, Tartumaal, Valgamaal, Põlvamaal ja Võrumaal.',
+  'nov11-leedu': 'Droon siseneb Valgevenest Leetu Druskininkai suunalt.',
+  'nov11-birzai': 'Biržai lähedal tulistab Itaalia hävitaja drooni pihta raketi, mis ei taba.'
+};
 
 const REASON = {
   vene: 'drooni lennusuunas on Venemaa',
@@ -133,7 +141,9 @@ export function eventText(e, many) {
   const d = many && e.drone != null ? `Droon ${e.drone + 1}` : 'Droon';
   const dGen = many && e.drone != null ? `drooni ${e.drone + 1}` : 'drooni';
   switch (e.type) {
-    case 'launch': return many ? null : { html: e.configError ? `${d} startis. Ühes teekonnapunktis on viga.` : `${d} startis.` };
+    case 'launch':
+      if (e.scripted) return { html: 'Rekonstruktsioon algab: droon on Valgevene kohal ja lendab Leedu poole.' };
+      return many ? null : { html: e.configError ? `${d} startis. Ühes teekonnapunktis on viga.` : `${d} startis.` };
     case 'jam': return { html: `${d} jõudis segamisalasse ja kaotas satelliitnavigatsiooni signaali.`, cls: 'ru' };
     case 'spoof': return { html: `${d} sai võltsitud asukoha, nihe ${e.offsetKm} km.`, cls: 'ru' };
     case 'reseek': return { html: e.afterWander ? `${d} pöördus uuesti sihtmärgi poole.` : `${d} sai signaali tagasi, asukohaviga oli ${e.errKm} km. Ta hakkas uuesti sihtmärki otsima.` };
@@ -145,6 +155,8 @@ export function eventText(e, many) {
       if (e.missKm != null) return { html: `${d} sukeldus sihtmärgist ${e.missKm} km kaugusel${place(e)}.`, cls: e.where !== 'outside' ? 'al' : '' };
       return { html: `${d} kukkus alla${place(e)}.`, cls: e.where !== 'outside' ? 'al' : '' };
     case 'left': return { html: `${d} lahkus kaardilt.` };
+    case 'script-end': return { html: 'Rekonstruktsioon lõpeb siin. Droon liikus Venemaa suunas; tema edasist lendu allikad ei kirjelda.' };
+    case 'note': return NOTES[e.key] ? { html: NOTES[e.key], cls: 'ee' } : null;
     case 'enter-ee': return { html: `${d} sisenes Eesti õhuruumi${e.over === 'water' ? ' vee kohal' : ''}.`, cls: 'al' };
     case 'exit-ee': return { html: `${d} lahkus Eesti õhuruumist. Ta oli seal ${Math.max(1, Math.round(e.seconds / 60))} min.` };
     case 'detected': return { html: `Eesti õhupilti ilmus jälg${many ? ` (droon ${e.drone + 1})` : ''}.`, cls: 'ee' };
@@ -167,7 +179,7 @@ export function eventText(e, many) {
 /** Events that get a mark on the timeline, with the class that colours the mark. */
 export const TIMELINE_MARKS = {
   'enter-ee': 'al', 'alert': 'al', 'crash': 'cr', 'shot-down': 'ee', 'intercept': 'ee', 'no-fire': 'ee', 'jam': 'ru', 'spoof': 'ru',
-  'damaged': 'ru', 'wander': 'vi', 'reseek': 'vi', 'hit-target': 'vi'
+  'damaged': 'ru', 'wander': 'vi', 'reseek': 'vi', 'hit-target': 'vi', 'note': 'ee', 'exit-ee': 'vi'
 };
 
 export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'päritolu teadmata või kinnitamata' };
@@ -194,6 +206,7 @@ export const LEGEND = [
   ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
   ['gone', 'Venemaa õhutõrje hävitas drooni', 'lend'],
   ['hit', 'droon jõudis sihtmärgini', 'lend'],
+  ['miss', 'hävitaja rakett ei tabanud', 'lend'],
   ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart'],
   ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart'],
   ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus', 'kaart'],

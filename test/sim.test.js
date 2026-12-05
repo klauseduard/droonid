@@ -59,16 +59,21 @@ test('a damaged drone comes down on Estonian land', () => {
   assert.equal(end.county, 'Ida-Virumaa');
 });
 
-test('11 November: entry near Krabi, fighters in the air, no fire', () => {
+test('11 November: a script of sourced facts, with nothing computed by the rules', () => {
   const r = run('nov11');
-  const enter = r.events.find((e) => e.type === 'enter-ee');
+  const enter = r.events.find((e) => e.type === 'enter-ee'), exit = r.events.find((e) => e.type === 'exit-ee');
   assert.ok(distKm(enter.p, [26.834, 57.609]) < 5, 'entry near Krabi');
   assert.equal(r.events.filter((e) => e.type === 'enter-ee').length, 1, 'one entry');
   assert.equal(r.events.filter((e) => e.type === 'exit-ee').length, 1, 'one exit');
-  const meet = r.events.find((e) => e.type === 'intercept'), lost = r.events.filter((e) => e.type === 'track-lost' && e.t > meet.t && e.t < r.events.find((e) => e.type === 'escort-ended').t);
-  assert.equal(lost.length, 0, 'the track holds while fighters fly beside the drone');
-  assert.ok(types(r).includes('intercept'));
-  assert.ok(!types(r).includes('shot-down') && !types(r).includes('fire-missed'));
+  assert.ok(exit.seconds < 600, 'a very short time over Estonia: ' + exit.seconds + ' s');
+  assert.ok(world.inRussia(r.drones[0].pos), 'the path ends just inside Russia');
+  // no event that the model would have to decide
+  for (const type of ['detected', 'track-lost', 'alert', 'scramble', 'airborne', 'intercept', 'no-fire', 'fire-missed', 'shot-down', 'crash']) {
+    assert.ok(!types(r).includes(type), 'no computed event: ' + type);
+  }
+  assert.deepEqual(r.events.filter((e) => e.type === 'note').map((e) => e.key), ['nov11-havitajad', 'nov11-teavitus', 'nov11-leedu', 'nov11-birzai']);
+  assert.equal(r.frames[10].alerts.length, 8, 'the eight counties of that night');
+  assert.equal(r.frames[10].tracks.length, 0, 'no computed air picture');
   assert.equal(r.drones[0].status, STATUS.LEFT);
 });
 

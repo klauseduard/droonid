@@ -3,6 +3,7 @@
 import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
+import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,7 +18,7 @@ function srcLine(keys) {
 const ESTONIAN = new Set(['enter-ee', 'exit-ee', 'alert', 'alert-end', 'no-alert-water', 'scramble', 'airborne', 'intercept', 'no-fire', 'fire-missed', 'shot-down', 'escort-ended', 'search-ended']);
 
 export function createPanel(handlers) {
-  const tabs = ['selgitus', 'sundmused', 'reeglid', 'allikad'];
+  const tabs = ['selgitus', 'sundmused', 'ohuteavitus', 'reeglid', 'allikad'];
   function select(name) {
     for (const t of tabs) {
       const on = t === name;
@@ -27,7 +28,9 @@ export function createPanel(handlers) {
   }
   for (const t of tabs) $('tab-' + t).addEventListener('click', () => select(t));
 
-  // ---------- rules and sources: written once ----------
+  // ---------- the alert guide, rules and sources: written once ----------
+  $('pane-ohuteavitus').innerHTML = '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
+    + ALERT_GUIDE + '<h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC);
   (function rules() {
     let h = '<p class="eyebrow">Mudeli reeglid</p><h2>Mida mudel eeldab</h2>'
       + '<p>Iga reegli juures on kirjas, millest see lähtub. «Allikas» tähendab, et reegel kordab kaitseministri või kaitseväe selgitust. «Taust» on üldteada või avalikest allikatest lisatud teave. «Oletus» on selle mudeli valik, mida ükski allikas ei kinnita.</p>';
@@ -61,7 +64,7 @@ export function createPanel(handlers) {
   })();
 
   // ---------- event log ----------
-  let logItems = [], logRun = null, showAll = false, lastNow = -1;
+  let logItems = [], logRun = null, logClock = hm, showAll = false, lastNow = -1;
   function renderLog() {
     const pane = $('pane-sundmused');
     if (!logRun) {
@@ -84,7 +87,7 @@ export function createPanel(handlers) {
       const x = eventText(e, many);
       if (!x) continue;
       logItems.push(e.t);
-      h += `<li data-t="${e.t}"><time>${hm(e.t)}</time><span class="${x.cls || ''}">${x.html}</span></li>`;
+      h += `<li data-t="${e.t}"><time>${logClock(e.t)}</time><span class="${x.cls || ''}">${x.html}</span></li>`;
     }
     if (!logItems.length) h += '<li><time></time><span>Selles läbimängus ei jõudnud ükski droon Eesti lähedale.</span></li>';
     pane.innerHTML = h + '</ul>';
@@ -106,7 +109,8 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-scenario]')) b.addEventListener('click', () => handlers.onScenario(b.dataset.scenario));
       for (const b of $('pane-selgitus').querySelectorAll('[data-abroad]')) b.addEventListener('click', () => handlers.onAbroad(b.dataset.abroad));
     },
-    setRun(run) { logRun = run; renderLog(); },
+    /** clock: how a time in seconds is written, for runs that show the time of day. */
+    setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },
     /** Mark what has happened by time t. */
     setTime(t) {
       if (!logItems.length) return;

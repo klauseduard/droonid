@@ -26,6 +26,11 @@
       <div id="border-labels" class="border-labels" aria-hidden="true"></div>
     </div>
     <div class="clock" id="clock" hidden></div>
+    <div class="notice" id="notice" hidden>
+      <p><b id="notice-title">Ohuteavitus mudelis</b> · tase «võimalik õhuoht»</p>
+      <p id="notice-where"></p>
+      <button type="button" class="btn" id="notice-more">Mida see tähendab</button>
+    </div>
     <details class="legend" id="legend">
       <summary>Tingmärgid</summary>
       <ul id="legend-list"></ul>
@@ -75,11 +80,13 @@
     <div class="tabs" role="tablist">
       <button type="button" class="tab" role="tab" id="tab-selgitus" aria-controls="pane-selgitus" aria-selected="true">Selgitus</button>
       <button type="button" class="tab" role="tab" id="tab-sundmused" aria-controls="pane-sundmused" aria-selected="false">Sündmused</button>
+      <button type="button" class="tab" role="tab" id="tab-ohuteavitus" aria-controls="pane-ohuteavitus" aria-selected="false">Ohuteavitus</button>
       <button type="button" class="tab" role="tab" id="tab-reeglid" aria-controls="pane-reeglid" aria-selected="false">Reeglid</button>
       <button type="button" class="tab" role="tab" id="tab-allikad" aria-controls="pane-allikad" aria-selected="false">Allikad</button>
     </div>
     <div class="pane" role="tabpanel" id="pane-selgitus" aria-labelledby="tab-selgitus"></div>
     <div class="pane" role="tabpanel" id="pane-sundmused" aria-labelledby="tab-sundmused" hidden></div>
+    <div class="pane" role="tabpanel" id="pane-ohuteavitus" aria-labelledby="tab-ohuteavitus" hidden></div>
     <div class="pane" role="tabpanel" id="pane-reeglid" aria-labelledby="tab-reeglid" hidden></div>
     <div class="pane" role="tabpanel" id="pane-allikad" aria-labelledby="tab-allikad" hidden></div>
   </aside>
