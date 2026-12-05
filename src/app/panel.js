@@ -31,14 +31,14 @@ export function createPanel(handlers) {
   // ---------- the alert guide, rules and sources: written once ----------
   $('pane-ohuteavitus').innerHTML = '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
     + ALERT_GUIDE
-    + '<h3>Näited mudelis</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, kus teavituse reegel on näha.</p><ul class="examples">'
+    + '<h3>Näited mudelis</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, mille puhul on näha teavituse reegel.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
     + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
     + '<li><button type="button" data-example="seadistus" data-jump="no-alert-water"><b>Teavitust ei anta.</b> Droon on Eesti õhuruumis Peipsi järve kohal ega liigu maismaa poole. Näidislend «Vale teekonnapunkt».</button></li>'
     + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
-    + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühike rikkumine, teavituseta.</button></li>'
-    + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühike rikkumine, teavituseta.</button></li>'
-    + '<li><button type="button" data-incident="i0824"><b>24. august, Aakre.</b> Rusud leiti hiljem; sisenemise aega ei teata, seega teavitust anda ei saanud.</button></li>'
+    + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
+    + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
+    + '<li><button type="button" data-incident="i0824"><b>24. august, Aakre.</b> Rusud leiti hiljem; sisenemise aega ei teata, seetõttu ei saanud õhuvägi teavitust anda.</button></li>'
     + '</ul><h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC);
   $('pane-ohuteavitus').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');

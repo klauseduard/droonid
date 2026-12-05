@@ -3,13 +3,13 @@
 
 export const PLACES = [
   { id: 'ustluga', p: [28.39, 59.68], icon: 'target', title: 'Ust-Luga',
-    html: '<p>Sadam ja naftaterminal Soome lahe lõunakaldal, Eesti piirist umbes 30 kilomeetri kaugusel. Ukraina droonid on seda 2026. aastal korduvalt rünnanud, esimest korda märtsi lõpus.</p><p>Mitu Eesti juhtumit langeb samale ööle Ust-Luga rünnakuga: 25. märts, 27. märts ja 11. november.</p>',
+    html: '<p>Sadam ja naftaterminal Soome lahe lõunakaldal, Eesti piirist umbes 30 kilomeetri kaugusel. Ukraina droonid on seda 2026. aastal korduvalt rünnanud, esimest korda märtsi lõpus.</p><p>Mitu Eesti juhtumit langeb samale ööpäevale, mil rünnati Ust-Lugat: 25. märts, 27. märts ja 11. november.</p>',
     src: ['upUL', 'err1111', 'wBalt'] },
   { id: 'primorsk', p: [28.61, 60.37], icon: 'target', title: 'Primorsk',
     html: '<p>Naftasadam Soome lahe põhjakaldal, Eesti piirist umbes 100 kilomeetri kaugusel. Ukraina ründas seda koos Ust-Lugaga 23.–25. märtsil 2026.</p>',
     src: ['wBalt'] },
   { id: 'peterburi', p: [30.31, 59.94], icon: 'target', title: 'Peterburi',
-    html: '<p>Kaitseväe skeemi idapoolne lähenemissuund näitab Peterburi poole. 18. oktoobril 2026 plahvatas Leedus Ukraina droon, mis kuulus Leedu kaitseministri sõnul Peterburi piirkonna rünnakusse.</p>',
+    html: '<p>Kaitseväe skeemi idapoolne lähenemissuund viib Peterburi poole. 18. oktoobril 2026 plahvatas Leedus Ukraina droon, mis kuulus Leedu kaitseministri sõnul Peterburi piirkonna rünnakusse.</p>',
     src: ['kv0412', 'lrt'] },
   { id: 'amari', p: [24.21, 59.26], icon: 'base', title: 'Ämari',
     html: '<p>Õhuväe lennubaas Harjumaal. NATO liitlaste hävitajad valvavad Balti riikide õhuruumi rotatsiooni korras siit ja Leedust Šiauliaist.</p><p>19. mail 2026 tulistas Balti õhuturbe Rumeenia F-16 Põltsamaa vallas alla drooni. See oli esimene allatulistamine Eesti kohal.</p>',
@@ -18,7 +18,7 @@ export const PLACES = [
     html: '<p>Leedu õhuväe lennubaas ja teine Balti õhuturbe baas. 15. septembril 2026 tulistas Balti õhuturbe Itaalia Eurofighter Leedus alla Valgevenest tulnud Vene drooni Gerbera-2.</p>',
     src: ['wBalt'] },
   { id: 'valdai', p: [33.3, 57.98], icon: 'poi', title: 'Valdai', portrait: true,
-    html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümbert 50 kilomeetri raadiuses umbes 50 õhutõrjetorni: peaaegu pool sellest, mis on Moskvas ja selle lähiümbruses.</p><p>Kaardil on Valdai sellepärast, et kaitseväe skeemi idapoolne lähenemissuund möödub sellest umbes 60 kilomeetri kauguselt. Õhutõrje kaitseb siin residentsi, mitte lähenemisteed; tabamise tõenäosus selles ringis on mudeli oletus.</p>',
+    html: '<p>Venemaa presidendi residents Novgorodi oblastis. Raadio Vaba Euroopa luges satelliidipiltidelt selle ümber 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni: peaaegu pool Moskva ja selle lähiümbruse tornide arvust.</p><p>Kaardil on Valdai sellepärast, et kaitseväe skeemi idapoolne lähenemissuund möödub sellest umbes 60 kilomeetri kauguselt. Õhutõrje on siia koondatud residentsi kaitseks. Tabamise tõenäosus selles ringis on mudeli oletus.</p>',
     caption: 'Foto: Kremlin.ru, CC BY 4.0',
     src: ['meduzaValdai', 'kv0412', 'putinFoto'] }
 ];
