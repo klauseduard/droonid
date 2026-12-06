@@ -838,26 +838,6 @@ export const SOURCES = {
     "t": "AP, 22.11.2026: Suspected Ukrainian sea drones hit Russian warship at Benghazi naval base, Libyan officials say",
     "u": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/22/suspected-ukrainian-sea-drones-hit-russian-warship-at-benghazi-naval-base-libyan-officials-say"
   },
-  "ifxMfaLibya": {
-    "s": "Interfax-Ukraine, 24.11.2026",
-    "t": "Interfax-Ukraine, 24.11.2026: Ukraina välisministeerium Liibüa rünnakust",
-    "u": "https://en.interfax.com.ua/news/diplomats/1241354.html"
-  },
-  "mtAlbania": {
-    "s": "The Moscow Times, 2.12.2026",
-    "t": "The Moscow Times (vene keeles), 2.12.2026: Venemaa välisministeerium süüdistab Albaaniat ja Tripolit",
-    "u": "https://ru.themoscowtimes.com/2026/12/02/mid-rossii-obvinil-albaniyu-v-pomoshchi-ukraine-pri-udare-po-korvetu-merkuriy-a813467"
-  },
-  "kiYusov": {
-    "s": "Kyiv Independent, 21.09.2023",
-    "t": "Kyiv Independent, 21.09.2023: Military intelligence does not confirm Ukraine’s role in Sudan strike on Wagner",
-    "u": "https://kyivindependent.com/military-intelligence-does-not-confirm-ukraines-role-in-sudan-strike-on-wagner/"
-  },
-  "afnewsSudan": {
-    "s": "Africanews, 2.10.2025",
-    "t": "Africanews, 2.10.2025: Sudan army claims Colombian, Ukrainian mercenaries killed in Darfur",
-    "u": "https://www.africanews.com/2025/10/02/sudan-army-claims-colombian-ukrainian-mercenaries-killed-in-darfur/"
-  },
   "ifxMfaMali": {
     "s": "Interfax-Ukraine, 2.11.2026",
     "t": "Interfax-Ukraine, 2.11.2026: Ukraina välisministeerium lükkab tagasi süüdistused Malis ja Nigeris",
@@ -1127,21 +1107,6 @@ export const SOURCES = {
     "s": "Fortune (AP), 28.03.2026",
     "t": "Fortune (AP), 28.03.2026: Ukraine looks to leverage its help to Gulf states fighting Iran drones in exchange for interceptors",
     "u": "https://fortune.com/2026/03/28/ukraine-zelenskyy-arab-gulf-iranian-drones-interceptors-russian-missiles/"
-  },
-  "apMetagaz": {
-    "s": "NY1 (AP), 04.03.2026",
-    "t": "NY1 (AP), 04.03.2026: Russia blames Ukrainian sea drones for attacking tanker that sank in the Mediterranean",
-    "u": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/03/04/russia-blames-ukrainian-sea-drones-for-attacking-tanker-that-sank-in-the-mediterranean"
-  },
-  "u24Mali": {
-    "s": "UNITED24 Media, 12.09.2026",
-    "t": "UNITED24 Media, 12.09.2026: Ukraine reportedly opens new drone front against Russia in Africa (CNN-i andmetel)",
-    "u": "https://united24media.com/world/ukraine-reportedly-opens-new-drone-front-against-russia-in-africa-22506"
-  },
-  "kiMali": {
-    "s": "Kyiv Independent, 08.2024",
-    "t": "Kyiv Independent, 08.2024: Mali breaks diplomatic ties with Ukraine",
-    "u": "https://kyivindependent.com/mali-breaks-diplomatic-ties-with-ukraine/"
   },
   "journalIE": {
     "s": "The Journal, 04.12.2025",

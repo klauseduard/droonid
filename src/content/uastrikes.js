@@ -32,8 +32,9 @@ export const UA_STRIKES = [
   arrow({
     id: 'saratov', days: 26, label: 'Saratovi oblast', path: [[37.1, 49.3], [41.5, 50.6], [45.9, 51.5]],
     title: 'Saratovi oblast: Ukraina droonid',
-    html: `<p>${named('Saratovi oblastit', 26)} Ukraina kindralstaabi teatel tabati 7. novembril Saratovi naftatöötlemistehast; sõltumatut kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud.</p>`,
-    src: ['modRu', 'gs42879']
+    html: `<p>${named('Saratovi oblastit', 26)} Ukraina kindralstaabi teatel tabati 7. novembril Saratovi naftatöötlemistehast; sõltumatut kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud.</p>`
+      + '<p>Saratovi oblastis asub strateegiliste pommitajate lennubaas Engels-2. Kyiv Independenti andmetel teatasid Vene Telegrami kanalid 16. juulil 2026, et baasi tabasid Ukraina droonid; Ukraina sõjavägi seda ei kommenteerinud.</p>',
+    src: ['modRu', 'gs42879', 'kiEngels']
   }),
   arrow({
     id: 'volgograd', days: 25, label: 'Volgogradi oblast', path: [[37.1, 49.3], [41.0, 48.9], [44.4, 48.75]],
@@ -50,8 +51,9 @@ export const UA_STRIKES = [
   arrow({
     id: 'tatarstan', days: 16, label: 'Tatarstan', path: [[35.4, 50.55], [43.0, 54.3], [49.0, 55.75]],
     title: 'Tatarstan: Ukraina droonid',
-    html: `<p>${named('Tatarstani', 16)} Ukraina kindralstaabi teatel tabati ööl vastu 15. novembrit kaht Nižnekamski ettevõtet ja 19. novembril Kaleikino naftapumbajaama Almetjevski lähedal. Mediazona andmetel ütles Nižnekamski linnapea, et droonid ründasid linna tööstuspiirkonda; Kaleikino kohta ei ole ametivõimud The Moscow Timesi andmetel kommenteerinud.</p>`,
-    src: ['modRu', 'gs42911', 'gs42955', 'zonaNizhnekamsk', 'mtKaleikino']
+    html: `<p>${named('Tatarstani', 16)} Ukraina kindralstaabi teatel tabati ööl vastu 15. novembrit kaht Nižnekamski ettevõtet ja 19. novembril Kaleikino naftapumbajaama Almetjevski lähedal. Mediazona andmetel ütles Nižnekamski linnapea, et droonid ründasid linna tööstuspiirkonda; Kaleikino kohta ei ole ametivõimud The Moscow Timesi andmetel kommenteerinud.</p>`
+      + '<p>Jelabuga lähedal Alabuga erimajandustsoonis on USA uurimiskeskuse CSIS andmetel avatud allikate järgi suur Geran-1 ja Geran-2 droonide tootmiskoht; teadete järgi toodab see üle 5500 drooni kuus.</p>',
+    src: ['modRu', 'gs42911', 'gs42955', 'zonaNizhnekamsk', 'mtKaleikino', 'csisYelabuga']
   }),
   arrow({
     id: 'leningrad', days: 10, label: 'Leningradi oblast', path: [[33.0, 52.2], [32.0, 56.0], [30.3, 59.4]],

@@ -44,12 +44,11 @@ export const VIEWS = {
   ukraina: {
     title: 'Ukraina ja Venemaa',
     html: `<p>Hallina on näidatud okupeeritud ala: see on joonistatud asulate põhjal, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle mudeli arvutuse järgi moodustab see umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Märgid näitavad õhusõjaga seotud paiku. Klõpsa alal või märgil, et lugeda lähemalt.</p>
-<h3>Õhusõja paigad väljaspool kaarti</h3>
-<p><b>Jelabuga, Tatarstan.</b> USA uurimiskeskuse CSIS andmetel on avatud allikate järgi Alabuga erimajandustsoonis suur Geran-1 ja Geran-2 droonide tootmiskoht; teadete järgi toodab see üle 5500 drooni kuus.</p>
-<p><b>Engels-2 lennubaas, Saratovi oblast.</b> Strateegiliste pommitajate baas. Kyiv Independenti andmetel teatasid Vene Telegrami kanalid 16. juulil 2026, et baasi tabasid Ukraina droonid; Ukraina sõjavägi seda ei kommenteerinud.</p>
+<h3>Väljaspool kaarti</h3>
 <p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
+<p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis; Ukraina ametlikku kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud ja Liibüa Tripoli valitsus eitab kokkulepet. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
 <p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
-    src: ['viina', 'pbs1012', 'csisYelabuga', 'kiEngels', 'kiSpider', 'meduzaSpider']
+    src: ['viina', 'pbs1012', 'kiSpider', 'meduzaSpider', 'ifxBenghazi', 'apBenghazi', 'cnnAfrica', 'le360Libya', 'ifxMfaMali']
   },
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
