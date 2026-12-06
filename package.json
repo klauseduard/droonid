@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Educational 2D/3D model of Ukrainian drones in Estonian airspace",
+  "description": "Interactive overview, in Estonian, of the Ukrainian drones that strayed into Estonian airspace in 2026",
   "scripts": {
     "test": "node --test",
     "data": "node tools/build-data.mjs",

@@ -24,7 +24,7 @@ async () => {
   };
   const em = document.createElement('em'); em.textContent = 'õhuruumis';
   const card = document.createElement('div'); card.id = 'sharecard';
-  card.append(el('p', 'e', ['õppemudel']), el('h1', '', ['Droonid', 'Eesti', em]),
+  card.append(el('p', 'e', ['interaktiivne ülevaade']), el('h1', '', ['Droonid', 'Eesti', em]),
     el('p', 's', ['kaardid, lennud ja', 'selgitused allikatega']), el('p', 'd', ['seisuga 6.12.2026']));
   document.body.append(card);
   const fade = document.createElement('div'); fade.id = 'sharefade'; document.body.append(fade);

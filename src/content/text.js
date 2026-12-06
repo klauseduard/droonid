@@ -264,7 +264,7 @@ export const NOTICE = {
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Värviline ala: okupeeritud ala, VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all olevate asulate ümbrus (mitte rindejoon). Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt.';
+export const UA_KEY = 'Värviline ala: okupeeritud ala, VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all olevate asulate ümbrus (mitte rindejoon). Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt. Oranžid nooled: Venemaa droonide ja rakettide suunad Ukraina õhuväe teatel.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
@@ -295,6 +295,8 @@ export const LEGEND = [
   ['target', 'sihtmärk', 'kaart lend regioon'],
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon'],
   ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend regioon'],
+  ['ruDrone', 'Venemaa droonide suund Ukraina pihta, Ukraina õhuväe teatel', 'regioon ukraina'],
+  ['ruMissile', 'Venemaa rakettide suund Ukraina pihta', 'regioon ukraina'],
   ['limit', 'territoriaalmere piir', 'kaart lend regioon'],
   ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
   ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],

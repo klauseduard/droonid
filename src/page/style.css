@@ -579,3 +579,4 @@ svg.chain{font-size:15px}
 /* Two columns of parts fit only on wide screens; below 1440 px a column was about 105 px, narrower than
    «Satelliitnavigatsiooni», so the name ran into the next column. */
 @media (max-width:1439px){.sees-main .partlist{columns:1}}
+.lbl.ru-origin{font:600 11px var(--font-mono);color:var(--amber);letter-spacing:.02em}

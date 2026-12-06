@@ -75,3 +75,21 @@ test('the texts on the occupied area give the date and the share of the map data
   assert.ok(UA_KEY.includes(when), `the key does not give ${when}`);
   for (const t of [UA_AREAS.okup.html, VIEWS.ukraina.html]) assert.ok(t.includes(`umbes ${share} protsenti`), `a text does not give ${share} per cent`);
 });
+
+test("Russia's attack arrows start in Russia or in occupied Ukraine, end in Ukraine outside the occupied area, and name sources that exist", async () => {
+  const { ATTACKS, ATTACKS_TEXT } = await import('../src/content/ruattacks.js');
+  const { SOURCES } = await import('../src/content/sources.js');
+  const occupied = geo.region.ukraine.occupied.geometry, crimea = geo.region.ukraine.crimea.geometry;
+  for (const a of ATTACKS) {
+    const start = a.path[0], tip = a.path[a.path.length - 1];
+    assert.ok(inside(start, country('RU').geometry) || inside(start, crimea) || inside(start, occupied), `${a.id} starts outside Russia and occupied Ukraine`);
+    assert.ok(inside(tip, country('UA').geometry) && !inside(tip, occupied) && !inside(tip, crimea), `${a.id} does not end in Ukraine outside the occupied area`);
+    for (let i = 1; i < a.path.length; i++) for (const f of [0.25, 0.5, 0.75]) {
+      const p = [a.path[i - 1][0] + (a.path[i][0] - a.path[i - 1][0]) * f, a.path[i - 1][1] + (a.path[i][1] - a.path[i - 1][1]) * f];
+      assert.ok(!inside(p, country('BY').geometry), `${a.id} is drawn over Belarus, which no source says`);
+    }
+    for (const k of a.src) assert.ok(SOURCES[k], `${a.id}: source ${k} is missing`);
+    assert.ok(a.nights >= 1 && a.nights <= 61, `${a.id}: nights out of the 61 counted`);
+  }
+  for (const k of ATTACKS_TEXT.src) assert.ok(SOURCES[k], `ATTACKS_TEXT: source ${k} is missing`);
+});

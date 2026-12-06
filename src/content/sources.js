@@ -628,6 +628,116 @@ export const SOURCES = {
     "t": "ERR, 19.05.2026: Pevkur: drooni alla laskmisel riskid alati jäävad",
     "u": "https://www.err.ee/1610028472/pevkur-drooni-alla-laskmisel-riskid-alati-jaavad"
   },
+  "kpszsu": {
+    "s": "Ukraina õhuvägi, 1.10.–30.11.2026",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on selle mudeli oma)",
+    "u": "https://t.me/s/kpszsu"
+  },
+  "kpszsu87296": {
+    "s": "Ukraina õhuvägi, 16.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 16.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/87296"
+  },
+  "kpszsu97092": {
+    "s": "Ukraina õhuvägi, 18.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 18.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/97092"
+  },
+  "kpszsu82542": {
+    "s": "Ukraina õhuvägi, 3.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 3.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/82542"
+  },
+  "kpszsu92274": {
+    "s": "Ukraina õhuvägi, 2.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 2.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/92274"
+  },
+  "kpszsu99285": {
+    "s": "Ukraina õhuvägi, 26.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 26.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/99285"
+  },
+  "kpszsu84253": {
+    "s": "Ukraina õhuvägi, 9.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 9.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/84253"
+  },
+  "kpszsu100252": {
+    "s": "Ukraina õhuvägi, 29.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 29.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/100252"
+  },
+  "kpszsu83855": {
+    "s": "Ukraina õhuvägi, 8.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 8.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/83855"
+  },
+  "kpszsu95898": {
+    "s": "Ukraina õhuvägi, 14.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 14.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/95898"
+  },
+  "kpszsu85926": {
+    "s": "Ukraina õhuvägi, 13.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 13.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/85926"
+  },
+  "kpszsu97713": {
+    "s": "Ukraina õhuvägi, 20.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 20.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/97713"
+  },
+  "kpszsu91428": {
+    "s": "Ukraina õhuvägi, 30.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 30.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/91428"
+  },
+  "kpszsu86369": {
+    "s": "Ukraina õhuvägi, 14.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 14.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/86369"
+  },
+  "kpszsu90990": {
+    "s": "Ukraina õhuvägi, 28.10.2026",
+    "t": "Ukraina õhuvägi, Telegram, 28.10.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/90990"
+  },
+  "kpszsu94783": {
+    "s": "Ukraina õhuvägi, 10.11.2026",
+    "t": "Ukraina õhuvägi, Telegram, 10.11.2026: kokkuvõte öö kohta",
+    "u": "https://t.me/kpszsu/94783"
+  },
+  "rferlHvard": {
+    "s": "Raadio Vaba Euroopa, 27.10.2026",
+    "t": "RFE/RL, 27.10.2026: satelliidipildid Hvardiiske lennuväljast Krimmis",
+    "u": "https://www.rferl.org/a/crimea-drone-strike-russia-ukraine-war-shahed/33885309.html"
+  },
+  "biDonetsk": {
+    "s": "Business Insider, 12.03.2026",
+    "t": "Business Insider, 12.03.2026: Satellite images show Russia expanding drone launch sites",
+    "u": "https://www.aol.com/articles/satellite-images-show-russia-expanding-163722086.html"
+  },
+  "militarnyiPA": {
+    "s": "Militarnõi, 31.01.2026",
+    "t": "Militarnyi, 31.01.2026: Satellite images: Russia expands storage sites for Shaheds in Primorsko-Akhtarsk",
+    "u": "https://militarnyi.com/en/news/satellite-images-russia-expands-storage-sites-for-shaheds-in-primorsko-akhtarsk/"
+  },
+  "militarnyiExpand": {
+    "s": "Militarnõi, 05.02.2026",
+    "t": "Militarnyi, 05.02.2026: Russia expands Shahed drone sites",
+    "u": "https://militarnyi.com/en/news/russia-expands-shahed-drone-sites/"
+  },
+  "kiNavlya": {
+    "s": "Kyiv Independent, 19.09.2025",
+    "t": "Kyiv Independent, 19.09.2025: Russia building new drone launch site near Ukraine border, OSINT analyst says",
+    "u": "https://kyivindependent.com/russia-building-new-drone-launch-site-near-ukraine-border-osint-analyst-says/"
+  },
+  "modRu1711": {
+    "s": "Venemaa kaitseministeerium, 17.11.2026",
+    "t": "Venemaa kaitseministeerium, Telegram, 17.11.2026: löögi sihtmärgid",
+    "u": "https://t.me/mod_russia/69077"
+  },
   "milIrisSlm": {
     "s": "Kaitsevägi, 22.06.2026",
     "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",

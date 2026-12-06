@@ -1,6 +1,6 @@
 # Droonide lennumudel
 
-An educational model, in Estonian, of the Ukrainian long-range drones that have
+An interactive overview, in Estonian, of the Ukrainian long-range drones that have
 strayed into Estonian airspace in 2026. It is an independent work that stands
 on its own: it names its sources directly and does not refer to any other
 page. It started from the author's earlier page «Ukraina droonid Eesti

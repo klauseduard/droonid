@@ -23,6 +23,7 @@ import { PLACES } from '../content/places.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
+import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
@@ -47,6 +48,12 @@ const MAP_VIEWS = ['euroopa', 'ukraina', 'regioon', 'eesti'];
 
 /** The notice that opens on every visit, as in the author's game «Auvere läheb katki»: who made the model and what it
  *  is not. The reader closes it with its button or with Escape. */
+/** The paragraph on Russia's attack directions as the second paragraph of a map's text, where a reader still sees it. */
+function withAttacks(html, view) {
+  const i = html.indexOf('</p>') + 4;
+  return html.slice(0, i) + ATTACKS_TEXT[view] + html.slice(i);
+}
+
 function showIntro() {
   const box = $('intro');
   setHtml(box, `<div class="intro-box" role="dialog" aria-modal="true" aria-labelledby="intro-title"><h2 id="intro-title">${NOTICE.title}</h2>${NOTICE.html}`
@@ -95,7 +102,7 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina', title: v.title, html: v.html, src: v.src }); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina', title: v.title, html: withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -110,7 +117,8 @@ function showCommentary() {
     return;
   }
   const v = VIEWS[state.view];
-  panel.show({ eyebrow: state.view === 'regioon' ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+  const regional = state.view === 'regioon';
+  panel.show({ eyebrow: regional ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: regional ? withAttacks(v.html, 'regioon') : v.html, src: regional ? [...v.src, ...ATTACKS_TEXT.src] : v.src });
 }
 
 /** The Gulf of Finland: what the drones aim at, or, after a click on a Finnish mark or the button, Finland's position. */
@@ -447,6 +455,7 @@ function showView(view, keepCamera) {
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     mapView.setRuNear(view === 'regioon');
+    mapView.setAttacks(view === 'ukraina' || view === 'regioon');
     mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
@@ -604,6 +613,8 @@ function buildLegend() {
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
+    ruDrone: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--amber)" fill-opacity=".3" stroke="var(--amber)" stroke-width="1"/></svg>',
+    ruMissile: '<svg viewBox="0 0 24 24"><path d="M1 10.5h15V8l6 4l-6 4v-2.5H1z" fill="var(--amber)" fill-opacity=".14" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="2.5 1.6"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
     uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--amber)" fill-opacity=".36" stroke="var(--amber)" stroke-width="1.6"/></svg>',
@@ -657,7 +668,7 @@ function start() {
       go('kaart', 'euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || [])]
+      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src]
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onReady: () => { if (state.run) render(); },
