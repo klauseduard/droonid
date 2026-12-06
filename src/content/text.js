@@ -262,8 +262,12 @@ export const NOTICE = {
 };
 
 /** The strip under the Europe map's timeline: its two handles and the button that shows the whole span again. */
-export const ABROAD_RANGE_TEXT = { start: 'Perioodi algus', end: 'Perioodi lõpp', reset: 'Kogu aeg' };
+export const ABROAD_RANGE_TEXT = { start: 'Perioodi algus', end: 'Perioodi lõpp', reset: 'Kogu periood' };
 export const MONTH_ABBR = ['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'];
+/** Month names for what a screen reader says: the name, «from» (elative) and «until» (terminative). */
+export const MONTH_NAME = ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'];
+export const MONTH_FROM = ['jaanuarist', 'veebruarist', 'märtsist', 'aprillist', 'maist', 'juunist', 'juulist', 'augustist', 'septembrist', 'oktoobrist', 'novembrist', 'detsembrist'];
+export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini', 'maini', 'juunini', 'juulini', 'augustini', 'septembrini', 'oktoobrini', 'novembrini', 'detsembrini'];
 
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';

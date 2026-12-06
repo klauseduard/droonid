@@ -9,7 +9,8 @@
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 /**
- * host: the element that receives the strip. months: the length of the span in months. label(i): the text of month i.
+ * host: the element that receives the strip. months: the length of the span in months. label(i, end): the text of the
+ * start handle at month i, or (end true) of the end handle, whose period ends just before month i.
  * marks: [{ month (fractional), colour }]. years: [{ month, text }]. text: { start, end, reset }. start: the first period.
  * onChange(a, b, final): the period changed; final is true when a drag ends or a key is released.
  */
@@ -49,7 +50,7 @@ export function createRange(host, { months, label, marks, years, text, start = [
     ha.style.left = pa + '%'; hb.style.left = pb + '%';
     sel.style.left = pa + '%'; sel.style.width = (pb - pa) + '%';
     ha.setAttribute('aria-valuenow', String(a)); ha.setAttribute('aria-valuetext', label(a));
-    hb.setAttribute('aria-valuenow', String(b)); hb.setAttribute('aria-valuetext', label(b));
+    hb.setAttribute('aria-valuenow', String(b)); hb.setAttribute('aria-valuetext', label(b, true));
     reset.hidden = a === 0 && b === months;
   }
   function set(na, nb, final) {

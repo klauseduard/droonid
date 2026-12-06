@@ -27,7 +27,7 @@ import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -210,7 +210,10 @@ function syncAbroadButtons() {
 const SPAN_FROM = 2022, SPAN_MONTHS = 60;
 const monthIso = (i) => `${SPAN_FROM + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-01`;
 const monthOf = (iso) => (Number(iso.slice(0, 4)) - SPAN_FROM) * 12 + Number(iso.slice(5, 7)) - 1 + (Number(iso.slice(8, 10)) - 1) / 31;
-const monthText = (i) => (i >= SPAN_MONTHS ? `${MONTH_ABBR[11]} ${SPAN_FROM + Math.floor((i - 1) / 12)}` : `${MONTH_ABBR[i % 12]} ${SPAN_FROM + Math.floor(i / 12)}`);
+const yearOf = (i) => SPAN_FROM + Math.floor(i / 12);
+const monthText = (i) => `${MONTH_ABBR[i % 12]} ${yearOf(i)}`;
+/** What a screen reader says for a period [ma, mb): the end is the last month inside it, mb − 1. */
+const periodText = (ma, mb) => (yearOf(ma) === yearOf(mb - 1) ? `${MONTH_FROM[ma % 12]} ${MONTH_UNTIL[(mb - 1) % 12]} ${yearOf(ma)}` : `${MONTH_FROM[ma % 12]} ${yearOf(ma)} ${MONTH_UNTIL[(mb - 1) % 12]} ${yearOf(mb - 1)}`);
 let abroadRange = null;   // the strip under the axis, made once
 
 /** The period of the Europe map: the timeline's axis and the marks on the map. A selected incident outside it is let go.
@@ -233,7 +236,7 @@ function drawAbroadTimeline() {
   const X = (iso) => x0 + (x1 - x0) * (monthOf(iso) - ma) / span;
   // the tallest stack in 2026 has eight marks; the axis sits low enough for it
   const AXIS = 96;
-  let h = `<svg class="tl-detail" viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${monthText(ma)} – ${monthText(mb)}"><rect class="brush" x="0" y="0" width="0" height="${AXIS}" hidden/><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+  let h = `<svg class="tl-detail" viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${periodText(ma, mb)}"><rect class="brush" x="0" y="0" width="0" height="${AXIS}" hidden/><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
   if (span <= 24) {
     // months; with more than 14 of them every third is named; January and the first month carry the year
     for (let i = ma; i <= mb; i++) {
@@ -274,7 +277,7 @@ function drawAbroadTimeline() {
   if (!abroadRange || !$('track').contains(abroadRange.el)) {
     $('track').textContent = '';
     abroadRange = createRange($('track'), {
-      months: SPAN_MONTHS, label: monthText,
+      months: SPAN_MONTHS, label: (i, end) => (end ? `${MONTH_NAME[(i - 1) % 12]} ${yearOf(i - 1)}` : `${MONTH_NAME[i % 12]} ${yearOf(i)}`),
       marks: ABROAD.map((m) => ({ month: monthOf(m.date), colour: m.origin === 'ua' ? 'var(--violet)' : m.origin === 'ru' ? 'var(--amber)' : 'var(--muted)' })),
       years: [2022, 2023, 2024, 2025, 2026].map((y) => ({ month: (y - SPAN_FROM) * 12 + 6, text: String(y) })),
       text: ABROAD_RANGE_TEXT, start: [ma, mb], onChange: setAbroadRange
