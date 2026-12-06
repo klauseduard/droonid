@@ -26,7 +26,7 @@ import { setHtml } from './html.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { ABROAD_PERIODS, MONTH_ABBR, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -39,7 +39,7 @@ import { onThemeChange } from './theme.js';
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
-  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa' },
+  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa', period: 'koik' },
   topic: 'kulg', gulfPanel: null, listener: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
@@ -203,22 +203,44 @@ function selectAbroad(id) {
 function syncAbroadButtons() {
   for (const b of document.querySelectorAll('[data-origin]')) b.setAttribute('aria-pressed', state.abroad.show[b.dataset.origin] ? 'true' : 'false');
   for (const b of document.querySelectorAll('[data-area]')) b.setAttribute('aria-pressed', b.dataset.area === state.abroad.area ? 'true' : 'false');
+  for (const b of document.querySelectorAll('[data-period]')) b.setAttribute('aria-pressed', b.dataset.period === state.abroad.period ? 'true' : 'false');
+}
+
+/** The period of the Europe map: the timeline's axis and the marks on the map. A selected incident outside it is let go. */
+function setAbroadPeriod(id) {
+  const a = state.abroad, p = ABROAD_PERIODS.find((x) => x.id === id) || ABROAD_PERIODS[0];
+  a.period = p.id;
+  const m = ABROAD.find((x) => x.id === a.selected);
+  if (m && !(m.date >= p.from && m.date < p.to)) a.selected = null;
+  syncAbroadButtons();
+  mapView.setAbroad({ period: { from: p.from, to: p.to }, selected: a.selected });
+  drawAbroadTimeline(); showAbroad(true);
 }
 
 /** 2022 to 2026 on one axis; every incident is a mark in the shape and colour that it has on the map. */
 function drawAbroadTimeline() {
-  const a = state.abroad, W = 1000, x0 = 16, x1 = 984, t0 = Date.parse('2022-01-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
+  const a = state.abroad, period = ABROAD_PERIODS.find((p) => p.id === a.period) || ABROAD_PERIODS[0];
+  const W = 1000, x0 = 16, x1 = 984, t0 = Date.parse(period.from + 'T00:00:00Z'), t1 = Date.parse(period.to + 'T00:00:00Z');
   const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
   // the tallest stack in 2026 has eight marks; the axis sits low enough for it
-  const AXIS = 96;
-  let h = `<svg viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, 2022 kuni 2026"><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
-  for (let y = 2022; y <= 2027; y++) {
-    h += `<line class="tick" x1="${X(y + '-01-01')}" y1="${AXIS - 6}" x2="${X(y + '-01-01')}" y2="${AXIS + 6}"/>`;
-    if (y < 2027) h += `<text x="${X(y + '-07-02')}" y="${AXIS + 18}" text-anchor="middle">${y}</text>`;
+  const AXIS = 96, y0 = Number(period.from.slice(0, 4)), y1 = Number(period.to.slice(0, 4));
+  let h = `<svg viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${period.label}"><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+  if (y1 - y0 === 1) {
+    for (let mo = 0; mo <= 12; mo++) {
+      const iso = mo < 12 ? `${y0}-${String(mo + 1).padStart(2, '0')}-01` : period.to;
+      h += `<line class="tick" x1="${X(iso)}" y1="${AXIS - 4}" x2="${X(iso)}" y2="${AXIS + 4}"/>`;
+      if (mo < 12) h += `<text x="${X(`${y0}-${String(mo + 1).padStart(2, '0')}-15`)}" y="${AXIS + 18}" text-anchor="middle">${MONTH_ABBR[mo]}</text>`;
+    }
+  } else {
+    for (let y = y0; y <= y1; y++) {
+      h += `<line class="tick" x1="${X(y + '-01-01')}" y1="${AXIS - 6}" x2="${X(y + '-01-01')}" y2="${AXIS + 6}"/>`;
+      const zoom = ABROAD_PERIODS.find((p) => p.id === String(y) && p.id !== a.period);
+      if (y < y1) h += `<text x="${X(y + '-07-02')}" y="${AXIS + 18}" text-anchor="middle"${zoom ? ` class="yr" data-period="${zoom.id}" role="button" tabindex="0"` : ''}>${y}</text>`;
+    }
   }
   const rows = [];   // the last x used in each row; a mark goes to the lowest row with room
   for (const m of [...ABROAD].sort((p, q) => (p.date < q.date ? -1 : 1))) {
-    if (!a.show[m.origin]) continue;
+    if (!a.show[m.origin] || m.date < period.from || m.date >= period.to) continue;
     const x = X(m.date);
     let row = rows.findIndex((last) => x - last >= 11);
     if (row < 0) { row = rows.length; rows.push(0); }
@@ -235,6 +257,10 @@ function drawAbroadTimeline() {
       + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
   }
   $('track').innerHTML = h + '</svg>';
+  for (const t of $('track').querySelectorAll('text.yr')) {
+    t.addEventListener('click', () => setAbroadPeriod(t.dataset.period));
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAbroadPeriod(t.dataset.period); } });
+  }
   for (const g of $('track').querySelectorAll('.ev')) {
     g.addEventListener('click', () => selectAbroad(g.dataset.id));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAbroad(g.dataset.id); } });
@@ -707,6 +733,8 @@ function start() {
     state.abroad.area = b.dataset.area; syncAbroadButtons();
     mapView.fly(CAMERAS[b.dataset.area]);
   });
+  setHtml($('abroad-periods'), ABROAD_PERIODS.map((p) => `<button type="button" class="btn" data-period="${p.id}" aria-pressed="${p.id === 'koik'}">${p.label}</button>`).join(' '));
+  for (const b of document.querySelectorAll('#abroad-periods [data-period]')) b.addEventListener('click', () => setAbroadPeriod(b.dataset.period));
   for (const b of document.querySelectorAll('[data-origin]')) b.addEventListener('click', () => {
     const a = state.abroad, k = b.dataset.origin;
     a.show[k] = !a.show[k];

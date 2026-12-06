@@ -258,7 +258,7 @@ export function createMapView(container, geo, handlers = {}) {
   const data = staticData(geo);
   // sources that change while the page runs
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
-  let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
+  let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null, period: null };
   // the regional view shows the Russian drones that reached neighbouring countries, without the other incidents abroad
   let showRuNear = false;
   // the maps «Ukraina» and «Regioon» show Russia's attack directions on Ukraine
@@ -372,6 +372,8 @@ export function createMapView(container, geo, handlers = {}) {
     const out = [];
     for (const m of ABROAD) {
       if (!abroadState.visible && showRuNear ? m.origin !== 'ru' : !abroadState.show[m.origin]) continue;
+      const per = abroadState.visible && abroadState.period;
+      if (per && (m.date < per.from || m.date >= per.to)) continue;
       const sel = m.id === abroadState.selected;
       const icon = m.kind ? `abk-${m.kind}-${m.origin}` : 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '');
       out.push(point(m.p, { id: m.id, icon: icon + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));

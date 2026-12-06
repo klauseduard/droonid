@@ -580,3 +580,5 @@ svg.chain{font-size:15px}
    «Satelliitnavigatsiooni», so the name ran into the next column. */
 @media (max-width:1439px){.sees-main .partlist{columns:1}}
 .lbl.ru-origin{font:600 11px var(--font-mono);color:var(--amber);letter-spacing:.02em}
+.fig-scroll svg.line text.yr,.track svg text.yr{cursor:pointer;text-decoration:underline;text-underline-offset:3px;fill:var(--ink)}
+.periods{display:contents}
