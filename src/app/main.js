@@ -419,7 +419,7 @@ function drawSceneControls() {
     + (radar ? slider('sc-ant', L.ant, 10, 60, 5, s.antennaM) : `<label class="check" for="sc-deb"><input type="checkbox" id="sc-deb"${s.debris ? ' checked' : ''}> ${L.debris}</label>`)
     + '</div>');
   // a direction is written as a compass point and degrees from north, as a reader would say it
-  const compass = (deg) => { const b = ((90 - deg) % 360 + 360) % 360; return `${['põhi', 'kirre', 'ida', 'kagu', 'lõuna', 'edel', 'lääs', 'loe'][Math.round(b / 45) % 8]}, ${Math.round(b)}°`; };
+  const compass = (deg) => { const b = ((90 - deg) % 360 + 360) % 360; return `${['põhi', 'kirre', 'ida', 'kagu', 'lõuna', 'edel', 'lääs', 'loode'][Math.round(b / 45) % 8]}, ${Math.round(b)}°`; };
   const out = () => {
     const v = border.get();
     $('sc-alt-out').textContent = v.altM + ' m';

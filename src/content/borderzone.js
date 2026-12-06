@@ -12,23 +12,23 @@ export const BZ = {
     naeb: 'Radar näeb drooni.',
     mets: 'Radar ei näe drooni: mets on ees.',
     horisont: 'Radar ei näe drooni: maakera kumerus on ees.',
-    lubatud: 'Tulistada võib: mööda lennanud mürsk kukuks asustamata alale.',
+    lubatud: 'Tulistada tohib: mööda lennanud mürsk kukuks asustamata alale.',
     vene: 'Tulistada ei tohi: suund on Venemaa poole.',
-    kula: 'Tulistada ei tohi: mööda lennanud mürsk võib kukkuda külla.',
-    veneKula: 'Tulistada ei tohi: suund on Venemaa poole ja mööda lennanud mürsk võib kukkuda külla.'
+    kula: 'Tulistada ei tohi: mööda lennanud mürsk võib kukkuda küla lähedale.',
+    veneKula: 'Tulistada ei tohi: suund on Venemaa poole ja mööda lennanud mürsk võib kukkuda küla lähedale.'
   },
   stepsLabel: 'Sammud',
   steps: {
     radar: {
-      naeb: 'Kui radari ja drooni vahel pole metsa, näeb radar 80 meetri kõrgusel lendavat drooni.',
+      naeb: 'Kui radari ja drooni vahel ei ole metsa, näeb radar 80 meetri kõrgusel lendavat drooni.',
       mets: 'Kui mets jääb radari ja drooni vahele, ei näe radar madalat drooni.',
       horisont: 'Kaugel jääb madal droon maakera kumeruse taha, eriti kui radari antenn on madal.',
       korgem: 'Samas kohas näeb radar drooni, mis lendab palju kõrgemal.'
     },
     kahur: {
-      lubatud: 'Edelasse võib tulistada: mööda lennanud mürsk kukuks asustamata alale.',
+      lubatud: 'Edelasse tohib tulistada: mööda lennanud mürsk kukuks asustamata alale.',
       vene: 'Itta, Venemaa poole, ei tulistata.',
-      kula: 'Loodesse ei tohi tulistada: mööda lennanud mürsk võib kukkuda külla.'
+      kula: 'Loodesse ei tohi tulistada: mööda lennanud mürsk võib kukkuda küla lähedale.'
     }
   },
   fig: {
@@ -52,7 +52,7 @@ export const BZ = {
     debris: 'rusud',
     gun: 'kahur',
     arcX: 'kaugus kahurist, km',
-    note: 'Kõrgused on joonistel venitatud, et madal lend oleks näha.'
+    note: 'Joonistel on kõrgus meetrites ja kaugus kilomeetrites, nii et kõrgused paistavad venitatuna; nii on madal lend näha.'
   },
   show3d: 'Ruumiline vaade',
   show2d: 'Joonis',
