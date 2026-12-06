@@ -296,7 +296,7 @@ export const LEGEND = [
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon'],
   ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend regioon'],
   ['ruDrone', 'Venemaa droonide suund Ukraina pihta, Ukraina õhuväe teatel', 'regioon ukraina'],
-  ['ruMissile', 'Venemaa rakettide suund Ukraina pihta', 'regioon ukraina'],
+  ['ruMissile', 'Venemaa rakettide suund Ukraina pihta, Ukraina õhuväe teatel', 'regioon ukraina'],
   ['limit', 'territoriaalmere piir', 'kaart lend regioon'],
   ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
   ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],

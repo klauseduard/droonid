@@ -23,7 +23,7 @@ export const ATTACKS = [
   arrow({
     id: 'hvardiiske', kind: 'droon', nights: 59, label: null, path: [[34.02, 45.12], [32.9, 45.95], [31.7, 46.75]],
     title: 'Hvardiiske, okupeeritud Krimm: droonid',
-    html: '<p>Ukraina õhuvägi nimetas okupeeritud Krimmis asuva Hvardiiske suunda 61 ööst 59 öö kokkuvõttes. Raadio Vaba Euroopa kirjutas 27. oktoobril 2026, et Ukraina sõjaväe teatel kasutatakse sealset lennuvälja droonirünnakuteks peaaegu iga päev; vaatlejate sõnul on satelliidipildil uus droonide startimisega seotud taristu.</p>'
+    html: '<p>Ukraina õhuvägi nimetas okupeeritud Krimmis asuva Hvardiiske suunda 61 ööst 59 öö kokkuvõttes. Raadio Vaba Euroopa kirjutas 27. oktoobril 2026, et Ukraina sõjaväe teatel kasutatakse sealset lennuvälja droonirünnakuteks peaaegu iga päev; vaatlejate sõnul on satelliidipildil näha uut taristut, mis on seotud droonide startimisega.</p>'
       + '<p>Krimmist nimetas õhuvägi 12 ööl ka Tšauda neeme ja kolmel ööl raketirünnakuid.</p>',
     src: ['kpszsu', 'kpszsu97092', 'rferlHvard']
   }),
@@ -42,19 +42,19 @@ export const ATTACKS = [
   arrow({
     id: 'primorsko', kind: 'droon', nights: 42, label: 'Primorsko-Ahtarsk', path: [[38.17, 46.05], [36.7, 46.9], [35.3, 47.85]],
     title: 'Primorsko-Ahtarsk, Venemaa: droonid',
-    html: '<p>Ukraina õhuvägi nimetas Primorsko-Ahtarski suunda 61 ööst 42 öö kokkuvõttes. Primorsko-Ahtarsk asub Venemaal Krasnodari krais Aasovi mere ääres. Väljaanne Militarnõi kirjutas 31. jaanuaril 2026 satelliidipildile viidates, et piirkonnas on kaheksa statsionaarset stardiseadet.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Primorsko-Ahtarski suunda 61 ööst 42 öö kokkuvõttes. Primorsko-Ahtarsk asub Venemaal Krasnodari krais Aasovi mere ääres. Väljaanne Militarnyi kirjutas 31. jaanuaril 2026 satelliidipildile viidates, et piirkonnas on kaheksa statsionaarset stardiseadet.</p>',
     src: ['kpszsu', 'kpszsu84253', 'militarnyiPA']
   }),
   arrow({
     id: 'millerovo', kind: 'droon', nights: 41, label: 'Millerovo', path: [[40.39, 48.92], [38.6, 49.25], [36.7, 49.5]],
     title: 'Millerovo, Venemaa: droonid',
-    html: '<p>Ukraina õhuvägi nimetas Millerovo suunda 61 ööst 41 öö kokkuvõttes: oktoobris 14 ja novembris 27 ööl. Millerovo asub Venemaal Rostovi oblastis. Väljaanne Militarnõi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et Millerovo lennuväljale ehitatakse Shahedi droonide hoidlaid.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Millerovo suunda 61 ööst 41 öö kokkuvõttes: oktoobris 14 ja novembris 27 ööl. Millerovo asub Venemaal Rostovi oblastis. Väljaanne Militarnyi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et Millerovo lennuväljale ehitatakse Shahedi droonide hoidlaid.</p>',
     src: ['kpszsu', 'kpszsu100252', 'militarnyiExpand']
   }),
   arrow({
     id: 'satalovo', kind: 'droon', nights: 28, label: 'Šatalovo', path: [[32.48, 54.34], [33.0, 53.1], [32.1, 51.85], [31.4, 51.35]],
     title: 'Šatalovo, Venemaa: droonid',
-    html: '<p>Ukraina õhuvägi nimetas Šatalovo suunda 61 ööst 28 öö kokkuvõttes. Šatalovo lennuväli asub Venemaal Smolenski oblastis. Väljaanne Militarnõi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et sealset Shahedi stardipaika laiendatakse ja korraga saab sealt startida vähemalt 22 drooni.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Šatalovo suunda 61 ööst 28 öö kokkuvõttes. Šatalovo lennuväli asub Venemaal Smolenski oblastis. Väljaanne Militarnyi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et sealset Shahedi stardipaika laiendatakse ja korraga saab sealt startida vähemalt 22 drooni.</p>',
     src: ['kpszsu', 'kpszsu83855', 'militarnyiExpand']
   }),
   arrow({
@@ -66,7 +66,7 @@ export const ATTACKS = [
   arrow({
     id: 'vologda', kind: 'rakett', nights: 3, label: null, path: [[39.89, 59.22], [36.8, 56.2], [33.8, 53.0], [31.7, 50.7]],
     title: 'Vologda oblasti õhuruum: tiibraketid',
-    html: '<p>Õhust lastavad tiibraketid Kh-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist; õhuvägi nimetas seda kolmel ööl. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Musta mere akvatooriumist.</p>',
+    html: '<p>Õhust lastavad tiibraketid Kh-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist; õhuvägi nimetas seda kolmel ööl. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Mustalt merelt.</p>',
     src: ['kpszsu', 'kpszsu97713']
   }),
   arrow({
@@ -78,7 +78,7 @@ export const ATTACKS = [
   arrow({
     id: 'rostov', kind: 'rakett', nights: 9, label: 'Rostov', path: [[39.72, 47.22], [37.9, 48.0], [36.1, 48.55]],
     title: 'Rostovi oblast: ballistilised raketid',
-    html: '<p>Ballistilisi rakette lasti Ukraina õhuväe teatel Rostovi oblastist 9 ööl 61-st, nende seas Taganrogi ja Millerovo juurest.</p>',
+    html: '<p>Ballistilisi rakette lasti Ukraina õhuväe teatel Rostovi oblastist 9 ööl 61-st, muu hulgas Taganrogi ja Millerovo juurest.</p>',
     src: ['kpszsu', 'kpszsu86369', 'kpszsu90990', 'kpszsu94783']
   })
 ];
@@ -86,7 +86,7 @@ export const ATTACKS = [
 /** The paragraph in the panel of the maps «Ukraina» and «Regioon»: what the arrows show, and what they do not. */
 export const ATTACKS_TEXT = {
   ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Õhuvägi nimetab suunad oma hommikustes kokkuvõtetes; selle mudeli loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu igal ööl. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad katkendjoonega nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
-    + '<p>ISIS-e kokkuvõtte järgi Ukraina õhuväe andmetest saatis Venemaa 2026. aasta oktoobris Ukraina pihta 6148 Shahed-tüüpi drooni ja peibutist. Venemaa kaitseministeerium teatab samadel öödel löökidest täppisrelvadega ja nimetab sihtmärke, näiteks 17. novembril ettevõtteid Kiievis ja Zaporižžjas, kuid mitte stardipaiku.</p>',
-  regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab; lähemalt kaardil «Ukraina». ISIS-e kokkuvõtte järgi Ukraina õhuväe andmetest saatis Venemaa 2026. aasta oktoobris Ukraina pihta 6148 Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes on Vene droonid, mis on jõudnud naaberriikidesse.</p>',
+    + '<p>USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Venemaa kaitseministeerium teatab samadel öödel täppisrelvadega antud löökidest ja nimetab sihtmärke, näiteks 17. novembril ettevõtteid Kiievis ja Zaporižžjas, kuid mitte stardipaiku.</p>',
+  regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab; lähemalt kaardil «Ukraina». USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes tähistavad Vene droone, mis on nendesse riikidesse jõudnud.</p>',
   src: ['kpszsu', 'isisOct26', 'modRu1711']
 };
