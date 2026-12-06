@@ -9,9 +9,11 @@ import { TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { srcLine } from './panel.js';
 
-// a term starts at a word boundary; JavaScript's \b does not know õ, ä, ö and ü, so the boundary is written out
+// a term starts at a word boundary; JavaScript's \b does not know õ, ä, ö and ü, so the boundary is written out. The
+// boundary is a group, not a lookbehind: Safari before 16.4 (any iPhone still on iOS 15) rejects lookbehind, and a
+// pattern it cannot parse would stop the whole page.
 const LETTER = '\\p{L}';
-const PATTERNS = GLOSSARY.map((g) => ({ g, re: new RegExp(`(?<!${LETTER})(?:${g.match.join('|')})${LETTER}*`, 'iu') }));
+const PATTERNS = GLOSSARY.map((g) => ({ g, re: new RegExp(`(^|[^${LETTER}])((?:${g.match.join('|')})${LETTER}*)`, 'iu') }));
 const SKIP = 'a,button,summary,h1,h2,h3,label,svg,figcaption,.src,.eyebrow,.ex,table th,.term-pop';
 
 let pop = null, onTopic = null, onPane = null;
@@ -31,16 +33,19 @@ export function linkTerms(root, here) {
     for (const { g, re } of PATTERNS) {
       if (seen.has(g.id)) continue;
       const m = node.nodeValue.match(re);
-      if (m && (!best || m.index < best.m.index)) best = { g, m };
+      if (m) {
+        const at = m.index + m[1].length;
+        if (!best || at < best.at) best = { g, at, text: m[2] };
+      }
     }
     if (!best) continue;
-    const { g, m } = best;
-    const rest = document.createTextNode(node.nodeValue.slice(m.index + m[0].length));
+    const { g, at, text } = best;
+    const rest = document.createTextNode(node.nodeValue.slice(at + text.length));
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'term'; btn.dataset.term = g.id; btn.textContent = m[0];
+    btn.type = 'button'; btn.className = 'term'; btn.dataset.term = g.id; btn.textContent = text;
     btn.setAttribute('aria-haspopup', 'dialog');
     if (here) btn.dataset.here = here;
-    node.nodeValue = node.nodeValue.slice(0, m.index);
+    node.nodeValue = node.nodeValue.slice(0, at);
     node.after(btn, rest);
     seen.add(g.id);
     queue.unshift(rest);   // the rest of the same text may hold another term

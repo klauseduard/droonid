@@ -126,3 +126,14 @@ test('glossary terms and safety texts name sources that exist, and their buttons
   }
   for (const [k, x] of Object.entries(SAFETY)) for (const s of x.src || []) assert.ok(SOURCES[s], `SAFETY.${k}: source ${s} is missing`);
 });
+
+test('scripts avoid what Safari 15 cannot run: regular-expression lookbehind and color-mix() in inline SVG', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const files = (dir) => readdirSync(new URL(dir, import.meta.url), { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? files(`${dir}${e.name}/`) : e.name.endsWith('.js') ? [`${dir}${e.name}`] : []));
+  for (const f of files('../src/')) {
+    const text = readFileSync(new URL(f, import.meta.url), 'utf8');
+    assert.ok(!/\(\?<[!=]/.test(text), `${f} uses a lookbehind, which Safari before 16.4 cannot parse`);
+    assert.ok(!/color-mix\(/.test(text), `${f} uses color-mix(), which Safari before 16.2 ignores`);
+  }
+});

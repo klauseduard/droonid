@@ -560,3 +560,12 @@ svg.chain{font-size:15px}
 .pane figure.photo figcaption{font:13px/1.45 var(--font-display);color:var(--muted);margin-top:6px}
 .pane figure.photo .photo-credit{display:block;font:11px/1.4 var(--font-mono);margin-top:3px}
 .pane h3[id]{scroll-margin-top:14px}
+/* The smallest phones (320 px wide, as the first iPhone SE): the clock, the legend button and the alert box share a
+   map that is only about 320 px tall, so they shrink; the clock keeps its whole text, including «(ligikaudu)». */
+@media (max-width:360px){
+  .clock{top:8px;font-size:12px;padding:2px 6px}
+  .legend{top:8px;right:8px}
+  .legend summary{padding:4px 8px;font-size:12.5px}
+  .notice{top:38px;left:8px;max-width:calc(100% - 16px);padding:6px 9px;font-size:13px;line-height:1.35}
+  .notice .btn{font-size:12.5px;padding:3px 8px}
+}

@@ -35,7 +35,18 @@ if (js.includes('</script')) throw new Error('the bundle contains a closing scri
 
 // MapLibre's stylesheet cannot come from a CDN under the artifact's policy, so it is inlined. Its control icons are
 // data URIs inside the stylesheet, so no further request follows.
-const css = read('node_modules/maplibre-gl/dist/maplibre-gl.css') + '\n' + read('src/page/style.css');
+/**
+ * Safari before 16.2 (any iPhone still on iOS 15) ignores color-mix(), and an ignored SVG fill turns black. Before each
+ * declaration that mixes two colours, add one with the colour that makes up most of the mix; an old browser keeps that
+ * one and drops the mix, a current browser lets the mix override it.
+ */
+function colorMixFallback(text) {
+  const mix = /color-mix\(in srgb,\s*([^,()]+(?:\([^()]*\))?)\s+(\d+)%,\s*([^,()]+(?:\([^()]*\))?)\s*\)/g;
+  return text.replace(/([{;]\s*)([a-z-]+)\s*:\s*([^;{}]*color-mix\([^;{}]*)/g, (all, lead, prop, value) =>
+    `${lead}${prop}:${value.replace(mix, (_, a, pct, b) => (Number(pct) >= 50 ? a : b))};${prop}:${value}`);
+}
+const css = read('node_modules/maplibre-gl/dist/maplibre-gl.css') + '\n' + colorMixFallback(read('src/page/style.css'));
+if (/\(\?<[!=]/.test(read('src/app/glossary.js'))) throw new Error('glossary.js uses a regular-expression lookbehind, which Safari before 16.4 cannot parse');
 const template = read('src/page/page.html');
 
 function page(libs, fonts) {

@@ -575,11 +575,11 @@ function buildLegend() {
   const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : 'kaart';
   ul.textContent = '';
   const swatch = {
-    zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="color-mix(in srgb,var(--amber) 12%,transparent)" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
+    zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
-    alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--alert) 30%,var(--plate))" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
-    uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="color-mix(in srgb,var(--amber) 36%,var(--plate))" stroke="var(--amber)" stroke-width="1.6"/></svg>',
+    alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
+    uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--amber)" fill-opacity=".36" stroke="var(--amber)" stroke-width="1.6"/></svg>',
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--amber)" stroke-width="1.3"/></svg>'
   };

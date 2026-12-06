@@ -107,7 +107,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 59` and `fail 0`.
+Success ends with `pass 60` and `fail 0`.
 
 Build the page:
 
@@ -197,6 +197,14 @@ and Crimea are drawn from Natural Earth's public-domain admin-1 file.
   the distance at which a drone stops being audible are assumptions.
 - Text labels on the map are DOM elements and do not avoid each other. Labels
   appear by zoom level instead.
+- The oldest browser the page is meant for is Safari 15.4 (iOS 15.4, the last
+  system of the first iPhone SE is iOS 15.8). MapLibre GL JS uses `Array.at`
+  and `Object.hasOwn`, which older Safari lacks. The page's own scripts use no
+  regular-expression lookbehind (Safari 16.4) and no `color-mix()` (Safari
+  16.2); a test checks both. The stylesheet does use `color-mix()`, and the
+  build adds a plain colour before each such declaration for older browsers.
+  The page has been checked in a desktop browser at 320, 375, 390, 1024 and
+  1440 px wide, not on a real iPhone.
 
 ## Licences of third-party files
 
