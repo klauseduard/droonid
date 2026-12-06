@@ -253,6 +253,14 @@ export const ORIGIN_NAME = { ua: 'Ukraina droon', ru: 'Vene droon', unk: 'pärit
 export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass: 'lendas läbi', seen: 'nähti õhus', found: 'leiti maapinnalt', hit: 'laev sai kahjustada', sunk: 'laev uppus' };
 /** What an incident abroad was, when it was not a drone: the origin is that of the missile, or of the drones that hit a ship. */
 /** The bar under the map «Ukraina». */
+/** Shown in a box on every visit until the reader closes it, as in the author's game «Auvere läheb katki». */
+export const NOTICE = {
+  title: 'Enne kui alustad',
+  html: '<p>Mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Tellija ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, lendudes kui ka tekstides.</p>'
+    + '<p>Lennud on näited ja ligikaudsed rekonstruktsioonid, mitte droonide tegelikud teekonnad. Iga väite juures on nimetatud selle allikas.</p>',
+  ok: 'Sain aru'
+};
+
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 

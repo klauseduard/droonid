@@ -25,7 +25,7 @@ import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -44,6 +44,20 @@ const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null, topics = null, float = null;
 const MAP_VIEWS = ['euroopa', 'ukraina', 'regioon', 'eesti'];
+
+/** The notice that opens on every visit, as in the author's game «Auvere läheb katki»: who made the model and what it
+ *  is not. The reader closes it with its button or with Escape. */
+function showIntro() {
+  const box = $('intro');
+  setHtml(box, `<div class="intro-box" role="dialog" aria-modal="true" aria-labelledby="intro-title"><h2 id="intro-title">${NOTICE.title}</h2>${NOTICE.html}`
+    + `<p class="ui"><button type="button" class="btn pri" id="intro-ok">${NOTICE.ok}</button></p></div>`);
+  box.hidden = false;
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); };
+  $('intro-ok').addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  $('intro-ok').focus();
+}
 
 /**
  * A figure of «Teemad» keeps a minimum width so that its text stays readable, so on a narrow screen it scrolls
@@ -600,6 +614,7 @@ function buildLegend() {
 
 function start() {
   buildMenus();
+  showIntro();
   initTerms((id) => go('teema', id), (target) => { const [pane, part] = target.split('#'); panel.select(pane); $(part || 'pane-' + pane).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   // a button in a map infobox opens a topic, as the same button does in the panel
   document.addEventListener('click', (e) => { const b = e.target.closest('.maplibregl-popup [data-topic]'); if (b) go('teema', b.dataset.topic); });
