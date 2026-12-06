@@ -73,7 +73,7 @@ export function createCompare(stage, bar, ui) {
    *  as its widest wingspan, so that no drawing reaches into the next row. */
   function drawModels() {
     const s = 24;   // pixels per metre
-    let y = 10, h = '';
+    let y = 10, h = '', right = 0;   // right: the right edge of the widest row
     for (const o of ['ua', 'ru', 'def']) {
       const list = models.filter((m) => m.origin === o && !m.only);
       if (!list.length) continue;
@@ -89,12 +89,14 @@ export function createCompare(stage, bar, ui) {
         const body = known ? `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
         h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${m.name}</text>`
           + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.sizeText ? m.sizeText : m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
+        right = Math.max(right, x + cell);
         x += cell + 36;
       }
       y = cy + tall / 2 + 50;
     }
     h += `<path class="scale" d="M20 ${y}h${s * 2}M20 ${y - 5}v10M${20 + s * 2} ${y - 5}v10"/><text class="dim" x="${28 + s * 2}" y="${y + 4}">2 m</text>`;
-    return `<svg class="cmp hangar" viewBox="0 0 1000 ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
+    // the drawing is as wide as its widest row, so that a long row scales down instead of being cut off
+    return `<svg class="cmp hangar" viewBox="0 0 ${Math.max(1000, Math.ceil(right + 20))} ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
   }
 
   /**
