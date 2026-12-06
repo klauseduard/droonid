@@ -103,10 +103,11 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis.",
+    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei ole avalikest allikatest selge.",
     "src": [
       "errAakre",
-      "errAakre2"
+      "errAakre2",
+      "herem"
     ]
   },
   {
@@ -626,9 +627,9 @@ export const ABROAD = [
       26.83,
       57.61
     ],
-    "origin": "unk",
+    "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Itaalia hävitaja rakett Leedus ei tabanud.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul olid Eesti õhuruumi sisenenud droonid Ust-Lugat rünnanud Ukraina droonid. Itaalia hävitaja rakett Leedus ei tabanud.",
     "src": [
       "herem",
       "err1111",
@@ -922,6 +923,40 @@ export const ABROAD = [
     "src": [
       "zdfLeipzig",
       "pbsLeipzig"
+    ]
+  },
+  {
+    "id": "c01",
+    "when": "27.03.2026",
+    "date": "2026-03-27",
+    "country": "EE",
+    "place": "Peipsi järv",
+    "p": [
+      27.28,
+      58.87
+    ],
+    "origin": "ua",
+    "result": "pass",
+    "text": "Droonid rikkusid õhupiiri lühikest aega Peipsi järve piirkonnas. Samal päeval rünnati Ust-Luga sadamat.",
+    "src": [
+      "herem"
+    ]
+  },
+  {
+    "id": "c02",
+    "when": "18.07.2026",
+    "date": "2026-07-18",
+    "country": "EE",
+    "place": "Narva laht",
+    "p": [
+      27.85,
+      59.5
+    ],
+    "origin": "ua",
+    "result": "pass",
+    "text": "Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas.",
+    "src": [
+      "herem"
     ]
   }
 ];

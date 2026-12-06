@@ -32,14 +32,14 @@ export const VIEWS = {
   eesti: {
     title: 'Kaheksa juhtumit, mille koht ja kuupäev on nimetatud',
     html: `<p>Kaitseministri andmetel on kaheteistkümnel päeval Eesti õhuruumi sisenenud 39 Ukraina drooni ja kuus neist on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes. Seepärast ei näita kaart kõiki 39 drooni.</p>
-<p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
+<p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Mitmel neist päevadest rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
 <p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Menüüst «Lennud» saad valida näidislennu, rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
-    src: ['herem', 'kv0412', 'osm', 'ne']
+    src: ['herem', 'kv0412', 'err1111', 'wBalt', 'osm', 'ne']
   },
   ukraina: {
     title: 'Ukraina ja Venemaa',

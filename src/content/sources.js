@@ -4,7 +4,8 @@
 export const SOURCES = {
   "herem": {
     "s": "Kaitseministri postitus",
-    "t": "Kaitseminister Martin Heremi postitus Ukraina droonidest Eesti õhuruumis, november–detsember 2026 (tekst edastatud lehe koostajale)"
+    "t": "Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026",
+    "u": "https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539"
   },
   "kv0412": {
     "s": "Kaitsevägi, Postimees 04.12.2026",
@@ -247,6 +248,11 @@ export const SOURCES = {
   "p4p": {
     "t": "Postimees, 27.05.2026: Eesti ettevõte lõi drooni ja raketi hübriidi",
     "u": "https://tehnika.postimees.ee/8478910/eesti-ettevote-loi-drooni-ja-raketi-hubriidi-ukraina-katsetab-seda-juba-lahinguvaljal"
+  },
+  "reutersNB8": {
+    "s": "Reuters, 22.05.2026",
+    "t": "Reuters, 22.05.2026: Nordic and Baltic states condemn Russian threats over drone incursions",
+    "u": "https://www.reuters.com/business/aerospace-defense/nordic-baltic-ministers-reject-russia-belarus-airspace-claims-2026-05-22/"
   },
   "osm": {
     "s": "OpenStreetMap",

@@ -153,7 +153,7 @@ export function createTopics(stage, track, panel, handlers) {
       const i = CLAIMS.findIndex((c) => c.id === sel);
       if (i >= 0) {
         const c = CLAIMS[i];
-        panel.show({ eyebrow: `Süüdistused · ${c.when}`, title: ACTOR[c.actor], html: `<p>${c.text}${c.note ? ` <span class="claim-note">(${c.note})</span>` : ''}</p>` + navButtons(i + 1, CLAIMS.length), src: uniq([...CLAIM_SRC]) });
+        panel.show({ eyebrow: `Süüdistused · ${c.when}`, title: ACTOR[c.actor], html: `<p>${c.text}${c.note ? ` <span class="claim-note">(${c.note})</span>` : ''}</p>` + navButtons(i + 1, CLAIMS.length), src: c.src || uniq([...CLAIM_SRC]) });
         bindPane({ step: (n) => pick(n === 'all' ? null : CLAIMS[Number(n) - 1].id) });
         return;
       }

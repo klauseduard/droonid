@@ -21,7 +21,7 @@ import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
 import { createTopics, topicSourceKeys } from './topics.js';
-import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
+import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
@@ -643,17 +643,18 @@ function openFlight(id) {
 /** Three disclosure menus: a button that opens a list of places. Escape or a click elsewhere closes them. */
 function buildMenus() {
   const item = (menu, id, label, hint) => `<li><button type="button" class="menu-item" data-go="${menu}:${id}"><b>${label}</b>${hint ? `<span>${hint}</span>` : ''}</button></li>`;
+  const heading = (text) => `<li class="menu-group" role="presentation">${text}</li>`;
+  // the core items first; the heading «Taust» before the first item of the background
+  const withBg = (list, menu) => list.map((x, i) => (x.bg && !(list[i - 1] || {}).bg ? heading(MENU_BG) : '') + item(menu, x.id, x.label, x.hint)).join('');
   let flights = '', group = null;
   for (const sc of SCENARIOS) {
-    if (!sc.group) continue;
-    if (sc.group !== group) { group = sc.group; flights += `<li class="menu-group" role="presentation">${FLIGHT_GROUPS[group] || group}</li>`; }
+    if (!sc.group || FLIGHT_BG.includes(sc.id)) continue;
+    if (sc.group !== group) { group = sc.group; flights += heading(FLIGHT_GROUPS[group] || group); }
     flights += item('lend', sc.id, sc.label);
   }
-  const lists = {
-    kaart: MAPS.map((m) => item('kaart', m.id, m.label, m.hint)).join(''),
-    lend: flights,
-    teema: TOPICS.map((t) => item('teema', t.id, t.label, t.hint)).join('')
-  };
+  const bgFlights = SCENARIOS.filter((sc) => sc.group && FLIGHT_BG.includes(sc.id));
+  if (bgFlights.length) flights += heading(MENU_BG) + bgFlights.map((sc) => item('lend', sc.id, sc.label)).join('');
+  const lists = { kaart: withBg(MAPS, 'kaart'), lend: flights, teema: withBg(TOPICS, 'teema') };
   setHtml($('menus'), Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
     + `<ul class="menu-list" id="menu-${m}" hidden>${lists[m]}</ul></div>`).join(''));
   for (const btn of document.querySelectorAll('.menu-btn')) btn.addEventListener('click', (ev) => {

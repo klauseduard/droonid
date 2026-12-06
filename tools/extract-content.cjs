@@ -92,6 +92,16 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
     }
   }
   if (claims.length !== 14) throw new Error('expected 14 entries in the accusation timeline, got ' + claims.length);
+  // each marker names its own sources (6.12.2026: a first-time reader could not tell which source supports which
+  // marker); v05–v07 keep the topic's sources until their own are checked
+  const CLAIM_OWN = { v01: ['wBalt', 'herem'], v02: ['reb'], v03: ['reb'], v04: ['reb', 'meduzaProp'], v08: ['vmBalt'], v09: ['errAbi'],
+    v10: ['errUA'], v11: ['errNoot', 'errNoot2'], v12: ['errVene'], v13: ['errRK'], v14: ['kv0412'] };
+  for (const c of claims) if (CLAIM_OWN[c.id]) c.src = CLAIM_OWN[c.id];
+  if (!/Ust-Luga ja Primorski/.test(claims[0].text) || !/ühisavalduses/.test(claims[7].text) || !/vabandust/.test(claims[9].text)) throw new Error('the accusation timeline changed; check CLAIM_OWN');
+  // the joint statement of the Nordic and Baltic foreign ministers, which the opening mentions (added 6.12.2026)
+  claims.splice(claims.findIndex((c) => c.id === 'v11') + 1, 0, { id: 'v11b', when: '22.05', date: '2026-05-22', actor: 'ee',
+    text: 'Põhjamaade ja Balti riikide kaheksa välisministrit lükkavad ühisavalduses tagasi Venemaa ja Valgevene väited õhuruumi kohta ning mõistavad hukka Venemaa ähvardused Läti ja teiste piirkonna riikide vastu.',
+    src: ['reutersNB8', 'wBalt'] });
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
   if (!v09 || !v09.text.includes('Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri')) throw new Error('claim v09 has changed; check the distance comment');
@@ -128,7 +138,7 @@ export const CLAIM_CHECK = ${js(check)};
 
 export const CLAIM_CAUTION = ${js(caution)};
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
 `);
 }
 
@@ -259,6 +269,23 @@ const abroad = INC.map((m, k) => {
   e.text = e.text.replace(old, 'Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, võttis talt toetuse. 28. mail kinnitas Saeima uue valitsuse.');
   e.src = [...e.src, 'bnnSpruds', 'aj0528', 'mk0528'];
 }
+// Krabi, 11 November 2026: the defence minister said that the drones that entered Estonia were the Ukrainian drones
+// that attacked Ust-Luga (ERR, 11.11.2026), so the origin is not unknown (corrected 6.12.2026).
+{
+  const e = abroad.find((x) => x.when === '11.11.2026' && x.country === 'EE');
+  const old = 'Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole.';
+  if (!e || e.origin !== 'unk' || !e.text.startsWith(old)) throw new Error('the entry of 11.11.2026 in Estonia has changed; check the correction');
+  e.origin = 'ua';
+  e.text = e.text.replace(old, old + ' Kaitseministri sõnul olid Eesti õhuruumi sisenenud droonid Ust-Lugat rünnanud Ukraina droonid.');
+}
+// Aakre: public sources date the crash to 24 August 2025, the minister's post lists it among the incidents of 2026; no
+// source settles which is right, so the entry says so (6.12.2026).
+{
+  const e = abroad.find((x) => x.when === '24.08.2025' && x.country === 'EE');
+  if (!e || !/Kaitsepolitsei hinnangul/.test(e.text)) throw new Error('the Aakre entry has changed; check the note');
+  e.text += ' Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei ole avalikest allikatest selge.';
+  e.src = [...e.src, 'herem'];
+}
 // Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
 // (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
 abroad.push(
@@ -293,9 +320,21 @@ abroad.push(
   { id: 'b14', when: '04.08.2026', date: '2026-08-04', country: 'DE', place: 'Leipzigi-Halle lennujaam', p: [12.24, 51.43], origin: 'ru', result: 'found',
     text: 'Lennujaama töötaja leidis turvaalal lõunapoolse lennuraja lähedalt drooni, millel oli lõhkeseadeldis; see tehti kahjutuks. 1. septembril süüdistas Saksa valitsus Venemaad lennujaama ründamise katses ja teatas Venemaa konsulaadi sulgemisest.', src: ['zdfLeipzig', 'pbsLeipzig'] }
 );
+// The two incidents of the minister's post that the reference page's list lacked, so that the Europe list and the map
+// «Eesti» show the same incidents (added 6.12.2026, a first-time reader counted six against eight).
+abroad.push(
+  { id: 'c01', when: '27.03.2026', date: '2026-03-27', country: 'EE', place: 'Peipsi järv', p: [27.28, 58.87], origin: 'ua', result: 'pass',
+    text: 'Droonid rikkusid õhupiiri lühikest aega Peipsi järve piirkonnas. Samal päeval rünnati Ust-Luga sadamat.', src: ['herem'] },
+  { id: 'c02', when: '18.07.2026', date: '2026-07-18', country: 'EE', place: 'Narva laht', p: [27.85, 59.5], origin: 'ua', result: 'pass',
+    text: 'Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas.', src: ['herem'] }
+);
 
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);
 const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
+// the minister's post is public on Facebook (link from the author, 6.12.2026)
+SRC.herem.t = 'Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026';
+SRC.herem.u = 'https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539';
+SRC.reutersNB8 = { s: 'Reuters, 22.05.2026', t: 'Reuters, 22.05.2026: Nordic and Baltic states condemn Russian threats over drone incursions', u: 'https://www.reuters.com/business/aerospace-defense/nordic-baltic-ministers-reject-russia-belarus-airspace-claims-2026-05-22/' };
 SRC.osm = { s: 'OpenStreetMap', t: 'Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL', u: 'https://www.openstreetmap.org/copyright' };
 SRC.meduzaValdai = { s: 'Meduza, 26.10.2026 (Raadio Vaba Euroopa)', t: 'Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50', u: 'https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts' };
 SRC.putinFoto = { s: 'Kremlin.ru (foto)', t: 'Foto Valdai teabekastis: Venemaa presidendi pressi- ja infoteenistus (kremlin.ru), CC BY 4.0, Wikimedia Commonsi kaudu', u: 'https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg' };

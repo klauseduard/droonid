@@ -8,28 +8,42 @@ export const CLAIMS = [
     "when": "23.–25.03",
     "date": "2026-03-23",
     "actor": "ua",
-    "text": "Ukraina ründab Ust-Luga ja Primorski sadamat. Droone kukub Leedus, Lätis ja Eestis; Eestis tabab üks neist 25. märtsil Auvere elektrijaama korstnat."
+    "text": "Ukraina ründab Ust-Luga ja Primorski sadamat. Droone kukub Leedus, Lätis ja Eestis; Eestis tabab üks neist 25. märtsil Auvere elektrijaama korstnat.",
+    "src": [
+      "wBalt",
+      "herem"
+    ]
   },
   {
     "id": "v02",
     "when": "25.03 kell 6.31",
     "date": "2026-03-25",
     "actor": "ru",
-    "text": "Väike Telegrami kanal küsib, kust allakukkunud droonid lendasid. Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks."
+    "text": "Väike Telegrami kanal küsib, kust allakukkunud droonid lendasid. Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks.",
+    "src": [
+      "reb"
+    ]
   },
   {
     "id": "v03",
     "when": "26.03 kell 16.22",
     "date": "2026-03-26",
     "actor": "ru",
-    "text": "Enam kui kolme miljoni jälgijaga Telegrami kanal teatab, et Balti riigid on «ametlikult avanud oma õhuruumi». Kanal avaldab kaardi, millel droonide teekond kulgeb üle Balti riikide."
+    "text": "Enam kui kolme miljoni jälgijaga Telegrami kanal teatab, et Balti riigid on «ametlikult avanud oma õhuruumi». Kanal avaldab kaardi, millel droonide teekond kulgeb üle Balti riikide.",
+    "src": [
+      "reb"
+    ]
   },
   {
     "id": "v04",
     "when": "26.03, vähem kui tund hiljem",
     "date": "2026-03-26",
     "actor": "ru",
-    "text": "Vene riigitelevisiooni jutusaade esitab sama väite värske uudisena ja näitab sarnast kaarti."
+    "text": "Vene riigitelevisiooni jutusaade esitab sama väite värske uudisena ja näitab sarnast kaarti.",
+    "src": [
+      "reb",
+      "meduzaProp"
+    ]
   },
   {
     "id": "v05",
@@ -57,7 +71,10 @@ export const CLAIMS = [
     "when": "10.04",
     "date": "2026-04-10",
     "actor": "ee",
-    "text": "Eesti, Läti ja Leedu välisministrid nimetavad ühisavalduses väidet täiesti alusetuks."
+    "text": "Eesti, Läti ja Leedu välisministrid nimetavad ühisavalduses väidet täiesti alusetuks.",
+    "src": [
+      "vmBalt"
+    ]
   },
   {
     "id": "v09",
@@ -65,6 +82,9 @@ export const CLAIMS = [
     "date": "2026-04-14",
     "actor": "ru",
     "text": "Venemaa presidendi abi nimetab naaberriike rünnakute kaasosalisteks. Tema sõnul on Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri ja selline teekond nõuab läbitavate riikide nõusolekut.",
+    "src": [
+      "errAbi"
+    ],
     "note": "Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit."
   },
   {
@@ -72,35 +92,62 @@ export const CLAIMS = [
     "when": "19.05",
     "date": "2026-05-19",
     "actor": "ua",
-    "text": "Ukraina välisministeerium palub Balti riikidelt vabandust ja kinnitab, et Eesti, Läti, Leedu ega Soome ei ole lubanud oma õhuruumi kasutada ja Ukraina ei ole seda ka taotlenud."
+    "text": "Ukraina välisministeerium palub Balti riikidelt vabandust ja kinnitab, et Eesti, Läti, Leedu ega Soome ei ole lubanud oma õhuruumi kasutada ja Ukraina ei ole seda ka taotlenud.",
+    "src": [
+      "errUA"
+    ]
   },
   {
     "id": "v11",
     "when": "21.05 ja 08.07",
     "date": "2026-05-21",
     "actor": "ee",
-    "text": "Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist."
+    "text": "Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist.",
+    "src": [
+      "errNoot",
+      "errNoot2"
+    ]
+  },
+  {
+    "id": "v11b",
+    "when": "22.05",
+    "date": "2026-05-22",
+    "actor": "ee",
+    "text": "Põhjamaade ja Balti riikide kaheksa välisministrit lükkavad ühisavalduses tagasi Venemaa ja Valgevene väited õhuruumi kohta ning mõistavad hukka Venemaa ähvardused Läti ja teiste piirkonna riikide vastu.",
+    "src": [
+      "reutersNB8",
+      "wBalt"
+    ]
   },
   {
     "id": "v12",
     "when": "23.11",
     "date": "2026-11-23",
     "actor": "ru",
-    "text": "Venemaa välisministeerium kutsub välja Eesti ajutise asjuri ja väidab, et Eesti annab Ukrainale varjatult oma õhuruumi."
+    "text": "Venemaa välisministeerium kutsub välja Eesti ajutise asjuri ja väidab, et Eesti annab Ukrainale varjatult oma õhuruumi.",
+    "src": [
+      "errVene"
+    ]
   },
   {
     "id": "v13",
     "when": "25.11",
     "date": "2026-11-25",
     "actor": "ee",
-    "text": "Kaitseminister ütleb riigikogus, et Eesti ei ole Ukrainale luba andnud ja Ukraina ei ole seda ka küsinud."
+    "text": "Kaitseminister ütleb riigikogus, et Eesti ei ole Ukrainale luba andnud ja Ukraina ei ole seda ka küsinud.",
+    "src": [
+      "errRK"
+    ]
   },
   {
     "id": "v14",
     "when": "04.12",
     "date": "2026-12-04",
     "actor": "ee",
-    "text": "Kaitsevägi lükkab tagasi ka väite, nagu startiksid droonid Balti riikidest või Soomest."
+    "text": "Kaitsevägi lükkab tagasi ka väite, nagu startiksid droonid Balti riikidest või Soomest.",
+    "src": [
+      "kv0412"
+    ]
   }
 ];
 
@@ -112,4 +159,4 @@ export const CLAIM_CHECK = "<p>Osa väitest saab võrrelda kaardi ja arvudega.</
 
 export const CLAIM_CAUTION = "Ettevaatust vajab ka vastupidine väide, et Venemaa suunab droone Balti riikidesse sihilikult. Nii on öelnud Ukraina välisministeerium. Kaitsevägi peab peamiseks põhjuseks Venemaa elektroonilist segamist, kuid segatud droon ei ole sama mis juhitud droon. Endine õhuväe ülem Jaak Tarien ütles mais, et tema hinnangul droone üle ei võeta: need segatakse ära ja ekslevad seejärel omapäi. Konrad Adenaueri Fondi väljaandes ilmunud analüüs peab väiteid droonide süstemaatilisest ülevõtmisest tõenäoliselt liialdatuks.";
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];

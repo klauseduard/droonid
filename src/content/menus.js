@@ -1,26 +1,36 @@
 // The three menus of the header and the topics of the menu «Teemad». Text of this model.
 
+// Each menu lists the core first, the Estonian story and what explains it, and then, under the heading «Taust», the
+// background: the wider war, other countries, and views that a reader with five minutes can skip (the author's
+// decision after a first-time reader's test, 6.12.2026). bg: true marks an item of the background.
+
+/** The heading of the background items in each menu. */
+export const MENU_BG = 'Taust';
+
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
-  { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026' },
-  { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud' },
-  { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },
-  { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },
-  { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' }
+  { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
+  { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },
+  { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026', bg: true },
+  { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud', bg: true },
+  { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade', bg: true }
 ];
 
 /** «Lennud»: the headings of the groups of flights in scenarios of text.js. */
 export const FLIGHT_GROUPS = { 'Näidislend': 'Näidislennud', 'Rekonstruktsioon': 'Rekonstruktsioonid', 'Läbimäng': 'Läbimäng' };
 
+/** «Lennud»: the flights listed under «Taust», at the end of the menu: the reconstructions of incidents in Lithuania. */
+export const FLIGHT_BG = ['lt2609', 'lt2507'];
+
 /** «Teemad»: views that draw on the stage and show their text in the panel when the reader clicks something. */
 export const TOPICS = [
-  { id: 'ukraina', label: 'Ukraina', hint: 'Venemaa sõda ja droonirünnakud, Ukraina vastulöögid' },
   { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
-  { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine' },
-  { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
+  { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' },
   { id: 'torje', label: 'Tõrje', hint: 'Eesti vahendid, allatulistamised ja kulud' },
-  { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' }
+  { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
+  { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine', bg: true },
+  { id: 'ukraina', label: 'Ukraina', hint: 'Venemaa sõda ja droonirünnakud, Ukraina vastulöögid', bg: true }
 ];
 
 export const MENU_LABEL = { kaart: 'Kaardid', lend: 'Lennud', teema: 'Teemad' };
