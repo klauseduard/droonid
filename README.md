@@ -9,8 +9,10 @@ and is not part of this repository. `tools/extract-content.cjs` copied the
 incident lists and the source list from it into `src/content/`, which is
 committed, so the page builds without the snapshot.
 
-The header has three menus. **Kaardid** holds the map views, from wide to
-narrow. **Euroopa** shows drone incidents in countries that are not at war,
+The header has three menus. Each lists the Estonian story and what explains it
+first, and the background after the heading «Taust». **Kaardid** holds the map
+views: Eesti, Soome laht and Regioon, then Euroopa, Ukraina ja Venemaa and
+Piiriala under «Taust». **Euroopa** shows drone incidents in countries that are not at war,
 2022–2026, and some missiles and ships hit by drones; a chosen incident opens
 in a box over the map that the reader can drag aside. **Ukraina ja Venemaa**
 shows the occupied area of Ukraine and the air war between the two countries.
