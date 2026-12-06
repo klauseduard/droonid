@@ -559,3 +559,4 @@ svg.chain{font-size:15px}
 .pane figure.photo img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--plate)}
 .pane figure.photo figcaption{font:13px/1.45 var(--font-display);color:var(--muted);margin-top:6px}
 .pane figure.photo .photo-credit{display:block;font:11px/1.4 var(--font-mono);margin-top:3px}
+.pane h3[id]{scroll-margin-top:14px}

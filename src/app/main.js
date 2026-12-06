@@ -600,7 +600,7 @@ function buildLegend() {
 
 function start() {
   buildMenus();
-  initTerms((id) => go('teema', id));
+  initTerms((id) => go('teema', id), (target) => { const [pane, part] = target.split('#'); panel.select(pane); $(part || 'pane-' + pane).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   // a button in a map infobox opens a topic, as the same button does in the panel
   document.addEventListener('click', (e) => { const b = e.target.closest('.maplibregl-popup [data-topic]'); if (b) go('teema', b.dataset.topic); });
   // closing the card clears the chosen incident, as a second click on its line does

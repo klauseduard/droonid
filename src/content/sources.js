@@ -548,6 +548,26 @@ export const SOURCES = {
     "t": "Kaitsevägi, 07.2026: Turkish Air Force took over the NATO Baltic air defence mission in Estonian airspace",
     "u": "https://mil.ee/en/news/turkish-air-force-took-over-the-nato-baltic-air-defence-mission-in-estonian-airspace/"
   },
+  "paasteDroon2711": {
+    "s": "Päästeamet, 27.11.2026",
+    "t": "Päästeamet, 27.11.2026: Päästeamet tuletab meelde: kui leiad võimaliku drooni või muu kahtlase objekti, anna sellest kohe teada helistades 112",
+    "u": "https://www.rescue.ee/et/uudised/paeaesteamet-tuletab-meelde-kui-leiad-voimaliku-drooni-voi-muu-kahtlase-objekti-anna-sellest-kohe-teada-helistades-112-3748"
+  },
+  "kriisDroonioht": {
+    "s": "kriis.ee: eksinud droon",
+    "t": "Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 06.12.2026)",
+    "u": "https://www.kriis.ee/kriisideks-valmistumine-eestis/kriisideks-valmistumine-eestis/droonioht"
+  },
+  "paasteMuudid": {
+    "s": "Päästeamet: lõhkekeha leid",
+    "t": "Päästeamet: Lõhkeaine või lahingumoona leid, peamised müüdid (vaadatud 06.12.2026)",
+    "u": "https://www.rescue.ee/et/juhend/lohkeaine-voi-lahingumoona-leid/peamised-muudid"
+  },
+  "paasteEeAlarm": {
+    "s": "Päästeamet, 15.05.2026",
+    "t": "Päästeamet, 15.05.2026: Meeldetuletus: kuidas käituda, kui saabub EE-ALARMi ohuhoiatus",
+    "u": "https://www.rescue.ee/et/uudised/meeldetuletus-kuidas-kaeituda-kui-saabub-ee-alarmi-ohuhoiatus-3447"
+  },
   "milIrisSlm": {
     "s": "Kaitsevägi, 22.06.2026",
     "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",

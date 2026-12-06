@@ -14,7 +14,7 @@ const LETTER = '\\p{L}';
 const PATTERNS = GLOSSARY.map((g) => ({ g, re: new RegExp(`(?<!${LETTER})(?:${g.match.join('|')})${LETTER}*`, 'iu') }));
 const SKIP = 'a,button,summary,h1,h2,h3,label,svg,figcaption,.src,.eyebrow,.ex,table th,.term-pop';
 
-let pop = null, onTopic = null;
+let pop = null, onTopic = null, onPane = null;
 
 /** Link the first appearance of each term inside root. here: the topic now open; an explanation that would lead to it
  *  leaves out its «Loe edasi» button. */
@@ -59,11 +59,14 @@ function open(btn) {
       if (e.target.closest('.term-x')) close();
       const t = e.target.closest('[data-term-topic]');
       if (t && onTopic) { close(); onTopic(t.dataset.termTopic); }
+      const pn = e.target.closest('[data-term-pane]');
+      if (pn && onPane) { close(); onPane(pn.dataset.termPane); }
     });
   }
   const topic = g.topic !== btn.dataset.here ? TOPICS.find((t) => t.id === g.topic) : null;
   setHtml(pop, `<h3>${g.title}</h3><button type="button" class="term-x" aria-label="${GLOSSARY_TEXT.close}">×</button>${g.html}`
-    + (topic ? `<p><button type="button" class="btn" data-term-topic="${topic.id}">${GLOSSARY_TEXT.more(topic.label)}</button></p>` : '') + srcLine(g.src));
+    + (topic ? `<p><button type="button" class="btn" data-term-topic="${topic.id}">${GLOSSARY_TEXT.more(topic.label)}</button></p>` : '')
+    + (g.pane ? `<p><button type="button" class="btn" data-term-pane="${g.pane}">${GLOSSARY_TEXT.more(GLOSSARY_TEXT.pane[g.pane.split('#')[0]])}</button></p>` : '') + srcLine(g.src));
   pop.setAttribute('aria-label', g.title);
   pop.hidden = false;
   const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
@@ -77,9 +80,11 @@ function open(btn) {
 export function closeTerm() { if (pop) pop.hidden = true; }
 const close = closeTerm;
 
-/** Listen once for clicks on term buttons anywhere on the page. handler: opens a topic by its id. */
-export function initTerms(handler) {
+/** Listen once for clicks on term buttons anywhere on the page. handler: opens a topic by its id; paneHandler: opens a
+ * tab of the panel by its name. */
+export function initTerms(handler, paneHandler) {
   onTopic = handler;
+  onPane = paneHandler;
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button.term');
     if (btn) { e.preventDefault(); open(btn); return; }

@@ -6,6 +6,7 @@ import { ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text
 import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
 import { closeTerm, linkTerms } from './glossary.js';
 import { NEIGHBOURS } from '../content/neighbours.js';
+import { SAFETY } from '../content/safety.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,6 +34,7 @@ export function createPanel(handlers) {
   // ---------- the alert guide, rules and sources: written once ----------
   $('pane-ohuteavitus').innerHTML = '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
     + ALERT_GUIDE
+    + [SAFETY.seen, SAFETY.found].map((x) => `<h3 id="safety-${x === SAFETY.seen ? 'seen' : 'found'}">${x.title}</h3>${x.html}${srcLine(x.src)}`).join('')
     + '<h3>Näited mudelis</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, mille puhul on näha teavituse reegel.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
     + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
