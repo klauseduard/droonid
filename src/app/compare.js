@@ -94,9 +94,13 @@ export function createCompare(stage, bar, ui) {
       }
       y = cy + tall / 2 + 50;
     }
-    h += `<path class="scale" d="M20 ${y}h${s * 2}M20 ${y - 5}v10M${20 + s * 2} ${y - 5}v10"/><text class="dim" x="${28 + s * 2}" y="${y + 4}">2 m</text>`;
     // the drawing is as wide as its widest row, so that a long row scales down instead of being cut off
-    return `<svg class="cmp hangar" viewBox="0 0 ${Math.max(1000, Math.ceil(right + 20))} ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
+    const vw = Math.max(1000, Math.ceil(right + 20));
+    // the scale bar in the top right corner, as on a map: two one-metre segments, the first filled, with 0, 1 and 2 m
+    const sx = vw - 30 - 2 * s, sy = 16;
+    h += `<g class="scalebar" aria-hidden="true"><text class="row" x="${sx - 12}" y="${sy + 6}" text-anchor="end">${COMPARE.scaleLabel}</text><rect class="sf" x="${sx}" y="${sy}" width="${s}" height="5"/><rect class="se" x="${sx + s}" y="${sy}" width="${s}" height="5"/>`
+      + [0, 1, 2].map((m) => `<text class="dim" x="${sx + m * s}" y="${sy + 17}" text-anchor="middle">${m === 2 ? '2 m' : m}</text>`).join('') + '</g>';
+    return `<svg class="cmp hangar" viewBox="0 0 ${vw} ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
   }
 
   /**

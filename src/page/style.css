@@ -358,7 +358,7 @@ svg.cmp .sil.est path:not(.prop):not(.fin),svg.cmp .sil.est circle{stroke-dashar
 svg.cmp .mdl{cursor:pointer}
 svg.cmp .mdl:hover .nm,svg.cmp .mdl:focus-visible .nm{fill:var(--accent)}
 svg.cmp .mdl.sel .nm{fill:var(--pick)} svg.cmp .mdl.sel .sil path,svg.cmp .mdl.sel .sil rect{stroke:var(--pick);stroke-width:2}
-svg.cmp .scale{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg.cmp .scalebar rect{stroke:var(--ink);stroke-width:1} svg.cmp .scalebar .sf{fill:var(--ink)} svg.cmp .scalebar .se{fill:var(--plate)}
 svg.cmp .unknown{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
 svg.cmp .bar.ua{fill:var(--violet)} svg.cmp .bar.ru{fill:var(--amber)} svg.cmp .bar.def{fill:var(--teal)}
 svg.cmp .tick{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}

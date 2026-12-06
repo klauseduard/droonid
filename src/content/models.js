@@ -190,6 +190,7 @@ export const COMPARE = {
   rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroonid' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },
   hangarLabel: 'Droonid samas mõõtkavas',
+  scaleLabel: 'Mõõtkava',
   noData: 'andmed puuduvad',
   noSize: 'mõõtmed puuduvad',
   noLength: 'pikkus puudub',
