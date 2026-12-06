@@ -37,6 +37,7 @@ import { createFloatCard } from './floatcard.js';
 import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
+import { initLightbox } from './photos.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -713,6 +714,7 @@ function buildLegend() {
 function start() {
   buildMenus();
   showIntro();
+  initLightbox();
   initTerms((id) => go('teema', id), (target) => { const [pane, part] = target.split('#'); panel.select(pane); $(part || 'pane-' + pane).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   // a button in a map infobox opens a topic, as the same button does in the panel
   document.addEventListener('click', (e) => { const b = e.target.closest('.maplibregl-popup [data-topic]'); if (b) go('teema', b.dataset.topic); });

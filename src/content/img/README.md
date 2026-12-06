@@ -7,7 +7,7 @@ infobox of Valdai with this attribution, and the source list names it.
 
 ## Photos in the panel
 
-The thirteen photos below illustrate drone classes, models and means of defence (`src/content/photos.js`). Each was
+The fourteen photos below illustrate drone classes, models and means of defence (`src/content/photos.js`). Each was
 taken from Wikimedia Commons, its licence was read through the Commons API on 6 December 2026, and it was resized to
 640 px wide and saved without metadata. For the CC BY 4.0 photos the caption names the author, links the licence and
 says what was changed, as the licence requires. A caption in the model states only what the file's own description says.
@@ -26,8 +26,13 @@ says what was changed, as the licence requires. A caption in the model states on
 | `fp1-mspo.jpg` | Fire_Point_FP-1_unmanned_aerial_vehicle_at_MSPO_2026_in_Kielce,_Poland.jpg | KrzysztofPoplawski | CC BY 4.0. Resized. |
 | `geran5-start.jpg` | Geran-5_launch_-_9_May_2026.png | Office of the President of Russia (kremlin.ru) | CC BY 4.0, as kremlin.ru states for its content. Screenshot from a video; resized. |
 | `gerbera-dpsu.jpg` | Гербера_копія.jpg | State Border Guard Service of Ukraine (dpsu.gov.ua) | CC BY 4.0, as dpsu.gov.ua states for its content. Resized. |
-| `sting.jpg` | Sting_FPV.jpg | Bohdan Donchyk | CC0. Resized. |
+| `sting-114.jpg` | Sting_launch_114th_tobr.jpg | General Staff of the Armed Forces of Ukraine | CC BY 4.0. Resized. |
+| `shahed-politsei.jpg` | Shahed_drone_in_Dnipropetrovsk_Oblast_(2024-02-09)_01.jpg | National Police of Ukraine | CC BY 4.0. Resized. |
 
 Each file page is at `https://commons.wikimedia.org/wiki/File:` followed by the name in the second column. The
 captions on the page name the author, the licence and link that page, although public domain requires no credit.
-The first eight were checked for the class photos; the five model photos were added later the same day.
+The first eight were checked for the class photos; the six model photos were added later the same day.
+
+`large/` holds a copy of every photo at most 1280 px wide (the An-196 photo with the same crop), made from the same
+Commons file in the same way. The build copies it to the site, and the lightbox loads a copy only when a reader opens
+that photo; the single-file version has no such copies and shows the 640 px image instead.

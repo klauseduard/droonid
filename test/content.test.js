@@ -120,11 +120,13 @@ test('photos: public domain, CC0 or CC BY 4.0 with a note of changes, a Commons 
     assert.ok(['Public domain', 'CC0', 'CC BY 4.0'].includes(p.licence), `${k}: licence ${p.licence}`);
     // CC BY 4.0 asks for the author and a note of what was changed
     if (p.licence === 'CC BY 4.0') assert.ok(p.credit && p.changed, `${k}: CC BY without the author or the changes`);
+    // the lightbox opens the 1280 px copy, which the build copies to the site
+    assert.ok(existsSync(new URL(`../src/content/img/large/${p.file}`, import.meta.url)), `${k}: no large copy of ${p.file}`);
     assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, k);
     assert.ok(existsSync(new URL(`../src/content/img/${p.file}`, import.meta.url)), `${k}: ${p.file} missing`);
     assert.ok(p.caption && p.alt && p.credit, k);
   }
-  const used = [...Object.values(CLASS_PHOTO), ...Object.values(MODEL_PHOTO), ...Object.values(LAYER_PHOTO)];
+  const used = [...Object.values(CLASS_PHOTO), ...Object.values(MODEL_PHOTO), ...Object.values(LAYER_PHOTO)].flat();
   for (const k of used) assert.ok(PHOTOS[k], `unknown photo ${k}`);
   for (const name of Object.keys(CLASS_PHOTO)) assert.ok(TYPES.some((t) => t.name === name), `class ${name}`);
   for (const id of Object.keys(MODEL_PHOTO)) assert.ok(MODELS.some((m) => m.id === id), `model ${id}`);

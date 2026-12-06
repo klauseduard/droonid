@@ -71,6 +71,8 @@ for (const f of ['maplibre-gl.js', 'three.min.js', 'OrbitControls.js']) fs.copyF
 fs.cpSync(path.join(ROOT, 'vendor-dl/fonts'), path.join(SITE, 'fonts'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'vendor-dl/licenses'), path.join(SITE, 'licenses'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'vendor-dl/fonts.local.css'), path.join(SITE, 'fonts.css'));
+// the 1280 px copies of the photos, which the lightbox loads only when a reader opens a photo
+fs.cpSync(path.join(ROOT, 'src/content/img/large'), path.join(SITE, 'img/large'), { recursive: true });
 // The link preview and the canonical address belong to the public page only; see src/content/share.js.
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const shareTags = [

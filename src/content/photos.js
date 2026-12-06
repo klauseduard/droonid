@@ -32,10 +32,16 @@ export const PHOTOS = {
     caption: 'Ukraina piirivalve foto 2. augustist 2025. Piirivalve teatel tulistati Sumõ oblastis alla üks Gerbera.'
   },
   sting: {
-    file: 'sting.jpg', w: 640, h: 338, licence: 'CC0', credit: 'Bohdan Donchyk', changed: 'resized',
-    page: 'https://commons.wikimedia.org/wiki/File:Sting_FPV.jpg',
-    alt: 'Püsti seisev väike silindriline droon kahe lühikese tiiva ja nelja propelleriga; taga on sõduri jalad.',
-    caption: 'Wild Hornetsi püüdurdroon Sting põllul, 14. märtsil 2026.'
+    file: 'sting-114.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina relvajõudude kindralstaap', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Sting_launch_114th_tobr.jpg',
+    alt: 'Sõdur hoiab pilvise taeva taustal üleval väikest silindrilist drooni, millel on kaks lühikest tiiba ja neli propellerit.',
+    caption: '114. territoriaalkaitsebrigaadi sõdur stardib püüdurdrooni Sting, 22. juunil 2026.'
+  },
+  shahedFoto: {
+    file: 'shahed-politsei.jpg', w: 640, h: 481, licence: 'CC BY 4.0', credit: 'Ukraina riiklik politsei', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Shahed_drone_in_Dnipropetrovsk_Oblast_(2024-02-09)_01.jpg',
+    alt: 'Peaaegu terve valge kolmnurkse tiivaga droon lebab öösel kuivas rohus; taga on sõdur.',
+    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136), mille õhutõrje Ukraina politsei teatel Dnipropetrovski oblastis maandas, 9. veebruaril 2024. Demineerijad pidid lõhkepea eemaldama ja ülejäänu uurimiseks saatma.'
   },
   shahed: {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
@@ -89,7 +95,8 @@ export const PHOTOS = {
 
 /** The photo of each drone class (by its name in TYPES), model (by id in MODELS) and means of defence (by id in LAYERS). */
 export const CLASS_PHOTO = { 'Kaugmaa ründedroon': 'shahed', 'Luuredroon': 'puma', 'FPV-ründedroon': 'fpv', 'Püüdurdroon': 'pyydur' };
-export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: 'shahed', geran5: 'geran5', gerbera: 'gerbera', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
+/** A model's photos: the first in the panel, the others as small pictures under it. */
+export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: ['shahedFoto', 'shahed'], geran5: 'geran5', gerbera: 'gerbera', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
 export const LAYER_PHOTO = { havitaja: 'f16', piorun: 'piorun', mistral: 'mistral' };
 
 export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0', 'CC BY 4.0': 'CC BY 4.0' };
@@ -97,3 +104,5 @@ export const PHOTO_LICENCE_URL = { CC0: 'https://creativecommons.org/publicdomai
 /** What was changed in a photo, as the credit line says it. */
 export const PHOTO_CHANGED = { resized: 'vähendatud', cropped: 'kärbitud ja vähendatud' };
 export const PHOTO_WORD = 'Foto';
+/** The lightbox and the small pictures. */
+export const PHOTO_UI = { open: 'Ava foto suuremalt', close: 'Sulge', prev: 'Eelmine foto', next: 'Järgmine foto', more: 'Veel:' };
