@@ -1,6 +1,6 @@
 // Colours come from the CSS tokens of the page, so that the map and the 3D scene follow the theme.
 
-const NAMES = ['paper', 'plate', 'ink', 'muted', 'line', 'teal', 'amber', 'violet', 'alert', 'pick'];
+const NAMES = ['paper', 'plate', 'ink', 'muted', 'line', 'teal', 'amber', 'violet', 'alert', 'pick', 'forest'];
 
 function toRgb(hex) {
   const h = hex.trim().replace('#', '');

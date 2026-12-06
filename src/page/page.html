@@ -17,8 +17,12 @@
   <section class="stage" aria-label="Kaart">
     <div id="map" class="map"></div>
     <div id="border" class="border" hidden>
-      <canvas id="border-canvas"></canvas>
-      <div id="border-labels" class="border-labels" aria-hidden="true"></div>
+      <div class="border-3d" id="border-3d">
+        <canvas id="border-canvas"></canvas>
+        <div id="border-labels" class="border-labels" aria-hidden="true"></div>
+        <button type="button" class="btn bz-back" data-bz2d>Joonis</button>
+      </div>
+      <div class="border-fig" id="border-fig"></div>
     </div>
     <div id="topic" class="topic" hidden></div>
     <div class="intro" id="intro" hidden></div>
@@ -58,10 +62,8 @@
       </div>
       <div class="scene-ctl" id="scene-ctl" hidden>
         <button type="button" class="btn pri" id="scene-play" aria-pressed="false">Esita</button>
-        <button type="button" class="btn" data-cam="kald" aria-pressed="true">Kaldvaade</button>
-        <button type="button" class="btn" data-cam="pealt" aria-pressed="false">Pealtvaade</button>
-        <button type="button" class="btn" data-cam="radar" aria-pressed="false">Radari vaade</button>
-        <button type="button" class="btn" data-cam="laskur" aria-pressed="false">Laskuri vaade</button>
+        <button type="button" class="btn" data-bzmode="radar" aria-pressed="true">Radar</button>
+        <button type="button" class="btn" data-bzmode="kahur" aria-pressed="false">Kahur</button>
       </div>
       <div class="scene-ctl" id="abroad-ctl" hidden>
         <span class="pick">Ala</span>

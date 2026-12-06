@@ -30,7 +30,9 @@ import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js'
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
-import { createBorderScene, EXAGGERATION } from './border.js';
+import { EXAGGERATION } from './border.js';
+import { createBorderView } from './borderview.js';
+import { BZ } from '../content/borderzone.js';
 import { neighbourSources } from '../content/neighbours.js';
 import { createPanel } from './panel.js';
 import { createFloatCard } from './floatcard.js';
@@ -100,8 +102,7 @@ function showCommentary() {
   if (state.view === 'teema') { topics.commentary(); return; }
   if (state.view === 'piiriala') {
     const v = VIEWS.piiriala;
-    panel.show({ eyebrow: 'Piiriala · väljamõeldud maastik', title: v.title, html: v.html + '<div id="readout"></div>' + v.after, src: v.src });
-    showReadout();
+    panel.show({ eyebrow: 'Piiriala · väljamõeldud maastik', title: v.title, html: v.html + v.after, src: v.src });
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
@@ -332,21 +333,6 @@ function statsHtml() {
     + '<p class="ui note">Näidislend algab Venemaal Pihkva oblastis, umbes 65 km kaugusel Läti piirist. Kogu lennuaeg Ukrainast oleneb stardikohast ja on mitu tundi pikem.</p>';
 }
 
-function showReadout() {
-  const el = document.getElementById('readout'), s = state.border;
-  if (!el || !s) return;
-  const km = (v) => v.toFixed(1).replace('.', ',') + ' km';
-  const radar = s.seen ? '<span class="ok">näeb drooni</span>' : `<span class="no">ei näe drooni</span>: ${s.hiddenBy === 'mets' ? 'mets jääb vahele' : 'droon on maakera kumeruse taga'}`;
-  const fire = s.fire === 'kaugel' ? `droon on laskeulatusest väljas (${km(s.gunKm)})`
-    : s.fire === 'lubatud' ? '<span class="ok">suund on lubatud</span>'
-      : `<span class="no">tulistada ei tohi</span>: ${s.fire === 'vene' ? 'droon on Venemaa suunas' : 'drooni taga on küla'}`;
-  const fall = s.fire === 'kaugel' ? '' : ` Mürsk, mis drooni ei taba, lendab edasi ${s.fire === 'kula' ? 'küla poole' : s.fire === 'vene' ? 'Venemaa poole' : 'ja kukub alale, kus ei ole asustust'}.`;
-  el.innerHTML = '<div class="readout">'
-    + `<div><b>Droon</b><span>${s.inEstonia ? 'Eesti kohal' : 'Venemaa kohal'}, ${s.altM} m kõrgusel, lennu ${Math.round(s.minute)}. minutil</span></div>`
-    + `<div><b>Radar</b><span>${radar}. Kaugus ${km(s.radarKm)}, antenni kõrgus ${s.antennaM} m.</span></div>`
-    + `<div><b>Kahur</b><span>${fire}.${fall}</span></div></div>`;
-}
-
 // ---------- the bar: timeline, scrubber, sliders ----------
 
 const MONTHS = ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov'];
@@ -423,18 +409,32 @@ function drawRunTimeline() {
   $('scrub').addEventListener('input', (e) => { state.t = Number(e.target.value); render(); });
 }
 
+/** The sliders of the mode: the radar's place, altitude and antenna; the gun's direction, altitude and debris. */
 function drawSceneControls() {
-  const s = border.get();
-  $('track').innerHTML = '<div class="sliders">'
-    + `<label for="sc-u">Drooni asukoht teekonnal <output id="sc-u-out"></output><input type="range" id="sc-u" min="0" max="1000" step="1" value="${Math.round(s.u * 1000)}"></label>`
-    + `<label for="sc-alt">Drooni lennukõrgus <output id="sc-alt-out"></output><input type="range" id="sc-alt" min="20" max="600" step="10" value="${s.altM}"></label>`
-    + `<label for="sc-ant">Radari antenni kõrgus <output id="sc-ant-out"></output><input type="range" id="sc-ant" min="10" max="60" step="5" value="${s.antennaM}"></label>`
-    + `<label class="check" for="sc-deb"><input type="checkbox" id="sc-deb"${s.debris ? ' checked' : ''}> Näita rusude langemisala</label></div>`;
-  const out = () => { const v = border.get(); $('sc-alt-out').textContent = v.altM + ' m'; $('sc-ant-out').textContent = v.antennaM + ' m'; $('sc-u-out').textContent = state.border ? Math.round(state.border.minute) + '. minut' : ''; };
-  $('sc-u').addEventListener('input', (e) => { border.set({ u: Number(e.target.value) / 1000 }); out(); });
+  const s = border.get(), radar = s.mode === 'radar', L = BZ.sliders;
+  const slider = (id, label, min, max, step, value) => `<label for="${id}">${label} <output id="${id}-out"></output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+  setHtml($('track'), '<div class="sliders">'
+    + (radar ? slider('sc-u', L.u, 0, 1000, 1, Math.round(s.u * 1000)) : slider('sc-aim', L.aim, -180, 180, 1, s.aim))
+    + slider('sc-alt', L.alt, 20, 600, 10, s.altM)
+    + (radar ? slider('sc-ant', L.ant, 10, 60, 5, s.antennaM) : `<label class="check" for="sc-deb"><input type="checkbox" id="sc-deb"${s.debris ? ' checked' : ''}> ${L.debris}</label>`)
+    + '</div>');
+  // a direction is written as a compass point and degrees from north, as a reader would say it
+  const compass = (deg) => { const b = ((90 - deg) % 360 + 360) % 360; return `${['põhi', 'kirre', 'ida', 'kagu', 'lõuna', 'edel', 'lääs', 'loe'][Math.round(b / 45) % 8]}, ${Math.round(b)}°`; };
+  const out = () => {
+    const v = border.get();
+    $('sc-alt-out').textContent = v.altM + ' m';
+    if (radar) { $('sc-ant-out').textContent = v.antennaM + ' m'; $('sc-u-out').textContent = BZ.minute(border.minute()); }
+    else $('sc-aim-out').textContent = compass(v.aim);
+  };
+  if (radar) {
+    $('sc-u').addEventListener('input', (e) => { border.set({ u: Number(e.target.value) / 1000 }); out(); });
+    $('sc-ant').addEventListener('input', (e) => { border.set({ antennaM: Number(e.target.value) }); out(); });
+  } else {
+    $('sc-aim').addEventListener('input', (e) => { border.set({ aim: Number(e.target.value) }); out(); });
+    $('sc-deb').addEventListener('change', (e) => border.set({ debris: e.target.checked }));
+  }
   $('sc-alt').addEventListener('input', (e) => { border.set({ altM: Number(e.target.value) }); out(); });
-  $('sc-ant').addEventListener('input', (e) => { border.set({ antennaM: Number(e.target.value) }); out(); });
-  $('sc-deb').addEventListener('change', (e) => border.set({ debris: e.target.checked }));
+  $('scene-play').hidden = !radar;
   out();
 }
 
@@ -544,14 +544,14 @@ function showView(view, keepCamera) {
     return;
   }
   if (scene) {
-    try {
-      if (!border) {
-        border = createBorderScene($('border'), $('border-canvas'), $('border-labels'), (s) => { state.border = s; showReadout(); const o = $('sc-u-out'); if (o) o.textContent = Math.round(s.minute) + '. minut'; });
-        border.onMove = (u) => { const el = $('sc-u'); if (el) el.value = Math.round(u * 1000); };
-        border.onStop = () => { $('scene-play').setAttribute('aria-pressed', 'false'); $('scene-play').textContent = 'Esita'; };
-      }
-      border.show(true);
-    } catch (err) { fail('Ruumilist vaadet ei õnnestunud avada: brauser ei luba WebGL-i kasutada.'); }
+    // the view works without WebGL: its 2D figures stand alone when the 3D overview cannot start
+    if (!border) {
+      border = createBorderView({ root: $('border'), stage3d: $('border-3d'), canvas: $('border-canvas'), labels: $('border-labels'), fig: $('border-fig') });
+      border.onMove = (u) => { const el = $('sc-u'); if (el) el.value = Math.round(u * 1000); const o = $('sc-u-out'); if (o) o.textContent = BZ.minute(border.minute()); };
+      border.onStop = () => { $('scene-play').setAttribute('aria-pressed', 'false'); $('scene-play').textContent = 'Esita'; };
+      border.onStep = () => drawSceneControls();
+    }
+    border.show(true);
   } else {
     const wide = view === 'euroopa';
     mapView.resize();
@@ -832,9 +832,10 @@ function start() {
     mapView.setLayers({ scheme: false, nov11: a.show.unk, incidents: false });
     drawAbroadTimeline(); showAbroad(true);
   });
-  for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => {
-    border.camera(b.dataset.cam);
-    for (const x of document.querySelectorAll('[data-cam]')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  for (const b of document.querySelectorAll('[data-bzmode]')) b.addEventListener('click', () => {
+    border.mode(b.dataset.bzmode);
+    for (const x of document.querySelectorAll('[data-bzmode]')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    drawSceneControls();
   });
   onThemeChange(() => { mapView.retheme(); buildLegend(); if (border) border.retheme(); if (state.run) render(); });
   window.addEventListener('resize', () => mapView.resize());

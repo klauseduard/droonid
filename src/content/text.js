@@ -63,11 +63,12 @@ export const VIEWS = {
   piiriala: {
     title: 'Miks radar ei näe ja miks ei tulistata',
     html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti, paremal Venemaa; droon põikab mõneks minutiks üle piiri.</p>
-<p>Kõrgused on 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha. Sama palju on suurendatud maakera kumerus: radarist kaugemal jääb maapind allapoole, 40 kilomeetri kaugusel 94 meetrit.</p>
-<p>Drooni lennujoon on pidev seal, kus radaril on otsenähtavus, ja katkendlik seal, kus mets või maakera kumerus jääb vahele. Muuda lennukõrgust ja antenni kõrgust ning vaata, kuidas nähtavad lõigud muutuvad. Radari vaade näitab sama pilti antenni kõrguselt.</p>
-<p>Õhutõrjekahur ei saa tulistada igas suunas, sest kõik õhku lastu kukub lõpuks alla. Punane viirutus näitab keelatud suundi: Venemaa poole ja küla poole. Kaar näitab, kuhu kukuks mürsk, mis drooni ei taba. Laskuri vaade näitab sama pilti kahuri tagant.</p>` + SENSORS_MORE,
+<p>Vaatel on kaks küsimust: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool režiim «Radar» või «Kahur». Ülal on maastik ruumiliselt, all joonis, mis küsimust selgitab. Sammud näitavad otsustavaid olukordi; seejärel saab liugureid ise liigutada.</p>
+<p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõige näitab maad radarist drooni suunas. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt, ja kõrgem antenn näeb üle kumeruse kaugemale.</p>
+<p><b>Kahur</b> ei tulista Venemaa poole. Peale selle kukub kõik õhku lastu lõpuks alla: mürsk, mis drooni ei taba, lendab edasi laskeulatuse piirini. Kui see koht on küla lähedal, ei tohi selles suunas tulistada. Plaanil on keelatud suunad viirutatud, külgvaade näitab mürsu teekonda.</p>
+<p>Ruumilises vaates on kõrgused ja maakera kumerus 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha.</p>` + SENSORS_MORE,
     after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
-      'Maastik, radari ja kahuri asukoht, laskeulatus ja keelatud suundade piirid. Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
+      'Maastik, radari ja kahuri asukoht, laskeulatus, Venemaa-suunalise sektori piirid ja mürsu langemisala suurus (1 km). Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
     src: ['herem', ...SENSORS.src, ...ROUGE_TRACK.src]
   }
 };

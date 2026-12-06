@@ -25,9 +25,17 @@ incidents in Finland; a click on a Finnish mark shows Finland's position in
 the panel. **Eesti** shows the seven named incidents of 2026 and their timeline; the
 minister's post also lists the Aakre crash, which public sources date to
 24 August 2025, so it appears in the Europe list instead.
-**Piiriala** is an invented piece of border in three dimensions, which shows
-what a radar sees from its antenna and why a gun may not fire in some
-directions.
+**Piiriala** is an invented piece of border, with two questions: what a radar
+sees (mode «Radar»), and where a gun may fire (mode «Kahur»). A 3D overview
+places the radar, the forest, the gun and the villages; below it, a 2D figure
+explains the mode: a cross-section from the radar in the drone's direction,
+with the ground falling away with the Earth's curve, the forest, the line of
+sight and the zone the radar cannot see; or a plan of the gun's surroundings
+with the forbidden directions and where a missed shell would fall, and the
+shell's path from the side. Guided steps set the decisive states, and a test
+checks that each step shows what its sentence says. The geometry and both
+rules are in `src/sim/borderzone.js`, shared by the scene, the figures and the
+tests; the view works with the figures alone when WebGL is unavailable.
 
 **Lennud** holds the simulated flights: five demo flights that each show one
 fault, four reconstructions that follow their sources step by step (11 November
