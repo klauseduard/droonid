@@ -94,3 +94,24 @@ test('no text names a menu that the page does not have', async () => {
     for (const m of text.matchAll(/menüüst «([^»]+)»/g)) assert.ok(names.has(m[1]), `${d}/${f} names the menu «${m[1]}»`);
   }
 });
+
+test('photos: public domain or CC0, a Commons file page, the image present, and every mapped key known', async () => {
+  const { existsSync } = await import('node:fs');
+  const { PHOTOS, CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } = await import('../src/content/photos.js');
+  const { TYPES } = await import('../src/content/dronetypes.js');
+  const { MODELS } = await import('../src/content/models.js');
+  const { LAYERS } = await import('../src/content/defence.js');
+  for (const [k, p] of Object.entries(PHOTOS)) {
+    assert.ok(['Public domain', 'CC0'].includes(p.licence), `${k}: licence ${p.licence}`);
+    assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, k);
+    assert.ok(existsSync(new URL(`../src/content/img/${p.file}`, import.meta.url)), `${k}: ${p.file} missing`);
+    assert.ok(p.caption && p.alt && p.credit, k);
+  }
+  const used = [...Object.values(CLASS_PHOTO), ...Object.values(MODEL_PHOTO), ...Object.values(LAYER_PHOTO)];
+  for (const k of used) assert.ok(PHOTOS[k], `unknown photo ${k}`);
+  for (const name of Object.keys(CLASS_PHOTO)) assert.ok(TYPES.some((t) => t.name === name), `class ${name}`);
+  for (const id of Object.keys(MODEL_PHOTO)) assert.ok(MODELS.some((m) => m.id === id), `model ${id}`);
+  for (const id of Object.keys(LAYER_PHOTO)) assert.ok(LAYERS.some((l) => l.id === id), `layer ${id}`);
+  const imported = (await import('node:fs')).readFileSync(new URL('../src/app/photos.js', import.meta.url), 'utf8');
+  for (const p of Object.values(PHOTOS)) assert.ok(imported.includes(`img/${p.file}'`), `${p.file} not imported in src/app/photos.js`);
+});

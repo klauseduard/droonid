@@ -33,7 +33,8 @@ from the route that is loaded before launch to the target, with links to the
 demo flights), **Drooni sees**
 (a blueprint of a generic long-range drone whose parts change state as the
 five demo flights play, from the same simulation runs as the map),
-**Droonitüübid** (seven drone models, two Ukrainian and five Russian, at one
+**Droonitüübid** (six classes of drones by task as cards, then seven drone
+models, two Ukrainian and five Russian, at one
 scale and as bars of speed, range, warhead and price, with the Sting
 interceptor and, for price, two air-to-air missiles; every figure names who
 states it), **Tõrje** (Estonia's means by reach, the shoot-downs over Poland
@@ -97,7 +98,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 57` and `fail 0`.
+Success ends with `pass 58` and `fail 0`.
 
 Build the page:
 
@@ -194,3 +195,9 @@ and Crimea are drawn from Natural Earth's public-domain admin-1 file.
 - three.js and OrbitControls: MIT, `vendor-dl/licenses/three.js-LICENSE.txt`.
 - Bricolage Grotesque, JetBrains Mono and Literata: SIL Open Font License 1.1,
   `vendor-dl/licenses/*-OFL.txt`.
+- Eight photos in the panel (drone classes, two missiles, three means of
+  defence): public domain as works of the US federal government, and one CC0
+  photo of the Dutch Ministry of Defence. `src/content/img/README.md` lists
+  each file, its author and the basis; a test checks that every photo is
+  public domain or CC0 and links its Commons page.
+- The portrait of Putin: CC BY 4.0, Kremlin; see `src/content/img/README.md`.

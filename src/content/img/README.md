@@ -4,3 +4,23 @@
 Office of Russia (kremlin.ru). Licence: Creative Commons Attribution 4.0 International. Taken from Wikimedia Commons,
 https://commons.wikimedia.org/wiki/File:Vladimir_Putin_official_portrait_(cropped).jpg . The page shows it in the
 infobox of Valdai with this attribution, and the source list names it.
+
+## Photos in the panel
+
+The eight photos below illustrate drone classes, models and means of defence (`src/content/photos.js`). Each was
+taken from Wikimedia Commons, its licence was read through the Commons API on 6 December 2026, and it was resized to
+640 px wide and saved without metadata. A caption in the model states only what the file's own description says.
+
+| File | Commons file | Author | Basis |
+|---|---|---|---|
+| `shahed136-osad.jpg` | Shahed-136_debris_fragments_from_attack_on_MT_Pacific_Zircon_221122-N-NO146-1003.JPG | U.S. Navy graphic | Public domain: work of the US federal government |
+| `puma.jpg` | US_Navy_sailor_hand_launches_RQ-20_Puma_unmanned_aircraft_in_southern_Finland,_February_2025.jpg | Lance Cpl. Brian Bolin Jr., U.S. Marine Corps | Public domain: work of the US federal government |
+| `fpv.jpg` | 2ID-RUCD,_Marines,_strengthen_lethality_during_FPV_drone_training_(9853488).jpg | Sgt. Tyler Wassmer, U.S. Army | Public domain: work of the US federal government |
+| `pyydur.jpg` | C-UAS_T3_course_(9394922).jpg | Sgt. 1st Class Jacob Kohrs, U.S. Army | Public domain: work of the US federal government |
+| `f16-bap.jpg` | J-003_Baltic_Air_Policing_2017.jpg | Ministerie van Defensie (Netherlands) | CC0: in 2017 defensie.nl placed its content under CC0 unless stated otherwise. The site uses CC BY-SA now, but a CC0 waiver cannot be withdrawn. |
+| `hornet.jpg` | Missile-armed_McDonnell_Douglas_FA-18C_Hornet_of_VMFA-323_in_flight_off_Southern_California_on_6_March_2019_(190306-M-WI555-0324).JPG | Sgt. Dominic Romero, U.S. Marine Corps | Public domain: work of the US federal government |
+| `piorun.jpg` | Exercise_Shield_2024_(8343265).jpg | Davide Dalla Massara, U.S. Army | Public domain: work of the US federal government |
+| `mistral.jpg` | Mistral_3_of_the_Croatian_army.jpg | Paolo Bovo, U.S. Army | Public domain: work of the US federal government |
+
+Each file page is at `https://commons.wikimedia.org/wiki/File:` followed by the name in the second column. The
+captions on the page name the author, the licence and link that page, although public domain requires no credit.

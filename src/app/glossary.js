@@ -12,7 +12,7 @@ import { srcLine } from './panel.js';
 // a term starts at a word boundary; JavaScript's \b does not know õ, ä, ö and ü, so the boundary is written out
 const LETTER = '\\p{L}';
 const PATTERNS = GLOSSARY.map((g) => ({ g, re: new RegExp(`(?<!${LETTER})(?:${g.match.join('|')})${LETTER}*`, 'iu') }));
-const SKIP = 'a,button,summary,h1,h2,h3,label,svg,.src,.eyebrow,.ex,table th,.term-pop';
+const SKIP = 'a,button,summary,h1,h2,h3,label,svg,figcaption,.src,.eyebrow,.ex,table th,.term-pop';
 
 let pop = null, onTopic = null;
 

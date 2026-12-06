@@ -17,6 +17,8 @@ import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content
 import { createDefence } from './defence.js';
 import { MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
 import { createUkraine } from './ukraine.js';
+import { CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } from '../content/photos.js';
+import { photoFigure } from './photos.js';
 
 const uniq = (a) => [...new Set(a)];
 /** The ISIS report that gives the figure of a month. */
@@ -105,14 +107,14 @@ export function createTopics(stage, track, panel, handlers) {
         const i = Number(sel.slice(4)), t = TYPES[i];
         const models = MODELS.filter((m) => m.role.toLowerCase().includes(t.name.toLowerCase()));
         const list = models.length ? `<h3>${COMPARE.classModels}</h3><p class="ui">${models.map((m) => `<button type="button" class="btn" data-cmpmodel="${m.id}">${m.name}</button>`).join(' ')}</p>` : `<p class="ui note">${COMPARE.classNoModels}</p>`;
-        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + list + navButtons(i + 1, TYPES.length), src: TYPES_SRC });
+        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + photoFigure(CLASS_PHOTO[t.name]) + list + navButtons(i + 1, TYPES.length), src: TYPES_SRC });
         bindPane({ step: (n) => pick(n === 'all' ? null : 'cls-' + (Number(n) - 1)), cmpmodel: (id) => pick(id) });
         return;
       }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
-          html: modelCard(m) + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${COMPARE.back}</button></p>`, src: m.src });
+          html: modelCard(m) + photoFigure(MODEL_PHOTO[m.id]) + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${COMPARE.back}</button></p>`, src: m.src });
         bindPane({ step: () => pick(null) });
         return;
       }
@@ -182,7 +184,7 @@ export function createTopics(stage, track, panel, handlers) {
       if (layer) {
         const i = LAYERS.indexOf(layer);
         panel.show({ eyebrow: `${DEFENCE.label} · ${DEFENCE.status[layer.status]}`, title: layer.name,
-          html: `<p class="task">${layer.role}</p>` + layer.html + navButtons(i + 1, LAYERS.length), src: layer.src });
+          html: `<p class="task">${layer.role}</p>` + layer.html + photoFigure(LAYER_PHOTO[layer.id]) + navButtons(i + 1, LAYERS.length), src: layer.src });
         bindPane({ step: (n) => pick(n === 'all' ? null : LAYERS[Number(n) - 1].id) });
         return;
       }
