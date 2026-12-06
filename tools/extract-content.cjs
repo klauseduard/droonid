@@ -71,7 +71,9 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
     ['Alates 2026. aasta märtsist, mil droone kukkus mõne päeva jooksul Leedus, Lätis ja Eestis, on Venemaa ametiisikud ja riigimeedia väitnud',
       '2026. aasta märtsis kukkus mõne päeva jooksul Ukraina droone Leedus, Lätis ja Eestis. Sellest ajast peale on Venemaa ametiisikud ja riigimeedia väitnud'],
     ['tagasi lükanud, mais tegid seda ka Põhjamaade ja Balti riikide välisministrid ühiselt.', 'tagasi lükanud. Mais tegid seda ühiselt ka Põhjamaade ja Balti riikide välisministrid.'],
-    ['riigitelevisiooni, kusjuures mõlemas näidati sarnast kaarti.', 'riigitelevisiooni. Mõlemas näidati sarnast kaarti.']
+    ['riigitelevisiooni, kusjuures mõlemas näidati sarnast kaarti.', 'riigitelevisiooni. Mõlemas näidati sarnast kaarti.'],
+    // Zakharova's own words (RTVI, 6.04.2026): «будут дело иметь с ответом»; «vastumeetmed» was Re:Baltica's paraphrase
+    ['hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike vastumeetmete eest.', 'hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike, et vastasel korral tuleb neil Venemaa vastusega arvestada.']
   ];
   let opening = prose.join('\n').replace('Joonisel on väite käik ja sellele antud vastused.', 'Ajajoonel on väite käik ja sellele antud vastused.');
   for (const [a, b] of OPENING_STYLE) {
@@ -93,8 +95,16 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
   }
   if (claims.length !== 14) throw new Error('expected 14 entries in the accusation timeline, got ' + claims.length);
   // each marker names its own sources (6.12.2026: a first-time reader could not tell which source supports which
-  // marker); v05–v07 keep the topic's sources until their own are checked
-  const CLAIM_OWN = { v01: ['wBalt', 'herem'], v02: ['reb'], v03: ['reb'], v04: ['reb', 'meduzaProp'], v08: ['vmBalt'], v09: ['errAbi'],
+  // marker). Two markers follow their sources more closely: v06 Zakharova's own words, and v07 Latvia's answer, which
+  // was given to Re:Baltica and is first dated 8 April, not 6 April.
+  {
+    const v06 = claims.find((c) => c.id === 'v06'), v07 = claims.find((c) => c.id === 'v07');
+    if (!v06 || !/võivad järgneda vastumeetmed/.test(v06.text) || !v07 || !/sellist hoiatust ei ole saadud/.test(v07.text)) throw new Error('the markers of 6 April changed; check the corrections');
+    v06.text = 'Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et vastasel korral tuleb neil vastusega arvestada.';
+    v07.when = '08.04'; v07.date = '2026-04-08';
+    v07.text = 'Läti välisministeerium ütleb uurivale väljaandele Re:Baltica, et pole Venemaalt midagi saanud.';
+  }
+  const CLAIM_OWN = { v01: ['wBalt', 'herem'], v02: ['reb'], v03: ['reb'], v04: ['reb', 'meduzaProp'], v05: ['vm2703', 'vmBalt'], v06: ['rtviZakharova', 'reb'], v07: ['reb'], v08: ['vmBalt'], v09: ['errAbi'],
     v10: ['errUA'], v11: ['errNoot', 'errNoot2'], v12: ['errVene'], v13: ['errRK'], v14: ['kv0412'] };
   for (const c of claims) if (CLAIM_OWN[c.id]) c.src = CLAIM_OWN[c.id];
   if (!/Ust-Luga ja Primorski/.test(claims[0].text) || !/ühisavalduses/.test(claims[7].text) || !/vabandust/.test(claims[9].text)) throw new Error('the accusation timeline changed; check CLAIM_OWN');
@@ -138,7 +148,7 @@ export const CLAIM_CHECK = ${js(check)};
 
 export const CLAIM_CAUTION = ${js(caution)};
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
 `);
 }
 
@@ -334,6 +344,8 @@ const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
 // the minister's post is public on Facebook (link from the author, 6.12.2026)
 SRC.herem.t = 'Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026';
 SRC.herem.u = 'https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539';
+SRC.vm2703 = { s: 'Välisministeerium, 27.03.2026', t: 'Välisministeerium, 27.03.2026: Välisminister Tsahkna kommentaar Vene valeinfo kohta', u: 'https://www.vm.ee/uudised/valisminister-tsahkna-kommentaar-vene-valeinfo-kohta' };
+SRC.rtviZakharova = { s: 'RTVI, 06.04.2026', t: 'RTVI, 06.04.2026: Россия предупредила страны Балтии о последствиях «открытия неба» для дронов ВСУ (vene keeles)', u: 'https://rtvi.com/news/rossiya-predupredila-strany-baltii-o-posledstviyah-otkrytiya-neba-dlya-dronov-vsu/' };
 SRC.reutersNB8 = { s: 'Reuters, 22.05.2026', t: 'Reuters, 22.05.2026: Nordic and Baltic states condemn Russian threats over drone incursions', u: 'https://www.reuters.com/business/aerospace-defense/nordic-baltic-ministers-reject-russia-belarus-airspace-claims-2026-05-22/' };
 SRC.osm = { s: 'OpenStreetMap', t: 'Eesti piir, territoriaalmere piir ja maakonnad: © OpenStreetMapi kaastöölised, ODbL', u: 'https://www.openstreetmap.org/copyright' };
 SRC.meduzaValdai = { s: 'Meduza, 26.10.2026 (Raadio Vaba Euroopa)', t: 'Meduza, 26.10.2026: RFE/RL: 16 more air defense towers spotted near Putin’s Valdai residence, bringing total to about 50', u: 'https://meduza.io/en/news/2026/10/26/rfe-rl-16-more-air-defense-towers-spotted-near-putin-s-valdai-residence-bringing-total-to-about-50-nearly-half-the-number-in-moscow-and-its-outskirts' };

@@ -233,7 +233,7 @@ function labelList() {
   }
   // the Ukraine view: a few cities and the seas, for orientation
   for (const [text, lon, lat, cls, anchor] of [['Kiiev', 30.52, 50.45, 'town big', 'left'], ['Lviv', 24.03, 49.84, 'town big', 'left'], ['Harkiv', 36.23, 49.99, 'town big', 'left'],
-    ['Dnipro', 35.05, 48.46, 'town big', 'left'], ['Odessa', 30.73, 46.48, 'town big', 'left'], ['Zaporižžja', 35.14, 47.84, 'town big', 'left'], ['Donetsk', 37.80, 48.00, 'town big', 'left'],
+    ['Dnipro', 35.05, 48.46, 'town big', 'left'], ['Odessa', 30.73, 46.48, 'town big', 'left'], ['Zaporižžja', 35.14, 47.84, 'town big', 'right'], ['Donetsk', 37.80, 48.00, 'town big', 'left'],
     ['Krimm', 34.3, 45.25, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
     L.push({ text, p: [lon, lat], cls, z0: 0, z1: 20, anchor, only: 'ukraina' });
   }

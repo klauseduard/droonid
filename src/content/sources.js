@@ -249,6 +249,16 @@ export const SOURCES = {
     "t": "Postimees, 27.05.2026: Eesti ettevõte lõi drooni ja raketi hübriidi",
     "u": "https://tehnika.postimees.ee/8478910/eesti-ettevote-loi-drooni-ja-raketi-hubriidi-ukraina-katsetab-seda-juba-lahinguvaljal"
   },
+  "vm2703": {
+    "s": "Välisministeerium, 27.03.2026",
+    "t": "Välisministeerium, 27.03.2026: Välisminister Tsahkna kommentaar Vene valeinfo kohta",
+    "u": "https://www.vm.ee/uudised/valisminister-tsahkna-kommentaar-vene-valeinfo-kohta"
+  },
+  "rtviZakharova": {
+    "s": "RTVI, 06.04.2026",
+    "t": "RTVI, 06.04.2026: Россия предупредила страны Балтии о последствиях «открытия неба» для дронов ВСУ (vene keeles)",
+    "u": "https://rtvi.com/news/rossiya-predupredila-strany-baltii-o-posledstviyah-otkrytiya-neba-dlya-dronov-vsu/"
+  },
   "reutersNB8": {
     "s": "Reuters, 22.05.2026",
     "t": "Reuters, 22.05.2026: Nordic and Baltic states condemn Russian threats over drone incursions",

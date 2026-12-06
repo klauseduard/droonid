@@ -67,11 +67,26 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .border-labels span{position:absolute;transform:translate(-50%,-50%);font:12px var(--font-mono);color:var(--ink);white-space:nowrap;
   text-shadow:0 0 3px var(--plate),0 0 3px var(--plate),0 0 3px var(--plate)}
 .border-labels span.big{font:600 13px var(--font-mono);letter-spacing:.12em;color:var(--muted)}
+/* On a phone the camera stands farther back to fit the strip into the narrow width, so the labels shrink with the
+   scene and the two least needed ones go. */
+@media (max-width:600px){
+  .border-labels span{font-size:10px}
+  .border-labels span.big{font-size:10.5px;letter-spacing:.08em}
+  .border-labels span.minor{display:none}
+}
 .clock{position:absolute;top:10px;left:var(--gutter-l);font:600 14px var(--font-mono);background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 9px;font-variant-numeric:tabular-nums}
 .notice{position:absolute;left:var(--gutter-l);top:48px;max-width:min(330px,calc(100% - 32px));background:var(--plate);border:1.5px solid var(--alert);border-radius:var(--radius-md);padding:9px 12px 10px;font-size:14.5px;line-height:1.4}
 .notice p{margin:0 0 4px}
 .notice b{color:var(--alert)}
 .notice .btn{margin-top:4px;font-size:13.5px;padding:4px 10px}
+.notice-count{display:none}
+/* On a phone the alert box is one line: the counties are hatched on the map, and a tap opens the tab «Ohuteavitus». */
+@media (max-width:600px){
+  .notice{cursor:pointer;padding:5px 9px;font-size:13px;line-height:1.35}
+  .notice p{margin:0}
+  #notice-where,.notice .btn{display:none}
+  .notice-count{display:inline}
+}
 .legend{position:absolute;right:10px;top:10px;max-width:min(300px,calc(100% - 20px));background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-md);font-size:13.5px}
 .legend summary{cursor:pointer;padding:6px 10px;font:600 13px var(--font-display);list-style:none}
 .legend summary::-webkit-details-marker{display:none}
@@ -126,7 +141,7 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 /* On a narrow screen the timeline keeps a readable width and scrolls sideways inside its own box. */
 .track{margin-top:8px;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
 .track>*{min-width:600px}
-.track>.cmp-bar,.track>.ua-key{min-width:0}
+.track>.cmp-bar,.track>.ua-key,.track>.claims-key{min-width:0}
 .scroll-hint{display:none;font:12.5px/1.4 var(--font-display);color:var(--muted);margin:0 0 4px}
 .scroll-hint.on{display:block}
 .track>.sliders{min-width:0}

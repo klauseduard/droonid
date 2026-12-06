@@ -168,9 +168,14 @@ function showAbroad(keepScroll) {
   // the chosen incident opens in the card over the map, so that the list here keeps its place
   if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${RESULT_NAME[m.result]}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
   else float.hide();
+  // the list shows what the map shows: the chosen origins, the area of the area buttons, and the period of the strip
+  const box = a.area && a.area !== 'euroopa' && CAMERAS[a.area] ? CAMERAS[a.area].box : null;
+  const inArea = (x) => !box || (x.p[0] >= box[0] && x.p[0] <= box[2] && x.p[1] >= box[1] && x.p[1] <= box[3]);
+  const span = a.range ? [monthIso(a.range[0]), monthIso(a.range[1])] : null;
+  const inPeriod = (x) => !span || (x.date >= span[0] && x.date < span[1]);
   let list = '<div class="inc-list">';
   for (const c of Object.keys(COUNTRY_NAME)) {
-    const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin]);
+    const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin] && inArea(x) && inPeriod(x));
     if (!rows.length) continue;
     list += `<details${m && m.country === c ? ' open' : ''}><summary>${COUNTRY_NAME[c]} <span>${rows.length} ${rows.length === 1 ? 'kirje' : 'kirjet'}</span></summary><ul>`;
     for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${originName(r)}, ${RESULT_NAME[r.result]}</span></button></li>`;
@@ -387,7 +392,8 @@ function drawCalendar() {
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
       + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},52" fill="none" stroke="${c}" stroke-width="1.2"/>`
       + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
-      + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label}</text></g>`;
+      + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label}</text>`
+      + `<rect class="hit" x="${lx[i] - 19}" y="16" width="38" height="22" fill="transparent"/><circle class="hit" cx="${x}" cy="52" r="10" fill="transparent"/></g>`;
   });
   $('track').innerHTML = h + '</svg>';
   for (const g of $('track').querySelectorAll('.ev')) {
@@ -479,6 +485,7 @@ function showNotice() {
   noticeKey = key;
   $('notice').hidden = !f.alerts.length;
   $('notice-where').textContent = f.alerts.slice().sort().join(', ');
+  $('notice-count').textContent = ` · ${f.alerts.length} ${f.alerts.length === 1 ? 'maakond' : 'maakonda'}`;
   // in a reconstruction the alert is the one that was given that night; in the other flights the model's rule gives it
   const hour = state.clock0 == null ? 0 : ((state.t + state.clock0) % 86400 + 86400) % 86400 / 3600;
   $('notice-title').textContent = !(state.spec && state.spec.scripted) ? 'Ohuteavitus mudelis' : hour >= 6 && hour < 22 ? 'Ohuteavitus sel päeval' : 'Ohuteavitus sel ööl';
@@ -580,11 +587,15 @@ function clearRun() {
  */
 function go(menu, id) {
   closeMenus();
+  // every choice from a menu closes the legend: it explains one view, and on a phone it covers a third of the map
+  $('legend').open = false;
   if (menu === 'lend') { openFlight(id); return; }
   clearRun();
   if (menu === 'teema') { state.topic = id; showView('teema'); panel.select('selgitus'); return; }
   state.scenario = id === 'laht' ? 'laht' : 'juhtumid';
   state.gulfPanel = null;
+  // an incident chosen on the map «Eesti» does not follow the reader to another map
+  if (menu === 'kaart' && id !== 'eesti' && state.incident) { state.incident = null; mapView.selectIncident(null); drawCalendar(); }
   showView(id === 'laht' ? 'regioon' : id);
   panel.select('selgitus');
 }
@@ -797,6 +808,11 @@ function start() {
   $('speed').addEventListener('change', (e) => { state.speed = Number(e.target.value); });
   $('again').addEventListener('click', () => { state.seed++; go('lend', 'wave'); });
   $('notice-more').addEventListener('click', () => panel.select('ohuteavitus'));
+  // on a phone the box shows one line without the button; a tap on it opens the tab and brings the panel into view
+  $('notice').addEventListener('click', (e) => {
+    if (e.target.closest('#notice-more') || !window.matchMedia('(max-width: 600px)').matches) return;
+    panel.select('ohuteavitus'); $('pane-ohuteavitus').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
   $('scene-play').addEventListener('click', () => {
     const on = $('scene-play').getAttribute('aria-pressed') !== 'true';
     border.play(on);
@@ -805,6 +821,7 @@ function start() {
   for (const b of document.querySelectorAll('[data-area]')) b.addEventListener('click', () => {
     state.abroad.area = b.dataset.area; syncAbroadButtons();
     mapView.fly(CAMERAS[b.dataset.area]);
+    if (state.view === 'euroopa') showAbroad(true);
   });
   for (const b of document.querySelectorAll('[data-origin]')) b.addEventListener('click', () => {
     const a = state.abroad, k = b.dataset.origin;

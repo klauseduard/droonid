@@ -210,10 +210,10 @@ export function createBorderScene(root, canvas, labelBox, onState) {
 
     label('ee', 'EESTI', P(-9, -9, 0, 0.1), 'big');
     label('ru', 'VENEMAA', P(16, 6, 0, 0.1), 'big');
-    label('mets', 'mets', P(-13.5, -7, FOREST_M + 20));
+    label('mets', 'mets', P(-13.5, -7, FOREST_M + 20), 'minor');
     label('kula', 'küla', P(4.8, 10.9, 0, 0.9));
     label('kahur', 'õhutõrjekahur', P(GUN.x, GUN.y - 1.4, 0, 0.2));
-    label('tase', '100 m', P(EXT.x0, EXT.y0, 100));
+    label('tase', '100 m', P(EXT.x0, EXT.y0, 100), 'minor');
     label('radar', 'radar', P(RADAR.x, RADAR.y, state.antennaM + 25));
     label('droon', 'droon', P(0, 0, 0));
 

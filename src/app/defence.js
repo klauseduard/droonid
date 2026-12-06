@@ -49,7 +49,7 @@ export function createDefence(stage, bar, ui) {
     h += `<path class="axis" d="M${x0} ${y0}H${x1}M${x0} ${y0}V${y1}"/>`;
     for (const km of [0.5, 1, 2, 5, 10, 20, 50, 100]) h += `<path class="tick" d="M${X(km)} ${y0}v6"/><text class="dim" x="${X(km)}" y="${y0 + 22}" text-anchor="middle">${String(km).replace('.', ',')} km</text>`;
     for (const [km, t] of [[0.01, '10 m'], [0.1, '100 m'], [1, '1 km'], [5, '5 km'], [20, '20 km']]) h += `<path class="tick" d="M${x0} ${Y(km)}h-6"/><text class="dim" x="${x0 - 10}" y="${Y(km) + 4}" text-anchor="end">${t}</text>`;
-    h += `<text class="dim" x="${x1}" y="${y0 + 44}" text-anchor="end">${DEFENCE.axisDistance}</text><text class="dim" x="${x0 - 10}" y="${y1 - 12}" text-anchor="end">${DEFENCE.axisHeight}</text>`;
+    h += `<text class="dim" x="${x1}" y="${y0 + 44}" text-anchor="end">${DEFENCE.axisDistance}</text><text class="dim" x="${x0}" y="${y1 - 12}" text-anchor="start">${DEFENCE.axisHeight}</text>`;
     // means without a published reach
     h += `<text class="row" x="${x0}" y="${y0 + 62}">${DEFENCE.noReach}</text>`;
     other.forEach((l, i) => {
