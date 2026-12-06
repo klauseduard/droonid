@@ -1,0 +1,13 @@
+// The texts that a link preview (Facebook, Messenger, LinkedIn, Slack, Discord) and a search engine show for the public
+// page, and the date of the facts. tools/build.mjs writes them into site/index.html only: crawlers need the absolute
+// public address, and the preview image exists only on the public servers. The author approves this wording before
+// it is published.
+
+export const PUBLIC_URL = 'https://klauseduard.duckdns.org/droonid/';
+/** A changed image needs a new file name: Facebook and LinkedIn keep an image by its address. */
+export const SHARE_IMAGE = 'share-2026-12-06.jpg';
+export const AS_OF = '6.12.2026';
+
+export const SHARE_TITLE = 'Droonid Eesti õhuruumis: kaardid, lennud ja selgitused (õppemudel)';
+export const SHARE_DESCRIPTION = 'Tehisintellektilt tellitud õppemudel Ukraina droonidest, mis on eksinud Eesti õhuruumi. Sisu ei ole erialaselt üle vaadatud. Kaitseväe hinnangul eksitab droone peamiselt Venemaa elektrooniline segamine. Andmed avalikest allikatest seisuga 6.12.2026.';
+export const SHARE_IMAGE_ALT = 'Eesti kaart droonijuhtumite paikadega ja pealkiri «Droonid Eesti õhuruumis»';

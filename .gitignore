@@ -11,3 +11,5 @@ shots/
 reference/
 # The server procedure, kept out of the public repository
 DEPLOYMENT-server.md
+# Renders of the share card and the landing picture; the committed outputs are the .jpg and .webp
+share/*.png

@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
+import * as SHARE from '../src/content/share.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -70,7 +71,27 @@ for (const f of ['maplibre-gl.js', 'three.min.js', 'OrbitControls.js']) fs.copyF
 fs.cpSync(path.join(ROOT, 'vendor-dl/fonts'), path.join(SITE, 'fonts'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'vendor-dl/licenses'), path.join(SITE, 'licenses'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'vendor-dl/fonts.local.css'), path.join(SITE, 'fonts.css'));
-const local = page(LOCAL, '<link href="fonts.css" rel="stylesheet">');
+// The link preview and the canonical address belong to the public page only; see src/content/share.js.
+const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const shareTags = [
+  `<meta name="description" content="${attr(SHARE.SHARE_DESCRIPTION)}">`,
+  `<link rel="canonical" href="${SHARE.PUBLIC_URL}">`,
+  '<meta property="og:type" content="website">',
+  '<meta property="og:locale" content="et_EE">',
+  `<meta property="og:url" content="${SHARE.PUBLIC_URL}">`,
+  `<meta property="og:title" content="${attr(SHARE.SHARE_TITLE)}">`,
+  `<meta property="og:description" content="${attr(SHARE.SHARE_DESCRIPTION)}">`,
+  `<meta property="og:image" content="${SHARE.PUBLIC_URL}${SHARE.SHARE_IMAGE}">`,
+  '<meta property="og:image:type" content="image/jpeg">',
+  '<meta property="og:image:width" content="2400">',
+  '<meta property="og:image:height" content="1260">',
+  `<meta property="og:image:alt" content="${attr(SHARE.SHARE_IMAGE_ALT)}">`,
+  '<meta name="twitter:card" content="summary_large_image">'
+].join('\n');
+const local = page(LOCAL, '<link href="fonts.css" rel="stylesheet">').replace('</title>', () => '</title>\n' + shareTags);
+if (!local.includes('og:image')) throw new Error('the link preview tags were not inserted');
+if (fs.existsSync(path.join(ROOT, 'share', SHARE.SHARE_IMAGE))) fs.copyFileSync(path.join(ROOT, 'share', SHARE.SHARE_IMAGE), path.join(SITE, SHARE.SHARE_IMAGE));
+else console.warn('warning: share/' + SHARE.SHARE_IMAGE + ' is missing; the link preview will have no image');
 for (const host of ['fonts.googleapis.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com']) {
   if (local.includes('src="https://' + host) || local.includes('href="https://' + host)) throw new Error('the site build still loads from ' + host);
 }
