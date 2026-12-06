@@ -256,7 +256,7 @@ export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass:
 /** Shown in a box on every visit until the reader closes it, as in the author's game «Auvere läheb katki». */
 export const NOTICE = {
   title: 'Enne kui alustad',
-  html: '<p>Mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Tellija ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, lendudes kui ka tekstides.</p>'
+  html: '<p>Mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Tellija ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, mudeli lendudes kui ka tekstides.</p>'
     + '<p>Lennud on näited ja ligikaudsed rekonstruktsioonid, mitte droonide tegelikud teekonnad. Iga väite juures on nimetatud selle allikas.</p>',
   ok: 'Sain aru'
 };
