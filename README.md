@@ -107,7 +107,7 @@ Run the tests:
 npm test
 ```
 
-Success ends with `pass 58` and `fail 0`.
+Success ends with `pass 59` and `fail 0`.
 
 Build the page:
 

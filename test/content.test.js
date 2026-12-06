@@ -115,3 +115,14 @@ test('photos: public domain or CC0, a Commons file page, the image present, and 
   const imported = (await import('node:fs')).readFileSync(new URL('../src/app/photos.js', import.meta.url), 'utf8');
   for (const p of Object.values(PHOTOS)) assert.ok(imported.includes(`img/${p.file}'`), `${p.file} not imported in src/app/photos.js`);
 });
+
+test('glossary terms and safety texts name sources that exist, and their buttons lead to a topic or pane that exists', async () => {
+  const { GLOSSARY, GLOSSARY_TEXT } = await import('../src/content/glossary.js');
+  const { SAFETY } = await import('../src/content/safety.js');
+  for (const g of GLOSSARY) {
+    for (const k of g.src || []) assert.ok(SOURCES[k], `${g.id}: source ${k} is missing`);
+    if (g.topic) assert.ok(TOPICS.some((t) => t.id === g.topic), `${g.id}: unknown topic ${g.topic}`);
+    if (g.pane) assert.ok(GLOSSARY_TEXT.pane[g.pane.split('#')[0]], `${g.id}: unknown pane ${g.pane}`);
+  }
+  for (const [k, x] of Object.entries(SAFETY)) for (const s of x.src || []) assert.ok(SOURCES[s], `SAFETY.${k}: source ${s} is missing`);
+});
