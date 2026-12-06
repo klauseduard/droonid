@@ -18,7 +18,7 @@ const XMAX = 45;   // km from the radar: the far edge of the invented ground in 
 /** The cross-section from the radar towards the drone at st.u. */
 export function radarFigure(st) {
   // a phone gets a narrower drawing, so that its text stays readable when the figure is scaled to the screen
-  const W = st.narrow ? 560 : 1000, H = st.narrow ? 380 : 306, L = st.narrow ? 58 : 70, R = 20, T = 26, B = 46, PW = W - L - R, PH = H - T - B;
+  const W = st.narrow ? 560 : 1000, H = st.narrow ? 380 : 240, L = st.narrow ? 58 : 70, R = 20, T = 26, B = 46, PW = W - L - R, PH = H - T - B;
   const d = along(st.u), p = d.p, s = radarSees(p, st.altM, st.antennaM), dKm = s.radarKm;
   const ymin = -dropM(XMAX) - 15, ymax = Math.ceil(Math.max(160, st.altM * 1.25, st.antennaM + 80) / 50) * 50;
   const X = (x) => L + x / XMAX * PW, Y = (m) => T + (ymax - m) / (ymax - ymin) * PH;
@@ -139,7 +139,7 @@ export function gunFigure(st) {
   const plan = `<svg class="bz-svg bz-plan${st.narrow ? ' narrow' : ''}" viewBox="0 0 ${VB} ${VB}" role="img" aria-label="${BZ.fig.planAria}">${h}</svg>`;
 
   // ---- the side view: from the gun up through the drone and down where the range ends (schematic parabola)
-  const W = st.narrow ? 430 : 600, H = st.narrow ? 290 : 258, L = 52, R = 22, T = 26, B = 42, PW = W - L - R, PH = H - T - B;
+  const W = st.narrow ? 430 : 640, H = st.narrow ? 290 : 220, L = 52, R = 22, T = 26, B = 42, PW = W - L - R, PH = H - T - B;
   const Rk = GUN.rangeKm, t = Math.min(Math.max(st.targetKm, 0.5), Rk - 0.5), k = st.altM / (t * (Rk - t));
   const peak = k * Rk * Rk / 4, ymax = Math.ceil(Math.max(120, peak * 1.15) / 50) * 50;
   const X = (x) => L + x / (Rk + 0.4) * PW, Y = (m) => T + (ymax - m) / ymax * PH;

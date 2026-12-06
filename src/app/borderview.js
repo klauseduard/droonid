@@ -36,7 +36,7 @@ export function createBorderView({ root, stage3d, canvas, labels, fig }) {
     if (step) h += `<p class="bz-step-text">${texts[step]}</p>`;
     if (st.mode === 'radar') h += `<div class="bz-figs">${radarFigure(st)}</div>`;
     else { const g = gunFigure(st); h += `<div class="bz-figs two">${g.plan}${g.arc}</div>`; }
-    h += `<p class="bz-note">${BZ.fig.note}${scene ? '' : ' ' + BZ.noWebgl}</p>`;
+    if (!scene) h += `<p class="bz-note">${BZ.noWebgl}</p>`;
     setHtml(fig, h);
     for (const b of fig.querySelectorAll('[data-bzstep]')) b.addEventListener('click', () => api.step(b.dataset.bzstep));
     const t = fig.querySelector('[data-bz3d]');
