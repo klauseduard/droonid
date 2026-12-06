@@ -14,7 +14,7 @@
 import { widthKm } from './ruattacks.js';
 
 const arrow = (a) => Object.assign(a, { kind: 'ukraina', halfKm: widthKm('droon', a.days) });
-const named = (region, days) => `Venemaa kaitseministeerium nimetas ${region} 61 päevast ${days} päeva teadetes nende piirkondade seas, mille kohal ta ütles Ukraina droone alla tulistanud olevat.`;
+const named = (region, days) => `Venemaa kaitseministeerium nimetas ${region} 61 päevast ${days} päeva teadetes nende piirkondade seas, mille kohal tulistati ministeeriumi sõnul alla Ukraina droone.`;
 
 export const UA_STRIKES = [
   arrow({
@@ -56,8 +56,8 @@ export const UA_STRIKES = [
   arrow({
     id: 'leningrad', days: 10, label: 'Leningradi oblast', path: [[33.0, 52.2], [32.0, 56.0], [30.3, 59.4]],
     title: 'Leningradi oblast: Ukraina droonid',
-    html: `<p>${named('Leningradi oblastit', 10)} Selle teel nimetas ministeerium Novgorodi oblastit 14 ja Eestiga piirnevat Pihkva oblastit 11 päeval.</p>`
-      + '<p>Ukraina kindralstaabi teatel tabati ööl vastu 9. novembrit Kirishi naftatöötlemistehast ja ööl vastu 11. novembrit Ust-Luga sadama naftaterminali. Meduza andmetel ütles Leningradi oblasti kuberner, et ööl vastu 9. novembrit lasti oblasti kohal alla 113 drooni; Ust-Luga kohta ütles ta, et droonirünnaku tõttu puhkes sadamas tulekahju ja kolm inimest sai viga.</p>',
+    html: `<p>${named('Leningradi oblastit', 10)} Teel sinna asuvad Novgorodi oblast, mida ministeerium nimetas 14 päeval, ja Eestiga piirnev Pihkva oblast, mida ta nimetas 11 päeval.</p>`
+      + '<p>Ukraina kindralstaabi teatel tabati ööl vastu 9. novembrit Kiriši naftatöötlemistehast ja ööl vastu 11. novembrit Ust-Luga sadama naftaterminali. Meduza andmetel ütles Leningradi oblasti kuberner, et ööl vastu 9. novembrit lasti oblasti kohal alla 113 drooni; Ust-Luga kohta ütles ta, et droonirünnaku tõttu puhkes sadamas tulekahju ja kolm inimest sai viga.</p>',
     src: ['modRu', 'gs42879', 'gs42872', 'meduzaKirishi', 'expertUstLuga']
   }),
   arrow({
@@ -82,6 +82,6 @@ export const UA_STRIKES = [
 
 /** The paragraph on Ukraine's arrows in the panel of the map «Ukraina ja Venemaa». */
 export const UA_STRIKES_TEXT = {
-  html: '<p>Violetsed nooled näitavad, kuhu Venemaal Ukraina droonid Venemaa kaitseministeeriumi teadete järgi ulatuvad. Ministeerium nimetab hommikul ja õhtul piirkonnad, mille kohal ta ütleb Ukraina droone alla tulistanud olevat; noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi; neid nooltega ei näidata. Ministeeriumi teadete järgi lasti oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni (selle mudeli liitmine). Need arvud ja Ukraina õhuväe arvud ei ole võrreldavad: üks pool loeb allatulistatud droone, teine saadetud droone.</p>',
+  html: '<p>Violetsed nooled näitavad Venemaa piirkondi, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone. Ministeerium nimetab need piirkonnad hommikuses ja õhtuses teates; noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi; neid nooltega ei näidata. Ministeeriumi teadete järgi lasti oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni; need summad on selle mudeli arvutatud. Need arvud ja Ukraina õhuväe arvud ei ole võrreldavad: üks pool loeb alla tulistatud droone, teine saadetud droone.</p>',
   src: ['modRu']
 };

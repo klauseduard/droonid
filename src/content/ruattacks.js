@@ -27,7 +27,7 @@ export const ATTACKS = [
     id: 'hvardiiske', kind: 'droon', days: 59, label: null, path: [[34.02, 45.12], [32.9, 45.95], [31.7, 46.75]],
     title: 'Hvardiiske, okupeeritud Krimm: droonid',
     html: '<p>Ukraina õhuvägi nimetas okupeeritud Krimmis asuva Hvardiiske suunda 61 päevast 59 päeva teadetes. Raadio Vaba Euroopa kirjutas 27. oktoobril 2026, et Ukraina sõjaväe teatel kasutatakse sealset lennuvälja droonirünnakuteks peaaegu iga päev; vaatlejate sõnul on satelliidipildil näha uut taristut, mis on seotud droonide startimisega.</p>'
-      + '<p>Krimmist nimetas õhuvägi 12 ööl ka Tšauda neeme ja kolmel ööl raketirünnakuid.</p>',
+      + '<p>Krimmist nimetas õhuvägi 12 päeval ka Tšauda neeme ja kolmel päeval raketirünnakuid.</p>',
     src: ['kpszsu', 'kpszsu97092', 'rferlHvard']
   }),
   arrow({
@@ -39,7 +39,7 @@ export const ATTACKS = [
   arrow({
     id: 'kursk', kind: 'droon', days: 46, label: 'Kursk', path: [[36.19, 51.73], [35.4, 51.0], [34.7, 50.4]],
     title: 'Kursk, Venemaa: droonid ja ballistilised raketid',
-    html: '<p>Ukraina õhuvägi nimetas Kurski suunda 61 päevast 46 päeva teadetes. Kurski oblastist lasti õhuväe teatel 9 ööl ka ballistilisi rakette. Satelliidipiltidega kinnitatud Shahedi stardipaika Kurski juures ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Kurski suunda 61 päevast 46 päeva teadetes. Kurski oblastist lasti õhuväe teatel 9 päeval ka ballistilisi rakette. Satelliidipiltidega kinnitatud Shahedi stardipaika Kurski juures ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
     src: ['kpszsu', 'kpszsu92274', 'kpszsu99285']
   }),
   arrow({
@@ -51,7 +51,7 @@ export const ATTACKS = [
   arrow({
     id: 'millerovo', kind: 'droon', days: 41, label: 'Millerovo', path: [[40.39, 48.92], [38.6, 49.25], [36.7, 49.5]],
     title: 'Millerovo, Venemaa: droonid',
-    html: '<p>Ukraina õhuvägi nimetas Millerovo suunda 61 päevast 41 päeva teadetes: oktoobris 14 ja novembris 27 ööl. Millerovo asub Venemaal Rostovi oblastis. Väljaanne Militarnyi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et Millerovo lennuväljale ehitatakse Shahedi droonide hoidlaid.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Millerovo suunda 61 päevast 41 päeva teadetes: oktoobris 14 ja novembris 27 päeval. Millerovo asub Venemaal Rostovi oblastis. Väljaanne Militarnyi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et Millerovo lennuväljale ehitatakse Shahedi droonide hoidlaid.</p>',
     src: ['kpszsu', 'kpszsu100252', 'militarnyiExpand']
   }),
   arrow({
@@ -63,25 +63,25 @@ export const ATTACKS = [
   arrow({
     id: 'brjansk', kind: 'droon', days: 19, label: 'Brjansk', path: [[34.37, 53.24], [33.4, 52.4], [32.6, 51.65]],
     title: 'Brjansk, Venemaa: droonid ja ballistilised raketid',
-    html: '<p>Ukraina õhuvägi nimetas Brjanski suunda 61 päevast 19 päeva teadetes. Brjanski oblastist lasti õhuväe teatel ballistilisi rakette sagedamini kui kusagilt mujalt: 13 ööl. Kyiv Independent kirjutas 2025. aasta septembris, et Brjanski oblastis Navljas on droonide stardipaik; 2026. aasta oktoobris ja novembris õhuvägi Navljat ei nimetanud.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Brjanski suunda 61 päevast 19 päeva teadetes. Brjanski oblastist lasti õhuväe teatel ballistilisi rakette sagedamini kui kusagilt mujalt: 13 päeval. Kyiv Independent kirjutas 2025. aasta septembris, et Brjanski oblastis Navljas on droonide stardipaik; 2026. aasta oktoobris ja novembris õhuvägi Navljat ei nimetanud.</p>',
     src: ['kpszsu', 'kpszsu95898', 'kpszsu85926', 'kiNavlya']
   }),
   arrow({
     id: 'vologda', kind: 'rakett', days: 3, label: null, path: [[39.89, 59.22], [36.8, 56.2], [33.8, 53.0], [31.7, 50.7]],
     title: 'Vologda oblasti õhuruum: tiibraketid',
-    html: '<p>Õhust lastavad tiibraketid Kh-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist; õhuvägi nimetas seda kolmel ööl. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Mustalt merelt.</p>',
+    html: '<p>Õhust lastavad tiibraketid Kh-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist; õhuvägi nimetas seda kolmel päeval. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Mustalt merelt.</p>',
     src: ['kpszsu', 'kpszsu97713']
   }),
   arrow({
     id: 'voronez', kind: 'rakett', days: 9, label: 'Voronež', path: [[39.20, 51.66], [37.8, 50.8], [36.45, 50.1]],
     title: 'Voroneži oblast: ballistilised raketid',
-    html: '<p>Ballistilisi rakette Iskander-M ja KN-23 lasti Ukraina õhuväe teatel Voroneži oblastist 9 ööl 61-st.</p>',
+    html: '<p>Ballistilisi rakette Iskander-M ja KN-23 lasti Ukraina õhuväe teatel Voroneži oblastist 9 päeval 61-st.</p>',
     src: ['kpszsu', 'kpszsu91428']
   }),
   arrow({
     id: 'rostov', kind: 'rakett', days: 9, label: 'Rostov', path: [[39.72, 47.22], [37.9, 48.0], [36.1, 48.55]],
     title: 'Rostovi oblast: ballistilised raketid',
-    html: '<p>Ballistilisi rakette lasti Ukraina õhuväe teatel Rostovi oblastist 9 ööl 61-st, muu hulgas Taganrogi ja Millerovo juurest.</p>',
+    html: '<p>Ballistilisi rakette lasti Ukraina õhuväe teatel Rostovi oblastist 9 päeval 61-st, muu hulgas Taganrogi ja Millerovo juurest.</p>',
     src: ['kpszsu', 'kpszsu86369', 'kpszsu90990', 'kpszsu94783']
   })
 ];
