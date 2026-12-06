@@ -25,7 +25,7 @@ import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { LEGEND, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -44,6 +44,29 @@ const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0
 const world = makeWorld(geo);
 let mapView = null, border = null, panel = null, topics = null, float = null;
 const MAP_VIEWS = ['euroopa', 'ukraina', 'regioon', 'eesti'];
+
+/**
+ * A figure of «Teemad» keeps a minimum width so that its text stays readable, so on a narrow screen it scrolls
+ * sideways. A hint above each such figure says so. The observer sees every redraw of the stage; a resize checks again.
+ */
+function markWideFigures(stage) {
+  const check = () => {
+    for (const fig of stage.querySelectorAll('.fig-scroll')) {
+      let hint = fig.previousElementSibling;
+      if (!hint || !hint.classList.contains('scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'scroll-hint';
+        hint.textContent = SCROLL_HINT;
+        fig.before(hint);
+      }
+      hint.classList.toggle('on', fig.scrollWidth > fig.clientWidth + 4);
+    }
+  };
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; check(); }); } };
+  new MutationObserver(later).observe(stage, { childList: true, subtree: true });
+  addEventListener('resize', later);
+}
 
 function fail(message) { const el = $('fail'); el.textContent = message; el.hidden = false; }
 
@@ -612,6 +635,7 @@ function start() {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
+    markWideFigures($('topic'));
     topics = createTopics($('topic'), $('track'), panel, {
       onTopic: (id) => go('teema', id),
       onScenario: (id) => go('lend', id),

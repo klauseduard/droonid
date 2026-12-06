@@ -302,7 +302,10 @@ export function createMapView(container, geo, handlers = {}) {
   map.on('zoom', refreshLabels);
 
   // ---------- helpers ----------
-  const whenReady = (fn) => (map.isStyleLoaded() ? fn() : map.once('idle', fn));
+  // Visibility and filters need only the layers, which exist once the style is parsed. isStyleLoaded() is false
+  // while any source loads new data, and 'idle' waits for the end of a camera flight, so waiting for it showed the old
+  // view's layers during the whole flight to a new view.
+  const whenReady = (fn) => (map.getLayer('fighters') ? fn() : map.once('idle', fn));
   function setData(id, d) {
     dyn[id] = d;
     const s = map.getSource(id);
