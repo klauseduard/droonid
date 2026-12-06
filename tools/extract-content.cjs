@@ -26,12 +26,18 @@ const inc = EV.map((e) => {
 });
 
 // Aakre: the minister's post lists the find among the incidents of 2026, but public sources date the crash to 24 August
-// 2025 (ERR; the prosecutor's office, 23.12.2025). The author decided on 6.12.2026 to trust the public sources, so the
-// 2026 map leaves Aakre out; the Europe list keeps it as an incident of 2025, and the Eesti panel says why.
+// 2025 (ERR; the prosecutor's office, 23.12.2025). The author decided on 6.12.2026 to trust the public sources and on
+// 7.12.2026 to keep Aakre on the map with that date, described from the public sources only. It stands at the place of
+// the Europe list's entry, so that the two agree.
+const AAKRE_NOTE = '<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukkus Aakre ja Koruste küla vahelisele põllule ründedroon ja plahvatas. Põllumees leidis rusud järgmisel päeval. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitsepolitsei ja prokuratuur lõpetasid uurimise 2025. aasta detsembris.';
 {
   const k = inc.findIndex((i) => i.id === 'i0824');
   if (k < 0 || !/Aakre/.test(inc[k].note)) throw new Error('the Aakre incident has changed; check the decision of 6.12.2026');
-  inc.splice(k, 1);
+  Object.assign(inc[k], {
+    id: 'i250824', date: '2025-08-24', label: '24.08.2025', note: AAKRE_NOTE, src: ['errAakre', 'errAakre2', 'prok1223'],
+    pins: [{ p: [26.21, 58.11], kind: 'crash', land: true }]
+  });
+  inc.sort((x, y) => x.date.localeCompare(y.date));
 }
 for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);
 
@@ -46,8 +52,8 @@ a = html.indexOf('<p>Üheksal korral on kaitsevägi andnud'); b = html.indexOf('
 const AAKRE_OLD = 'Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.';
 let record = html.slice(a, b).replace(/\n\s+/g, '\n').trim();
 if (!record.includes(AAKRE_OLD)) throw new Error('the alert record on Aakre has changed; check the note of 6.12.2026');
-// Aakre happened in 2025 by the public sources (see above), so the record says so after the minister's words
-record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus Aakre droon aga juba 24. augustil 2025, nii et 2026. aastal jäi teavitus andmata kahel korral.');
+// Aakre happened in 2025 by the public sources (see above), so the record dates it after the minister's words
+record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus see droon 24. augustil 2025.');
 if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two paragraphs on the alerts given so far');
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
 `// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from

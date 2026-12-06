@@ -116,12 +116,12 @@ function showCommentary() {
   const inc = INCIDENTS.find((i) => i.id === state.incident);
   if (inc) {
     const more = inc.id === 'i1111' ? '<p class="ui"><button type="button" class="btn pri" data-scenario="nov11">Vaata rekonstruktsiooni</button></p>' : '';
-    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
+    panel.show({ eyebrow: 'Juhtum · ' + inc.date.split('-').reverse().join('.'), title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
     return;
   }
   const v = VIEWS[state.view];
   const regional = state.view === 'regioon';
-  panel.show({ eyebrow: regional ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · märts–november 2026', title: v.title, html: regional ? withAttacks(v.html, 'regioon') : v.html, src: regional ? [...v.src, ...ATTACKS_TEXT.src] : v.src });
+  panel.show({ eyebrow: regional ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · 2025–2026', title: v.title, html: regional ? withAttacks(v.html, 'regioon') : v.html, src: regional ? [...v.src, ...ATTACKS_TEXT.src] : v.src });
 }
 
 /** The Gulf of Finland: what the drones aim at, or, after a click on a Finnish mark or the button, Finland's position. */
@@ -336,6 +336,7 @@ function statsHtml() {
 // ---------- the bar: timeline, scrubber, sliders ----------
 
 const MONTHS = ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov'];
+const CALENDAR_ARIA = (early) => (early ? 'Juhtumid ajajoonel: august 2025 ning märtsist novembrini 2026' : 'Juhtumid ajajoonel, märtsist novembrini 2026');
 function dayOfSeason(date) { return (Date.parse(date + 'T00:00:00Z') - Date.parse('2026-03-01T00:00:00Z')) / 864e5; }
 
 /**
@@ -360,24 +361,35 @@ export function spreadLabels(xs, gap, lo, hi) {
 }
 
 function drawCalendar() {
-  const W = 1000, x0 = 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
-  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="Juhtumid ajajoonel, märtsist novembrini 2026"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
+  // An incident before the season (Aakre, 24 August 2025) stands on a short segment of its own, marked with its year
+  // and cut off from the season's axis by a break, so that the months keep their scale.
+  const early = INCIDENTS.filter((inc) => dayOfSeason(inc.date) < 0);
+  const e0 = 24, e1 = 96, W = 1000, x0 = early.length ? 124 : 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
+  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="${CALENDAR_ARIA(early.length > 0)}"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
+  if (early.length) {
+    const yr = early[0].date.slice(0, 4);
+    h += `<line class="axis" x1="${e0}" y1="52" x2="${e1}" y2="52"/><text x="${(e0 + e1) / 2}" y="70" text-anchor="middle">${yr}</text>`
+      + `<path class="axis" d="M${e1 + 6} 58l6 -12M${e1 + 14} 58l6 -12" fill="none"/>`;
+  }
   let d = 0;
   [31, 30, 31, 30, 31, 31, 30, 31, 30].forEach((len, i) => {
-    h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/><text x="${X(d + len / 2)}" y="70" text-anchor="middle">${MONTHS[i]}</text>`;
+    const name = i === 0 && early.length ? MONTHS[0] + ' 2026' : MONTHS[i];
+    h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/><text x="${X(d + len / 2)}" y="70" text-anchor="middle">${name}</text>`;
     d += len;
   });
   h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/>`;
   // the labels stay on one row: a group of dates too close for their labels spreads sideways around its dates, and a
-  // slanted line ties each label to its dot (25, 27 and 31 March lie within 14 units of the axis)
-  const items = INCIDENTS.map((inc) => ({ inc, x: X(dayOfSeason(inc.date)) })).sort((a, b) => a.x - b.x);
-  const lx = spreadLabels(items.map((it) => it.x), 40, x0 + 18, x1 - 18);
+  // slanted line ties each label to its dot (25, 27 and 31 March lie within 14 units of the axis). On the timeline a
+  // label shows the day and month; the year stands under the axis.
+  const at = (inc) => (dayOfSeason(inc.date) < 0 ? e0 + (e1 - e0) * (early.indexOf(inc) + 1) / (early.length + 1) : X(dayOfSeason(inc.date)));
+  const items = INCIDENTS.map((inc) => ({ inc, x: at(inc) })).sort((a, b) => a.x - b.x);
+  const lx = spreadLabels(items.map((it) => it.x), 40, e0 + 18, x1 - 18);
   items.forEach(({ inc, x }, i) => {
     const y = 30, sel = inc.id === state.incident, c = `var(${sel ? '--pick' : '--violet'})`;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
       + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},52" fill="none" stroke="${c}" stroke-width="1.2"/>`
       + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
-      + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label}</text>`
+      + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label.slice(0, 5)}</text>`
       + `<rect class="hit" x="${lx[i] - 19}" y="16" width="38" height="22" fill="transparent"/><circle class="hit" cx="${x}" cy="52" r="10" fill="transparent"/></g>`;
   });
   $('track').innerHTML = h + '</svg>';
@@ -848,7 +860,7 @@ function start() {
 /** Without WebGL the commentary still works; say so instead of leaving an empty stage. */
 function showFallback() {
   const v = VIEWS.eesti;
-  panel.show({ eyebrow: 'Eesti · märts–november 2026', title: v.title, html: v.html, src: v.src });
+  panel.show({ eyebrow: 'Eesti · 2025–2026', title: v.title, html: v.html, src: v.src });
 }
 
 // exported for tests in the browser console

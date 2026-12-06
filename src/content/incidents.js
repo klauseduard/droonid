@@ -5,6 +5,28 @@
 
 export const INCIDENTS = [
   {
+    "id": "i250824",
+    "date": "2025-08-24",
+    "label": "24.08.2025",
+    "name": "Aakre",
+    "pins": [
+      {
+        "p": [
+          26.21,
+          58.11
+        ],
+        "kind": "crash",
+        "land": true
+      }
+    ],
+    "note": "<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukkus Aakre ja Koruste küla vahelisele põllule ründedroon ja plahvatas. Põllumees leidis rusud järgmisel päeval. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitsepolitsei ja prokuratuur lõpetasid uurimise 2025. aasta detsembris.",
+    "src": [
+      "errAakre",
+      "errAakre2",
+      "prok1223"
+    ]
+  },
+  {
     "id": "i0325",
     "date": "2026-03-25",
     "label": "25.03",

@@ -22,9 +22,9 @@ Ministry of Defence says it shot down Ukrainian drones. Both are counted by day
 over October and November 2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
 of Finland on a globe, and **Soome laht** the targets themselves and the
 incidents in Finland; a click on a Finnish mark shows Finland's position in
-the panel. **Eesti** shows the seven named incidents of 2026 and their timeline; the
-minister's post also lists the Aakre crash, which public sources date to
-24 August 2025, so it appears in the Europe list instead.
+the panel. **Eesti** shows eight named incidents and their timeline: the seven of 2026
+and the Aakre crash, which the minister's post lists among them and public
+sources date to 24 August 2025; the timeline gives it a segment of its own.
 **Piiriala** is an invented piece of border, with two questions: what a radar
 sees (mode «Radar»), and where a gun may fire (mode «Kahur»). A 3D overview
 places the radar, the forest, the gun and the villages; below it, a 2D figure
