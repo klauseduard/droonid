@@ -110,14 +110,16 @@ test('no text names a menu that the page does not have', async () => {
   }
 });
 
-test('photos: public domain or CC0, a Commons file page, the image present, and every mapped key known', async () => {
+test('photos: public domain, CC0 or CC BY 4.0 with a note of changes, a Commons file page, the image present, and every mapped key known', async () => {
   const { existsSync } = await import('node:fs');
   const { PHOTOS, CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } = await import('../src/content/photos.js');
   const { TYPES } = await import('../src/content/dronetypes.js');
   const { MODELS } = await import('../src/content/models.js');
   const { LAYERS } = await import('../src/content/defence.js');
   for (const [k, p] of Object.entries(PHOTOS)) {
-    assert.ok(['Public domain', 'CC0'].includes(p.licence), `${k}: licence ${p.licence}`);
+    assert.ok(['Public domain', 'CC0', 'CC BY 4.0'].includes(p.licence), `${k}: licence ${p.licence}`);
+    // CC BY 4.0 asks for the author and a note of what was changed
+    if (p.licence === 'CC BY 4.0') assert.ok(p.credit && p.changed, `${k}: CC BY without the author or the changes`);
     assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, k);
     assert.ok(existsSync(new URL(`../src/content/img/${p.file}`, import.meta.url)), `${k}: ${p.file} missing`);
     assert.ok(p.caption && p.alt && p.credit, k);

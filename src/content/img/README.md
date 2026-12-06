@@ -7,9 +7,10 @@ infobox of Valdai with this attribution, and the source list names it.
 
 ## Photos in the panel
 
-The eight photos below illustrate drone classes, models and means of defence (`src/content/photos.js`). Each was
+The thirteen photos below illustrate drone classes, models and means of defence (`src/content/photos.js`). Each was
 taken from Wikimedia Commons, its licence was read through the Commons API on 6 December 2026, and it was resized to
-640 px wide and saved without metadata. A caption in the model states only what the file's own description says.
+640 px wide and saved without metadata. For the CC BY 4.0 photos the caption names the author, links the licence and
+says what was changed, as the licence requires. A caption in the model states only what the file's own description says.
 
 | File | Commons file | Author | Basis |
 |---|---|---|---|
@@ -21,6 +22,12 @@ taken from Wikimedia Commons, its licence was read through the Commons API on 6 
 | `hornet.jpg` | Missile-armed_McDonnell_Douglas_FA-18C_Hornet_of_VMFA-323_in_flight_off_Southern_California_on_6_March_2019_(190306-M-WI555-0324).JPG | Sgt. Dominic Romero, U.S. Marine Corps | Public domain: work of the US federal government |
 | `piorun.jpg` | Exercise_Shield_2024_(8343265).jpg | Davide Dalla Massara, U.S. Army | Public domain: work of the US federal government |
 | `mistral.jpg` | Mistral_3_of_the_Croatian_army.jpg | Paolo Bovo, U.S. Army | Public domain: work of the US federal government |
+| `an196-kouvola.jpg` | Antonov_An-196_Liutyi_in_Kouvola.jpg | Police of Finland | Public domain: {{PD/Viranomainen}} on Commons, a document of a Finnish authority (Finnish Copyright Act, section 9). Cropped to the wreck. |
+| `fp1-mspo.jpg` | Fire_Point_FP-1_unmanned_aerial_vehicle_at_MSPO_2026_in_Kielce,_Poland.jpg | KrzysztofPoplawski | CC BY 4.0. Resized. |
+| `geran5-start.jpg` | Geran-5_launch_-_9_May_2026.png | Office of the President of Russia (kremlin.ru) | CC BY 4.0, as kremlin.ru states for its content. Screenshot from a video; resized. |
+| `gerbera-dpsu.jpg` | Гербера_копія.jpg | State Border Guard Service of Ukraine (dpsu.gov.ua) | CC BY 4.0, as dpsu.gov.ua states for its content. Resized. |
+| `sting.jpg` | Sting_FPV.jpg | Bohdan Donchyk | CC0. Resized. |
 
 Each file page is at `https://commons.wikimedia.org/wiki/File:` followed by the name in the second column. The
 captions on the page name the author, the licence and link that page, although public domain requires no credit.
+The first eight were checked for the class photos; the five model photos were added later the same day.

@@ -1,11 +1,42 @@
 // Photos that illustrate the drone classes, some models and some means of defence in the panel.
 //
-// Every photo is in the public domain or released under CC0; the licence of each was read through the Wikimedia
+// Every photo is in the public domain, released under CC0, or under CC BY 4.0, which asks for the author, a link to the
+// licence and a note of changes; the figure gives all three. The licence of each was read through the Wikimedia
 // Commons API on 6 December 2026, and src/content/img/README.md gives the basis. A caption states only what the
 // file's own description says. Where a photo stands in for a class, the caption says what it actually shows.
 // The image files are imported in src/app/photos.js, because node cannot import a .jpg when the tests load this file.
 
 export const PHOTOS = {
+  an196: {
+    file: 'an196-kouvola.jpg', w: 640, h: 365, licence: 'Public domain', credit: 'Soome politsei', changed: 'cropped',
+    page: 'https://commons.wikimedia.org/wiki/File:Antonov_An-196_Liutyi_in_Kouvola.jpg',
+    alt: 'Metsa all samblal lebavad musta drooni rusud ja propeller.',
+    caption: 'Ukraina drooni An-196 Ljutõi rusud Kouvolas Soomes, 29. märtsil 2026.'
+  },
+  fp1: {
+    file: 'fp1-mspo.jpg', w: 640, h: 427, licence: 'CC BY 4.0', credit: 'KrzysztofPoplawski', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Fire_Point_FP-1_unmanned_aerial_vehicle_at_MSPO_2026_in_Kielce,_Poland.jpg',
+    alt: 'Pika sirge tiiva ja kahe sabatalaga hall droon ripub messihalli valgustusraami all.',
+    caption: 'Fire Pointi droon FP-1 kaitsetööstuse messil MSPO 2026 Kielces Poolas.'
+  },
+  geran5: {
+    file: 'geran5-start.jpg', w: 640, h: 363, licence: 'CC BY 4.0', credit: 'Venemaa presidendi kantselei', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Geran-5_launch_-_9_May_2026.png',
+    alt: 'Tumehall sigarikujuline droon sirge tiiva ja kere kohal asuva reaktiivmootoriga kaldus stardirampil.',
+    caption: 'Kaader videost, mida näidati Venemaa presidendi kantselei avaldatud esitlusel 9. mail 2026: Geran-5 stardiseadmel.'
+  },
+  gerbera: {
+    file: 'gerbera-dpsu.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina riiklik piirivalveteenistus', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D1%80%D0%B1%D0%B5%D1%80%D0%B0_%D0%BA%D0%BE%D0%BF%D1%96%D1%8F.jpg',
+    alt: 'Rohul lebavad drooni rusud: kaks noolekujulist tiivapoolt ja kere, millel on üks vertikaalne stabilisaator.',
+    caption: 'Ukraina piirivalve foto 2. augustist 2025. Piirivalve teatel tulistati sel ööl Sumõ oblastis alla üks Gerbera.'
+  },
+  sting: {
+    file: 'sting.jpg', w: 640, h: 338, licence: 'CC0', credit: 'Bohdan Donchyk', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Sting_FPV.jpg',
+    alt: 'Püsti seisev väike silindriline droon kahe lühikese tiiva ja nelja propelleriga; taga on sõduri jalad.',
+    caption: 'Wild Hornetsi püüdurdroon Sting põllul, 14. märtsil 2026.'
+  },
   shahed: {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
     page: 'https://commons.wikimedia.org/wiki/File:Shahed-136_debris_fragments_from_attack_on_MT_Pacific_Zircon_221122-N-NO146-1003.JPG',
@@ -58,8 +89,11 @@ export const PHOTOS = {
 
 /** The photo of each drone class (by its name in TYPES), model (by id in MODELS) and means of defence (by id in LAYERS). */
 export const CLASS_PHOTO = { 'Kaugmaa ründedroon': 'shahed', 'Luuredroon': 'puma', 'FPV-ründedroon': 'fpv', 'Püüdurdroon': 'pyydur' };
-export const MODEL_PHOTO = { geran2: 'shahed', aim9: 'hornet', aim120: 'hornet' };
+export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: 'shahed', geran5: 'geran5', gerbera: 'gerbera', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
 export const LAYER_PHOTO = { havitaja: 'f16', piorun: 'piorun', mistral: 'mistral' };
 
-export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0' };
+export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0', 'CC BY 4.0': 'CC BY 4.0' };
+export const PHOTO_LICENCE_URL = { CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/' };
+/** What was changed in a photo, as the credit line says it. */
+export const PHOTO_CHANGED = { resized: 'vähendatud', cropped: 'kärbitud ja vähendatud' };
 export const PHOTO_WORD = 'Foto';
