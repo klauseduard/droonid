@@ -329,11 +329,11 @@ svg.blueprint .sat.fake{stroke:var(--amber);stroke-dasharray:2 1.5} svg.blueprin
 svg.blueprint .lbl{font:600 12px var(--font-display)} svg.blueprint .lbl.ru{fill:var(--amber)}
 svg.blueprint .burst{fill:var(--amber);stroke:var(--plate)}
 .partlist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.partlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font:14px/1.35 var(--font-display)}
+.partlist li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font:14px/1.35 var(--font-display)}
 .partlist li:hover,.partlist li:focus-visible{background:color-mix(in srgb,var(--violet) 7%,transparent)}
 .partlist li b{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 11px/20px var(--font-mono);text-align:center}
 .partlist li.sel b{background:var(--pick)}
-.partlist .pn{display:block;font-weight:700}
+.partlist .pn{display:block;font-weight:700;overflow-wrap:anywhere}
 .partlist .ps{display:block;color:var(--muted);font-size:13px}
 .partlist .ps.warn{color:var(--amber);font-weight:600}
 .partlist .ps:empty{display:none}
@@ -576,3 +576,6 @@ svg.chain{font-size:15px}
 .intro-box p{margin:0 0 10px}
 .intro-box .ui{margin:14px 0 0}
 @media (max-height:620px){.intro{padding-top:4vh}.intro-box{padding:14px 16px 10px;font-size:15px}}
+/* Two columns of parts fit only on wide screens; below 1440 px a column was about 105 px, narrower than
+   «Satelliitnavigatsiooni», so the name ran into the next column. */
+@media (max-width:1439px){.sees-main .partlist{columns:1}}
