@@ -55,6 +55,8 @@ export const BZ = {
     note: 'Joonistel on kõrgus meetrites ja kaugus kilomeetrites, nii et kõrgused paistavad venitatuna; nii on madal lend näha.'
   },
   show3d: 'Ruumiline vaade',
+  resetView: 'Algvaade',
+  zoomHint: 'Suurendamiseks hoia all Ctrl-klahvi ja keera hiire ratast.',
   show2d: 'Joonis',
   noWebgl: 'Ruumilist vaadet ei saa selles brauseris näidata; joonised töötavad.'
 };

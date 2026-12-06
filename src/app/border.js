@@ -420,9 +420,21 @@ export function createBorderScene(root, canvas, labelBox) {
     }
   }
   controls.addEventListener('change', () => { needs = true; });
-  // once the reader has turned or zoomed the scene, a resize keeps their view; until then the camera fits the stage
+  // once the reader has turned or zoomed the scene, a resize keeps their view; until then the camera fits the stage.
+  // A button brings the fitted view back.
   let turned = false;
-  controls.addEventListener('start', () => { turned = true; });
+  const reset = root.querySelector('[data-bzreset]'), hint = root.querySelector('.bz-zoomhint');
+  controls.addEventListener('start', () => { turned = true; if (reset) reset.hidden = false; });
+  if (reset) { reset.textContent = BZ.resetView; reset.addEventListener('click', () => { turned = false; reset.hidden = true; placeCamera(); }); }
+  // The mouse wheel scrolls the page, as everywhere else on it; the scene zooms only with Ctrl (or Cmd) held, so that
+  // scrolling past the view does not zoom it by accident. The listener sits on the parent in the capture phase, so it
+  // runs before the orbit controls on the canvas.
+  let hintTimer = 0;
+  root.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    e.stopPropagation();
+    if (hint) { hint.textContent = BZ.zoomHint; hint.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => { hint.hidden = true; }, 1600); }
+  }, { capture: true });
   new ResizeObserver(resize).observe(root);
 
   return {

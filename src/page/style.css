@@ -68,6 +68,8 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .border[hidden]{display:none}
 .border-3d{position:relative;flex:1 1 auto;min-height:0}
 .bz-back{display:none}
+.bz-reset{position:absolute;top:8px;right:var(--gutter-r);z-index:3;font-size:13px;padding:4px 10px}
+.bz-zoomhint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);margin:0;z-index:3;padding:8px 14px;border-radius:var(--radius-md);background:rgba(18,22,26,.78);color:#f4f5f1;font:600 14px var(--font-display);pointer-events:none}
 /* the figure takes the height it needs, at most about 36 % of the stage (src/app/borderview.js scales it down to fit),
    and the 3D overview takes the rest */
 .border-fig{flex:0 0 auto;overflow:hidden;background:var(--paper);border-top:1px solid var(--line);padding:7px var(--gutter-r) 6px var(--gutter-l)}
@@ -134,8 +136,11 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
   .bz-figs.two .bz-arcfig{flex:none;width:100%}
 }
 .border-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* a small label stands on a narrow plate of page colour, so that it reads over trees, hatching and lines alike; the
+   large country names lie on calm ground and keep a halo */
 .border-labels span{position:absolute;transform:translate(-50%,-50%);font:12px var(--font-mono);color:var(--ink);white-space:nowrap;
-  text-shadow:0 0 3px var(--plate),0 0 3px var(--plate),0 0 3px var(--plate)}
+  background:color-mix(in srgb,var(--plate) 86%,transparent);padding:0 4px;border-radius:3px;line-height:1.4}
+.border-labels span.big{background:none;padding:0;text-shadow:0 0 3px var(--plate),0 0 3px var(--plate),0 0 3px var(--plate)}
 .border-labels span.big{font:600 13px var(--font-mono);letter-spacing:.12em;color:var(--muted)}
 /* On a phone the camera stands farther back to fit the strip into the narrow width, so the labels shrink with the
    scene and the two least needed ones go. */
