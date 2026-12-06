@@ -24,8 +24,8 @@ export function palette() {
   t.water = t.plate;
   t.land = mix(t.plate, t.ink, t.dark ? 0.085 : 0.07);
   t.landEE = mix(t.plate, t.teal, 0.2);
-  t.landRU = mix(t.plate, t.amber, 0.16);
-  t.landUA = mix(t.plate, t.violet, 0.16);
+  t.landRU = mix(t.plate, t.amber, 0.09);
+  t.landUA = mix(t.plate, t.violet, 0.09);
   t.border = mix(t.plate, t.ink, 0.36);
   t.faint = mix(t.plate, t.ink, 0.17);
   t.alertFill = mix(t.plate, t.alert, 0.3);
