@@ -115,8 +115,7 @@ function showCommentary() {
   const inc = INCIDENTS.find((i) => i.id === state.incident);
   if (inc) {
     const more = inc.id === 'i1111' ? '<p class="ui"><button type="button" class="btn pri" data-scenario="nov11">Vaata rekonstruktsiooni</button></p>' : '';
-    const background = inc.more ? '<h3>Aastaarv vajab ülekontrollimist</h3>' + inc.more : '';
-    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}${background}`, src: inc.src });
+    panel.show({ eyebrow: 'Juhtum · ' + inc.label + '.2026', title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
     return;
   }
   const v = VIEWS[state.view];

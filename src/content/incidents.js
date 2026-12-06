@@ -140,30 +140,6 @@ export const INCIDENTS = [
     ]
   },
   {
-    "id": "i0824",
-    "date": "2026-08-24",
-    "label": "24.08",
-    "name": "Aakre",
-    "pins": [
-      {
-        "p": [
-          26.199,
-          58.095
-        ],
-        "kind": "query",
-        "land": true
-      }
-    ],
-    "note": "<b>24.08 Aakre.</b> Aakre piirkonnast leiti drooni rusud. Õhuruumi sisenemise ja kukkumise täpset aega ei teata, seetõttu ei saanud õhuvägi teavitust anda. <span class=\"x-tag\">Märkus</span> Avalikes allikates on samasse kohta ja samale kuupäevale dateeritud juhtum aastast 2025.",
-    "src": [
-      "herem",
-      "kv0412",
-      "errAakre",
-      "errAakre2"
-    ],
-    "more": "<p>Kaitseministri postitus loetleb Aakre leiu 2026. aasta juhtumite seas. Avalikes allikates on Aakre ja Koruste küla vahelisele põllule kukkunud droon dateeritud aga 24. augustile 2025. Droon plahvatas varahommikul, põllumees leidis rusud järgmisel päeval ning kaitsepolitsei lõpetas uurimise 2025. aasta detsembris.</p><p>2026. aasta augusti kohta samalaadset avalikku teadet mudeli koostamisel ei leidunud. Kaitseväe 4. detsembri artikkel räägib intsidentidest veidi enam kui aasta jooksul, mitte tänavusest aastast. See sobib 2025. aasta augustis alanud juhtumite reaga ja toetab oletust, et postituse loetelus on Aakre sattunud valesse aastasse. Kindlat kinnitust sellele ei ole.</p><p>Kui Aakre kuulub aastasse 2025, on 2026. aasta arvestuses kuue kukkumise asemel viis ja kolme teavituseta juhtumi asemel kaks. Mudelis on arvud esitatud nii, nagu allikad need annavad, ja Aakre märk on katkendliku rõngaga.</p>"
-  },
-  {
     "id": "i1111",
     "date": "2026-11-11",
     "label": "11.11",

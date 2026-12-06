@@ -103,11 +103,11 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei selgu allikatest, mida selle mudeli jaoks loeti.",
+    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitsepolitsei ja prokuratuur lõpetasid uurimise 2025. aasta detsembris.",
     "src": [
       "errAakre",
       "errAakre2",
-      "herem"
+      "prok1223"
     ]
   },
   {

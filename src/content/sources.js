@@ -249,6 +249,11 @@ export const SOURCES = {
     "t": "Postimees, 27.05.2026: Eesti ettevõte lõi drooni ja raketi hübriidi",
     "u": "https://tehnika.postimees.ee/8478910/eesti-ettevote-loi-drooni-ja-raketi-hubriidi-ukraina-katsetab-seda-juba-lahinguvaljal"
   },
+  "prok1223": {
+    "s": "Prokuratuur, 23.12.2025",
+    "t": "Prokuratuur, 23.12.2025: Kaitsepolitsei lõpetas prokuratuuri loal drooni kukkumise uurimise",
+    "u": "https://www.prokuratuur.ee/uudised/kaitsepolitsei-lopetas-prokuratuuri-loal-drooni-kukkumise-uurimise"
+  },
   "vm2703": {
     "s": "Välisministeerium, 27.03.2026",
     "t": "Välisministeerium, 27.03.2026: Välisminister Tsahkna kommentaar Vene valeinfo kohta",

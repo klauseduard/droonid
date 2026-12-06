@@ -11,8 +11,8 @@ committed, so the page builds without the snapshot.
 
 The header has three menus. Each lists the Estonian story and what explains it
 first, and the background after the heading «Taust». **Kaardid** holds the map
-views: Eesti, Soome laht and Regioon, then Euroopa, Ukraina ja Venemaa and
-Piiriala under «Taust». **Euroopa** shows drone incidents in countries that are not at war,
+views: Eesti, Piiriala, Soome laht and Regioon, then Euroopa and Ukraina ja
+Venemaa under «Taust». **Euroopa** shows drone incidents in countries that are not at war,
 2022–2026, and some missiles and ships hit by drones; a chosen incident opens
 in a box over the map that the reader can drag aside. **Ukraina ja Venemaa**
 shows the occupied area of Ukraine and the air war between the two countries.
@@ -22,7 +22,9 @@ Ministry of Defence says it shot down Ukrainian drones. Both are counted by day
 over October and November 2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
 of Finland on a globe, and **Soome laht** the targets themselves and the
 incidents in Finland; a click on a Finnish mark shows Finland's position in
-the panel. **Eesti** shows the eight named incidents and the timeline of 2026.
+the panel. **Eesti** shows the seven named incidents of 2026 and their timeline; the
+minister's post also lists the Aakre crash, which public sources date to
+24 August 2025, so it appears in the Europe list instead.
 **Piiriala** is an invented piece of border in three dimensions, which shows
 what a radar sees from its antenna and why a gun may not fire in some
 directions.

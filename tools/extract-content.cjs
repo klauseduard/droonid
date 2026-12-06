@@ -25,19 +25,14 @@ const inc = EV.map((e) => {
   };
 });
 
-// Aakre: the note pointed at a block under the page's figure. The model carries that block itself, as `more`.
-const aakre = inc.find((i) => i.id === 'i0824');
-const cut = '; vaata lisateavet joonise all.';
-if (!aakre.note.includes(cut)) throw new Error('the Aakre note has changed; adapt it by hand');
-aakre.note = aakre.note.replace(cut, '.');
-a = html.indexOf('<summary>Lisateave: Aakre leiu aastaarv vajab ülekontrollimist</summary>');
-b = html.indexOf('<p class="x-src"', a);
-const paras = html.slice(a, b).match(/<p>[\s\S]*?<\/p>/g);
-if (!paras || paras.length !== 3) throw new Error('expected three paragraphs in the Aakre block');
-aakre.more = paras.join('')
-  .replace('samalaadset avalikku teadet selle lehe koostamisel ei leidunud', 'samalaadset avalikku teadet mudeli koostamisel ei leidunud')
-  .replace('Lehel on arvud esitatud nii', 'Mudelis on arvud esitatud nii');
-aakre.src = ['herem', 'kv0412', 'errAakre', 'errAakre2'];
+// Aakre: the minister's post lists the find among the incidents of 2026, but public sources date the crash to 24 August
+// 2025 (ERR; the prosecutor's office, 23.12.2025). The author decided on 6.12.2026 to trust the public sources, so the
+// 2026 map leaves Aakre out; the Europe list keeps it as an incident of 2025, and the Eesti panel says why.
+{
+  const k = inc.findIndex((i) => i.id === 'i0824');
+  if (k < 0 || !/Aakre/.test(inc[k].note)) throw new Error('the Aakre incident has changed; check the decision of 6.12.2026');
+  inc.splice(k, 1);
+}
 for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);
 
 // --- what a threat alert means and what to do ---
@@ -48,7 +43,11 @@ guide = guide.replace(/ style="[^"]*"/g, '').replace(/class="x-cards x-two"/, 'c
   .replace(/class="gp-label"/g, 'class="eyebrow"').replace(/class="x-ex"/g, 'class="ex"').replace(/\n\s+/g, '\n').trim();
 if ((guide.match(/class="card"/g) || []).length !== 2) throw new Error('expected two alert levels');
 a = html.indexOf('<p>Üheksal korral on kaitsevägi andnud'); b = html.indexOf('</div>', a);
-const record = html.slice(a, b).replace(/\n\s+/g, '\n').trim();
+const AAKRE_OLD = 'Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.';
+let record = html.slice(a, b).replace(/\n\s+/g, '\n').trim();
+if (!record.includes(AAKRE_OLD)) throw new Error('the alert record on Aakre has changed; check the note of 6.12.2026');
+// Aakre happened in 2025 by the public sources (see above), so the record says so after the minister's words
+record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus Aakre droon aga juba 24. augustil 2025.');
 if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two paragraphs on the alerts given so far');
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
 `// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from
@@ -288,13 +287,13 @@ const abroad = INC.map((m, k) => {
   e.origin = 'ua';
   e.text = e.text.replace(old, old + ' Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu.');
 }
-// Aakre: public sources date the crash to 24 August 2025, the minister's post lists it among the incidents of 2026; no
-// source settles which is right, so the entry says so (6.12.2026).
+// Aakre: public sources date the crash to 24 August 2025; the minister's post lists it among the incidents of 2026.
+// The author decided to trust the public sources (6.12.2026), so the entry ends with the closed investigation.
 {
   const e = abroad.find((x) => x.when === '24.08.2025' && x.country === 'EE');
   if (!e || !/Kaitsepolitsei hinnangul/.test(e.text)) throw new Error('the Aakre entry has changed; check the note');
-  e.text += ' Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei selgu allikatest, mida selle mudeli jaoks loeti.';
-  e.src = [...e.src, 'herem'];
+  e.text += ' Kaitsepolitsei ja prokuratuur lõpetasid uurimise 2025. aasta detsembris.';
+  e.src = [...e.src, 'prok1223'];
 }
 // Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
 // (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
@@ -344,6 +343,7 @@ const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
 // the minister's post is public on Facebook (link from the author, 6.12.2026)
 SRC.herem.t = 'Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026';
 SRC.herem.u = 'https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539';
+SRC.prok1223 = { s: 'Prokuratuur, 23.12.2025', t: 'Prokuratuur, 23.12.2025: Kaitsepolitsei lõpetas prokuratuuri loal drooni kukkumise uurimise', u: 'https://www.prokuratuur.ee/uudised/kaitsepolitsei-lopetas-prokuratuuri-loal-drooni-kukkumise-uurimise' };
 SRC.vm2703 = { s: 'Välisministeerium, 27.03.2026', t: 'Välisministeerium, 27.03.2026: Välisminister Tsahkna kommentaar Vene valeinfo kohta', u: 'https://www.vm.ee/uudised/valisminister-tsahkna-kommentaar-vene-valeinfo-kohta' };
 SRC.rtviZakharova = { s: 'RTVI, 06.04.2026', t: 'RTVI, 06.04.2026: Россия предупредила страны Балтии о последствиях «открытия неба» для дронов ВСУ (vene keeles)', u: 'https://rtvi.com/news/rossiya-predupredila-strany-baltii-o-posledstviyah-otkrytiya-neba-dlya-dronov-vsu/' };
 SRC.reutersNB8 = { s: 'Reuters, 22.05.2026', t: 'Reuters, 22.05.2026: Nordic and Baltic states condemn Russian threats over drone incursions', u: 'https://www.reuters.com/business/aerospace-defense/nordic-baltic-ministers-reject-russia-belarus-airspace-claims-2026-05-22/' };

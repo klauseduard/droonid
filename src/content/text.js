@@ -30,8 +30,8 @@ export const VIEWS = {
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
-    title: 'Kaheksa juhtumit, mille koht ja kuupäev on nimetatud',
-    html: `<p>Kaitseministri andmetel on kaheteistkümnel päeval Eesti õhuruumi sisenenud 39 Ukraina drooni ja kuus neist on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes. Seepärast ei näita kaart kõiki 39 drooni.</p>
+    title: 'Seitse juhtumit, mille koht ja kuupäev on nimetatud',
+    html: `<p>Kaitseministri andmetel on kaheteistkümnel päeval Eesti õhuruumi sisenenud 39 Ukraina drooni ja kuus neist on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Postitus nimetab ka Aakre leidu 24. augustil, kuid avalike allikate järgi kukkus see droon juba 24. augustil 2025, seepärast ei ole Aakre kaardil. Ilma selleta on postituse loetelus 2026. aastal viis kukkumist. Kaitseminister ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes. Seepärast ei näita kaart kõiki 39 drooni.</p>
 <p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
 <p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
@@ -39,7 +39,7 @@ export const VIEWS = {
 <p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
-    src: ['herem', 'kv0412', 'err1111', 'wBalt', 'osm', 'ne']
+    src: ['herem', 'kv0412', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
   },
   ukraina: {
     title: 'Ukraina ja Venemaa',

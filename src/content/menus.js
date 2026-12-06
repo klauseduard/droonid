@@ -10,11 +10,11 @@ export const MENU_BG = 'Taust';
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
   { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },
+  { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026', bg: true },
-  { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud', bg: true },
-  { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade', bg: true }
+  { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud', bg: true }
 ];
 
 /** «Lennud»: the headings of the groups of flights in scenarios of text.js. */
