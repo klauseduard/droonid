@@ -106,14 +106,27 @@ export function createBorderScene(root, canvas, labelBox) {
     return l;
   }
 
-  /** The conifers of a forest: one instanced cone per tree on a jittered grid, standing on the curved ground. */
+  /**
+   * The spruces of a forest: a trunk and two stacked cones, the shape a reader knows for a conifer, as high as the
+   * 45 m wall that the calculation uses. Heights are exaggerated 40 times, so the cones are drawn wide and the trees
+   * stand about 0.7 km apart, or they would read as thin spikes. One instanced mesh for all of them.
+   */
   function trees(c) {
-    const h = FOREST_M * V, geo = shaded(new THREE.ConeGeometry(0.2, h, 6).translate(0, h / 2, 0), c.forest);
+    const H = FOREST_M * V, parts = [
+      shaded(new THREE.CylinderGeometry(0.05, 0.06, H * 0.2, 6).translate(0, H * 0.1, 0), new THREE.Color(c.forest).lerp(new THREE.Color(c.ink), 0.45)),
+      shaded(new THREE.ConeGeometry(0.36, H * 0.55, 7).translate(0, H * 0.15 + H * 0.275, 0), c.forest),
+      shaded(new THREE.ConeGeometry(0.26, H * 0.45, 7).translate(0, H * 0.55 + H * 0.225, 0), new THREE.Color(c.forest).lerp(new THREE.Color(c.plate), 0.08))
+    ];
+    const geo = new THREE.BufferGeometry();
+    for (const name of ['position', 'color']) {
+      const arr = []; for (const g of parts) arr.push(...g.attributes[name].array);
+      geo.setAttribute(name, new THREE.Float32BufferAttribute(arr, 3));
+    }
     const spots = [], r = rng(7);
-    // about 0.45 km apart, far enough that the eye sees trees rather than a hedge
-    for (const f of FORESTS) for (let y = f.y0 + 0.22; y < f.y1; y += 0.45) for (let x = f.x0 + 0.22; x < f.x1; x += 0.45) spots.push([x + (r() - 0.5) * 0.2, y + (r() - 0.5) * 0.2, 0.75 + r() * 0.35]);
+    for (const f of FORESTS) for (let y = f.y0 + 0.35; y < f.y1; y += 0.7) for (let x = f.x0 + 0.35; x < f.x1; x += 0.65) spots.push([x + (r() - 0.5) * 0.22, y + (r() - 0.5) * 0.25, 0.82 + r() * 0.18]);
     const mesh = new THREE.InstancedMesh(geo, vcol(), spots.length), m = new THREE.Matrix4();
-    spots.forEach(([x, y, s], i) => { m.makeScale(s, s, s); m.setPosition(P(x, y)); mesh.setMatrixAt(i, m); });
+    // a smaller tree is scaled in width and height alike, so it stays below the 45 m wall
+    spots.forEach(([x, y, k], i) => { m.makeScale(k, k, k); m.setPosition(P(x, y)); mesh.setMatrixAt(i, m); });
     return mesh;
   }
 
@@ -179,11 +192,11 @@ export function createBorderScene(root, canvas, labelBox) {
     };
     scene.add(gridMesh(rowsOf(() => EXT.x0, borderX), basic(estonia)));
     scene.add(gridMesh(rowsOf(borderX, () => EXT.x1), basic(russia)));
-    // the cut edge of the ground, down to a flat bottom
+    // the cut edge of the ground: a thin rim that follows the curved ground, so that it does not grow into a wall
     const rim = [[EXT.x0, EXT.y0], [EXT.x1, EXT.y0], [EXT.x1, EXT.y1], [EXT.x0, EXT.y1], [EXT.x0, EXT.y0]];
-    const rimPts = groundLine(rim, 0), bottom = -drop(EXT.x1, EXT.y0 < 0 ? EXT.y0 : EXT.y1) - 1.4;
+    const rimPts = groundLine(rim, 0), bottom = -drop(EXT.x1, EXT.y0 < 0 ? EXT.y0 : EXT.y1) - 0.5;
     const wp = [], wi = [];
-    rimPts.forEach((p, i) => { wp.push(p.x, p.y, p.z, p.x, bottom, p.z); if (i) { const a = 2 * i - 2; wi.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } });
+    rimPts.forEach((p, i) => { wp.push(p.x, p.y, p.z, p.x, p.y - 0.5, p.z); if (i) { const a = 2 * i - 2; wi.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } });
     const wg = new THREE.BufferGeometry();
     wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setIndex(wi);
     scene.add(new THREE.Mesh(wg, basic(wall)));
@@ -225,18 +238,18 @@ export function createBorderScene(root, canvas, labelBox) {
     layers.radar.add(lineOf(PATH.map((p) => P(p[0], p[1], 0, 0.05)), c.muted, [0.2, 0.45]));
     scene.add(layers.radar, layers.kahur);
 
-    label('ee', 'EESTI', P(-9, -9, 0, 0.1), 'big', 0);
-    label('ru', 'VENEMAA', P(17, 7, 0, 0.1), 'big', 0);
+    label('ee', 'EESTI', P(-9, -9, 0, 0.1), 'big ee', 0);
+    label('ru', 'VENEMAA', P(19, -10, 0, 0.1), 'big ru', 1);
     label('piir', BZ.fig.border, P(borderX(-12), -12, 0, 0.3), 'minor', 0);
-    label('mets', BZ.fig.forest, P(-13.5, -7, FOREST_M + 20), null, 1);
+    label('mets', BZ.fig.forest, P(-13.5, -7, FOREST_M + 20), 'forest', 1);
     for (const v of VILLAGES) {
       const cx = v.houses.reduce((a, q) => a + q[0], 0) / v.houses.length, cy = v.houses.reduce((a, q) => a + q[1], 0) / v.houses.length;
       label(v.name, BZ.fig.village, P(cx, cy + 1.1, 0, 0.9), null, 2);
     }
-    label('kahur', BZ.fig.gun, P(GUN.x, GUN.y - 1.4, 0, 0.2), null, 2);
-    label('radar', 'radar', P(RADAR.x, RADAR.y, 60), null, 2);
+    label('kahur', BZ.fig.gun, P(GUN.x, GUN.y - 1.4, 0, 0.2), 'ee', 2);
+    label('radar', 'radar', P(RADAR.x, RADAR.y, 60), 'ee', 2);
     label('russiaDir', BZ.fig.russiaDir, P(GUN.x + 4.6, GUN.y - 0.4, 0, 0.3), 'warn', 1).modes = ['kahur'];
-    label('droon', 'droon', P(0, 0, 0), null, 3);
+    label('droon', 'droon', P(0, 0, 0), 'ua', 3);
 
     dynamic = new THREE.Group(); pathGroup = new THREE.Group();
     scene.add(dynamic, pathGroup);
@@ -364,11 +377,13 @@ export function createBorderScene(root, canvas, labelBox) {
     if (st && st.mode === 'kahur') {
       // the gun's question is local: the box around the gun out to its range and a little beyond
       const r = GUN.rangeKm + 1.6;
-      D = fitCamera(new THREE.Vector3(-9, 22, 26).normalize(), [GUN.x - r, GUN.x + r, -drop(GUN.x, GUN.y) - 0.6, top, -(GUN.y + r), -(GUN.y - r)]);
+      D = fitCamera(new THREE.Vector3(-26, 20, 12).normalize(), [GUN.x - r, GUN.x + r, -drop(GUN.x, GUN.y) - 0.6, top, -(GUN.y + r), -(GUN.y - r)]);
     } else {
       // the whole ground, from the bottom of its cut edge to the 100 m frame or the flight altitude
-      const bottom = -drop(EXT.x1, EXT.y0) - 1.4;
-      D = fitCamera(new THREE.Vector3(-20, 34, 60).normalize(), [EXT.x0, EXT.x1, bottom, top, -EXT.y1, -EXT.y0]);
+      const bottom = -drop(EXT.x1, EXT.y0) - 0.5;
+      // from the south-west, behind the radar, looking north-east towards Russia about 30° down: close to the radar's own
+      // line of sight, with the forest strips at an angle, so that they read as rows of trees and the ground stays large
+      D = fitCamera(new THREE.Vector3(-45, 36, 42).normalize(), [EXT.x0, EXT.x1, bottom, top, -EXT.y1, -EXT.y0]);
     }
     controls.minDistance = D * 0.35; controls.maxDistance = D * 1.5;
     controls.update();

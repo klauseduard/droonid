@@ -2,7 +2,7 @@
    beside it; time runs along the bottom edge. --pick marks the reader's own selection and nothing else. */
 :root{
   --paper:#eceee8; --plate:#f6f7f2; --ink:#17212b; --muted:#5b6770; --line:#c6ccc3; --grid-line:rgba(23,33,43,0.055);
-  --teal:#1a7076;--teal-text:#1a646b; --amber:#8f5406; --violet:#5f43bd; --alert:#9e104c; --pick:#cf6a1e; --accent:#17212b; --forest:#687350;
+  --teal:#1a7076;--teal-text:#1a646b; --amber:#8f5406; --violet:#5f43bd; --alert:#9e104c; --pick:#cf6a1e; --accent:#17212b; --forest:#687350; --forest-text:#4a5536;
   --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
   --font-body:"Literata",Georgia,"Times New Roman",serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -12,12 +12,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#0e141a; --plate:#151d25; --ink:#e3e7e4; --muted:#8d99a2; --line:#2b3640; --grid-line:rgba(227,231,228,0.045);
-    --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; color-scheme:dark;
+    --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0e141a; --plate:#151d25; --ink:#e3e7e4; --muted:#8d99a2; --line:#2b3640; --grid-line:rgba(227,231,228,0.045);
-  --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; color-scheme:dark;
+  --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -110,7 +110,12 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .bz-arc{fill:none;stroke:var(--teal);stroke-width:2} .bz-arc.no{stroke:var(--alert);stroke-dasharray:6 4}
 .bz-fall-pt{fill:var(--teal)} .bz-fall-pt.no{fill:var(--alert)}
 .bz-shell{fill:var(--ink)}
-.border-labels span.warn{color:var(--alert)}
+/* labels in the colour of what they name, as on the maps: Estonia and its defence teal, Russia amber, the drone
+   violet, the forest olive, the forbidden direction crimson; villages and the border in neutral ink. Each text colour
+   has at least 4.5 : 1 against the ground it stands on, and the halo of page colour keeps it so over any line. */
+.border-labels span.warn{color:var(--alert)} .border-labels span.ee,.border-labels span.big.ee{color:var(--teal-text)} .border-labels span.ru,.border-labels span.big.ru{color:var(--amber)}
+.border-labels span.ua{color:var(--violet);font-weight:600} .border-labels span.forest{color:var(--forest-text);font-weight:600}
+.bz-lbl.ee{fill:var(--teal-text)} .bz-lbl.ua{fill:var(--violet)} .bz-lbl.forest{fill:var(--forest-text)}
 .bz-svg.narrow .bz-lbl{font-size:17px} .bz-svg.narrow .bz-tick,.bz-svg.narrow .bz-axis{font-size:15px}
 /* the gun's two figures stand small beside each other, so their text is drawn larger in their own units */
 .bz-plan .bz-lbl{font-size:19px} .bz-plan .bz-tick{font-size:16px}

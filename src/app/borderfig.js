@@ -64,15 +64,15 @@ export function radarFigure(st) {
   // the forest where the line crosses it
   for (const [a, b] of forestAlong(p, XMAX)) {
     h += `<polygon class="bz-forest" points="${poly([...curve(a, b, 0.1).map(([x, m]) => [x, m + FOREST_M]), ...curve(a, b, 0.1).reverse()])}"/>`;
-    h += `<text class="bz-lbl" x="${f1(X((a + b) / 2))}" y="${f1(Y(ground(a) + FOREST_M) - 6)}" text-anchor="middle">${BZ.fig.forest}</text>`;
+    h += `<text class="bz-lbl forest" x="${f1(X((a + b) / 2))}" y="${f1(Y(ground(a) + FOREST_M) - 6)}" text-anchor="middle">${BZ.fig.forest}</text>`;
   }
 
   // the antenna and the drone
   const top = [0, st.antennaM], dz = ground(dKm) + st.altM;
   h += `<line class="bz-mast" x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(0))}" y2="${f1(Y(st.antennaM))}"/><circle class="bz-dish" cx="${f1(X(0))}" cy="${f1(Y(st.antennaM))}" r="5"/>`;
   // on a phone the label goes below the ground line, where a forest near the radar cannot cover it
-  h += st.narrow ? `<text class="bz-lbl" x="${f1(X(0) + 6)}" y="${f1(Y(0) + 22)}">${BZ.fig.antenna(st.antennaM)}</text>`
-    : `<text class="bz-lbl" x="${f1(X(0) + 9)}" y="${f1(Y(st.antennaM) - 7)}">${BZ.fig.antenna(st.antennaM)}</text>`;
+  h += st.narrow ? `<text class="bz-lbl ee" x="${f1(X(0) + 6)}" y="${f1(Y(0) + 22)}">${BZ.fig.antenna(st.antennaM)}</text>`
+    : `<text class="bz-lbl ee" x="${f1(X(0) + 9)}" y="${f1(Y(st.antennaM) - 7)}">${BZ.fig.antenna(st.antennaM)}</text>`;
   const block = firstBlock(p, st.altM, st.antennaM);
   if (!block) h += `<line class="bz-sight" x1="${f1(X(0))}" y1="${f1(Y(top[1]))}" x2="${f1(X(dKm))}" y2="${f1(Y(dz))}"/>`;
   else {
@@ -82,7 +82,7 @@ export function radarFigure(st) {
   }
   h += `<line class="bz-stem" x1="${f1(X(dKm))}" y1="${f1(Y(ground(dKm)))}" x2="${f1(X(dKm))}" y2="${f1(Y(dz))}"/>`
     + `<circle class="bz-drone${s.seen ? '' : ' hidden'}" cx="${f1(X(dKm))}" cy="${f1(Y(dz))}" r="7"/>`
-    + `<text class="bz-lbl bz-drone-lbl" x="${f1(X(dKm) + 11)}" y="${f1(Y(dz) - 9)}">${BZ.fig.drone(st.altM)}</text>`;
+    + `<text class="bz-lbl ua" x="${f1(X(dKm) + 11)}" y="${f1(Y(dz) - 9)}">${BZ.fig.drone(st.altM)}</text>`;
   return `<svg class="bz-svg bz-radar${st.narrow ? ' narrow' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${BZ.fig.radarAria}">${h}</svg>`;
 }
 
@@ -135,7 +135,7 @@ export function gunFigure(st) {
   h += `<path class="bz-plane" d="M${f1(PX(target[0]) + 7)} ${f1(PY(target[1]))}l-12 -5v10z" transform="rotate(${f1(-st.aim)} ${f1(PX(target[0]))} ${f1(PY(target[1]))})"/>`;
   // the gun: a mount and a barrel along the line of fire
   h += `<circle class="bz-gun" cx="${C}" cy="${C}" r="6"/><line class="bz-barrel" x1="${C}" y1="${C}" x2="${f1(C + 13 * Math.cos(rad))}" y2="${f1(C - 13 * Math.sin(rad))}"/>`
-    + `<text class="bz-lbl" x="${C - 9}" y="${C + 18}" text-anchor="end">${BZ.fig.gun}</text></g>`;
+    + `<text class="bz-lbl ee" x="${C - 9}" y="${C + 18}" text-anchor="end">${BZ.fig.gun}</text></g>`;
   const plan = `<svg class="bz-svg bz-plan${st.narrow ? ' narrow' : ''}" viewBox="0 0 ${VB} ${VB}" role="img" aria-label="${BZ.fig.planAria}">${h}</svg>`;
 
   // ---- the side view: from the gun up through the drone and down where the range ends (schematic parabola)
@@ -150,8 +150,8 @@ export function gunFigure(st) {
   for (let x = 0; x <= Rk; x += 1) a += `<text class="bz-tick" x="${f1(X(x))}" y="${H - B + 18}" text-anchor="middle">${x}</text>`;
   a += `<text class="bz-axis" x="${W - R}" y="${H - 6}" text-anchor="end">${BZ.fig.arcX}</text><text class="bz-axis" x="${L}" y="12">${BZ.fig.y}</text>`;
   a += `<path class="bz-arc${forbidden ? ' no' : ''}" d="${d}"/>`
-    + `<path class="bz-plane" d="M${f1(X(t) + 8)} ${f1(Y(st.altM))}l-13 -5v10z"/><text class="bz-lbl" x="${f1(X(t))}" y="${f1(Y(st.altM) - 12)}" text-anchor="middle">${BZ.fig.drone(st.altM)}</text>`
-    + `<circle class="bz-gun" cx="${f1(X(0))}" cy="${f1(Y(0))}" r="6"/><text class="bz-lbl" x="${f1(X(0) + 10)}" y="${f1(Y(0) - 8)}">${BZ.fig.gun}</text>`
+    + `<path class="bz-plane" d="M${f1(X(t) + 8)} ${f1(Y(st.altM))}l-13 -5v10z"/><text class="bz-lbl ua" x="${f1(X(t))}" y="${f1(Y(st.altM) - 12)}" text-anchor="middle">${BZ.fig.drone(st.altM)}</text>`
+    + `<circle class="bz-gun" cx="${f1(X(0))}" cy="${f1(Y(0))}" r="6"/><text class="bz-lbl ee" x="${f1(X(0) + 10)}" y="${f1(Y(0) - 8)}">${BZ.fig.gun}</text>`
     + `<circle class="bz-fall-pt${forbidden ? ' no' : ''}" cx="${f1(X(Rk))}" cy="${f1(Y(0))}" r="6"/><text class="bz-lbl" x="${f1(X(Rk))}" y="${f1(Y(0) - 12)}" text-anchor="end">${BZ.fig.fall}</text>`;
   // a shell that flies the whole arc and lands: it says that everything fired comes down (no motion when reduced)
   a += st.reduced
