@@ -261,13 +261,8 @@ export const NOTICE = {
   ok: 'Sain aru'
 };
 
-/** The periods of the Europe map's timeline; the first is the whole axis. A shorter period spreads the marks out. */
-export const ABROAD_PERIODS = [
-  { id: 'koik', label: 'Kogu aeg', from: '2022-01-01', to: '2027-01-01' },
-  { id: '2022', label: '2022–2024', from: '2022-01-01', to: '2025-01-01' },
-  { id: '2025', label: '2025', from: '2025-01-01', to: '2026-01-01' },
-  { id: '2026', label: '2026', from: '2026-01-01', to: '2027-01-01' }
-];
+/** The strip under the Europe map's timeline: its two handles and the button that shows the whole span again. */
+export const ABROAD_RANGE_TEXT = { start: 'Perioodi algus', end: 'Perioodi lõpp', reset: 'Kogu aeg' };
 export const MONTH_ABBR = ['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'];
 
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */

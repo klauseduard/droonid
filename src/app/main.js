@@ -23,10 +23,11 @@ import { PLACES } from '../content/places.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
+import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_PERIODS, MONTH_ABBR, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { createBorderScene, EXAGGERATION } from './border.js';
 import { neighbourSources } from '../content/neighbours.js';
@@ -39,7 +40,7 @@ import { onThemeChange } from './theme.js';
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state = { view: 'eesti', scenario: 'juhtumid', run: null, spec: null, t: 0, playing: false, speed: 300, incident: null, seed: 127, border: null,
-  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa', period: 'koik' },
+  abroad: { selected: null, show: { ua: true, ru: true, unk: true }, area: 'euroopa', range: null },
   topic: 'kulg', gulfPanel: null, listener: null,
   clock0: null };   // seconds to add to a run's time to get the time of day, for runs with a known clock time
 const world = makeWorld(geo);
@@ -203,44 +204,56 @@ function selectAbroad(id) {
 function syncAbroadButtons() {
   for (const b of document.querySelectorAll('[data-origin]')) b.setAttribute('aria-pressed', state.abroad.show[b.dataset.origin] ? 'true' : 'false');
   for (const b of document.querySelectorAll('[data-area]')) b.setAttribute('aria-pressed', b.dataset.area === state.abroad.area ? 'true' : 'false');
-  for (const b of document.querySelectorAll('[data-period]')) b.setAttribute('aria-pressed', b.dataset.period === state.abroad.period ? 'true' : 'false');
 }
 
-/** The period of the Europe map: the timeline's axis and the marks on the map. A selected incident outside it is let go. */
-function setAbroadPeriod(id) {
-  const a = state.abroad, p = ABROAD_PERIODS.find((x) => x.id === id) || ABROAD_PERIODS[0];
-  a.period = p.id;
+/** The Europe map's timeline spans the months from January 2022 to January 2027; a period is a pair of month indices. */
+const SPAN_FROM = 2022, SPAN_MONTHS = 60;
+const monthIso = (i) => `${SPAN_FROM + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-01`;
+const monthOf = (iso) => (Number(iso.slice(0, 4)) - SPAN_FROM) * 12 + Number(iso.slice(5, 7)) - 1 + (Number(iso.slice(8, 10)) - 1) / 31;
+const monthText = (i) => (i >= SPAN_MONTHS ? `${MONTH_ABBR[11]} ${SPAN_FROM + Math.floor((i - 1) / 12)}` : `${MONTH_ABBR[i % 12]} ${SPAN_FROM + Math.floor(i / 12)}`);
+let abroadRange = null;   // the strip under the axis, made once
+
+/** The period of the Europe map: the timeline's axis and the marks on the map. A selected incident outside it is let go.
+ *  final: the drag has ended, so the map follows too. */
+function setAbroadRange(ma, mb, final) {
+  const a = state.abroad;
+  a.range = [ma, mb];
+  const from = monthIso(ma), to = monthIso(mb);
   const m = ABROAD.find((x) => x.id === a.selected);
-  if (m && !(m.date >= p.from && m.date < p.to)) a.selected = null;
-  syncAbroadButtons();
-  mapView.setAbroad({ period: { from: p.from, to: p.to }, selected: a.selected });
-  drawAbroadTimeline(); showAbroad(true);
+  if (m && !(m.date >= from && m.date < to)) a.selected = null;
+  drawAbroadTimeline();
+  if (final) { mapView.setAbroad({ period: { from, to }, selected: a.selected }); showAbroad(true); }
 }
 
-/** 2022 to 2026 on one axis; every incident is a mark in the shape and colour that it has on the map. */
+/** The chosen period on one axis; every incident is a mark in the shape and colour that it has on the map. Below the
+ *  axis, the strip with two handles chooses the period; with a mouse, a drag across the axis does the same. */
 function drawAbroadTimeline() {
-  const a = state.abroad, period = ABROAD_PERIODS.find((p) => p.id === a.period) || ABROAD_PERIODS[0];
-  const W = 1000, x0 = 16, x1 = 984, t0 = Date.parse(period.from + 'T00:00:00Z'), t1 = Date.parse(period.to + 'T00:00:00Z');
-  const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
+  const a = state.abroad, [ma, mb] = a.range || [0, SPAN_MONTHS], span = mb - ma;
+  const W = 1000, x0 = 16, x1 = 984, from = monthIso(ma), to = monthIso(mb);
+  const X = (iso) => x0 + (x1 - x0) * (monthOf(iso) - ma) / span;
   // the tallest stack in 2026 has eight marks; the axis sits low enough for it
-  const AXIS = 96, y0 = Number(period.from.slice(0, 4)), y1 = Number(period.to.slice(0, 4));
-  let h = `<svg viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${period.label}"><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
-  if (y1 - y0 === 1) {
-    for (let mo = 0; mo <= 12; mo++) {
-      const iso = mo < 12 ? `${y0}-${String(mo + 1).padStart(2, '0')}-01` : period.to;
-      h += `<line class="tick" x1="${X(iso)}" y1="${AXIS - 4}" x2="${X(iso)}" y2="${AXIS + 4}"/>`;
-      if (mo < 12) h += `<text x="${X(`${y0}-${String(mo + 1).padStart(2, '0')}-15`)}" y="${AXIS + 18}" text-anchor="middle">${MONTH_ABBR[mo]}</text>`;
+  const AXIS = 96;
+  let h = `<svg class="tl-detail" viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${monthText(ma)} – ${monthText(mb)}"><rect class="brush" x="0" y="0" width="0" height="${AXIS}" hidden/><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
+  if (span <= 24) {
+    // months; with more than 14 of them every third is named; January and the first month carry the year
+    for (let i = ma; i <= mb; i++) {
+      const x = X(monthIso(i));
+      h += `<line class="tick" x1="${x}" y1="${AXIS - 4}" x2="${x}" y2="${AXIS + 4}"/>`;
+      if (i < mb && (span <= 14 || (i - ma) % 3 === 0)) {
+        const name = i % 12 === 0 || i === ma ? monthText(i) : MONTH_ABBR[i % 12];
+        h += `<text x="${(x + X(monthIso(i + 1))) / 2}" y="${AXIS + 18}" text-anchor="middle">${name}</text>`;
+      }
     }
   } else {
-    for (let y = y0; y <= y1; y++) {
-      h += `<line class="tick" x1="${X(y + '-01-01')}" y1="${AXIS - 6}" x2="${X(y + '-01-01')}" y2="${AXIS + 6}"/>`;
-      const zoom = ABROAD_PERIODS.find((p) => p.id === String(y) && p.id !== a.period);
-      if (y < y1) h += `<text x="${X(y + '-07-02')}" y="${AXIS + 18}" text-anchor="middle"${zoom ? ` class="yr" data-period="${zoom.id}" role="button" tabindex="0"` : ''}>${y}</text>`;
+    for (let y = SPAN_FROM + Math.ceil(ma / 12); y * 12 <= (SPAN_FROM * 12) + mb; y++) {
+      const x = X(`${y}-01-01`);
+      h += `<line class="tick" x1="${x}" y1="${AXIS - 6}" x2="${x}" y2="${AXIS + 6}"/>`;
+      if ((y - SPAN_FROM + 1) * 12 <= mb) h += `<text class="yr" data-year="${y}" role="button" tabindex="0" x="${X(`${y}-07-02`)}" y="${AXIS + 18}" text-anchor="middle">${y}</text>`;
     }
   }
   const rows = [];   // the last x used in each row; a mark goes to the lowest row with room
   for (const m of [...ABROAD].sort((p, q) => (p.date < q.date ? -1 : 1))) {
-    if (!a.show[m.origin] || m.date < period.from || m.date >= period.to) continue;
+    if (!a.show[m.origin] || m.date < from || m.date >= to) continue;
     const x = X(m.date);
     let row = rows.findIndex((last) => x - last >= 11);
     if (row < 0) { row = rows.length; rows.push(0); }
@@ -256,11 +269,41 @@ function drawAbroadTimeline() {
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${m.when} ${COUNTRY_NAME[m.country]}, ${m.place}">`
       + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
   }
-  $('track').innerHTML = h + '</svg>';
-  for (const t of $('track').querySelectorAll('text.yr')) {
-    t.addEventListener('click', () => setAbroadPeriod(t.dataset.period));
-    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAbroadPeriod(t.dataset.period); } });
+  // the axis is redrawn on every change; the strip below it is made once, so that a handle keeps its drag
+  let detail = $('track').querySelector('svg.tl-detail');
+  if (!abroadRange || !$('track').contains(abroadRange.el)) {
+    $('track').textContent = '';
+    abroadRange = createRange($('track'), {
+      months: SPAN_MONTHS, label: monthText,
+      marks: ABROAD.map((m) => ({ month: monthOf(m.date), colour: m.origin === 'ua' ? 'var(--violet)' : m.origin === 'ru' ? 'var(--amber)' : 'var(--muted)' })),
+      years: [2022, 2023, 2024, 2025, 2026].map((y) => ({ month: (y - SPAN_FROM) * 12 + 6, text: String(y) })),
+      text: ABROAD_RANGE_TEXT, start: [ma, mb], onChange: setAbroadRange
+    });
+    abroadRange.el = $('track').querySelector('.tl-range');
+    detail = null;
   }
+  const holder = document.createElement('div'); setHtml(holder, h + '</svg>');
+  if (detail) detail.replaceWith(holder.firstChild); else $('track').prepend(holder.firstChild);
+  const svgEl = $('track').querySelector('svg.tl-detail');
+  for (const t of svgEl.querySelectorAll('text.yr')) {
+    const y = Number(t.dataset.year), go = () => abroadRange.set((y - SPAN_FROM) * 12, (y - SPAN_FROM + 1) * 12);
+    t.addEventListener('click', go);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  // with a mouse, a drag across the axis chooses a period (on a touch screen the drag scrolls, so the handles do it)
+  svgEl.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.ev, text.yr')) return;
+    const r = svgEl.getBoundingClientRect(), toX = (cx) => Math.max(x0, Math.min(x1, (cx - r.left) / r.width * W));
+    const toMonth = (x) => ma + (x - x0) / (x1 - x0) * span, brush = svgEl.querySelector('.brush'), sx = toX(e.clientX);
+    svgEl.setPointerCapture(e.pointerId);
+    const move = (ev) => { const x = toX(ev.clientX); brush.hidden = false; brush.setAttribute('x', Math.min(sx, x)); brush.setAttribute('width', Math.abs(x - sx)); };
+    const up = (ev) => {
+      svgEl.removeEventListener('pointermove', move); svgEl.removeEventListener('pointerup', up); brush.hidden = true;
+      const p = Math.floor(toMonth(Math.min(sx, toX(ev.clientX)))), q = Math.ceil(toMonth(Math.max(sx, toX(ev.clientX))));
+      if (q - p >= 1 && Math.abs(toX(ev.clientX) - sx) > 8) abroadRange.set(p, q);
+    };
+    svgEl.addEventListener('pointermove', move); svgEl.addEventListener('pointerup', up);
+  });
   for (const g of $('track').querySelectorAll('.ev')) {
     g.addEventListener('click', () => selectAbroad(g.dataset.id));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAbroad(g.dataset.id); } });
@@ -733,8 +776,6 @@ function start() {
     state.abroad.area = b.dataset.area; syncAbroadButtons();
     mapView.fly(CAMERAS[b.dataset.area]);
   });
-  setHtml($('abroad-periods'), ABROAD_PERIODS.map((p) => `<button type="button" class="btn" data-period="${p.id}" aria-pressed="${p.id === 'koik'}">${p.label}</button>`).join(' '));
-  for (const b of document.querySelectorAll('#abroad-periods [data-period]')) b.addEventListener('click', () => setAbroadPeriod(b.dataset.period));
   for (const b of document.querySelectorAll('[data-origin]')) b.addEventListener('click', () => {
     const a = state.abroad, k = b.dataset.origin;
     a.show[k] = !a.show[k];
