@@ -10,43 +10,43 @@ export const PHOTOS = {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
     page: 'https://commons.wikimedia.org/wiki/File:Shahed-136_debris_fragments_from_attack_on_MT_Pacific_Zircon_221122-N-NO146-1003.JPG',
     alt: 'Halli kolmnurkse tiivaga drooni pealtvaade, mille ümber on fotod üksikutest osadest: kütuseluuk, õhurõhutoru, satelliitnavigatsiooni antennid, tiivaservo ja vertikaalstabilisaator.',
-    caption: 'USA mereväe joonis osadest, mille mereväe demineerijad kogusid 2022. aasta novembris rünnatud tankerilt Pacific Zircon. Mereväe hinnangul näitavad need osad, et tankerit ründas Iraanis valmistatud Shahed-136. Joonise sildid on inglise keeles.'
+    caption: 'USA mereväe joonis osadest, mille mereväe demineerijad kogusid 16. novembril 2022 tankeri Pacific Zircon pardalt. Mereväe hinnangul näitavad need osad, et tankerit ründas Iraanis valmistatud Shahed-136. Joonise sildid on inglise keeles.'
   },
   puma: {
     file: 'puma.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Marine Corps, Brian Bolin Jr.',
     page: 'https://commons.wikimedia.org/wiki/File:US_Navy_sailor_hand_launches_RQ-20_Puma_unmanned_aircraft_in_southern_Finland,_February_2025.jpg',
     alt: 'Talvises maskeeringus sõdur viskab lumisel rannamaastikul käest õhku pika kitsa tiivaga drooni.',
-    caption: 'USA mereväelane viskab õhku USA luuredrooni RQ-20 Puma; NATO operatsioon Baltic Sentry, Lõuna-Soome, 24. veebruar 2025. Foto näitab üht luuredrooni, mitte Venemaa Orlan-10.'
+    caption: 'USA mereväelane viskab NATO operatsioonil Baltic Sentry Lõuna-Soomes 24. veebruaril 2025 õhku drooni RQ-20 Puma. Foto on siin luuredroonide näitena; Venemaa Orlan-10 see ei ole.'
   },
   fpv: {
     file: 'fpv.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Tyler Wassmer',
     page: 'https://commons.wikimedia.org/wiki/File:2ID-RUCD,_Marines,_strengthen_lethality_during_FPV_drone_training_(9853488).jpg',
     alt: 'Nelja propelleri ja esikaameraga väike droon transpordikasti peal.',
-    caption: 'FPV-droon Neros Archer USA armee ja merejalaväe õppusel Lõuna-Koreas 5. augustil 2026. Lasti pole veel kinnitatud.'
+    caption: 'FPV-droon Neros Archer USA armee ja merejalaväe õppusel Lõuna-Koreas 5. augustil 2026. Lasti ei ole veel kinnitatud.'
   },
   pyydur: {
     file: 'pyydur.jpg', w: 640, h: 360, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
     page: 'https://commons.wikimedia.org/wiki/File:C-UAS_T3_course_(9394922).jpg',
     alt: 'Kahe sabauimega valge droon kasti peal, juhtmetega akulaadija küljes.',
-    caption: 'USA armee teatel laetakse selle droonitõrje drooni akut järgmiseks lennuks; mitme riigi droonitõrje õppekursus Lipa lähedal Poolas, 10. november 2025. Pildi kirjeldus süsteemi nime ei anna.'
+    caption: 'USA armee teatel laetakse selle droonitõrjesüsteemi akut järgmiseks lennuks. Foto on tehtud mitme riigi droonitõrjekursusel Lipa lähedal Poolas 10. novembril 2025. Kirjeldus süsteemi nime ei anna. Foto on siin teisi droone tõrjuvate droonide näitena.'
   },
   f16: {
     file: 'f16-bap.jpg', w: 640, h: 360, licence: 'CC0', credit: 'Ministerie van Defensie',
     page: 'https://commons.wikimedia.org/wiki/File:J-003_Baltic_Air_Policing_2017.jpg',
     alt: 'Hall hävitaja lendab maastiku ja lennuvälja kohal; tiivaotsas on rakett.',
-    caption: 'Hollandi õhuväe F-16 Balti õhuturbe missioonil Leedus 2017. aastal.'
+    caption: 'Hollandi kaitseministeeriumi foto Balti õhuturbe missioonilt Leedus 2017. aastal. Ministeeriumi artikli järgi, millele foto viitab, osalesid missioonil Hollandi F-16-d.'
   },
   hornet: {
     file: 'hornet.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Marine Corps, Dominic Romero',
     page: 'https://commons.wikimedia.org/wiki/File:Missile-armed_McDonnell_Douglas_FA-18C_Hornet_of_VMFA-323_in_flight_off_Southern_California_on_6_March_2019_(190306-M-WI555-0324).JPG',
     alt: 'Hävitaja altvaade kaldes lennul mere kohal; tiibade all ja tiivaotstes on rida rakette.',
-    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul California ranniku lähedal 6. märtsil 2019. See ei ole F-16, kuid kannab samu rakette: Wikimedia Commonsi kirjelduse järgi kümme AIM-120 AMRAAM-i ja kaks AIM-9X Sidewinderit.'
+    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul Lõuna-California ranniku lähedal 6. märtsil 2019. Foto on siin rakettide AIM-9 ja AIM-120 näitena; hävitaja ise ei ole F-16. Wikimedia Commonsi kirjelduse järgi on see relvastatud kümne AIM-120 AMRAAM-i ja kahe AIM-9X Sidewinderiga.'
   },
   piorun: {
     file: 'piorun.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Davide Dalla Massara',
     page: 'https://commons.wikimedia.org/wiki/File:Exercise_Shield_2024_(8343265).jpg',
     alt: 'Rakett lendab sinises taevas; põõsastes on kaks sõdurit, ühel neist stardiseade õlal.',
-    caption: 'Poola sõdurid lasevad õppusel Shield 24 Horvaatias 12. aprillil 2024 õlalt lastava õhutõrjeraketi Piorun.'
+    caption: 'Poola sõdurid lasevad õppusel Shield 24 Horvaatias 12. aprillil 2024 õhku kaasaskantava õhutõrjeraketi Piorun.'
   },
   mistral: {
     file: 'mistral.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Paolo Bovo',
