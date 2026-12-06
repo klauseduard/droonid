@@ -84,7 +84,7 @@ export function createCompare(stage, bar, ui) {
       for (const m of list) {
         // a model without published dimensions gets an empty frame instead of an invented outline; with a span but no
         // length, the frame is as tall as the span at scale
-        const known = m.span && m.length, W = known ? m.length * s : 110, half = m.span ? m.span * s / 2 : 30;
+        const known = m.span && m.length, W = known ? m.length * s : 128, half = m.span ? m.span * s / 2 : 30;
         const cell = Math.max(W, 130);
         const body = known ? `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
         h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${m.name}</text>`

@@ -458,6 +458,61 @@ export const SOURCES = {
     "t": "aeronaut.media: Sting UAV interceptor (Ukraine)",
     "u": "https://aeronaut.media/articles-en/en-sting-uav-interceptor-ukraine/"
   },
+  "hurParodija": {
+    "s": "Ukraina sõjaväeluure, 11.11.2024",
+    "t": "Ukraina sõjaväeluure HUR, 11.11.2024: «Parodii» z RF vpaly u Moldovi",
+    "u": "https://gur.gov.ua/en/content/parodii-z-rf-vpaly-u-moldovi-z-choho-skladaiutsia-falsh-drony-iaki-ahresor-masovo-zastosovuie-u-povitrianykh-atakakh"
+  },
+  "twzParodija": {
+    "s": "The War Zone, 16.01.2025",
+    "t": "The War Zone, 16.01.2025: This is the type of Russian decoy drone shot down over Kyiv",
+    "u": "https://www.twz.com/air/this-is-the-type-of-russian-decoy-drone-shot-down-over-kyiv-as-britains-prime-minister-met-zelensky"
+  },
+  "natoMerops": {
+    "s": "NATO, 9.12.2025",
+    "t": "NATO, 9.12.2025: NATO and the US Army demonstrate low-cost counter-UAS system to protect NATO airspace",
+    "u": "https://www.nato.int/en/multimedia/multimedia/videos/2025/12/09/nato-and-the-us-army-demonstrate-low-cost-counter-uas-system-to-protect-nato-airspace"
+  },
+  "biMerops": {
+    "s": "Business Insider, 20.11.2025",
+    "t": "Business Insider (AOL), 20.11.2025: I watched NATO’s drone killer",
+    "u": "https://www.aol.com/articles/watched-natos-drone-killer-nearly-141707903.html"
+  },
+  "milMerops": {
+    "s": "Militarnyi, 21.11.2025",
+    "t": "Militarnyi, 21.11.2025: Mysterious Merops intercepted more than a thousand Shahed-like drones over Ukraine",
+    "u": "https://militarnyi.com/en/news/mysterious-merops-intercepted-more-than-a-thousand-shahed-like-drones-over-ukraine/"
+  },
+  "twzMerops": {
+    "s": "The War Zone, 16.04.2026",
+    "t": "The War Zone, 16.04.2026: Cheap interceptor drones proven in Ukraine protected U.S. troops against Iranian Shaheds",
+    "u": "https://www.twz.com/land/cheap-interceptor-drones-proven-in-ukraine-protected-u-s-troops-against-iranian-shaheds"
+  },
+  "dlapilotaSan": {
+    "s": "dlapilota.pl (Poola relvastusagentuur)",
+    "t": "dlapilota.pl: Podpisano umowę na 18 baterii systemu antydronowego SAN (Poola relvastusagentuuri teade, poola keeles)",
+    "u": "https://dlapilota.pl/wiadomosci/polska/podpisano-umowe-na-18-baterii-systemu-antydronowego-san"
+  },
+  "lrtMerops": {
+    "s": "LRT, 23.04.2026",
+    "t": "LRT, 23.04.2026: Lithuanian govt greenlights pilot buy of US interceptor drones",
+    "u": "https://www.lrt.lt/en/news-in-english/19/2906360/lithuanian-govt-greenlights-pilot-buy-of-us-interceptor-drones"
+  },
+  "lsmBlaze": {
+    "s": "LSM, 6.02.2026",
+    "t": "LSM, 6.02.2026: Latvija, Igaunija un Beļģija saņem pirmos pārtvērējdronus «Blaze» (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/06.02.2026-latvija-igaunija-un-belgija-sanem-pirmos-partverejdronus-blaze.a633442/"
+  },
+  "lsmBlazeMelnis": {
+    "s": "LSM, 17.08.2026",
+    "t": "LSM, 17.08.2026: Drone that was shot down in Latvia entered from Belarus",
+    "u": "https://eng.lsm.lv/article/society/defence/17.08.2026-drone-that-was-shot-down-in-latvia-entered-from-belarus.a659104/"
+  },
+  "edrBlaze": {
+    "s": "EDR, 6.10.2025",
+    "t": "EDR Magazine, 6.10.2025: DSEI 2025 – Origin Robotics counter-UAS interceptor Blaze",
+    "u": "https://www.edrmagazine.eu/?p=46802"
+  },
   "isisDecoy": {
     "s": "ISIS, 18.12.2024",
     "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",
