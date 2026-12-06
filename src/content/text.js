@@ -271,7 +271,7 @@ export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Hall: okupeeritud ala ehk nende asulate ümbrus, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all, mitte rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt. Oranžid nooled: Venemaa droonide ja rakettide suunad Ukraina õhuväe teatel. Violetsed nooled: Venemaa piirkonnad, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone.';
+export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt. Oranžid nooled: Venemaa droonide ja rakettide suunad Ukraina õhuväe teatel. Violetsed nooled: Venemaa piirkonnad, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
