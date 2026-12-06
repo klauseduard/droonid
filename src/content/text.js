@@ -276,6 +276,7 @@ export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_
 export const LEGEND = [
   ['ab-ua', 'Ukraina droon', 'euroopa'],
   ['ab-ru', 'Vene droon', 'euroopa'],
+  ['ab-ru', 'Vene droon lähiriigis', 'regioon'],
   ['ab-unk', 'päritolu teadmata', 'euroopa'],
   ['ab-ua-shot', 'tulistati alla', 'euroopa'],
   ['abk-missile-ru', 'rakett', 'euroopa'],
@@ -291,10 +292,10 @@ export const LEGEND = [
   ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav', 'lend'],
   ['drone-ru', 'Vene tüüpi droon', 'lend'],
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
-  ['target', 'sihtmärk', 'kaart lend'],
-  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend'],
-  ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend'],
-  ['limit', 'territoriaalmere piir', 'kaart lend'],
+  ['target', 'sihtmärk', 'kaart lend regioon'],
+  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon'],
+  ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend regioon'],
+  ['limit', 'territoriaalmere piir', 'kaart lend regioon'],
   ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
   ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],
   ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
@@ -302,11 +303,11 @@ export const LEGEND = [
   ['hit', 'droon jõudis sihtmärgini', 'lend'],
   ['ab-ru', 'Vene tüüpi droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
-  ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart'],
-  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart'],
-  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus', 'kaart'],
-  ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart'],
-  ['inc-query', 'juhtum: aastaarv kontrollimata', 'kaart']
+  ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart regioon'],
+  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart regioon'],
+  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus', 'kaart regioon'],
+  ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart regioon'],
+  ['inc-query', 'juhtum: aastaarv kontrollimata', 'kaart regioon']
 ];
 
 export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };

@@ -222,6 +222,8 @@ export function createMapView(container, geo, handlers = {}) {
   // sources that change while the page runs
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
   let abroadState = { visible: false, show: { ua: true, ru: true, unk: true }, selected: null };
+  // the regional view shows the Russian drones that reached neighbouring countries, without the other incidents abroad
+  let showRuNear = false;
   let showUkraine = false;
   let alerted = '';
   let showNov11 = true, showScheme = true, showGulf = false;
@@ -316,7 +318,7 @@ export function createMapView(container, geo, handlers = {}) {
     for (const id of ['bands', 'measure', 'ticks']) vis(id, showScheme);
     vis('nov11', showNov11);
     vis('incidents', incidentsVisible);
-    vis('abroad', abroadState.visible);
+    vis('abroad', abroadState.visible || showRuNear);
     vis('zones-fill', !abroadState.visible && !showUkraine); vis('zones-line', !abroadState.visible && !showUkraine); vis('places', !abroadState.visible);
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
@@ -329,7 +331,7 @@ export function createMapView(container, geo, handlers = {}) {
   function abroadFeatures() {
     const out = [];
     for (const m of ABROAD) {
-      if (!abroadState.show[m.origin]) continue;
+      if (!abroadState.visible && showRuNear ? m.origin !== 'ru' : !abroadState.show[m.origin]) continue;
       const sel = m.id === abroadState.selected;
       const icon = m.kind ? `abk-${m.kind}-${m.origin}` : 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '');
       out.push(point(m.p, { id: m.id, icon: icon + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
@@ -536,6 +538,12 @@ export function createMapView(container, geo, handlers = {}) {
       if (m) { placeLabel.el.textContent = m.place; placeLabel.marker.setLngLat(m.p); }
       setData('abroad', abroadFeatures());
       refreshLabels();
+      whenReady(applyToggles);
+    },
+    /** The regional view: Russian drones in neighbouring countries on the map by default. */
+    setRuNear(on) {
+      showRuNear = !!on;
+      setData('abroad', abroadFeatures());
       whenReady(applyToggles);
     },
     /** The Ukraine view: its layers and places, and limits that let the reader move over all of Ukraine. */

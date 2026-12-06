@@ -168,6 +168,18 @@ function showAbroad(keepScroll) {
   panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: v.html + list + '</div>' + v.after, src: v.src, keepScroll });
 }
 
+/** A marker abroad clicked on the map. In the regional view, which shows only the Russian drones, it opens the Baltic
+ *  part of the Europe map with that incident, as the button «Näita Vene droone lähiriikides» does. */
+function openAbroad(id) {
+  if (state.view !== 'euroopa') {
+    const a = state.abroad;
+    a.show = { ua: true, ru: true, unk: true }; a.selected = null; a.area = 'laanemeri';
+    syncAbroadButtons();
+    go('kaart', 'euroopa');
+  }
+  selectAbroad(id);
+}
+
 function selectAbroad(id) {
   const a = state.abroad;
   a.selected = a.selected === id ? null : id;
@@ -434,6 +446,7 @@ function showView(view, keepCamera) {
     const wide = view === 'euroopa';
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
+    mapView.setRuNear(view === 'regioon');
     mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
@@ -586,7 +599,7 @@ function syncMenus() {
 
 function buildLegend() {
   const icons = mapView.icons(), ul = $('legend-list');
-  const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : 'kaart';
+  const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : state.view === 'regioon' ? 'regioon' : 'kaart';
   ul.textContent = '';
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
@@ -647,7 +660,7 @@ function start() {
       ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: selectAbroad, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));
