@@ -35,13 +35,13 @@ export const PHOTOS = {
     file: 'sting-114.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina relvajõudude kindralstaap', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Sting_launch_114th_tobr.jpg',
     alt: 'Sõdur hoiab pilvise taeva taustal üleval väikest silindrilist drooni, millel on kaks lühikest tiiba ja neli propellerit.',
-    caption: '114. territoriaalkaitsebrigaadi sõdur stardib püüdurdrooni Sting, 22. juunil 2026.'
+    caption: '114. territoriaalkaitsebrigaadi sõdur laseb õhku püüdurdrooni Sting, 22. juunil 2026.'
   },
   shahedFoto: {
     file: 'shahed-politsei.jpg', w: 640, h: 481, licence: 'CC BY 4.0', credit: 'Ukraina riiklik politsei', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Shahed_drone_in_Dnipropetrovsk_Oblast_(2024-02-09)_01.jpg',
     alt: 'Peaaegu terve valge kolmnurkse tiivaga droon lebab öösel kuivas rohus; taga on sõdur.',
-    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136), mille õhutõrje Ukraina politsei teatel Dnipropetrovski oblastis maandas, 9. veebruaril 2024. Demineerijad pidid lõhkepea eemaldama ja ülejäänu uurimiseks saatma.'
+    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136), mille õhutõrje Ukraina politsei teatel Dnipropetrovski oblastis alla tõi, 9. veebruaril 2024. Demineerijad kavatsesid lõhkepea eemaldada ja kahjutuks teha ning ülejäänu uurimiseks saata.'
   },
   shahed: {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
@@ -105,4 +105,4 @@ export const PHOTO_LICENCE_URL = { CC0: 'https://creativecommons.org/publicdomai
 export const PHOTO_CHANGED = { resized: 'vähendatud', cropped: 'kärbitud ja vähendatud' };
 export const PHOTO_WORD = 'Foto';
 /** The lightbox and the small pictures. */
-export const PHOTO_UI = { open: 'Ava foto suuremalt', close: 'Sulge', prev: 'Eelmine foto', next: 'Järgmine foto', more: 'Veel:' };
+export const PHOTO_UI = { open: 'Ava foto suuremalt', close: 'Sulge', prev: 'Eelmine foto', next: 'Järgmine foto', more: 'Veel fotosid:' };
