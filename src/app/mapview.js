@@ -6,6 +6,7 @@ import { palette } from './theme.js';
 import { makeIcons, hatch, imageData, ICON_PIXEL_RATIO } from './icons.js';
 import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { ATTACKS } from '../content/ruattacks.js';
+import { UA_STRIKES } from '../content/uastrikes.js';
 import { along, angDiff, bearingDeg, densify, destination, distKm, interpolate, lineLengthKm } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
@@ -28,7 +29,8 @@ export const CAMERAS = {
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
   regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
-  ukraina: { box: [22.0, 44.2, 40.3, 52.5], pitch: 0 },
+  // Ukraine and Russia to the Urals; the reader can pan east to western Siberia, where the farthest arrow ends
+  ukraina: { box: [22.0, 43.6, 60.0, 59.5], pitch: 0 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
 };
 const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
@@ -41,7 +43,7 @@ const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
 const EXTENTS = {
   regioon: { centre: [17, 49, 41, 62.5], widest: 'regioon' },
   euroopa: { centre: [-4, 40.5, 40, 62.5], widest: 'euroopa' },
-  ukraina: { centre: [21, 43.5, 41.5, 53.5], widest: 'ukraina' }
+  ukraina: { centre: [20, 42.5, 76, 61], widest: 'ukraina' }
 };
 const ZOOM_OUT_MARGIN = 0.35;
 /**
@@ -133,7 +135,10 @@ function staticData(geo) {
     // Russia's attack directions on Ukraine: ribbons as wide as the Ukrainian approach directions at most, and their
     // centre lines, which a tap is tested against so that a thin missile arrow can be hit on a phone
     'ru-attacks': fc(ATTACKS.map((a) => feat({ type: 'Polygon', coordinates: [attackRibbon(a)] }, { id: a.id, kind: a.kind }))),
-    'ru-attacks-hit': fc(ATTACKS.map((a) => line(smooth(a.path), { id: a.id })))
+    'ru-attacks-hit': fc(ATTACKS.map((a) => line(smooth(a.path), { id: a.id }))),
+    // where Ukraine's drones reach in Russia, drawn by the same rule
+    'ua-strikes': fc(UA_STRIKES.map((a) => feat({ type: 'Polygon', coordinates: [attackRibbon(a)] }, { id: a.id }))),
+    'ua-strikes-hit': fc(UA_STRIKES.map((a) => line(smooth(a.path), { id: a.id })))
   };
 }
 
@@ -180,6 +185,8 @@ function buildStyle(c, data) {
       // little stronger than the bands, so that they still read over the amber occupied area
       { id: 'ru-attacks-fill', type: 'fill', source: 'ru-attacks', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'kind'], 'rakett', 0.6, 0.38] } },
       { id: 'ru-attacks-hit', type: 'line', source: 'ru-attacks-hit', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 18, 'line-opacity': 0.001 } },
+      { id: 'ua-strikes-fill', type: 'fill', source: 'ua-strikes', layout: { visibility: 'none' }, paint: { 'fill-color': c.violet, 'fill-opacity': 0.38 } },
+      { id: 'ua-strikes-hit', type: 'line', source: 'ua-strikes-hit', layout: { visibility: 'none' }, paint: { 'line-color': c.violet, 'line-width': 18, 'line-opacity': 0.001 } },
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
@@ -232,6 +239,8 @@ function labelList() {
   }
   // the towns and areas from which Russia's attacks come, named where an arrow starts
   for (const a of ATTACKS) if (a.label) L.push({ text: a.label, p: a.path[0], cls: 'ru-origin', z0: 0, z1: 20, anchor: 'bottom', only: 'attacks' });
+  // the regions that Ukraine's arrows reach, named at the tip
+  for (const a of UA_STRIKES) L.push({ text: a.label, p: a.path[a.path.length - 1], cls: 'ua-target', z0: 0, z1: 20, anchor: 'left', only: 'uastrikes' });
   for (const t of TOWNS) {
     if (t.name === 'Narva-Jõesuu' || t.name === 'Maardu' || t.name === 'Keila') continue;
     L.push({ text: t.name, p: t.p, cls: t.size >= 2 ? 'town big' : 'town', z0: t.size >= 3 ? 5.4 : t.size === 2 && !CROWDED.has(t.name) ? 6.3 : 7.7, z1: 20, anchor: 'top' });
@@ -263,6 +272,8 @@ export function createMapView(container, geo, handlers = {}) {
   let showRuNear = false;
   // the maps «Ukraina» and «Regioon» show Russia's attack directions on Ukraine
   let showAttacks = false;
+  // the map «Ukraina ja Venemaa» also shows where Ukraine's drones reach in Russia
+  let showUaStrikes = false;
   let showUkraine = false;
   let alerted = '';
   let showNov11 = true, showScheme = true, showGulf = false;
@@ -334,7 +345,7 @@ export function createMapView(container, geo, handlers = {}) {
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide && !showUkraine) || (l.only === 'kodu' && (wide || showUkraine)) || (l.only === 'laht' && !showGulf) || (l.only === 'ukraina' && !showUkraine) || (l.only === 'attacks' && !showAttacks);
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide && !showUkraine) || (l.only === 'kodu' && (wide || showUkraine)) || (l.only === 'laht' && !showGulf) || (l.only === 'ukraina' && !showUkraine) || (l.only === 'attacks' && !showAttacks) || (l.only === 'uastrikes' && !showUaStrikes);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -361,6 +372,7 @@ export function createMapView(container, geo, handlers = {}) {
     vis('zones-fill', !abroadState.visible && !showUkraine); vis('zones-line', !abroadState.visible && !showUkraine); vis('places', !abroadState.visible);
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     for (const id of ['ru-attacks-fill', 'ru-attacks-hit']) vis(id, showAttacks);
+    for (const id of ['ua-strikes-fill', 'ua-strikes-hit']) vis(id, showUaStrikes);
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
@@ -411,9 +423,10 @@ export function createMapView(container, geo, handlers = {}) {
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
     if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
     // an attack arrow before the areas below it, so that a tap on an arrow over the occupied area opens the arrow
-    if (showAttacks) {
-      const hit = map.queryRenderedFeatures(e.point, { layers: ['ru-attacks-hit', 'ru-attacks-fill'] })[0];
-      const a = hit && ATTACKS.find((x) => x.id === hit.properties.id);
+    if (showAttacks || showUaStrikes) {
+      const layers = [...(showAttacks ? ['ru-attacks-hit', 'ru-attacks-fill'] : []), ...(showUaStrikes ? ['ua-strikes-hit', 'ua-strikes-fill'] : [])];
+      const hit = map.queryRenderedFeatures(e.point, { layers })[0];
+      const a = hit && (hit.layer.id.startsWith('ua-') ? UA_STRIKES : ATTACKS).find((x) => x.id === hit.properties.id);
       if (a) { infobox(a, e.lngLat); return; }
     }
     // inside Crimea its own text; elsewhere the occupied area before the oblast borders
@@ -428,6 +441,8 @@ export function createMapView(container, geo, handlers = {}) {
   });
   map.on('mouseenter', 'places', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseenter', 'ru-attacks-hit', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseenter', 'ua-strikes-hit', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'ua-strikes-hit', () => { map.getCanvas().style.cursor = ''; });
   map.on('mouseleave', 'ru-attacks-hit', () => { map.getCanvas().style.cursor = ''; });
   map.on('mouseleave', 'places', () => { map.getCanvas().style.cursor = ''; });
   map.on('click', 'abroad', (e) => { if (e.features && e.features[0] && handlers.onAbroad) handlers.onAbroad(e.features[0].properties.id); });
@@ -590,9 +605,10 @@ export function createMapView(container, geo, handlers = {}) {
       refreshLabels();
       whenReady(applyToggles);
     },
-    /** The maps «Ukraina» and «Regioon»: Russia's attack directions on Ukraine. */
-    setAttacks(on) {
-      showAttacks = !!on;
+    /** Russia's attack directions on Ukraine (maps «Ukraina ja Venemaa» and «Regioon»), and where Ukraine's drones reach in
+     *  Russia (map «Ukraina ja Venemaa» only). */
+    setAttacks(on, ua = false) {
+      showAttacks = !!on; showUaStrikes = !!ua;
       refreshLabels();
       whenReady(applyToggles);
     },

@@ -28,7 +28,7 @@ import { COUNTIES } from './county-names.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
-const REGION_BOX = [-12, 34, 70, 76];      // lon0, lat0, lon1, lat1; wider than any view, so that its edge never shows
+const REGION_BOX = [-12, 34, 80, 76];      // lon0, lat0, lon1, lat1; wider than any view, so that its edge never shows (80° E: past Omsk, the farthest region the map «Ukraina ja Venemaa» names)
 const DETAIL_BOX = [19.5, 53, 35.5, 62];
 const NEAR_BOX = [20.5, 56.8, 29.6, 60.7];   // where Natural Earth land is needed for cutting Estonia's outline
 

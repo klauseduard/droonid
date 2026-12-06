@@ -602,3 +602,4 @@ svg.chain{font-size:15px}
 .tl-reset[hidden]{display:none}
 svg.tl-detail{cursor:crosshair}
 svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke-width:1}
+.lbl.ua-target{font:600 11px var(--font-mono);color:var(--violet);letter-spacing:.02em}

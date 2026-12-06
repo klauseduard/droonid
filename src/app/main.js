@@ -25,6 +25,7 @@ import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
+import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
@@ -52,7 +53,7 @@ const MAP_VIEWS = ['euroopa', 'ukraina', 'regioon', 'eesti'];
 /** The paragraph on Russia's attack directions as the second paragraph of a map's text, where a reader still sees it. */
 function withAttacks(html, view) {
   const i = html.indexOf('</p>') + 4;
-  return html.slice(0, i) + ATTACKS_TEXT[view] + html.slice(i);
+  return html.slice(0, i) + ATTACKS_TEXT[view] + (view === 'ukraina' ? UA_STRIKES_TEXT.html : '') + html.slice(i);
 }
 
 function showIntro() {
@@ -103,7 +104,7 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina', title: v.title, html: withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src] }); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina ja Venemaa', title: v.title, html: withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src, ...UA_STRIKES_TEXT.src] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -527,7 +528,7 @@ function showView(view, keepCamera) {
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     mapView.setRuNear(view === 'regioon');
-    mapView.setAttacks(view === 'ukraina' || view === 'regioon');
+    mapView.setAttacks(view === 'ukraina' || view === 'regioon', view === 'ukraina');
     mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
@@ -687,6 +688,7 @@ function buildLegend() {
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
     ruDrone: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--amber)" opacity=".35"/></svg>',
     ruMissile: '<svg viewBox="0 0 24 24"><path d="M1 11h15V7.5l7 4.5l-7 4.5V13H1z" fill="var(--amber)" opacity=".55"/></svg>',
+    uaStrike: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".38"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
     uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--ink)" fill-opacity=".2" stroke="var(--ink)" stroke-opacity=".75" stroke-width="1.2"/></svg>',
@@ -740,7 +742,7 @@ function start() {
       go('kaart', 'euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src]
+      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src, ...UA_STRIKES.flatMap((a) => a.src), ...UA_STRIKES_TEXT.src]
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onReady: () => { if (state.run) render(); },

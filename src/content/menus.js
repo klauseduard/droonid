@@ -3,7 +3,7 @@
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026' },
-  { id: 'ukraina', label: 'Ukraina', hint: 'okupeeritud ala, Krimm ja õhusõja paigad' },
+  { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala, Venemaa rünnakud ja Ukraina löögid' },
   { id: 'regioon', label: 'Regioon', hint: 'droonide lähenemissuunad Ukrainast Soome laheni' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },

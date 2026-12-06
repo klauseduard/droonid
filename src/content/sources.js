@@ -738,6 +738,86 @@ export const SOURCES = {
     "t": "Venemaa kaitseministeerium, Telegram, 17.11.2026: löögi sihtmärgid",
     "u": "https://t.me/mod_russia/69077"
   },
+  "modRu": {
+    "s": "Venemaa kaitseministeerium, 1.10.–30.11.2026",
+    "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)",
+    "u": "https://t.me/s/mod_russia"
+  },
+  "gs42879": {
+    "s": "Ukraina kindralstaap, 12.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 12.11.2026: Kirishi, Saratovi ja Omski naftatöötlemistehased",
+    "u": "https://t.me/GeneralStaffZSU/42879"
+  },
+  "gs42872": {
+    "s": "Ukraina kindralstaap, 11.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 11.11.2026: Ust-Luga sadam",
+    "u": "https://t.me/GeneralStaffZSU/42872"
+  },
+  "gs42911": {
+    "s": "Ukraina kindralstaap, 15.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 15.11.2026: Nižnekamsk",
+    "u": "https://t.me/GeneralStaffZSU/42911"
+  },
+  "gs42955": {
+    "s": "Ukraina kindralstaap, 20.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 20.11.2026: Kaleikino naftapumbajaam",
+    "u": "https://t.me/GeneralStaffZSU/42955"
+  },
+  "gs42981": {
+    "s": "Ukraina kindralstaap, 23.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 23.11.2026: Permi naftatöötlemistehas",
+    "u": "https://t.me/GeneralStaffZSU/42981"
+  },
+  "gs42995": {
+    "s": "Ukraina kindralstaap, 25.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 25.11.2026: Samara ja Sõzrani naftatöötlemistehased",
+    "u": "https://t.me/GeneralStaffZSU/42995"
+  },
+  "gs42520": {
+    "s": "Ukraina kindralstaap, 8.10.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 8.10.2026: Salavati naftakeemiakompleks",
+    "u": "https://t.me/GeneralStaffZSU/42520"
+  },
+  "gs42522": {
+    "s": "Ukraina kindralstaap, 8.10.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 8.10.2026: Omski naftatöötlemistehas",
+    "u": "https://t.me/GeneralStaffZSU/42522"
+  },
+  "meduzaKirishi": {
+    "s": "Meduza, 9.11.2026",
+    "t": "Meduza, 9.11.2026: Ukrainian drones strike Russia’s Leningrad region",
+    "u": "https://meduza.io/en/news/2026/11/09/ukrainian-drones-strike-russia-s-leningrad-region-sparking-fire-at-one-of-the-country-s-largest-oil-refineries"
+  },
+  "expertUstLuga": {
+    "s": "Ekspert, 11.11.2026",
+    "t": "Ekspert, 11.11.2026: Leningradi oblasti kuberner tulekahjust Ust-Luga sadamas",
+    "u": "https://expert.ru/news/gubernator-leningradskoy-oblasti-soobschil-o-pozhare-v-portu-ust-luga-iz-za-ataki-bpla"
+  },
+  "zonaNizhnekamsk": {
+    "s": "Mediazona, 15.11.2026",
+    "t": "Mediazona, 15.11.2026: droonid ründasid Nižnekamski tööstuspiirkonda",
+    "u": "https://zona.media/news/2026/11/15/nizhnekamsk"
+  },
+  "mtKaleikino": {
+    "s": "The Moscow Times, 19.11.2026",
+    "t": "The Moscow Times (vene keeles), 19.11.2026: Kaleikino naftapumbajaam",
+    "u": "https://ru.themoscowtimes.com/2026/11/19/ukrainskie-drony-udarili-po-odnomu-iz-klyuchevyh-uzlov-nefteprovodnoy-sistemy-a812414"
+  },
+  "mtSamara": {
+    "s": "The Moscow Times, 25.11.2026",
+    "t": "The Moscow Times (vene keeles), 25.11.2026: Samara ja Sõzrani naftatöötlemistehased",
+    "u": "https://ru.themoscowtimes.com/2026/11/25/ukraina-udarila-po-dvum-krupnym-neftezavodam-rosnefti-v-samarskoy-oblasti-a812875"
+  },
+  "kiOmsk": {
+    "s": "Kyiv Independent, 12.11.2026",
+    "t": "Kyiv Independent, 12.11.2026: Russia’s largest oil refinery slammed by drones 2,500 km from Ukraine",
+    "u": "https://kyivindependent.com/russias-largest-oil-refinery-slammed-by-drones-in-8-hr-attack-2-500-km-from-ukraine/"
+  },
+  "ngPerm": {
+    "s": "Novaja Gazeta Europe, 23.11.2026",
+    "t": "Novaja Gazeta Europe, 23.11.2026: rünnak Permi naftatöötlemistehasele",
+    "u": "https://novayagazeta.eu/articles/2026/11/23/vsu-nanesli-udar-po-npz-v-permi-odnomu-iz-krupneishikh-v-rossii-news"
+  },
   "milIrisSlm": {
     "s": "Kaitsevägi, 22.06.2026",
     "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",
