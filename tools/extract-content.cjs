@@ -47,7 +47,7 @@ const AAKRE_OLD = 'Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saan
 let record = html.slice(a, b).replace(/\n\s+/g, '\n').trim();
 if (!record.includes(AAKRE_OLD)) throw new Error('the alert record on Aakre has changed; check the note of 6.12.2026');
 // Aakre happened in 2025 by the public sources (see above), so the record says so after the minister's words
-record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus Aakre droon aga juba 24. augustil 2025.');
+record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus Aakre droon aga juba 24. augustil 2025, nii et 2026. aastal jäi teavitus andmata kahel korral.');
 if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two paragraphs on the alerts given so far');
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
 `// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from
