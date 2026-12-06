@@ -7,3 +7,7 @@ data/raw/
 # Screenshots from test runs
 .playwright-mcp/
 shots/
+# The snapshot of the author's original page; tools/extract-content.cjs reads it locally, and it is not published
+reference/
+# The server procedure, kept out of the public repository
+DEPLOYMENT-server.md

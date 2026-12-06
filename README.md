@@ -4,8 +4,10 @@ An educational model, in Estonian, of the Ukrainian long-range drones that have
 strayed into Estonian airspace in 2026. It is an independent work that stands
 on its own: it names its sources directly and does not refer to any other
 page. It started from the author's earlier page «Ukraina droonid Eesti
-õhuruumis», which is kept as `reference/page.html` for development only; the
-incident lists and the source list were copied from it by a script.
+õhuruumis». A snapshot of that page is kept locally as `reference/page.html`
+and is not part of this repository. `tools/extract-content.cjs` copied the
+incident lists and the source list from it into `src/content/`, which is
+committed, so the page builds without the snapshot.
 
 The header has three menus. **Kaardid** holds the map views, from wide to
 narrow. **Euroopa** shows drone incidents in countries that are not at war,
@@ -144,6 +146,14 @@ requests to Nominatim, 1.5 s apart. It needs the system command `unzip`.
 node tools/fetch-raw.mjs
 npm run data
 ```
+
+## Publication
+
+A push to `main` runs the tests, builds `site/` and publishes it on GitHub
+Pages at https://klauseduard.github.io/droonid/
+(`.github/workflows/pages.yml`). The public release is
+https://klauseduard.duckdns.org/droonid/ on the author's server, deployed by
+hand from the same build; the procedure is kept outside the repository.
 
 ## Map data
 
