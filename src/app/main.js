@@ -348,6 +348,27 @@ function showReadout() {
 const MONTHS = ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov'];
 function dayOfSeason(date) { return (Date.parse(date + 'T00:00:00Z') - Date.parse('2026-03-01T00:00:00Z')) / 864e5; }
 
+/**
+ * Centres of labels on one row for points xs (sorted), at least gap apart and inside [lo, hi]. Labels that would
+ * overlap form a group, spaced gap apart and centred on the mean of their points; groups merge until none overlap.
+ * Invariant: every pass either ends with no overlap or merges two groups, so it ends after at most xs.length passes.
+ */
+export function spreadLabels(xs, gap, lo, hi) {
+  let groups = xs.map((x) => [x]);
+  const place = (g) => {
+    const mean = g.reduce((a, b) => a + b, 0) / g.length, w = (g.length - 1) * gap;
+    const start = Math.min(Math.max(mean - w / 2, lo), hi - w);
+    return g.map((_, i) => start + i * gap);
+  };
+  for (let pass = 0; pass <= xs.length; pass++) {
+    const pos = groups.map(place);
+    const k = pos.findIndex((p, i) => i > 0 && p[0] - pos[i - 1][pos[i - 1].length - 1] < gap);
+    if (k < 0) return pos.flat();
+    groups.splice(k - 1, 2, groups[k - 1].concat(groups[k]));
+  }
+  return groups.map(place).flat();
+}
+
 function drawCalendar() {
   const W = 1000, x0 = 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
   let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="Juhtumid ajajoonel, märtsist novembrini 2026"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
@@ -357,16 +378,17 @@ function drawCalendar() {
     d += len;
   });
   h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/>`;
-  let lastX = -99, row = 0;
-  for (const inc of INCIDENTS) {
-    const x = X(dayOfSeason(inc.date));
-    row = x - lastX < 46 ? row + 1 : 0; lastX = x;
-    const y = 30 - row * 13, sel = inc.id === state.incident;
+  // the labels stay on one row: a group of dates too close for their labels spreads sideways around its dates, and a
+  // slanted line ties each label to its dot (25, 27 and 31 March lie within 14 units of the axis)
+  const items = INCIDENTS.map((inc) => ({ inc, x: X(dayOfSeason(inc.date)) })).sort((a, b) => a.x - b.x);
+  const lx = spreadLabels(items.map((it) => it.x), 40, x0 + 18, x1 - 18);
+  items.forEach(({ inc, x }, i) => {
+    const y = 30, sel = inc.id === state.incident, c = `var(${sel ? '--pick' : '--violet'})`;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
-      + `<line x1="${x}" y1="${y + 3}" x2="${x}" y2="52" stroke="var(${sel ? '--pick' : '--violet'})" stroke-width="1.2"/>`
-      + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="var(${sel ? '--pick' : '--violet'})" stroke="var(--paper)" stroke-width="1.5"/>`
-      + `<text x="${x}" y="${y}" text-anchor="middle">${inc.label}</text></g>`;
-  }
+      + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},52" fill="none" stroke="${c}" stroke-width="1.2"/>`
+      + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
+      + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label}</text></g>`;
+  });
   $('track').innerHTML = h + '</svg>';
   for (const g of $('track').querySelectorAll('.ev')) {
     g.addEventListener('click', () => selectIncident(g.dataset.id));
