@@ -46,6 +46,8 @@ test('every figure of the drone comparison names who states it, and every source
       if (f.lo != null) assert.ok(f.lo < f.v, `${m.id}.${key}: the lower end is not below the value`);
     }
     if (m.span) assert.ok(m.sizeWho, `${m.id}: a size without a source`);
+    // an estimated dimension is drawn dashed and must be called an estimate where its source is named
+    if (m.sizeEst) assert.ok(/hinnang/.test(m.sizeWho) && /hinnang/.test(m.planWho || ''), `${m.id}: an estimated size not called an estimate`);
     assert.ok(['ua', 'ru', 'def'].includes(m.origin), `${m.id}: origin ${m.origin}`);
   }
   assert.deepEqual(modelSources().filter((k) => !SOURCES[k]), []);

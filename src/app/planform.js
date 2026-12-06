@@ -59,12 +59,14 @@ export function blueprintSvg(m, label) {
   const left = 34, top = 8, vw = left + W + 8, vh = top + L + 34;
   const cx = left + W / 2, cy = top + L / 2;
   const fmt = (v) => String(v).replace('.', ',');
+  // a dimension that is an estimate gets «≈» and a dashed line
+  const est = (k) => (m.sizeEst || []).includes(k), ap = (k) => (est(k) ? '≈ ' : ''), dl = (k) => (est(k) ? 'dl est' : 'dl');
   const x0 = left, x1 = left + W, y0 = top, y1 = top + L;
-  const dims = `<path class="dl" d="M${f1(x0)} ${f1(y1 + 14)}H${f1(x1)}M${f1(x0)} ${f1(y1 + 8)}v12M${f1(x1)} ${f1(y1 + 8)}v12"/>`
-    + `<text class="dim" x="${f1(cx)}" y="${f1(y1 + 30)}" text-anchor="middle">${label.span} ${fmt(m.span)} m</text>`
-    + `<path class="dl" d="M${f1(x0 - 14)} ${f1(y0)}V${f1(y1)}M${f1(x0 - 20)} ${f1(y0)}h12M${f1(x0 - 20)} ${f1(y1)}h12"/>`
-    + `<text class="dim" transform="translate(${f1(x0 - 20)} ${f1(cy)}) rotate(-90)" text-anchor="middle">${label.length} ${fmt(m.length)} m</text>`;
+  const dims = `<path class="${dl('span')}" d="M${f1(x0)} ${f1(y1 + 14)}H${f1(x1)}M${f1(x0)} ${f1(y1 + 8)}v12M${f1(x1)} ${f1(y1 + 8)}v12"/>`
+    + `<text class="dim" x="${f1(cx)}" y="${f1(y1 + 30)}" text-anchor="middle">${label.span} ${ap('span')}${(m.dimText && m.dimText.span) || fmt(m.span)} m</text>`
+    + `<path class="${dl('length')}" d="M${f1(x0 - 14)} ${f1(y0)}V${f1(y1)}M${f1(x0 - 20)} ${f1(y0)}h12M${f1(x0 - 20)} ${f1(y1)}h12"/>`
+    + `<text class="dim" transform="translate(${f1(x0 - 20)} ${f1(cy)}) rotate(-90)" text-anchor="middle">${label.length} ${ap('length')}${(m.dimText && m.dimText.length) || fmt(m.length)} m</text>`;
   // planParts draws the nose to the right; a quarter turn to the left puts it up
   return `<svg class="cmp bp" width="${f1(vw)}" viewBox="0 0 ${f1(vw)} ${f1(vh)}" role="img" aria-label="${m.name}: ${label.span} ${fmt(m.span)} m, ${label.length} ${fmt(m.length)} m">`
-    + `<g class="sil ${m.origin}" transform="translate(${f1(cx)} ${f1(cy)}) rotate(-90)">${planParts(m, s)}</g>${dims}</svg>`;
+    + `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}" transform="translate(${f1(cx)} ${f1(cy)}) rotate(-90)">${planParts(m, s)}</g>${dims}</svg>`;
 }

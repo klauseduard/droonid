@@ -139,7 +139,7 @@ export function createTopics(stage, track, panel, handlers) {
     return `<p class="task">${m.role}</p>${drawing}<table class="specs">`
       + row(L.engine, m.engine ? { v: 1, text: m.engine.text, who: m.engine.who } : null)
       + row(L.speed, m.speed, 'km/h') + row(L.range, m.range, 'km') + row(L.warhead, m.warhead, 'kg')
-      + row(L.size, m.span ? { v: 1, text: m.length ? `${String(m.span).replace('.', ',')} m × ${String(m.length).replace('.', ',')} m` : `${COMPARE.dims.span} ${String(m.span).replace('.', ',')} m`, who: m.sizeWho } : null)
+      + row(L.size, m.span ? { v: 1, text: m.sizeText ? m.sizeText : m.length ? `${String(m.span).replace('.', ',')} m × ${String(m.length).replace('.', ',')} m` : `${COMPARE.dims.span} ${String(m.span).replace('.', ',')} m`, who: m.sizeWho } : null)
       + row(L.price, m.price, COMPARE.priceUnit) + '</table>' + (m.html || '');
   }
 

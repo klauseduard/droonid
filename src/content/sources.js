@@ -433,6 +433,31 @@ export const SOURCES = {
     "t": "Ukraina riiklik piirivalveteenistus, Wikimedia Commons: Gerbera rusud (CC BY 4.0)",
     "u": "https://commons.wikimedia.org/wiki/File:Гербера_копія.jpg"
   },
+  "aeronautFP1": {
+    "s": "aeronaut.media, 5.05.2026",
+    "t": "aeronaut.media, 5.05.2026: FP-1 drone: all about",
+    "u": "https://aeronaut.media/articles-en/en-fp-1-drone-all-about/"
+  },
+  "plwikiFP1": {
+    "s": "Poola Vikipeedia: FP-1",
+    "t": "Vikipeedia (poola keeles): FP-1",
+    "u": "https://pl.wikipedia.org/wiki/FP-1"
+  },
+  "nvFP1": {
+    "s": "NV, 10.11.2025",
+    "t": "NV, 10.11.2025: Ukraine fields the low-cost FP-1 long-range drone",
+    "u": "https://english.nv.ua/nation/ukraine-fields-the-low-cost-fp-1-long-range-drone-nv-discloses-the-uav-specs-50559428.html"
+  },
+  "ajSting": {
+    "s": "Al Jazeera, 4.05.2026",
+    "t": "Al Jazeera (AJLabs), 4.05.2026: What are Sting interceptor drones? (infograafik)",
+    "u": "https://www.aljazeera.com/wp-content/uploads/2026/05/INTERACTIVE-Sting-interceptor-drone-correction-1777887894.png"
+  },
+  "aeronautSting": {
+    "s": "aeronaut.media",
+    "t": "aeronaut.media: Sting UAV interceptor (Ukraine)",
+    "u": "https://aeronaut.media/articles-en/en-sting-uav-interceptor-ukraine/"
+  },
   "isisDecoy": {
     "s": "ISIS, 18.12.2024",
     "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",

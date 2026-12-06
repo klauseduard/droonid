@@ -86,9 +86,9 @@ export function createCompare(stage, bar, ui) {
         // length, the frame is as tall as the span at scale
         const known = m.span && m.length, W = known ? m.length * s : 110, half = m.span ? m.span * s / 2 : 30;
         const cell = Math.max(W, 130);
-        const body = known ? `<g class="sil ${m.origin}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
+        const body = known ? `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
         h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${m.name}</text>`
-          + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
+          + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.sizeText ? m.sizeText : m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
         x += cell + 36;
       }
       y = cy + tall / 2 + 50;
