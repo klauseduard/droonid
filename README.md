@@ -12,7 +12,12 @@ committed, so the page builds without the snapshot.
 The header has three menus. **Kaardid** holds the map views, from wide to
 narrow. **Euroopa** shows drone incidents in countries that are not at war,
 2022–2026, and some missiles and ships hit by drones; a chosen incident opens
-in a box over the map that the reader can drag aside. **Regioon** shows the route from Ukraine to the targets on the Gulf
+in a box over the map that the reader can drag aside. **Ukraina ja Venemaa**
+shows the occupied area of Ukraine and the air war between the two countries.
+Amber arrows show the directions from which Russia attacks, as Ukraine's Air
+Force names them; violet arrows show the Russian regions over which Russia's
+Ministry of Defence says it shot down Ukrainian drones. Both are counted by day
+over October and November 2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
 of Finland on a globe, and **Soome laht** the targets themselves and the
 incidents in Finland; a click on a Finnish mark shows Finland's position in
 the panel. **Eesti** shows the eight named incidents and the timeline of 2026.
@@ -168,7 +173,7 @@ the ground since 2014. `tools/build-data.mjs` moves the peninsula to Ukraine,
 because UN General Assembly resolution 68/262 affirms Ukraine's territorial
 integrity; a test checks that Simferopol and Sevastopol lie in Ukraine.
 
-The occupied area on the map «Ukraina» contains information from VIINA
+The occupied area on the map «Ukraina ja Venemaa» contains information from VIINA
 (Zhukov and Ayers, Georgetown University, https://github.com/zhukovyuri/VIINA),
 which is made available under the Open Database License (ODbL 1.0). VIINA gives
 a daily control status for each populated place; the model joins the cells of
