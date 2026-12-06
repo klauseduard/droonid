@@ -36,7 +36,7 @@ export const VIEWS = {
 <p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Menüüst «Lennud» saad valida näidislennu, rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
-<p>Mudel on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
+<p>Mudel on isiklik projekt, mitte ametlik väljaanne. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
@@ -256,7 +256,7 @@ export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass:
 /** Shown in a box on every visit until the reader closes it, as in the author's game «Auvere läheb katki». */
 export const NOTICE = {
   title: 'Enne kui alustad',
-  html: '<p>Mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on sõltumatu visualiseering ega ole Kaitseministeeriumi ega kaitseväe materjal. Tellija ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, mudeli lendudes kui ka tekstides.</p>'
+  html: '<p>Mudeli koostas minu palvel tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on minu isiklik projekt, mitte ametlik väljaanne. Ma ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, mudeli lendudes kui ka tekstides.</p>'
     + '<p>Lennud on näited ja ligikaudsed rekonstruktsioonid, mitte droonide tegelikud teekonnad. Iga väite juures on nimetatud selle allikas.</p>',
   ok: 'Sain aru'
 };
