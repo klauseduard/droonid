@@ -158,11 +158,12 @@ function buildStyle(c, data) {
       { id: 'region-lakes', type: 'fill', source: 'region-lakes', maxzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
       { id: 'region-lines', type: 'line', source: 'region-lines', maxzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.8 } },
       // the Ukraine view: the occupied area filled (VIINA, by populated places), Crimea and the four claimed oblasts as
-      // outlines, the oblasts also hatched (their borders, not the front)
-      { id: 'ua-areas-fill', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'id'], 'okup', 0.34, 0.01] } },
-      { id: 'ua-areas-hatch', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'annekt'], paint: { 'fill-pattern': 'hatch-amber' } },
-      { id: 'ua-areas-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['!=', ['get', 'id'], 'okup'], paint: { 'line-color': c.amber, 'line-width': 1.3, 'line-dasharray': [3, 2] } },
-      { id: 'ua-occupied-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'okup'], paint: { 'line-color': c.amber, 'line-width': 1.6 } },
+      // outlines, the oblasts also hatched (their borders, not the front). A territorial status, so a neutral grey of low
+      // strength; amber stays for Russia's military activity, such as the attack arrows drawn over it.
+      { id: 'ua-areas-fill', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, paint: { 'fill-color': c.ink, 'fill-opacity': ['match', ['get', 'id'], 'okup', 0.2, 0.01] } },
+      { id: 'ua-areas-hatch', type: 'fill', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'annekt'], paint: { 'fill-pattern': 'hatch-grey' } },
+      { id: 'ua-areas-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['!=', ['get', 'id'], 'okup'], paint: { 'line-color': c.muted, 'line-width': 1.3, 'line-dasharray': [3, 2] } },
+      { id: 'ua-occupied-line', type: 'line', source: 'ua-areas', layout: { visibility: 'none' }, filter: ['==', ['get', 'id'], 'okup'], paint: { 'line-color': c.ink, 'line-width': 1.2, 'line-opacity': 0.75 } },
       { id: 'detail-sea', type: 'fill', source: 'detail-sea', minzoom: DETAIL_Z, paint: { 'fill-color': c.water, 'fill-antialias': false } },
       { id: 'detail-land', type: 'fill', source: 'detail-countries', minzoom: DETAIL_Z, paint: { 'fill-color': landBy, 'fill-antialias': false } },
       { id: 'ee-land', type: 'fill', source: 'ee-land', minzoom: DETAIL_Z, paint: { 'fill-color': c.landEE, 'fill-antialias': false } },
@@ -253,7 +254,7 @@ export function createMapView(container, geo, handlers = {}) {
   if (!maplibregl) throw new Error('MapLibre GL JS did not load');
   let colors = palette();
   let icons = makeIcons(colors);
-  let patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber) };
+  let patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber), 'hatch-grey': hatch(colors.muted) };
   const data = staticData(geo);
   // sources that change while the page runs
   const dyn = { zones: EMPTY, plan: EMPTY, trails: EMPTY, links: EMPTY, tracklinks: EMPTY, marks: EMPTY, incidents: EMPTY, abroad: EMPTY, ghosts: EMPTY, tracks: EMPTY, drones: EMPTY, fighters: EMPTY };
@@ -610,7 +611,7 @@ export function createMapView(container, geo, handlers = {}) {
     },
     /** Redraw everything in the colours of the current theme. */
     retheme() {
-      colors = palette(); icons = makeIcons(colors); patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber) };
+      colors = palette(); icons = makeIcons(colors); patterns = { 'hatch-alert': hatch(colors.alert), 'hatch-amber': hatch(colors.amber), 'hatch-grey': hatch(colors.muted) };
       map.setStyle(buildStyle(colors, Object.assign({}, data, dyn)));
       map.once('styledata', applyToggles);
     },
