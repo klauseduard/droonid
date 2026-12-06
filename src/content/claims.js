@@ -61,7 +61,7 @@ export const CLAIMS = [
     "when": "06.04",
     "date": "2026-04-06",
     "actor": "ru",
-    "text": "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et vastasel korral tuleb neil vastusega arvestada.",
+    "text": "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada.",
     "src": [
       "rtviZakharova",
       "reb"
@@ -72,7 +72,7 @@ export const CLAIMS = [
     "when": "08.04",
     "date": "2026-04-08",
     "actor": "ee",
-    "text": "Läti välisministeerium ütleb uurivale väljaandele Re:Baltica, et pole Venemaalt midagi saanud.",
+    "text": "Läti välisministeerium ütleb uurivale väljaandele Re:Baltica, et ei ole Venemaalt midagi saanud.",
     "src": [
       "reb"
     ]
@@ -162,7 +162,7 @@ export const CLAIMS = [
   }
 ];
 
-export const CLAIM_OPENING = "<p>2026. aasta märtsis kukkus mõne päeva jooksul Ukraina droone Leedus, Lätis ja Eestis. Sellest ajast peale on Venemaa ametiisikud ja riigimeedia väitnud, et Balti riigid lubavad Ukrainal kasutada oma õhuruumi ja on seega rünnakutes kaasosalised. Kolme riigi valitsused on väite korduvalt tagasi lükanud. Mais tegid seda ühiselt ka Põhjamaade ja Balti riikide välisministrid. Ukraina välisministeerium on kinnitanud, et ükski neist riikidest ei ole luba andnud ja Ukraina ei ole seda ka taotlenud.</p>\n<p>Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis. See ilmus esmalt Telegramis ja jõudis sealt vähem kui tunniga riigitelevisiooni. Mõlemas näidati sarnast kaarti. Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike, et vastasel korral tuleb neil Venemaa vastusega arvestada. Läti kaitseministeerium nimetas toimunut koordineeritud infooperatsiooniks, Eesti välisministeerium desinformatsioonikampaaniaks. Ajajoonel on väite käik ja sellele antud vastused.</p>";
+export const CLAIM_OPENING = "<p>2026. aasta märtsis kukkus mõne päeva jooksul Ukraina droone Leedus, Lätis ja Eestis. Sellest ajast peale on Venemaa ametiisikud ja riigimeedia väitnud, et Balti riigid lubavad Ukrainal kasutada oma õhuruumi ja on seega rünnakutes kaasosalised. Kolme riigi valitsused on väite korduvalt tagasi lükanud. Mais tegid seda ühiselt ka Põhjamaade ja Balti riikide välisministrid. Ukraina välisministeerium on kinnitanud, et ükski neist riikidest ei ole luba andnud ja Ukraina ei ole seda ka taotlenud.</p>\n<p>Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis. See ilmus esmalt Telegramis ja jõudis sealt vähem kui tunniga riigitelevisiooni. Mõlemas näidati sarnast kaarti. Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku Venemaa vastuse eest. Läti kaitseministeerium nimetas toimunut koordineeritud infooperatsiooniks, Eesti välisministeerium desinformatsioonikampaaniaks. Ajajoonel on väite käik ja sellele antud vastused.</p>";
 
 export const CLAIM_AFTER = "<p>Väide on aja jooksul muutunud. Märtsis räägiti ametlikult avatud õhuruumist, aprillis kaasosalusest ja läbitavate riikide nõusolekust, novembris varjatud loast. Detsembris pidi kaitsevägi tagasi lükkama juba väite, et droonid startivad Balti riikidest või Soomest.</p>\n<p>Eestis hinnatakse väidet erinevalt. Riigikantselei tellitud Emori küsitluses pidas 2026. aasta juunis 44 protsenti elanikest Venemaa mõjutustegevuseks väidet, nagu lubaks Eesti kasutada oma õhuruumi Venemaa ründamiseks. 31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.</p>";
 

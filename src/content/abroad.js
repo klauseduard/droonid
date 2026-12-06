@@ -103,7 +103,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei ole avalikest allikatest selge.",
+    "text": "Ründedroon kukkus põllule ja plahvatas. Kaitsepolitsei hinnangul oli see Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Kaitseministri postitus loetleb Aakre leiu aga 2026. aasta juhtumite seas; kumb aastaarv on õige, ei selgu allikatest, mida selle mudeli jaoks loeti.",
     "src": [
       "errAakre",
       "errAakre2",
@@ -629,7 +629,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul olid Eesti õhuruumi sisenenud droonid Ust-Lugat rünnanud Ukraina droonid. Itaalia hävitaja rakett Leedus ei tabanud.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Itaalia hävitaja rakett Leedus ei tabanud.",
     "src": [
       "herem",
       "err1111",
