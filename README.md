@@ -227,9 +227,12 @@ and Crimea are drawn from Natural Earth's public-domain admin-1 file.
 - three.js and OrbitControls: MIT, `vendor-dl/licenses/three.js-LICENSE.txt`.
 - Bricolage Grotesque, JetBrains Mono and Literata: SIL Open Font License 1.1,
   `vendor-dl/licenses/*-OFL.txt`.
-- Eight photos in the panel (drone classes, two missiles, three means of
-  defence): public domain as works of the US federal government, and one CC0
-  photo of the Dutch Ministry of Defence. `src/content/img/README.md` lists
-  each file, its author and the basis; a test checks that every photo is
-  public domain or CC0 and links its Commons page.
+- Fourteen photos in the panel (drone classes, drone models, two missiles,
+  three means of defence), all from Wikimedia Commons: public domain (mostly
+  works of the US federal government, and one of the Finnish police), CC0, or
+  CC BY 4.0. For a CC BY photo the credit line names the author, links the
+  licence and says what was changed. `src/content/img/README.md` lists each
+  file, its author and the basis; a test checks the licence, the credit and the
+  link to the Commons page. `src/content/img/large/` holds 1280 px copies that
+  the site loads only when a reader opens a photo.
 - The portrait of Putin: CC BY 4.0, Kremlin; see `src/content/img/README.md`.
