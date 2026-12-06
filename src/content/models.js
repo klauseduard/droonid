@@ -32,7 +32,7 @@ export const MODELS = [
     src: ['milLiutyi21', 'ukrob2022', 'milLiutyi', 'kpLiutyi', 'kp0608'] },
   { id: 'fp1', name: 'FP-1', origin: 'ua', kind: 'wing', role: 'Kaugmaa ründedroon',
     span: 6, length: 3.5, sizeEst: ['length'], sizeText: '6,0 m × ≈ 3,5 m',
-    sizeWho: 'tiivaulatus: tootja Fire Point (koduleht, 2026); Militarnyi kirjutas 2026. aasta märtsis umbes 2,5-meetrisest tiivaulatusest. Pikkust tootja ei avalda; umbes 3,5 m on aeronaut.media ja Poola Vikipeedia andmetel, kes viitab Vene veebilehele avia.pro, mis annab tiivaulatuseks 2,5 m. Pikkus on seega hinnang',
+    sizeWho: 'tiivaulatus: tootja Fire Point (koduleht, 2026); Militarnyi kirjutas 2026. aasta märtsis umbes 2,5-meetrisest tiivaulatusest. Pikkust tootja ei avalda; aeronaut.media ja Poola Vikipeedia andmetel on see umbes 3,5 m, kusjuures Vikipeedia viitab Vene veebilehele avia.pro, mis annab tiivaulatuseks 2,5 m. Pikkus on seega hinnang',
     plan: [
       { pts: [[0.33, 0], [0.33, 0.28], [0.36, 0.5], [0.45, 0.5], [0.47, 0.28], [0.47, 0]] },  // a straight wing, tapered outboard
       { pts: [[0.4, 0.085], [0.4, 0.1], [0.92, 0.1], [0.92, 0.085]], apart: true },         // the two tail booms
@@ -128,7 +128,7 @@ export const MODELS = [
     src: ['hurGerbera2', 'gerbera2'] },
   { id: 'sting', name: 'Sting', origin: 'def', kind: 'quad', role: 'Püüdurdroon, kasutusel Ukrainas',
     span: 0.4, length: 0.4, sizeEst: ['span'], sizeText: '≈ 0,4 m × 0,3–0,45 m', dimText: { length: '0,3–0,45' },
-    sizeWho: 'pikkus 30–45 cm: Al Jazeera (infograafik, 2026); aeronaut.media hindab joonistel 30–35 cm. Laiust ei avalda keegi; umbes 0,4 m on selle mudeli hinnang fotode põhjal',
+    sizeWho: 'pikkus 30–45 cm: Al Jazeera (infograafik, 2026); aeronaut.media hindab joonistel 30–35 cm. Laiust ei leidunud allikates, mida selle mudeli jaoks loeti; umbes 0,4 m on selle mudeli hinnang fotode põhjal',
     plan: [
       { pts: [[0.38, 0], [0.4, 0.32], [0.54, 0.32], [0.56, 0]] },                            // the small wings
       { pts: [[0.62, 0], [0.62, 0.44], [0.7, 0.44], [0.7, 0]] },                             // the pylon of the four rotors
