@@ -6,7 +6,7 @@ import { palette } from './theme.js';
 import { makeIcons, hatch, imageData, ICON_PIXEL_RATIO } from './icons.js';
 import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { ATTACKS } from '../content/ruattacks.js';
-import { angDiff, bearingDeg, densify, destination, distKm, interpolate } from '../sim/geo.js';
+import { along, angDiff, bearingDeg, densify, destination, distKm, interpolate, lineLengthKm } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD } from '../content/abroad.js';
@@ -65,17 +65,42 @@ function circle(c, rKm, n = 72) {
   return ring;
 }
 
-/** A band as a ribbon with an arrow head. The last point of the band is the tip of the arrow. */
-function ribbon(band, halfKm) {
+/** A band as a ribbon with an arrow head. The last point of the band is the tip of the arrow; headX is the head's
+ *  half-width as a multiple of the ribbon's. */
+function ribbon(band, halfKm, headX = 2.1) {
   const body = band.slice(0, -1), tip = band[band.length - 1], left = [], right = [];
   body.forEach((p, i) => {
     const brg = bearingDeg(body[Math.max(0, i - 1)], i < body.length - 1 ? body[i + 1] : tip);
     left.push(destination(p, brg - 90, halfKm)); right.push(destination(p, brg + 90, halfKm));
   });
   const last = body[body.length - 1], brg = bearingDeg(last, tip);
-  const ring = [...left, destination(last, brg - 90, halfKm * 2.1), tip, destination(last, brg + 90, halfKm * 2.1), ...right.reverse()];
+  const ring = [...left, destination(last, brg - 90, halfKm * headX), tip, destination(last, brg + 90, halfKm * headX), ...right.reverse()];
   ring.push(ring[0]);
   return ring;
+}
+
+/** A smooth curve through the points (Catmull–Rom), n samples per segment, in the same style as the bands. */
+function smooth(points, n = 12) {
+  if (points.length < 3) return points;
+  const P = [points[0], ...points, points[points.length - 1]], out = [];
+  for (let i = 1; i < P.length - 2; i++) {
+    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
+/** An attack arrow: a smooth body and a head of about three half-widths, so that wide and narrow arrows keep the same
+ *  proportions; a thin missile arrow gets a relatively wider head, so that it still reads as an arrow. */
+function attackRibbon(a) {
+  const line = smooth(a.path), len = lineLengthKm(line);
+  const missile = a.kind === 'rakett', head = Math.min(len * 0.3, missile ? 32 : a.halfKm * 3.4 + 20);
+  const cut = along(line, len - head);
+  return ribbon([...line.slice(0, cut.index + 1), cut.point, line[line.length - 1]], a.halfKm, missile ? 3.4 : 2.1);
 }
 
 function staticData(geo) {
@@ -107,8 +132,8 @@ function staticData(geo) {
     'ua-areas': fc([geo.region.ukraine.claimed, geo.region.ukraine.occupied, geo.region.ukraine.crimea]),
     // Russia's attack directions on Ukraine: ribbons as wide as the Ukrainian approach directions at most, and their
     // centre lines, which a tap is tested against so that a thin missile arrow can be hit on a phone
-    'ru-attacks': fc(ATTACKS.map((a) => feat({ type: 'Polygon', coordinates: [ribbon(a.path, a.halfKm)] }, { id: a.id, kind: a.kind }))),
-    'ru-attacks-hit': fc(ATTACKS.map((a) => line(a.path, { id: a.id })))
+    'ru-attacks': fc(ATTACKS.map((a) => feat({ type: 'Polygon', coordinates: [attackRibbon(a)] }, { id: a.id, kind: a.kind }))),
+    'ru-attacks-hit': fc(ATTACKS.map((a) => line(smooth(a.path), { id: a.id })))
   };
 }
 
@@ -150,9 +175,9 @@ function buildStyle(c, data) {
       { id: 'limit', type: 'line', source: 'limit', minzoom: DETAIL_Z, paint: { 'line-color': c.teal, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
       { id: 'border-ru', type: 'line', source: 'border-ru', minzoom: DETAIL_Z, paint: { 'line-color': c.ink, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
       { id: 'bands', type: 'fill', source: 'bands', paint: { 'fill-color': c.violet, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.17, 6.4, 0.07] } },
-      { id: 'ru-attacks-fill', type: 'fill', source: 'ru-attacks', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'kind'], 'rakett', 0.14, 0.3] } },
-      { id: 'ru-attacks-line', type: 'line', source: 'ru-attacks', layout: { visibility: 'none' }, filter: ['==', ['get', 'kind'], 'droon'], paint: { 'line-color': c.amber, 'line-width': 1 } },
-      { id: 'ru-missiles-line', type: 'line', source: 'ru-attacks', layout: { visibility: 'none' }, filter: ['==', ['get', 'kind'], 'rakett'], paint: { 'line-color': c.amber, 'line-width': 1.4, 'line-dasharray': [3, 2] } },
+      // as the bands: no outline. They show only on the two widest maps, so they need no fading by zoom, and they are a
+      // little stronger than the bands, so that they still read over the amber occupied area
+      { id: 'ru-attacks-fill', type: 'fill', source: 'ru-attacks', layout: { visibility: 'none' }, paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'kind'], 'rakett', 0.6, 0.38] } },
       { id: 'ru-attacks-hit', type: 'line', source: 'ru-attacks-hit', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 18, 'line-opacity': 0.001 } },
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
@@ -334,7 +359,7 @@ export function createMapView(container, geo, handlers = {}) {
     vis('abroad', abroadState.visible || showRuNear);
     vis('zones-fill', !abroadState.visible && !showUkraine); vis('zones-line', !abroadState.visible && !showUkraine); vis('places', !abroadState.visible);
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
-    for (const id of ['ru-attacks-fill', 'ru-attacks-line', 'ru-missiles-line', 'ru-attacks-hit']) vis(id, showAttacks);
+    for (const id of ['ru-attacks-fill', 'ru-attacks-hit']) vis(id, showAttacks);
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];

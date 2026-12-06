@@ -4,12 +4,13 @@
 //
 // The Air Force gives no drone numbers per direction, so the width of an arrow shows how often a direction was named,
 // not how many drones came from it: 54–59 nights the width of the Ukrainian approach directions in the regional view,
-// 41–46 nights narrower, 19–28 nights narrower still. Missiles are thin dashed arrows. Each arrow starts at the town or
+// 41–46 nights narrower, 19–28 nights narrower still. Missiles are thin arrows. The arrows are drawn as the Ukrainian
+// approach directions are: a smooth curve, a head in proportion to the width, no outline. Each arrow starts at the town or
 // area that the Air Force names, never at a launch site, and its shape and tip are assumptions of this model: they show
 // a direction into Ukraine, not a route or a target. A test checks that every arrow starts in Russia or in occupied
 // Ukraine and ends in Ukraine outside the occupied area.
 
-const halfKm = (kind, nights) => (kind === 'rakett' ? 5 : nights >= 54 ? 24 : nights >= 41 ? 17 : 11);
+const halfKm = (kind, nights) => (kind === 'rakett' ? 3.5 : nights >= 54 ? 24 : nights >= 41 ? 17 : 11);
 const arrow = (a) => Object.assign(a, { halfKm: halfKm(a.kind, a.nights) });
 
 export const ATTACKS = [
@@ -52,7 +53,7 @@ export const ATTACKS = [
     src: ['kpszsu', 'kpszsu100252', 'militarnyiExpand']
   }),
   arrow({
-    id: 'satalovo', kind: 'droon', nights: 28, label: 'Šatalovo', path: [[32.48, 54.34], [33.0, 53.1], [32.1, 51.85], [31.4, 51.35]],
+    id: 'satalovo', kind: 'droon', nights: 28, label: 'Šatalovo', path: [[32.48, 54.34], [32.95, 52.85], [31.5, 51.4]],
     title: 'Šatalovo, Venemaa: droonid',
     html: '<p>Ukraina õhuvägi nimetas Šatalovo suunda 61 ööst 28 öö kokkuvõttes. Šatalovo lennuväli asub Venemaal Smolenski oblastis. Väljaanne Militarnyi kirjutas 5. veebruaril 2026 satelliidipildile viidates, et sealset Shahedi stardipaika laiendatakse ja korraga saab sealt startida vähemalt 22 drooni.</p>',
     src: ['kpszsu', 'kpszsu83855', 'militarnyiExpand']
@@ -85,7 +86,7 @@ export const ATTACKS = [
 
 /** The paragraph in the panel of the maps «Ukraina» and «Regioon»: what the arrows show, and what they do not. */
 export const ATTACKS_TEXT = {
-  ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Õhuvägi nimetab suunad oma hommikustes kokkuvõtetes; selle mudeli loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu igal ööl. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad katkendjoonega nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
+  ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Õhuvägi nimetab suunad oma hommikustes kokkuvõtetes; selle mudeli loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu igal ööl. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
     + '<p>USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Venemaa kaitseministeerium teatab samadel öödel täppisrelvadega antud löökidest ja nimetab sihtmärke, näiteks 17. novembril ettevõtteid Kiievis ja Zaporižžjas, kuid mitte stardipaiku.</p>',
   regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab; lähemalt kaardil «Ukraina». USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes tähistavad Vene droone, mis on nendesse riikidesse jõudnud.</p>',
   src: ['kpszsu', 'isisOct26', 'modRu1711']

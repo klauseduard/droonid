@@ -613,8 +613,8 @@ function buildLegend() {
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
     band: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".3"/></svg>',
-    ruDrone: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--amber)" fill-opacity=".3" stroke="var(--amber)" stroke-width="1"/></svg>',
-    ruMissile: '<svg viewBox="0 0 24 24"><path d="M1 10.5h15V8l6 4l-6 4v-2.5H1z" fill="var(--amber)" fill-opacity=".14" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="2.5 1.6"/></svg>',
+    ruDrone: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--amber)" opacity=".35"/></svg>',
+    ruMissile: '<svg viewBox="0 0 24 24"><path d="M1 11h15V7.5l7 4.5l-7 4.5V13H1z" fill="var(--amber)" opacity=".55"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
     uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--amber)" fill-opacity=".36" stroke="var(--amber)" stroke-width="1.6"/></svg>',
