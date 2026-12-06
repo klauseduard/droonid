@@ -329,16 +329,48 @@ export function createBorderScene(root, canvas, labelBox) {
     needs = true;
   }
 
+  /**
+   * Fit the camera to a box of the scene [x0, x1, y0, y1, z0, z1], looking along dir (from the target to the camera):
+   * the shortest distance at which every corner projects inside the picture with a margin, and the target shifted so
+   * that the box sits in the middle. Bisection on the distance, two passes for the centring.
+   */
+  function fitCamera(dir, box) {
+    const corners = [];
+    for (const x of [box[0], box[1]]) for (const y of [box[2], box[3]]) for (const z of [box[4], box[5]]) corners.push(new THREE.Vector3(x, y, z));
+    const target = new THREE.Vector3((box[0] + box[1]) / 2, (box[2] + box[3]) / 2, (box[4] + box[5]) / 2), v = new THREE.Vector3();
+    const at = (D) => { camera.position.copy(target).addScaledVector(dir, D); camera.lookAt(target); camera.updateMatrixWorld(); };
+    const fits = (D) => { at(D); return corners.every((c) => { v.copy(c).project(camera); return v.z < 1 && Math.abs(v.x) <= 0.93 && Math.abs(v.y) <= 0.88; }); };
+    let D = 60;
+    for (let pass = 0; pass < 3; pass++) {
+      let lo = 4, hi = 500;
+      for (let k = 0; k < 32; k++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
+      D = hi; at(D);
+      // the projected box's middle, moved to the middle of the picture
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const c of corners) { v.copy(c).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+      const hh = Math.tan(camera.fov * Math.PI / 360) * D, hw = hh * camera.aspect;
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+      target.addScaledVector(right, (x0 + x1) / 2 * hw).addScaledVector(up, (y0 + y1) / 2 * hh);
+    }
+    at(D);
+    controls.target.copy(target);
+    return D;
+  }
+
   function placeCamera() {
-    // the distance grows on a narrow stage, so that the ground stays inside the picture; the gun's question is local,
-    // so its mode looks closer at the gun
-    // a wide, low stage (the 3D overview above the figure) brings the camera closer, since the width has room to spare
-    const k = camera.aspect > 1.45 ? Math.max(0.6, 1.45 / camera.aspect + 0.15) : Math.max(1, 1.45 / Math.max(0.5, camera.aspect));
-    camera.fov = 34;
-    if (st && st.mode === 'kahur') { camera.position.set(-9 * k, 22 * k, 26 * k); controls.target.set(GUN.x, -0.4, -GUN.y + 1); }
-    else { camera.position.set(-20 * k, 34 * k, 60 * k); controls.target.set(0, -1.5, 1); }
-    controls.maxDistance = camera.position.distanceTo(controls.target) * 1.5;
-    camera.updateProjectionMatrix();
+    camera.fov = 34; camera.updateProjectionMatrix();
+    const top = Math.max(100, st ? st.altM : 80) * V + 0.6;
+    let D;
+    if (st && st.mode === 'kahur') {
+      // the gun's question is local: the box around the gun out to its range and a little beyond
+      const r = GUN.rangeKm + 1.6;
+      D = fitCamera(new THREE.Vector3(-9, 22, 26).normalize(), [GUN.x - r, GUN.x + r, -drop(GUN.x, GUN.y) - 0.6, top, -(GUN.y + r), -(GUN.y - r)]);
+    } else {
+      // the whole ground, from the bottom of its cut edge to the 100 m frame or the flight altitude
+      const bottom = -drop(EXT.x1, EXT.y0) - 1.4;
+      D = fitCamera(new THREE.Vector3(-20, 34, 60).normalize(), [EXT.x0, EXT.x1, bottom, top, -EXT.y1, -EXT.y0]);
+    }
+    controls.minDistance = D * 0.35; controls.maxDistance = D * 1.5;
     controls.update();
     needs = true;
   }

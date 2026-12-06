@@ -18,7 +18,7 @@ const XMAX = 45;   // km from the radar: the far edge of the invented ground in 
 /** The cross-section from the radar towards the drone at st.u. */
 export function radarFigure(st) {
   // a phone gets a narrower drawing, so that its text stays readable when the figure is scaled to the screen
-  const W = st.narrow ? 560 : 1000, H = st.narrow ? 380 : 240, L = st.narrow ? 58 : 70, R = 20, T = 26, B = 46, PW = W - L - R, PH = H - T - B;
+  const W = st.narrow ? 560 : 1000, H = st.narrow ? 380 : st.figRatio ? Math.round(Math.min(306, Math.max(165, 1000 * st.figRatio))) : 240, L = st.narrow ? 58 : 70, R = 20, T = 26, B = 46, PW = W - L - R, PH = H - T - B;
   const d = along(st.u), p = d.p, s = radarSees(p, st.altM, st.antennaM), dKm = s.radarKm;
   const ymin = -dropM(XMAX) - 15, ymax = Math.ceil(Math.max(160, st.altM * 1.25, st.antennaM + 80) / 50) * 50;
   const X = (x) => L + x / XMAX * PW, Y = (m) => T + (ymax - m) / (ymax - ymin) * PH;

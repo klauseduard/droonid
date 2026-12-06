@@ -68,8 +68,9 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .border[hidden]{display:none}
 .border-3d{position:relative;flex:1 1 auto;min-height:0}
 .bz-back{display:none}
-/* the figure takes a fixed 40 % of the stage and scales to fit it, so that the 3D overview keeps 60 % */
-.border-fig{flex:0 0 40%;min-height:230px;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);border-top:1px solid var(--line);padding:7px var(--gutter-r) 6px var(--gutter-l)}
+/* the figure takes the height it needs, at most about 36 % of the stage (src/app/borderview.js scales it down to fit),
+   and the 3D overview takes the rest */
+.border-fig{flex:0 0 auto;overflow:hidden;background:var(--paper);border-top:1px solid var(--line);padding:7px var(--gutter-r) 6px var(--gutter-l)}
 .border.no3d .border-3d{display:none}
 .border.no3d .border-fig{max-height:none;flex:1 1 auto;border-top:0}
 .bz-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
@@ -79,9 +80,9 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .bz-steps .btn{padding:3px 10px;font-size:13px}
 .bz-toggle{display:none}
 .bz-step-text{margin:6px 0 0;font:13.5px/1.4 var(--font-display);color:var(--ink)}
-.bz-figs{flex:1 1 auto;min-height:0;display:flex;gap:14px;margin-top:4px;justify-content:center}
-.bz-svg{display:block;width:100%;height:100%}
-.bz-figs.two .bz-plan{flex:0 0 auto;width:auto;aspect-ratio:1} .bz-figs.two .bz-arcfig{flex:1 1 auto;min-width:0}
+.bz-figs{display:flex;gap:14px;margin-top:4px;justify-content:center;align-items:flex-end}
+.bz-svg{display:block;width:100%;height:auto;min-width:0}
+.bz-figs.two .bz-plan{flex:0 1 32%} .bz-figs.two .bz-arcfig{flex:1 1 66%}
 .bz-note{margin:4px 0 0;font:11.5px/1.4 var(--font-display);color:var(--muted)}
 .bz-grid{stroke:var(--line);stroke-width:1} .bz-grid.zero{stroke:var(--muted);stroke-dasharray:3 3}
 .bz-tick,.bz-axis{font:11px var(--font-mono);fill:var(--muted)} .bz-tickline{stroke:var(--muted)}

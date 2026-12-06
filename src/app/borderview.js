@@ -28,6 +28,9 @@ export function createBorderView({ root, stage3d, canvas, labels, fig }) {
   const phone = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
   function render() {
     st.narrow = !!(phone && phone.matches);
+    // the proportions of the space the figure gets on a wide screen, so that the cross-section can fill it
+    const w = fig.clientWidth - 30, hAvail = root.clientHeight * 0.36 - (step ? 86 : 62);
+    st.figRatio = w > 100 && hAvail > 60 ? hAvail / w : null;
     const s = statusOf(st), list = steps(), texts = BZ.steps[st.mode];
     let h = `<div class="bz-head"><p class="bz-status ${s.ok ? 'ok' : 'no'}" role="status">${BZ.status[s.key]}</p>`
       + `<div class="bz-steps" role="group" aria-label="${BZ.stepsLabel}"><span>${BZ.stepsLabel}</span>`
@@ -41,8 +44,23 @@ export function createBorderView({ root, stage3d, canvas, labels, fig }) {
     for (const b of fig.querySelectorAll('[data-bzstep]')) b.addEventListener('click', () => api.step(b.dataset.bzstep));
     const t = fig.querySelector('[data-bz3d]');
     if (t) t.addEventListener('click', () => toggle3d(true));
+    fit();
     if (scene) scene.update(st);
   }
+
+  /** On a wide screen the figure may take at most 36 % of the stage: a figure that would be taller is drawn smaller,
+   *  keeping its proportions, so that the 3D overview keeps the rest. A phone shows the figure at its natural size. */
+  function fit() {
+    const svgs = [...fig.querySelectorAll('.bz-svg')];
+    for (const s of svgs) { s.style.height = ''; s.style.flex = ''; }
+    if (st.narrow || root.classList.contains('no3d')) return;
+    const figs = fig.querySelector('.bz-figs'), avail = root.clientHeight * 0.36 - (figs.getBoundingClientRect().top - fig.getBoundingClientRect().top) - 8;
+    for (const s of svgs) {
+      const vb = s.viewBox.baseVal, natural = s.getBoundingClientRect().width * vb.height / vb.width;
+      if (natural > avail && avail > 60) { s.style.flex = `0 0 ${Math.round(avail * vb.width / vb.height)}px`; s.style.height = Math.round(avail) + 'px'; }
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { if (visible) fit(); }).observe(root);
 
   /** On a phone the figure comes first; the 3D overview replaces it on request, with a button back. */
   function toggle3d(on) {
