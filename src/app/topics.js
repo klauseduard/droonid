@@ -12,6 +12,7 @@ import { TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
+import { blueprintSvg } from './planform.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
 import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
 import { createDefence } from './defence.js';
@@ -134,10 +135,11 @@ export function createTopics(stage, track, panel, handlers) {
       return `<tr><th>${label}</th><td>${val}${f.who ? `<span class="who">${f.who}</span>` : ''}</td></tr>`;
     };
     const L = COMPARE.card;
-    return `<p class="task">${m.role}</p><table class="specs">`
+    const drawing = m.plan && m.span && m.length ? `<figure class="plan-fig">${blueprintSvg(m, { span: m.kind === 'quad' ? COMPARE.dims.width : COMPARE.dims.span, length: COMPARE.dims.length })}<figcaption>${m.planWho}</figcaption></figure>` : '';
+    return `<p class="task">${m.role}</p>${drawing}<table class="specs">`
       + row(L.engine, m.engine ? { v: 1, text: m.engine.text, who: m.engine.who } : null)
       + row(L.speed, m.speed, 'km/h') + row(L.range, m.range, 'km') + row(L.warhead, m.warhead, 'kg')
-      + row(L.size, m.span ? { v: 1, text: `${String(m.span).replace('.', ',')} m × ${String(m.length).replace('.', ',')} m`, who: m.sizeWho } : null)
+      + row(L.size, m.span ? { v: 1, text: m.length ? `${String(m.span).replace('.', ',')} m × ${String(m.length).replace('.', ',')} m` : `${COMPARE.dims.span} ${String(m.span).replace('.', ',')} m`, who: m.sizeWho } : null)
       + row(L.price, m.price, COMPARE.priceUnit) + '</table>' + (m.html || '');
   }
 

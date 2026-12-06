@@ -13,6 +13,7 @@ import { MODELS, COMPARE } from '../content/models.js';
 import { TYPES, TYPES_NOTE } from '../content/dronetypes.js';
 import { PARAMS } from '../sim/rules.js';
 import { setHtml } from './html.js';
+import { planParts } from './planform.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (v, d = 0) => v.toFixed(d).replace('.', ',');
@@ -24,6 +25,8 @@ export function hhmm(h) {
 
 /** A top view at scale: s pixels per metre, nose to the right, centred on 0,0. */
 function silhouette(m, s) {
+  // a model with its own outline is drawn from it; the others keep the generic outline of their class
+  if (m.plan) return planParts(m, s);
   const L = m.length * s, W = m.span * s, h = L / 2, w = W / 2;
   if (m.kind === 'delta' || m.kind === 'jet') {
     // a delta wing that runs from the nose to the tail, with small fins at the tips
@@ -79,12 +82,13 @@ export function createCompare(stage, bar, ui) {
       const cy = y + 30 + tall / 2;
       let x = 20;
       for (const m of list) {
-        // a model without published dimensions gets an empty frame instead of an invented outline
-        const known = m.span && m.length, W = known ? m.length * s : 110, half = known ? m.span * s / 2 : 30;
+        // a model without published dimensions gets an empty frame instead of an invented outline; with a span but no
+        // length, the frame is as tall as the span at scale
+        const known = m.span && m.length, W = known ? m.length * s : 110, half = m.span ? m.span * s / 2 : 30;
         const cell = Math.max(W, 130);
-        const body = known ? `<g class="sil ${m.origin}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${COMPARE.noSize}</text>`;
+        const body = known ? `<g class="sil ${m.origin}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
         h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${m.name}</text>`
-          + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
+          + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
         x += cell + 36;
       }
       y = cy + tall / 2 + 50;

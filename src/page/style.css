@@ -350,6 +350,10 @@ svg.cmp .sil.ua path,svg.cmp .sil.ua rect,svg.cmp .sil.ua circle{fill:color-mix(
 svg.cmp .sil.ru path,svg.cmp .sil.ru rect,svg.cmp .sil.ru circle{fill:color-mix(in srgb,var(--amber) 24%,var(--plate))}
 svg.cmp .sil.def path,svg.cmp .sil.def rect,svg.cmp .sil.def circle{fill:color-mix(in srgb,var(--teal) 22%,var(--plate))}
 svg.cmp .sil .arm{fill:none;stroke-width:2.2} svg.cmp .sil .eng{fill:var(--plate)}
+svg.cmp .sil .ln,svg.cmp .sil .prop,svg.cmp .sil .fin{fill:none;stroke-width:1.6;stroke-linecap:round} svg.cmp .sil .prop{stroke-width:2.4} svg.cmp .sil .fin{stroke-width:3}
+.plan-fig{margin:6px 0 12px} .plan-fig svg.cmp.bp{display:block;width:auto;max-width:100%;min-width:0;height:auto;margin:0 auto}
+.plan-fig figcaption{font:12.5px/1.4 var(--font-display);color:var(--muted);margin-top:4px}
+svg.cmp.bp .dl{fill:none;stroke:var(--muted);stroke-width:1} svg.cmp.bp .dim{font:11.5px var(--font-mono);fill:var(--muted)}
 svg.cmp .mdl{cursor:pointer}
 svg.cmp .mdl:hover .nm,svg.cmp .mdl:focus-visible .nm{fill:var(--accent)}
 svg.cmp .mdl.sel .nm{fill:var(--pick)} svg.cmp .mdl.sel .sil path,svg.cmp .mdl.sel .sil rect{stroke:var(--pick);stroke-width:2}

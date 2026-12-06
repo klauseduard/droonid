@@ -45,12 +45,25 @@ test('every figure of the drone comparison names who states it, and every source
       assert.ok(f.who && f.who.length > 3, `${m.id}.${key}: no source named`);
       if (f.lo != null) assert.ok(f.lo < f.v, `${m.id}.${key}: the lower end is not below the value`);
     }
-    if (m.span) assert.ok(m.length && m.sizeWho, `${m.id}: a size without a length or a source`);
+    if (m.span) assert.ok(m.sizeWho, `${m.id}: a size without a source`);
     assert.ok(['ua', 'ru', 'def'].includes(m.origin), `${m.id}: origin ${m.origin}`);
   }
   assert.deepEqual(modelSources().filter((k) => !SOURCES[k]), []);
   // the two Ukrainian types that were identified after falling in Finland and Lithuania are in the comparison
   for (const id of ['an196', 'fp1', 'geran2']) assert.ok(MODELS.find((m) => m.id === id), id);
+});
+
+test('each own outline of a model is exactly as long and as wide as its stated size, and says what it rests on', async () => {
+  const { MODELS } = await import('../src/content/models.js');
+  const { planExtent } = await import('../src/app/planform.js');
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  for (const m of MODELS.filter((x) => x.plan)) {
+    assert.ok(m.span && m.length, `${m.id}: an outline without a stated size`);
+    assert.ok(m.planWho && m.planWho.length > 10, `${m.id}: the outline does not say what it rests on`);
+    const [x0, x1, y1] = planExtent(m);
+    assert.ok(near(x0, 0) && near(x1, 1), `${m.id}: the outline runs from ${x0} to ${x1} of the length, not 0 to 1`);
+    assert.ok(near(y1, 0.5), `${m.id}: the outline reaches ${y1} of the span from the centre line, not 0.5`);
+  }
 });
 
 test('every part of the blueprint has a text, and its sources exist', async () => {

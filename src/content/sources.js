@@ -383,6 +383,56 @@ export const SOURCES = {
     "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: Gerbera-2 UAV",
     "u": "https://war-sanctions.gur.gov.ua/en/page-gerbera-2"
   },
+  "fpSite": {
+    "s": "Fire Point, 2026",
+    "t": "Fire Point (tootja): UAV systems FP-1, FP-2",
+    "u": "https://firepoint.technology/en/uav-systems-fp-1-fp-2/"
+  },
+  "whSting": {
+    "s": "Wild Hornets, 2026",
+    "t": "Wild Hornets (tootja): Sting interceptor",
+    "u": "https://wildhornets.com/en/sting-interceptor"
+  },
+  "hurGeran5": {
+    "s": "Ukraina sõjaväeluure: Geran-5",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: Geran-5",
+    "u": "https://war-sanctions.gur.gov.ua/en/page-geran-5"
+  },
+  "kpGerbera": {
+    "s": "Kyiv Post, 06.02.2025",
+    "t": "Kyiv Post, 06.02.2025: Gerbera (mõõtmed)",
+    "u": "https://www.kyivpost.com/post/46692"
+  },
+  "milShahed238": {
+    "s": "Militarnyi, 21.07.2025",
+    "t": "Militarnyi, 21.07.2025: Реактивний Shahed (ukraina keeles)",
+    "u": "https://militarnyi.com/uk/articles/reaktyvnyj-shahed-ne-desheva-erzats-krylata-raketa-ta-nova-zagroza-dlya-ukrayiny/"
+  },
+  "csis238": {
+    "s": "CSIS, 02.06.2026",
+    "t": "CSIS Missile Threat, 02.06.2026: Shahed-238",
+    "u": "https://missilethreat.csis.org/missile/shahed-238/"
+  },
+  "huttonGeran": {
+    "s": "Covert Shores",
+    "t": "Covert Shores (H I Sutton): Russian Geran (Shahed) drones",
+    "u": "https://www.hisutton.com/Russian-Geran-Shahed-Drones.html"
+  },
+  "alexplShahed": {
+    "s": "Alexpl, Wikimedia Commons (CC BY 4.0)",
+    "t": "Alexpl, Wikimedia Commons: Shahed-136 joonis 3,35 m × 2,50 m (CC BY 4.0)",
+    "u": "https://commons.wikimedia.org/wiki/File:Shahed-136-335-250draw.svg"
+  },
+  "kremlinGeran5": {
+    "s": "Venemaa presidendi kantselei, 9.05.2026",
+    "t": "Venemaa presidendi kantselei, Wikimedia Commons: Geran-5 start, 9.05.2026 (CC BY 4.0)",
+    "u": "https://commons.wikimedia.org/wiki/File:Geran-5_launch_-_9_May_2026.png"
+  },
+  "dpsuGerbera": {
+    "s": "Ukraina piirivalve, Wikimedia Commons (CC BY 4.0)",
+    "t": "Ukraina riiklik piirivalveteenistus, Wikimedia Commons: Gerbera rusud (CC BY 4.0)",
+    "u": "https://commons.wikimedia.org/wiki/File:Гербера_копія.jpg"
+  },
   "isisDecoy": {
     "s": "ISIS, 18.12.2024",
     "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",
