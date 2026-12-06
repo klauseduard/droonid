@@ -23,7 +23,7 @@ export const MODELS = [
       { line: [[0.72, 0], [0.72, 0.065]], cls: 'prop' },                                // the pusher propeller
       { line: [[0.48, 0.5], [0.58, 0.5]], cls: 'fin' }                                  // the winglets
     ],
-    planWho: 'Kahe sabatalaga madaltiibne lennuk, tiivatippude plaadid ja tagumine tõukepropeller Militarnyi kirjelduse järgi; osade asukohad on hinnangulised fotode põhjal. Saba kuju allikad ei nimeta, joonisel on see lihtsustatud.',
+    planWho: 'Kahe sabatalaga madaltiibne lennuk, tiivatippude plaadid ja tagumine tõukepropeller Militarnyi kirjelduse järgi; osade asukohad on hinnangulised fotode põhjal. Saba kuju ei kirjelda ükski allikas, mida selle mudeli jaoks loeti; joonisel on see lihtsustatud.',
     engine: { text: 'sisepõlemismootor, tagumine propeller', who: 'Militarnyi' },
     range: { v: 1000, text: '1000', who: 'Ukroboronprom 2022; hilisemates meediateadetes kuni 2000' },
     warhead: { v: 75, lo: 50, text: '50–75', who: 'Ukraina sõjaväeluure: põhiversioonis 50, Saratovi rünnakus 75' },
@@ -31,7 +31,7 @@ export const MODELS = [
     html: '<p>Üks Soomes 2026. aasta märtsis alla kukkunud droonidest tuvastati kui An-196. Kyiv Posti 2024. aasta artikli järgi saab operaator satelliitside kaudu drooni teekonda lennu ajal muuta. Kyiv Posti 2026. aasta artikli järgi sõltub drooni hind sellest, millise sihtmärgi ja lennukauguse jaoks see on varustatud.</p>',
     src: ['milLiutyi21', 'ukrob2022', 'milLiutyi', 'kpLiutyi', 'kp0608'] },
   { id: 'fp1', name: 'FP-1', origin: 'ua', kind: 'wing', role: 'Kaugmaa ründedroon',
-    span: 6, sizeWho: 'tootja Fire Point (koduleht, 2026); Militarnyi kirjutas 2026. aasta märtsis umbes 2,5 meetrist; pikkust ei leidunud',
+    span: 6, sizeWho: 'tootja Fire Point (koduleht, 2026); Militarnyi kirjutas 2026. aasta märtsis umbes 2,5-meetrisest tiivaulatusest; pikkust ei leidunud',
     engine: { text: 'tagumine propeller', who: 'Covert Shores (sõltumatu analüütik)' },
     speed: { v: 180, lo: 140, text: '140–180', who: 'tootja Fire Point (brošüür, 2025)' },
     range: { v: 3400, lo: 1400, text: '1400–3400', who: 'tootja Fire Point: 1400 (2025), uuemad versioonid 2700 ja kuni 3400 (2026)' },
@@ -47,7 +47,7 @@ export const MODELS = [
       { line: [[0.82, 0.5], [0.96, 0.5]], cls: 'fin' },                                // the fins at the wingtips
       { line: [[1, 0], [1, 0.1]], cls: 'prop' }
     ],
-    planWho: 'Tiiva ja kere osakaalud on mõõdetud Alexpli joonisel (Wikimedia Commons, CC BY 4.0); stabilisaatorid tiivatippudes ja propeller sabas Kyiv Posti kirjelduse järgi. Propelleri suurus on tinglik.',
+    planWho: 'Tiiva ja kere proportsioonid on mõõdetud Wikimedia Commonsi kasutaja Alexpl joonise järgi (CC BY 4.0); stabilisaatorid tiivatippudes ja propeller sabas Kyiv Posti kirjelduse järgi. Propelleri suurus on tinglik.',
     engine: { text: 'kolbmootor, tagumine propeller', who: 'CSIS (mootor), Kyiv Post (propeller sabas)' },
     speed: { v: 185, text: 'üle 185', who: 'Kyiv Post' },
     range: { v: 2500, lo: 1000, text: '1000–2500', who: 'CSIS: analüütikute ja USA kaitseluure hinnangud', est: true },
@@ -78,7 +78,7 @@ export const MODELS = [
       { pts: [[0.83, 0], [0.83, 0.055], [0.94, 0.055], [0.94, 0]], cls: 'eng' },        // the engine above the fuselage
       { line: [[0.82, 0.25], [0.9, 0.25]], cls: 'fin' }                                 // the endplate fins
     ],
-    planWho: 'Sirge tiib, eraldi sabaplaan otsaplaatidega ja mootor kere kohal Militarnyi kirjelduse ja Kremli avaldatud foto järgi; osade asukohad on hinnangulised Ukraina sõjaväeluure 3D-mudeli põhjal.',
+    planWho: 'Sirge tiib, eraldi horisontaalstabilisaator otsaplaatidega ja mootor kere kohal Militarnyi kirjelduse ja Kremli avaldatud foto järgi; osade asukohad on hinnangulised Ukraina sõjaväeluure 3D-mudeli põhjal.',
     engine: { text: 'reaktiivmootor', who: 'Ukraina sõjaväeluure' },
     speed: { v: 600, text: 'kuni 600', who: 'Ukraina sõjaväeluure' },
     range: { v: 1000, text: 'peaaegu 1000', who: 'Ukraina sõjaväeluure' },
@@ -94,7 +94,7 @@ export const MODELS = [
       { line: [[0.7, 0], [0.97, 0]], cls: 'fin' },                                      // one fin on the back
       { line: [[1, 0], [1, 0.09]], cls: 'prop' }
     ],
-    planWho: 'Kärbitud deltatiib ilma tiivatippude stabilisaatoriteta ja üks stabilisaator kere peal Ukraina sõjaväeluure ja piirivalve fotode järgi; ISIS-e sõnul jäljendab Gerbera Shahedi kuju. Osade asukohad on hinnangulised.',
+    planWho: 'Kärbitud deltatiib ilma tiivatippude stabilisaatoriteta ja üks stabilisaator kere peal Ukraina sõjaväeluure ja piirivalve fotode järgi; uurimisinstituudi ISIS sõnul jäljendab Gerbera Shahedi kuju. Osade asukohad on hinnangulised.',
     engine: { text: 'kahetaktiline sisepõlemismootor', who: 'ISIS (uurimisinstituut)' },
     speed: { v: 160, text: 'kuni 160', who: 'Ukraina sõjaväeluure' },
     range: { v: 600, text: '600', who: 'Ukraina sõjaväeluure' },
