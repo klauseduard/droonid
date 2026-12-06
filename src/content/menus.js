@@ -4,7 +4,7 @@
 export const MAPS = [
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026' },
   { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud' },
-  { id: 'regioon', label: 'Regioon', hint: 'droonide lähenemissuunad Ukrainast Soome laheni' },
+  { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },
   { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' }

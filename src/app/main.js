@@ -133,7 +133,7 @@ function showGulf() {
   for (const p of targets) list += `<li data-place="${p.id}"><b>${p.title}</b> ${strip(p.html)}</li>`;
   list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome alal tähistavad sinna kukkunud droone.</p>';
   const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src)])];
-  panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Droonid on teel Venemaa naftasadamate ja tehaste poole.',
+  panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Ukraina droonid on teel Venemaa naftasadamate ja tehaste poole.',
     html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-gulf="soome">Soome seisukoht</button> Mida Soome ametivõimud on öelnud ja mida mitte.</p>', src });
   const pane = $('pane-selgitus');
   for (const li of pane.querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));

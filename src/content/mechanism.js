@@ -7,12 +7,12 @@ import { NAV_ANTENNA, NAV_LINK, NAV_PLAN, NAV_POSITION } from './navigation.js';
 
 export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata.';
 
-export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole lennu ajal pilooti. Kõik otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on.</p><p class="ui">Joonisel on lennu kulg stardist sihtmärgini. Klõpsa numbril joonisel või allpool, et lugeda, mis selles kohas toimub.</p>';
+export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole enamasti lennu ajal pilooti: otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on.</p><p class="ui">Joonisel on lennu kulg stardist sihtmärgini. Klõpsa numbril joonisel või allpool, et lugeda, mis selles kohas toimub.</p>';
 
 /** Short texts of the topic views «Lennu kulg», «Drooni sees» and «Süüdistused». */
 export const TOPIC_TEXT = {
   toInside: '<p class="ui"><button type="button" class="btn" data-topic="sees">Drooni sees</button> Viis näidislendu drooni seest vaadatuna.</p>',
-  claimsHint: 'Ajajoonel on iga väide ja vastus eraldi märk. Klõpsa märgil, et lugeda väidet või vastust.',
+  claimsHint: 'Igal väitel ja vastusel on seal oma märk. Klõpsa märgil, et lugeda väidet või vastust.',
   claimsMap: 'Kaardil on mõõdetud lühim tee lähimast Ukraina alast Ust-Lugani.',
   claimsStage: 'Klõpsa märgil, et avada väide või vastus.',
   backToFlight: 'Lennu juurde',

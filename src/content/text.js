@@ -30,8 +30,8 @@ export const VIEWS = {
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
-    title: 'Kaheksa nimeliselt teada juhtumit',
-    html: `<p>Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval ja kuus on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes; seetõttu ei ole kaardil 39 drooni.</p>
+    title: 'Kaheksa juhtumit, mille koht ja kuupäev on nimetatud',
+    html: `<p>Kaitseministri andmetel on kaheteistkümnel päeval Eesti õhuruumi sisenenud 39 Ukraina drooni ja kuus neist on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Ta ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes. Seepärast ei näita kaart kõiki 39 drooni.</p>
 <p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
 <p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
 <p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
@@ -43,7 +43,7 @@ export const VIEWS = {
   },
   ukraina: {
     title: 'Ukraina ja Venemaa',
-    html: `<p>Hallina on näidatud okupeeritud ala: see on joonistatud asulate põhjal, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle mudeli arvutuse järgi moodustab see umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Märgid näitavad õhusõjaga seotud paiku. Klõpsa alal või märgil, et lugeda lähemalt.</p>
+    html: `<p>Hall värv näitab okupeeritud ala. See on joonistatud nende asulate põhjal, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle mudeli arvutuse järgi on see umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Märgid näitavad õhusõjaga seotud paiku. Klõpsa alal või märgil, et lugeda lähemalt.</p>
 <h3>Väljaspool kaarti</h3>
 <p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
 <p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis; Ukraina ametlikku kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud ja Liibüa Tripoli valitsus eitab kokkulepet. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
@@ -271,7 +271,7 @@ export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Hall: okupeeritud ala, VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all olevate asulate ümbrus (mitte rindejoon). Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt. Oranžid nooled: Venemaa droonide ja rakettide suunad Ukraina õhuväe teatel. Violetsed nooled: Venemaa piirkonnad, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone.';
+export const UA_KEY = 'Hall: okupeeritud ala ehk nende asulate ümbrus, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all, mitte rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Klõpsa alal või märgil, et lugeda lähemalt. Oranžid nooled: Venemaa droonide ja rakettide suunad Ukraina õhuväe teatel. Violetsed nooled: Venemaa piirkonnad, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },

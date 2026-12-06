@@ -66,7 +66,18 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
   const sec = html.indexOf('<section class="gp-section" id="suudistused">');
   const prose = html.slice(sec, html.indexOf('<p class="x-src"', sec)).match(/<p>[\s\S]*?<\/p>/g);
   if (!prose || prose.length !== 2) throw new Error('expected two opening paragraphs on the accusation');
-  const opening = prose.join('\n').replace('Joonisel on väite käik ja sellele antud vastused.', 'Ajajoonel on väite käik ja sellele antud vastused.');
+  // the style pass of 6.12.2026: shorter sentences, and the opening names whose drones fell
+  const OPENING_STYLE = [
+    ['Alates 2026. aasta märtsist, mil droone kukkus mõne päeva jooksul Leedus, Lätis ja Eestis, on Venemaa ametiisikud ja riigimeedia väitnud',
+      '2026. aasta märtsis kukkus mõne päeva jooksul Ukraina droone Leedus, Lätis ja Eestis. Sellest ajast peale on Venemaa ametiisikud ja riigimeedia väitnud'],
+    ['tagasi lükanud, mais tegid seda ka Põhjamaade ja Balti riikide välisministrid ühiselt.', 'tagasi lükanud. Mais tegid seda ühiselt ka Põhjamaade ja Balti riikide välisministrid.'],
+    ['riigitelevisiooni, kusjuures mõlemas näidati sarnast kaarti.', 'riigitelevisiooni. Mõlemas näidati sarnast kaarti.']
+  ];
+  let opening = prose.join('\n').replace('Joonisel on väite käik ja sellele antud vastused.', 'Ajajoonel on väite käik ja sellele antud vastused.');
+  for (const [a, b] of OPENING_STYLE) {
+    if (!opening.includes(a)) throw new Error('the accusation opening changed; check the style pass: ' + a.slice(0, 40));
+    opening = opening.replace(a, b);
+  }
   const ol = html.slice(html.indexOf('<ol class="x-tl">', sec), html.indexOf('</ol>', sec));
   const claims = [];
   for (const li of ol.split('<li').slice(1)) {
