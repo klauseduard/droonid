@@ -44,7 +44,16 @@ claim that Estonia opened its airspace, the answers, and the claims about
 Russia checked by the same standard).
 
 Terms such as «peibutusdroon» or «Balti õhuturve» open a short explanation
-where they first appear in a text (`src/content/glossary.js`).
+where they first appear in a text (`src/content/glossary.js`). Three terms
+explain the law: what airspace is and what a violation is (the Chicago
+Convention and Estonian law), NATO's Articles 4 and 5, and who decides in
+peacetime that a drone may be shot down (the Defence Forces Organisation Act
+as amended on 19 July 2026). The term «rusud» gives the official instruction
+for finding drone parts.
+
+The panel's tab «Ohuteavitus» explains the two alert levels and, from
+`src/content/safety.js`, what to do on seeing or hearing a drone and on
+finding a drone or parts of one, in the wording of Päästeamet and kriis.ee.
 
 A button «Heli» turns on a synthesised engine sound as a listener on the
 ground would hear it; the listener's place is marked on the map.

@@ -568,6 +568,66 @@ export const SOURCES = {
     "t": "Päästeamet, 15.05.2026: Meeldetuletus: kuidas käituda, kui saabub EE-ALARMi ohuhoiatus",
     "u": "https://www.rescue.ee/et/uudised/meeldetuletus-kuidas-kaeituda-kui-saabub-ee-alarmi-ohuhoiatus-3447"
   },
+  "icaoChicago": {
+    "s": "Chicago konventsioon, 1944",
+    "t": "ICAO: Convention on International Civil Aviation (Doc 7300/9), artiklid 1–3",
+    "u": "https://www.icao.int/sites/default/files/publications/DocSeries/7300_cons.pdf"
+  },
+  "rtLennundus": {
+    "s": "Lennundusseadus",
+    "t": "Riigi Teataja: Lennundusseadus, § 5 (redaktsioon alates 01.10.2026)",
+    "u": "https://www.riigiteataja.ee/akt/109072026069"
+  },
+  "rtKrks": {
+    "s": "Kriisiolukorra ja riigikaitse seadus",
+    "t": "Riigi Teataja: Kriisiolukorra ja riigikaitse seadus, § 152 (RT I, 30.06.2026, 1)",
+    "u": "https://www.riigiteataja.ee/akt/130062026001"
+  },
+  "kk604": {
+    "s": "Siseminister, 23.09.2026",
+    "t": "Siseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 604, 23.09.2026",
+    "u": "https://api.riigikogu.ee/api/files/7ed9c7dc-c59a-4826-b26e-dbb2e6890d2c/download"
+  },
+  "natoTreaty": {
+    "s": "Põhja-Atlandi leping, 1949",
+    "t": "NATO: The North Atlantic Treaty, 4.04.1949, artiklid 4 ja 5",
+    "u": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty"
+  },
+  "natoArt4": {
+    "s": "NATO: artikkel 4",
+    "t": "NATO: The consultation process and Article 4 (uuendatud 23.09.2025)",
+    "u": "https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4"
+  },
+  "natoArt5": {
+    "s": "NATO: artikkel 5",
+    "t": "NATO: Collective defence and Article 5 (uuendatud 12.11.2025)",
+    "u": "https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5"
+  },
+  "rtKks": {
+    "s": "Kaitseväe korralduse seadus",
+    "t": "Riigi Teataja: Kaitseväe korralduse seadus, § 3^1, § 45, § 46 (redaktsioon 01.10.2026–31.12.2026)",
+    "u": "https://www.riigiteataja.ee/akt/109072026062"
+  },
+  "rtMaarus162": {
+    "s": "Valitsuse määrus nr 162",
+    "t": "Riigi Teataja: Pädeva ülema poolt riigi sõjaliseks kaitsmiseks jõu kasutamise otsustamine rahuajal, Vabariigi Valitsuse määrus nr 162",
+    "u": "https://www.riigiteataja.ee/akt/128032013005"
+  },
+  "memo902": {
+    "s": "Seletuskiri 902 SE, 04.05.2026",
+    "t": "Riigikogu: korrakaitseseaduse muutmise seaduse eelnõu 902 SE seletuskiri, 04.05.2026",
+    "u": "https://api.riigikogu.ee/api/files/82d0f035-7dfd-4d2b-b5ee-14103677cd98/download"
+  },
+  "kk538": {
+    "s": "Kaitseminister, 19.05.2026",
+    "t": "Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026",
+    "u": "https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download"
+  },
+  "errPevkur1905": {
+    "s": "ERR, 19.05.2026",
+    "t": "ERR, 19.05.2026: Pevkur: drooni alla laskmisel riskid alati jäävad",
+    "u": "https://www.err.ee/1610028472/pevkur-drooni-alla-laskmisel-riskid-alati-jaavad"
+  },
   "milIrisSlm": {
     "s": "Kaitsevägi, 22.06.2026",
     "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",
