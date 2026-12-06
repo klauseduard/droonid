@@ -818,6 +818,56 @@ export const SOURCES = {
     "t": "Novaja Gazeta Europe, 23.11.2026: rünnak Permi naftatöötlemistehasele",
     "u": "https://novayagazeta.eu/articles/2026/11/23/vsu-nanesli-udar-po-npz-v-permi-odnomu-iz-krupneishikh-v-rossii-news"
   },
+  "cnnAfrica": {
+    "s": "CNN, 11.09.2026",
+    "t": "CNN (Ivana Kottasová), 11.09.2026: Ukraine is fighting Russia anywhere it can – even in the deserts of Africa",
+    "u": "https://keyt.com/news/national-world/cnn-world/2026/09/11/ukraine-is-fighting-russia-anywhere-it-can-even-in-the-deserts-of-africa"
+  },
+  "le360Libya": {
+    "s": "Le360, 13.09.2026",
+    "t": "Le360, 13.09.2026: Liibüa (Tripoli) kaitseministeerium eitab kokkulepet Misrata baasi kohta",
+    "u": "https://fr.le360.ma/monde/moscou-soutient-que-lukraine-utilise-la-base-de-misrata-en-libye-contre-la-flotte-russe_FYOVFBFXOVHFZCOTWK4FXN66FM/"
+  },
+  "ifxBenghazi": {
+    "s": "Interfax-Ukraine, 23.11.2026",
+    "t": "Interfax-Ukraine, 23.11.2026: Zelenskõi ja SBU korveti ja kaubalaeva tabamisest Liibüa ranniku lähedal",
+    "u": "https://en.interfax.com.ua/news/general/1240671.html"
+  },
+  "apBenghazi": {
+    "s": "AP, 22.11.2026",
+    "t": "AP, 22.11.2026: Suspected Ukrainian sea drones hit Russian warship at Benghazi naval base, Libyan officials say",
+    "u": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/22/suspected-ukrainian-sea-drones-hit-russian-warship-at-benghazi-naval-base-libyan-officials-say"
+  },
+  "ifxMfaLibya": {
+    "s": "Interfax-Ukraine, 24.11.2026",
+    "t": "Interfax-Ukraine, 24.11.2026: Ukraina välisministeerium Liibüa rünnakust",
+    "u": "https://en.interfax.com.ua/news/diplomats/1241354.html"
+  },
+  "mtAlbania": {
+    "s": "The Moscow Times, 2.12.2026",
+    "t": "The Moscow Times (vene keeles), 2.12.2026: Venemaa välisministeerium süüdistab Albaaniat ja Tripolit",
+    "u": "https://ru.themoscowtimes.com/2026/12/02/mid-rossii-obvinil-albaniyu-v-pomoshchi-ukraine-pri-udare-po-korvetu-merkuriy-a813467"
+  },
+  "kiYusov": {
+    "s": "Kyiv Independent, 21.09.2023",
+    "t": "Kyiv Independent, 21.09.2023: Military intelligence does not confirm Ukraine’s role in Sudan strike on Wagner",
+    "u": "https://kyivindependent.com/military-intelligence-does-not-confirm-ukraines-role-in-sudan-strike-on-wagner/"
+  },
+  "afnewsSudan": {
+    "s": "Africanews, 2.10.2025",
+    "t": "Africanews, 2.10.2025: Sudan army claims Colombian, Ukrainian mercenaries killed in Darfur",
+    "u": "https://www.africanews.com/2025/10/02/sudan-army-claims-colombian-ukrainian-mercenaries-killed-in-darfur/"
+  },
+  "ifxMfaMali": {
+    "s": "Interfax-Ukraine, 2.11.2026",
+    "t": "Interfax-Ukraine, 2.11.2026: Ukraina välisministeerium lükkab tagasi süüdistused Malis ja Nigeris",
+    "u": "https://en.interfax.com.ua/news/diplomats/1229931.html"
+  },
+  "kiSparta": {
+    "s": "Kyiv Independent, 24.11.2026",
+    "t": "Kyiv Independent, 24.11.2026: Zelensky confirms Ukrainian attack on Russian ship in Gulf of Finland",
+    "u": "https://kyivindependent.com/zelensky-confirms-ukrainian-attack-on-russian-ship-in-gulf-of-finland/"
+  },
   "milIrisSlm": {
     "s": "Kaitsevägi, 22.06.2026",
     "t": "Kaitsevägi, 22.06.2026: Medium-range air defence missile systems IRIS-T SLM arrive in the Estonian Air Force",
@@ -1482,11 +1532,6 @@ export const SOURCES = {
     "s": "MTV Uutiset, 21.11.2026",
     "t": "MTV Uutiset, 21.11.2026: Puolustusministeri Häkkänen MTV:lle: Ukrainalta ei saatu ennakkotietoa Suomenlahden drooni-iskusta",
     "u": "https://www.mtvuutiset.fi/artikkeli/puolustusministeri-hakkanen-mtv-lle-ukrainalta-ei-saatu-ennakkotietoa-suomenlahden-drooni-iskusta/9424292"
-  },
-  "kiSparta": {
-    "s": "Kyiv Independent, 24.11.2026",
-    "t": "Kyiv Independent, 24.11.2026: Zelensky confirms Ukrainian attack on Russian ship in Gulf of Finland",
-    "u": "https://kyivindependent.com/zelensky-confirms-ukrainian-attack-on-russian-ship-in-gulf-of-finland/"
   },
   "mil1905": {
     "s": "Kaitsevägi, 19.05.2026",
