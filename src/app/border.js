@@ -433,7 +433,7 @@ export function createBorderScene(root, canvas, labelBox) {
   root.addEventListener('wheel', (e) => {
     if (e.ctrlKey || e.metaKey) return;
     e.stopPropagation();
-    if (hint) { hint.textContent = BZ.zoomHint; hint.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => { hint.hidden = true; }, 1600); }
+    if (hint) { hint.textContent = BZ.zoomHint; hint.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => { hint.hidden = true; }, 2200); }
   }, { capture: true });
   new ResizeObserver(resize).observe(root);
 

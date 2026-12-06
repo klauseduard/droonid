@@ -56,7 +56,7 @@ export const BZ = {
   },
   show3d: 'Ruumiline vaade',
   resetView: 'Algvaade',
-  zoomHint: 'Suurendamiseks hoia all Ctrl-klahvi ja keera hiire ratast.',
+  zoomHint: 'Suurendamiseks hoia all Ctrl-klahvi (Macis Cmd) ja keera hiireratast.',
   show2d: 'Joonis',
   noWebgl: 'Ruumilist vaadet ei saa selles brauseris näidata; joonised töötavad.'
 };
