@@ -7,6 +7,7 @@ import { makeIcons, hatch, imageData, ICON_PIXEL_RATIO } from './icons.js';
 import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { ATTACKS } from '../content/ruattacks.js';
 import { UA_STRIKES } from '../content/uastrikes.js';
+import { AIRWAR } from '../content/airwar.js';
 import { along, angDiff, bearingDeg, densify, destination, distKm, interpolate, lineLengthKm } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
@@ -139,7 +140,9 @@ function staticData(geo) {
     'ru-attacks-hit': fc(ATTACKS.map((a) => line(smooth(a.path), { id: a.id }))),
     // where Ukraine's drones reach in Russia, drawn by the same rule
     'ua-strikes': fc(UA_STRIKES.map((a) => feat({ type: 'Polygon', coordinates: [attackRibbon(a)] }, { id: a.id }))),
-    'ua-strikes-hit': fc(UA_STRIKES.map((a) => line(smooth(a.path), { id: a.id })))
+    'ua-strikes-hit': fc(UA_STRIKES.map((a) => line(smooth(a.path), { id: a.id }))),
+    // the air war on the map «Ukraina ja Venemaa»: one mark per region of the defending country (src/content/airwar.js)
+    'airwar': fc(AIRWAR.map((r) => point(r.p, { iso: r.iso, side: r.side, cls: r.cls })))
   };
 }
 
@@ -188,6 +191,18 @@ function buildStyle(c, data) {
       { id: 'ru-attacks-hit', type: 'line', source: 'ru-attacks-hit', layout: { visibility: 'none' }, paint: { 'line-color': c.amber, 'line-width': 18, 'line-opacity': 0.001 } },
       { id: 'ua-strikes-fill', type: 'fill', source: 'ua-strikes', layout: { visibility: 'none' }, paint: { 'fill-color': c.violet, 'fill-opacity': 0.38 } },
       { id: 'ua-strikes-hit', type: 'line', source: 'ua-strikes-hit', layout: { visibility: 'none' }, paint: { 'line-color': c.violet, 'line-width': 18, 'line-opacity': 0.001 } },
+      // a mark's colour is the attacker (amber: Russia's weapons over Ukraine; violet: Ukraine's drones over Russia), its
+      // area the class of days; a region never named is an empty ring. Smaller marks are drawn on top.
+      { id: 'airwar', type: 'circle', source: 'airwar', layout: { visibility: 'none', 'circle-sort-key': ['-', 3, ['get', 'cls']] },
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'],
+            3, ['match', ['get', 'cls'], 3, 9, 2, 7, 1, 5, 0, 3.2, 2.4],
+            6, ['match', ['get', 'cls'], 3, 18, 2, 14, 1, 10, 0, 6.4, 4.8]],
+          'circle-color': ['match', ['get', 'side'], 'ua', c.amber, c.violet],
+          'circle-opacity': ['match', ['get', 'cls'], -1, 0, 0.82],
+          'circle-stroke-color': ['match', ['get', 'cls'], -1, ['match', ['get', 'side'], 'ua', c.amber, c.violet], c.paper],
+          'circle-stroke-width': ['match', ['get', 'cls'], -1, 1.2, 1]
+        } },
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
@@ -275,6 +290,7 @@ export function createMapView(container, geo, handlers = {}) {
   let showAttacks = false;
   // the map «Ukraina ja Venemaa» also shows where Ukraine's drones reach in Russia
   let showUaStrikes = false;
+  let showAirwar = false;
   let showUkraine = false;
   let alerted = '';
   let showNov11 = true, showScheme = true, showGulf = false;
@@ -378,6 +394,13 @@ export function createMapView(container, geo, handlers = {}) {
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     for (const id of ['ru-attacks-fill', 'ru-attacks-hit']) vis(id, showAttacks);
     for (const id of ['ua-strikes-fill', 'ua-strikes-hit']) vis(id, showUaStrikes);
+    vis('airwar', showAirwar);
+    // with the marks of the air war, Ukraine and Russia share one neutral land colour, so that a mark's colour alone
+    // names the attacker and no country is painted in the other side's colour
+    if (map.getLayer('region-land')) {
+      const n = showAirwar;
+      map.setPaintProperty('region-land', 'fill-color', ['match', ['get', 'a2'], 'EE', colors.landEE, 'RU', n ? colors.land : colors.landRU, 'UA', n ? colors.land : colors.landUA, colors.land]);
+    }
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {
       const f = ['in', ['get', 'name'], ['literal', alerted ? alerted.split('|') : []]];
@@ -427,6 +450,12 @@ export function createMapView(container, geo, handlers = {}) {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
     if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
+    // a mark of the air war tells its region's days, before the areas below it
+    if (showAirwar) {
+      const hit = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['airwar'] })[0];
+      const r = hit && AIRWAR.find((x) => x.iso === hit.properties.iso);
+      if (r && handlers.onAirwar) { handlers.onAirwar(r.iso); return; }
+    }
     // an attack arrow before the areas below it, so that a tap on an arrow over the occupied area opens the arrow
     if (showAttacks || showUaStrikes) {
       const layers = [...(showAttacks ? ['ru-attacks-hit', 'ru-attacks-fill'] : []), ...(showUaStrikes ? ['ua-strikes-hit', 'ua-strikes-fill'] : [])];
@@ -450,6 +479,8 @@ export function createMapView(container, geo, handlers = {}) {
   map.on('mouseleave', 'ua-strikes-hit', () => { map.getCanvas().style.cursor = ''; });
   map.on('mouseleave', 'ru-attacks-hit', () => { map.getCanvas().style.cursor = ''; });
   map.on('mouseleave', 'places', () => { map.getCanvas().style.cursor = ''; });
+  map.on('mouseenter', 'airwar', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'airwar', () => { map.getCanvas().style.cursor = ''; });
   map.on('click', 'abroad', (e) => { if (e.features && e.features[0] && handlers.onAbroad) handlers.onAbroad(e.features[0].properties.id); });
   map.on('mouseenter', 'abroad', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'abroad', () => { map.getCanvas().style.cursor = ''; });
@@ -615,6 +646,11 @@ export function createMapView(container, geo, handlers = {}) {
     setAttacks(on, ua = false) {
       showAttacks = !!on; showUaStrikes = !!ua;
       refreshLabels();
+      whenReady(applyToggles);
+    },
+    /** The marks of the air war on the map «Ukraina ja Venemaa». */
+    setAirwar(on) {
+      showAirwar = !!on;
       whenReady(applyToggles);
     },
     /** The regional view: Russian drones in neighbouring countries on the map by default. */

@@ -49,6 +49,29 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 .q-t{grid-column:1;font-size:14px;line-height:1.4;color:var(--muted)}
 .q-tag{grid-column:2;grid-row:1 / span 2;align-self:center;font:11px var(--font-mono);letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .standfirst{font-size:1.02em}
+/* the air war on the map «Ukraina ja Venemaa»: a region's 61 days, and days against distance for both sides */
+.aw-strip{display:block;width:100%;max-width:320px;height:auto;margin:8px 0 4px}
+.aw-strip text{font:9px var(--font-mono);fill:var(--muted)}
+.aw-chart{display:block;width:100%;height:auto;margin:6px 0 10px}
+.aw-chart text{font:10px var(--font-mono);fill:var(--muted)}
+.aw-chart .aw-row{font:600 12px var(--font-display)}
+.aw-chart .aw-src{font:10px var(--font-mono);fill:var(--muted)}
+/* what the strikes hit: pairs of bars for one figure, scaled to the larger; unverified figures hatched */
+.hit-title{font:600 14px/1.3 var(--font-display);margin:14px 0 4px}
+.hit-bars{display:grid;gap:6px;margin:6px 0 10px}
+.hit-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.hit-label{font-size:13px;line-height:1.35;color:var(--muted)}
+.hit-track{display:flex;align-items:center;gap:8px}
+.hit-fill{display:block;height:12px;border-radius:2px;min-width:3px}
+.hit-fill.ru{background:var(--amber)} .hit-fill.ua{background:var(--violet)} .hit-fill.x{background:var(--ink)}
+.hit-fill.unverified{background:repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 6px);border:1px solid var(--muted)}
+.hit-bar{position:relative}
+.hit-value{font:600 13px var(--font-mono)}
+.hit-table{border-collapse:collapse;font-size:13px;margin:6px 0 10px;width:100%}
+.hit-table caption{text-align:left;font:600 13px var(--font-display);padding-bottom:4px}
+.hit-table th,.hit-table td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}
+.hit-table th[scope=row],.hit-table thead th:first-child{text-align:left}
+.aw-chart .aw-lbl{font:10px var(--font-body);fill:var(--ink)}
 /* the first line of a background view: how it relates to the drones in Estonian airspace */
 .bridge{font-size:.95em;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:0 0 12px}
 h1{font:800 clamp(22px,3vw,30px)/1 var(--font-display);letter-spacing:-.025em;margin:0}

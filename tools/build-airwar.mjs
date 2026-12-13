@@ -1,0 +1,163 @@
+// Builds src/content/airwar-places.js: one place for each region of Ukraine and of Russia west of 80° E, where the map
+// «Ukraina ja Venemaa» draws the mark of the air war, and its distance from the land that the other side holds.
+//
+// Reads data/raw/ne_10m_admin_1_states_provinces.geojson (Natural Earth 1:10m admin-1, public domain) and the occupied
+// area of Ukraine in data/geo.json (from VIINA, built by tools/build-data.mjs). Run after `npm run data`:
+//   node tools/build-airwar.mjs
+//
+// The place of a region is the point inside its largest polygon that lies farthest from the polygon's edge (a grid
+// search), so that a mark stands inside the region. Some places are set by hand:
+//   - a Ukrainian oblast that the front line crosses has its mark at its administrative centre on the held side;
+//   - Kyiv city and Kyiv oblast have one mark at Kyiv, as Moscow city and Moscow oblast have one at Moscow, because
+//     Russia's Ministry of Defence names «Moscow region» for both;
+//   - Crimea and Sevastopol are occupied Ukraine and have no mark of either side; Luhansk oblast is almost wholly
+//     occupied and has none.
+// Natural Earth swaps two Moscow codes (RU-MOW is the oblast, RU-MOS the city); the merge makes that harmless.
+// The distance is from the place to the nearest point of the other side's held land: for Ukraine, Russia and the
+// occupied area; for Russia, Ukraine outside the occupied area. It is measured on the sphere, in whole kilometres.
+
+import fs from 'node:fs';
+
+const adm1 = JSON.parse(fs.readFileSync('data/raw/ne_10m_admin_1_states_provinces.geojson', 'utf8')).features
+  .filter((f) => ['UKR', 'RUS'].includes(f.properties.adm0_a3) || /^UA-/.test(f.properties.iso_3166_2));
+const geo = JSON.parse(fs.readFileSync('data/geo.json', 'utf8'));
+const occupied = geo.region.ukraine.occupied.geometry;
+
+const T = Math.PI / 180;
+const polys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
+const round = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
+const km = (a, b) => {
+  const h = Math.sin((b[1] - a[1]) * T / 2) ** 2 + Math.cos(a[1] * T) * Math.cos(b[1] * T) * Math.sin((b[0] - a[0]) * T / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+};
+const ringArea = (r) => { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s / 2; };
+function inRing(x, y, r) {
+  let ins = false;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ins = !ins;
+  }
+  return ins;
+}
+const inPolys = (p, ps) => ps.some((poly) => inRing(p[0], p[1], poly[0]) && !poly.slice(1).some((h) => inRing(p[0], p[1], h)));
+/** Douglas–Peucker on a closed ring, split at its farthest vertex; enough for distances to a few km. */
+function simplify(pts, tol) {
+  if (pts.length < 5) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  let far = 0, at = 0;
+  for (let i = 1; i < pts.length - 1; i++) { const d = Math.hypot(pts[i][0] - pts[0][0], pts[i][1] - pts[0][1]); if (d > far) { far = d; at = i; } }
+  keep[at] = 1;
+  const stack = [[0, at], [at, pts.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    let worst = 0, w = -1;
+    const ax = pts[a][0], ay = pts[a][1], dx = pts[b][0] - ax, dy = pts[b][1] - ay, len = Math.hypot(dx, dy) || 1e-12;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * (pts[i][0] - ax) - dx * (pts[i][1] - ay)) / len; if (d > worst) { worst = d; w = i; } }
+    if (worst > tol && w > 0) { keep[w] = 1; stack.push([a, w], [w, b]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+/** The grid point inside the largest polygon that lies farthest from its edge. */
+function inner(geom) {
+  const ring = simplify(polys(geom).sort((p, q) => Math.abs(ringArea(q[0])) - Math.abs(ringArea(p[0])))[0][0], 0.02);
+  let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+  for (const [x, y] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  let best = null, bestD = -1;
+  for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
+    const p = [x0 + ((x1 - x0) * i) / 40, y0 + ((y1 - y0) * j) / 40];
+    if (!inRing(p[0], p[1], ring)) continue;
+    let d = Infinity; for (const q of ring) d = Math.min(d, km(p, q));
+    if (d > bestD) { bestD = d; best = p; }
+  }
+  return best.map((v) => round(v, 2));
+}
+
+// places set by hand: the administrative centre on the held side, or the capital of a merged pair
+const FIXED = {
+  'UA-14': [37.56, 48.72],   // Donetsk oblast: Kramatorsk, the seat of the oblast administration on the held side
+  'UA-23': [35.14, 47.84],   // Zaporizhzhia oblast: Zaporizhzhia city
+  'UA-65': [32.62, 46.64],   // Kherson oblast: Kherson city
+  'UA-32': [30.52, 50.45],   // Kyiv city and Kyiv oblast as one mark
+  'RU-MOW': [37.62, 55.75]   // Moscow city and Moscow oblast as one mark
+};
+const MERGED = { 'UA-30': 'UA-32', 'RU-MOS': 'RU-MOW' };
+const NONE = new Set(['UA-40', 'UA-43', 'UA-09']);
+
+// the other side's held land, as vertices: Russia plus the occupied area, and Ukraine outside the occupied area
+const occPolys = polys(occupied);
+const ruLand = [], uaHeld = [];
+for (const f of adm1) for (const poly of polys(f.geometry)) {
+  const ring = simplify(poly[0], 0.02);
+  if (f.properties.iso_3166_2.startsWith('UA-')) { for (const p of ring) if (!inPolys(p, occPolys)) uaHeld.push(p); }
+  else for (const p of ring) ruLand.push(p);
+}
+for (const poly of occPolys) for (const p of simplify(poly[0], 0.02)) ruLand.push(p);
+const nearest = (p, set) => { let d = Infinity; for (const q of set) d = Math.min(d, km(p, q)); return d; };
+// only the vertices near the contact line or the border matter for the nearest distance
+const uaEdge = uaHeld.filter((p) => nearest(p, ruLand) < 40), ruEdge = ruLand.filter((p) => nearest(p, uaHeld) < 40);
+
+const out = {};
+for (const f of adm1) {
+  const iso = f.properties.iso_3166_2;
+  if (NONE.has(iso) || MERGED[iso] || /~$/.test(iso)) continue;
+  const ua = iso.startsWith('UA-');
+  const p = FIXED[iso] || inner(f.geometry);
+  if (!ua && p[0] > 80) continue;
+  out[iso] = { side: ua ? 'ua' : 'ru', name: f.properties.name, p, km: Math.round(nearest(p, ua ? ruEdge : uaEdge)) };
+}
+const keys = Object.keys(out).sort();
+const body = keys.map((k) => `  '${k}': ${JSON.stringify(out[k])}`).join(',\n');
+// how far the held part of Ukraine reaches from Russian-held land at its farthest point (not at a mark), and how far
+// the marked Russian regions lie from Ukraine-held land: the chart's caption compares the two
+let uaFar = 0; for (const p of uaHeld) uaFar = Math.max(uaFar, nearest(p, ruEdge));
+const ruFar = Math.max(...keys.filter((k) => out[k].side === 'ru').map((k) => out[k].km));
+fs.writeFileSync('src/content/airwar-places.js', `// Generated by tools/build-airwar.mjs from Natural Earth admin-1 (public domain) and the occupied area (VIINA).
+// Do not edit by hand: change the script and run it again. side: the defending country; p: the mark's place [lon, lat];
+// km: the distance from the mark to the nearest land that the other side holds; name: Natural Earth's name.
+
+/** Regions that share one mark: the key is drawn at the value's mark. */
+export const MERGED = ${JSON.stringify(MERGED)};
+
+/** The farthest point of Ukraine-held land from Russian-held land, and the farthest marked Russian region from
+ *  Ukraine-held land, in km. */
+export const FARTHEST = { ua: ${Math.round(uaFar)}, ru: ${ruFar} };
+
+export const AIRWAR_PLACES = {
+${body}
+};
+`);
+console.log(`airwar places: ${keys.filter((k) => out[k].side === 'ua').length} in Ukraine, ${keys.filter((k) => out[k].side === 'ru').length} in Russia`);
+
+// ---------- the days on which each side's reports name a region ----------
+// data/airwar/ua-by-day.json and ru-by-day.json hold, for each of the 61 days, the regions that the defending side's
+// reports name, each with the URL of one report that names it. A merged region counts for a day if either of its parts
+// does. The result is a string of 61 characters for each region, «1» for a day on which it is named.
+const DAYS = 61, start = Date.parse('2026-10-01T00:00:00Z');
+const strings = {};
+for (const side of ['ua', 'ru']) {
+  const file = `data/airwar/${side}-by-day.json`;
+  if (!fs.existsSync(file)) { console.log(`airwar days: ${file} missing, ${side} left out`); continue; }
+  const { days } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (days.length !== DAYS) throw new Error(`${file}: ${days.length} days, expected ${DAYS}`);
+  for (const d of days) {
+    const i = Math.round((Date.parse(d.date + 'T00:00:00Z') - start) / 864e5);
+    if (i < 0 || i >= DAYS) throw new Error(`${file}: date ${d.date} outside the period`);
+    for (const raw of Object.keys(d.regions)) {
+      const iso = MERGED[raw] || raw;
+      if (!out[iso]) continue;   // a region without a mark: occupied Ukraine, a sea, or east of 80° E
+      (strings[iso] ||= Array(DAYS).fill('0'))[i] = '1';
+    }
+  }
+  // every region of the side that has a mark gets a string, so that a region never named reads as 0, not as missing
+  for (const k of keys) if (out[k].side === side) strings[k] ||= Array(DAYS).fill('0');
+}
+const dayBody = Object.keys(strings).sort().map((k) => `  '${k}': '${strings[k].join('')}'`).join(',\n');
+fs.writeFileSync('src/content/airwar-days.js', `// Generated by tools/build-airwar.mjs from data/airwar/*-by-day.json. Do not edit by hand.
+// For each region with a mark, 61 characters for 1 October to 30 November 2026: «1» on a day on which the defending
+// side's reports name the region (Ukraine: the Air Force's tracking posts; Russia: the Ministry of Defence's statements).
+
+export const AIRWAR_DAYS = {
+${dayBody}
+};
+`);
+console.log(`airwar days: ${Object.keys(strings).length} regions`);

@@ -41,6 +41,8 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
+import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, HITS } from '../content/airwar.js';
+import { airwarPanel, stripSvg } from './airwar.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,7 +122,8 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src, ...UA_STRIKES_TEXT.src] }); return; }
+  // the map of the war: the air war's marks first (the reason to open this map), then the occupied area
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + airwarPanel() + v.html, src: [...v.src, ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -200,6 +203,14 @@ function showAbroad(keepScroll) {
     list += '</ul></details>';
   }
   panel.show({ eyebrow: MENU_BG + ' · Euroopa 2022–2026', title: v.title, html: bridge('euroopa') + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
+}
+
+/** A mark of the air war clicked on the map «Ukraina ja Venemaa»: its region's days, as a strip of the 61 days. */
+function openAirwar(iso) {
+  const r = AIRWAR.find((x) => x.iso === iso);
+  if (!r) return;
+  float.show({ eyebrow: AIRWAR_TEXT.cardEyebrow[r.side], title: AIRWAR_TEXT.names[r.iso] || r.name,
+    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${stripSvg(r.strip, r.side)}<p class="src">${AIRWAR_TEXT.cardSrc[r.side]}</p>` });
 }
 
 /** A marker abroad clicked on the map. In the regional view, which shows only the Russian drones, it opens the Baltic
@@ -602,7 +613,10 @@ function showView(view, keepCamera) {
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     mapView.setRuNear(view === 'regioon');
-    mapView.setAttacks(view === 'ukraina' || view === 'regioon', view === 'ukraina');
+    // Russia's launch directions stay on the regional map; the map «Ukraina ja Venemaa» shows where each side's weapons
+    // are reported, one mark per region, instead of arrows that measured different things for the two sides
+    mapView.setAttacks(view === 'regioon', false);
+    mapView.setAirwar(view === 'ukraina');
     mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
@@ -864,10 +878,11 @@ function start() {
       go('kaart', 'euroopa');
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
-      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src, ...UA_STRIKES.flatMap((a) => a.src), ...UA_STRIKES_TEXT.src]
+      ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src, ...UA_STRIKES.flatMap((a) => a.src), ...UA_STRIKES_TEXT.src,
+      ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));

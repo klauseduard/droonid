@@ -1,0 +1,129 @@
+// The air war on the map «Ukraina ja Venemaa»: one mark in each region of the defending country, sized by the days on
+// which the defending side's own reports name the attacker's weapons over it, 1 October to 30 November 2026 (61 days).
+// Ukraine: the Air Force's real-time tracking posts, a drone or missile reported in flight over the oblast. Russia: the
+// Ministry of Defence's morning and evening statements, a Ukrainian drone that it says it shot down over the region.
+// The same counting by day for both, and the same classes as the width of the arrows that the marks replace (the
+// author's decision after a review of the map, 13.12.2026). The counts are this model's own tally of those reports.
+
+import { AIRWAR_PLACES, FARTHEST } from './airwar-places.js';
+import { AIRWAR_DAYS } from './airwar-days.js';
+import { widthKm } from './ruattacks.js';
+
+export const AIRWAR_PERIOD = 61;
+
+/** The class of a mark by its days: 3 for 54–61, 2 for 41–53, 1 for 19–40, 0 for 1–18, and -1 for a region never
+ *  named. The thresholds are those of the arrows' width (widthKm in ruattacks.js); a test keeps the two equal. */
+export const airwarClass = (days) => (days >= 54 ? 3 : days >= 41 ? 2 : days >= 19 ? 1 : days >= 1 ? 0 : -1);
+export const CLASS_DAYS = [[1, 18], [19, 40], [41, 53], [54, 61]];
+// the arrows' rule, for the test: each class starts where an arrow's width changes
+export const ARROW_STEPS = [widthKm('droon', 18) !== widthKm('droon', 19), widthKm('droon', 40) !== widthKm('droon', 41), widthKm('droon', 53) !== widthKm('droon', 54)];
+
+/** Every region with a mark: its place, its distance from the other side's held land, and its days. */
+export const AIRWAR = Object.entries(AIRWAR_PLACES).filter(([iso]) => AIRWAR_DAYS[iso]).map(([iso, pl]) => {
+  const s = AIRWAR_DAYS[iso], days = [...s].filter((c) => c === '1').length;
+  return { iso, side: pl.side, name: pl.name, p: pl.p, km: pl.km, days, cls: airwarClass(days), strip: s };
+});
+
+/** The sources of each side's count. */
+export const AIRWAR_SRC = { ua: ['kpszsuTrack'], ru: ['modRu'] };
+
+/**
+ * What the strikes hit, over the whole war (the author's request, 13.12.2026): figures from independent sources, each
+ * checked against its primary source on 13.12.2026, for both sides wherever a source covers both. null until the
+ * editor's wording is in. blocks: { title, text, bars: [{ label, value, side: 'ru'|'ua'|'x', unverified }], table:
+ * { head, rows }, after }; src: the sources of the section.
+ */
+export const HITS = {
+  heading: 'Mida löögid on tabanud',
+  blocks: [
+    { text: '<p class="note">Kogu sõja kohta, eelkõige sõltumatute allikate järgi, sest kummagi poole enda andmed ei ole usaldusväärsed.</p>' },
+    {
+      title: 'Üks meetod mõlema poole kohta',
+      text: '<p>ÜRO inimõiguste ülemvoliniku büroo arvestab ainult rünnakuid, mida ta on ise kontrollinud. Tema 29. juuni 2026 aruande järgi tabasid Venemaa relvajõud 2025. aasta oktoobrist 2026. aasta märtsini elektri tootmise, ülekande ja jaotuse rajatisi Ukraina valitsuse kontrolli all oleval alal vähemalt 423 korda. Ukraina relvajõud tabasid samal ajal selliseid rajatisi Donetski, Luhanski, Zaporižžja ja Hersoni oblasti okupeeritud aladel ning Krimmis vähemalt 29 korda, neist viiel korral said kahjustada tootmisrajatised. Aruande järgi kehtivad samad rahvusvahelise humanitaarõiguse nõuded ka Ukraina tahtlikele rünnakutele energiataristule. Arvud on ühe talve kontrollitud miinimumid.</p>',
+      bars: [
+        { label: 'Venemaa relvajõud, Ukraina valitsuse kontrolli all oleval alal', value: 423, shown: 'vähemalt 423', side: 'ru' },
+        { label: 'Ukraina relvajõud, okupeeritud aladel ja Krimmis', value: 29, shown: 'vähemalt 29', side: 'ua' }
+      ]
+    },
+    {
+      title: 'Tsiviilohvrid',
+      // paired by place, not by perpetrator: the paragraph that gives 2087 names no cause (fiftieth language pass)
+      text: '<p>ÜRO inimõiguste ülemvoliniku büroo 9. detsembri 2026 aruande järgi hukkus 1. juunist 30. novembrini 2026 Ukraina valitsuse kontrolli all oleval alal vähemalt 2087 tsiviilisikut; need surmad on büroo kontrollinud. Venemaa ametivõimude teatel hukkus samal ajal Venemaal 427 tsiviilisikut; seda arvu ei ole büroo saanud kontrollida. ÜRO inimõiguste seiremissiooni andmetel põhjustasid raketid ja kaugdroonid 2026. aasta oktoobris 55 protsenti ja 2025. aastal 35 protsenti Ukraina tsiviilohvritest.</p>',
+      bars: [
+        { label: 'Ukraina valitsuse kontrolli all olev ala', value: 2087, shown: 'vähemalt 2087 (kontrollitud)', side: 'x' },
+        { label: 'Venemaa', value: 427, shown: '427 (Venemaa ametivõimude teatel, kontrollimata)', side: 'x', unverified: true }
+      ]
+    },
+    {
+      title: 'Sihtmärgid ÜRO sõnadega',
+      text: '<p>Sama aruande järgi on Venemaa relvajõud alates 29. septembrist 2026 rünnanud elektri- ja soojusvarustuse taristut peaaegu iga päev, samuti jaekaubandus- ja toiduettevõtete ladusid ja vähemalt 15 kaubanduskeskust; viimastes rünnakutes oli ka tsiviilohvreid. Aruande järgi ründasid Ukraina kaugdroonid suurte e-kaubanduse platvormide ladusid ja logistikakeskusi ning andmekeskusi, ja sama kampaania sihtmärgid olid ka naftatöötlemistehased. Aruande järgi on nii Venemaa kui ka Ukraina valitsusametnikud rääkinud teise poole majanduse ründamisest, kuid selliseid objekte «ei tohi ainuüksi sel alusel seaduslikult rünnata».</p>'
+    },
+    {
+      title: 'Õiguslikud järeldused',
+      text: '<p>ÜRO Ukraina uurimiskomisjon järeldas 19. oktoobri 2026 aruandes (A/81/440), et Venemaa ametivõimud on Ukraina energiasüsteemi vastu suunatud kampaanias toime pannud sõjakuriteo – suunanud tahtlikult rünnakuid tsiviilobjektide vastu – ja inimsusvastase kuriteo, mis seisneb muudes ebainimlikes tegudes. Ukraina löökide kohta Belgorodi oblastis ja Krimmis ei ole komisjon saanud uurimist jätkata ega tee nende kohta õiguslikku järeldust. Sõltumatu järelduse puudumine ei tähenda, et need löögid oleksid olnud seaduslikud.</p>'
+    },
+    {
+      title: 'Andmed ainult ühe poole kohta',
+      text: '<p>ÜRO asutused töötavad Ukraina valitsuse kontrolli all oleval alal, Venemaa neid oma territooriumile ei luba; Ukraina ei avalikusta tabamusi oma sõjalistele objektidele. Seepärast on järgmised arvud ühepoolsed.</p>'
+        + '<p>Maailma Terviseorganisatsioon (WHO) loeb tervishoiu vastu suunatud rünnakute teateid, mida ta hindab võimalikuks, tõenäoliseks või kinnitatuks; arvesse on võetud kõik relvad ja toimepanijat WHO ei nimeta.</p>',
+      table: {
+        caption: 'WHO teated tervishoiu vastu suunatud rünnakutest',
+        head: ['Aasta', 'Ukrainas', 'Venemaal'],
+        // WHO's database holds no Russian reports before 2024: a dash, not 0, which would read as «no attacks»
+        rows: [['2022 (alates 24.2.)', 1374, '–'], ['2023', 370, '–'], ['2024', 488, 2], ['2025', 585, 25], ['2026 (kuni 30.11.)', 685, 39]],
+        note: 'WHO andmebaasi esimesed Venemaa teated on 2024. aastast; 2022. ja 2023. aasta kriipsud ei ütle seega midagi rünnakute kohta.'
+      },
+      after: '<p>Sõltumatu Vene väljaande Verstka 26. detsembri 2025 loenduse järgi püüdis Ukraina rünnata Venemaa naftatöötlemistehaseid ja naftahoidlaid 2022. aastal 18, 2023. aastal 27, 2024. aastal 94 ja 2025. aastal vähemalt 142 korral; 2025. aasta arv sisaldab ka okupeeritud alade hoidlaid. Verstka hindas 281 katsest vähemalt 230 õnnestunuks, kui kaks allikat seda kinnitasid; õnnestumine võis tähendada ka väikest kahju.</p>'
+        + '<p>Reuters vahendas 11. detsembril 2026 Rahvusvahelise Energiaagentuuri (IEA) andmeid, mille järgi langes Venemaa naftatöötlemistehaste töötlemismaht 2026. aasta novembris 3,3 miljoni barrelini päevas, mis on mitme aastakümne madalaim tase.</p>'
+        + '<p>UNESCO on 3. detsembri 2026 seisuga kinnitanud kahjustusi 584 kultuuriobjektil Ukrainas; toimepanijat UNESCO ei nimeta.</p>'
+    }
+  ],
+  src: ['ohchrEnergy0626', 'ohchr091226', 'hrmmuOct26', 'hrmmu2025', 'coiA81440', 'whoSsa', 'verstkaNPZ', 'reutersIEA1211', 'unescoSites']
+};
+
+/** Texts of the region card (forty-eighth language pass). The two sentences are parallel but keep the two measures
+ *  apart: «oli … kohal» for Ukraine's reports, «tulistas … alla» for the ministry's, each as the reporting side says. */
+export const AIRWAR_TEXT = {
+  cardEyebrow: { ua: 'Ukraina · Venemaa droonid ja raketid', ru: 'Venemaa · Ukraina droonid' },
+  card: {
+    ua: (d) => (d ? `Ukraina õhuvägi teatas 61 päevast ${d} päeval, et selle oblasti kohal oli Venemaa droon või rakett.`
+      : 'Ukraina õhuvägi ei teatanud 61 päeva jooksul ühelgi päeval, et selle oblasti kohal oleks olnud Venemaa droon või rakett.'),
+    ru: (d) => (d ? `Venemaa kaitseministeerium teatas 61 päevast ${d} päeval, et tulistas selle piirkonna kohal alla Ukraina droone.`
+      : 'Venemaa kaitseministeerium ei teatanud 61 päeva jooksul ühelgi päeval, et oleks selle piirkonna kohal Ukraina droone alla tulistanud.')
+  },
+  cardSrc: {
+    ua: 'Ukraina õhuväe reaalajas teated Telegramis, 1.10.–30.11.2026; loendus on selle mudeli oma.',
+    ru: 'Venemaa kaitseministeeriumi hommikused ja õhtused teated Telegramis, 1.10.–30.11.2026; loendus on selle mudeli oma.'
+  },
+  // the panel of the map (forty-ninth language pass)
+  panel: {
+    head: '<p>Selle mudeli loenduse järgi teatas Ukraina õhuvägi 1. oktoobrist 30. novembrini 2026 Venemaa droonidest või rakettidest kõigi 23 kaardil märgitud oblasti kohal, 13 oblasti kohal vähemalt 54 päeval 61-st. Venemaa kaitseministeerium teatas samal ajal, et tulistas Ukraina droone alla 45 Venemaa piirkonna kohal: piiriäärsete Belgorodi, Kurski ja Brjanski oblasti kohal peaaegu iga päev, Moskva ja Moskva oblasti kohal 47 päeval.</p>',
+    legend: '<p>Iga märk on üks piirkond. Värv näitab ründajat: oranž tähistab Venemaa droone ja rakette Ukraina kohal, violetne Ukraina droone Venemaa kohal. Suurus näitab, mitmel päeval 61-st kaitsva poole enda teated piirkonda nimetasid (1–18, 19–40, 41–53 või 54–61 päeva); tühi ring tähendab, et ühelgi päeval. Okupeeritud alal märke ei ole ja mõlemad riigid on joonistatud sama neutraalse värviga. Kahe poole märgid põhinevad eri liiki teadetel: Ukraina poolel lennu ajal antud teadetel, Venemaa poolel ministeeriumi väidetud allatulistamistel. Kumbagi loendust ei ole sõltumatult kontrollitud: mõlemad põhinevad sõdiva poole enda teadetel, ja selle mudeli allikad ei hinda, kumb neist on usaldusväärsem.</p>',
+    chartTitle: 'Kui sageli ja kui kaugel',
+    chartCaption: `<p class="note">Iga punkt on üks piirkond: mitmel päeval seda nimetati ja kui kaugel see on vastase kontrolli all olevast maast. Venemaa on palju suurem: Ukraina kontrolli all olev maa ei ole kusagil Venemaa kontrolli all olevast maast kaugemal kui umbes ${Math.round(FARTHEST.ua / 10) * 10} km, märgitud Venemaa piirkonnad aga on Ukrainast kuni ${Math.round(FARTHEST.ru / 100) * 100} km kaugusel. Ridu ei saa punkt-punktilt võrrelda, sest kaks loendust on eri liiki.</p>`,
+    method: '<details class="aw-method"><summary>Miks kaks loendust ei ole päris võrreldavad</summary><p>Ukraina poolel on loendatud õhuväe reaalajas teated, umbes 300 päevas: oblast loetakse sel päeval nimetatuks, kui mõni teade paigutab Venemaa drooni või raketi selle kohale. Venemaa poolel on loendatud kaitseministeeriumi kaks teadet päevas: piirkond loetakse nimetatuks, kui ministeerium teatab, et tulistas selle kohal alla Ukraina drooni. Esimene loendus hõlmab iga oblastit, mille kohal relv lendas, teine ainult neid, mille kohal ministeerium teatab allatulistamisest; Venemaa piirkonnad on peale selle enamasti palju suuremad. Rinde lähedal ei ole kummaski loenduses liugpomme, suurtükituld ega lähimaa droone, seepärast näitab näiteks Donetski oblasti märk, mida nimetati 14 päeval, ainult osa sealsest õhurünnakute koormusest. Lisaks nimetas Venemaa kaitseministeerium okupeeritud Krimmi 55 päeval, Musta merd 42 ja Aasovi merd 32 päeval; neid kaardil märgitud ei ole.</p></details>',
+    chart: { ua: ['Venemaa droonid ja raketid Ukraina kohal', 'Ukraina õhuväe teated'], ru: ['Ukraina droonid Venemaa kohal', 'kaitseministeeriumi teated allatulistamistest'], x: 'kaugus vastase kontrolli all olevast maast, km', aria: 'Piirkonnad: päevad 61-st ja kaugus vastase kontrolli all olevast maast, kummagi poole kohta eraldi rida' },
+    // labels only where they do not cover other dots
+    marked: ['UA-46', 'UA-21', 'RU-MOW', 'RU-KDA', 'RU-OMS']
+  },
+  names: {
+    'RU-AD': 'Adõgee', 'RU-ARK': 'Arhangelski oblast', 'RU-AST': 'Astrahani oblast', 'RU-BA': 'Baškortostan', 'RU-BEL': 'Belgorodi oblast',
+    'RU-BRY': 'Brjanski oblast', 'RU-CE': 'Tšetšeenia', 'RU-CHE': 'Tšeljabinski oblast', 'RU-CU': 'Tšuvaššia', 'RU-DA': 'Dagestan',
+    'RU-IN': 'Inguššia', 'RU-IVA': 'Ivanovo oblast', 'RU-KB': 'Kabardi-Balkaaria', 'RU-KC': 'Karatšai-Tšerkessia', 'RU-KDA': 'Krasnodari krai',
+    'RU-KGD': 'Kaliningradi oblast', 'RU-KGN': 'Kurgani oblast', 'RU-KHM': 'Hantõ-Mansi autonoomne ringkond', 'RU-KIR': 'Kirovi oblast',
+    'RU-KL': 'Kalmõkkia', 'RU-KLU': 'Kaluga oblast', 'RU-KO': 'Komi', 'RU-KOS': 'Kostroma oblast', 'RU-KR': 'Karjala', 'RU-KRS': 'Kurski oblast',
+    'RU-LEN': 'Leningradi oblast', 'RU-LIP': 'Lipetski oblast', 'RU-ME': 'Mari El', 'RU-MO': 'Mordva', 'RU-MOW': 'Moskva ja Moskva oblast',
+    'RU-MUR': 'Murmanski oblast', 'RU-NEN': 'Neenetsi autonoomne ringkond', 'RU-NGR': 'Novgorodi oblast', 'RU-NIZ': 'Nižni Novgorodi oblast',
+    'RU-NVS': 'Novosibirski oblast', 'RU-OMS': 'Omski oblast', 'RU-ORE': 'Orenburgi oblast', 'RU-ORL': 'Orjoli oblast', 'RU-PER': 'Permi krai',
+    'RU-PNZ': 'Penza oblast', 'RU-PSK': 'Pihkva oblast', 'RU-ROS': 'Rostovi oblast', 'RU-RYA': 'Rjazani oblast', 'RU-SAM': 'Samara oblast',
+    'RU-SAR': 'Saratovi oblast', 'RU-SE': 'Põhja-Osseetia', 'RU-SMO': 'Smolenski oblast', 'RU-SPE': 'Peterburi', 'RU-STA': 'Stavropoli krai',
+    'RU-SVE': 'Sverdlovski oblast', 'RU-TA': 'Tatarstan', 'RU-TAM': 'Tambovi oblast', 'RU-TUL': 'Tula oblast', 'RU-TVE': 'Tveri oblast',
+    'RU-TYU': 'Tjumeni oblast', 'RU-UD': 'Udmurtia', 'RU-ULY': 'Uljanovski oblast', 'RU-VGG': 'Volgogradi oblast', 'RU-VLA': 'Vladimiri oblast',
+    'RU-VLG': 'Vologda oblast', 'RU-VOR': 'Voroneži oblast', 'RU-YAN': 'Jamali Neenetsi autonoomne ringkond', 'RU-YAR': 'Jaroslavli oblast',
+    'UA-05': 'Vinnõtsja oblast', 'UA-07': 'Volõõni oblast', 'UA-12': 'Dnipropetrovski oblast', 'UA-14': 'Donetski oblast', 'UA-18': 'Žõtomõri oblast',
+    'UA-21': 'Taga-Karpaatia oblast', 'UA-23': 'Zaporižžja oblast', 'UA-26': 'Ivano-Frankivski oblast', 'UA-32': 'Kiiev ja Kiievi oblast',
+    'UA-35': 'Kirovohradi oblast', 'UA-46': 'Lvivi oblast', 'UA-48': 'Mõkolajivi oblast', 'UA-51': 'Odessa oblast', 'UA-53': 'Poltava oblast',
+    'UA-56': 'Rivne oblast', 'UA-59': 'Sumõ oblast', 'UA-61': 'Ternopili oblast', 'UA-63': 'Harkivi oblast', 'UA-65': 'Hersoni oblast',
+    'UA-68': 'Hmelnõtskõi oblast', 'UA-71': 'Tšerkassõ oblast', 'UA-74': 'Tšernihivi oblast', 'UA-77': 'Tšernivtsi oblast'
+  }
+};

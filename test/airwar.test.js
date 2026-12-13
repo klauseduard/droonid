@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { AIRWAR_PLACES } from '../src/content/airwar-places.js';
+import { AIRWAR_DAYS } from '../src/content/airwar-days.js';
+import { AIRWAR, ARROW_STEPS, CLASS_DAYS, airwarClass, AIRWAR_TEXT } from '../src/content/airwar.js';
+
+test('every region with a mark has 61 days, so that no region is blank by omission', () => {
+  for (const iso of Object.keys(AIRWAR_PLACES)) {
+    assert.ok(AIRWAR_DAYS[iso], `${iso} has no days`);
+    assert.match(AIRWAR_DAYS[iso], /^[01]{61}$/, iso);
+  }
+  for (const r of AIRWAR) assert.equal(r.days, [...r.strip].filter((c) => c === '1').length, r.iso);
+});
+
+test('the classes of the marks are the classes of the arrows\' width', () => {
+  assert.deepEqual(ARROW_STEPS, [true, true, true]);
+  for (const [a, b] of CLASS_DAYS) assert.equal(airwarClass(a), airwarClass(b));
+  assert.equal(airwarClass(0), -1);
+  for (let d = 1; d < 61; d++) assert.ok(airwarClass(d + 1) >= airwarClass(d));
+});
+
+test('marks stand in the defending country: Ukraine\'s outside the occupied area, Russia\'s not in Crimea', () => {
+  const geo = JSON.parse(fs.readFileSync(new URL('../data/geo.json', import.meta.url), 'utf8'));
+  const polys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
+  const inRing = (x, y, r) => { let s = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) s = !s; } return s; };
+  const inside = (p, g) => polys(g).some((poly) => inRing(p[0], p[1], poly[0]) && !poly.slice(1).some((h) => inRing(p[0], p[1], h)));
+  const occ = geo.region.ukraine.occupied.geometry, crimea = geo.region.ukraine.crimea.geometry;
+  for (const [iso, pl] of Object.entries(AIRWAR_PLACES)) {
+    if (pl.side === 'ua') assert.ok(!inside(pl.p, occ), `${iso} lies in the occupied area`);
+    assert.ok(!inside(pl.p, crimea), `${iso} lies in Crimea`);
+  }
+});
+
+test('every source that the map of the war cites exists, since one missing key blanks the whole panel', async () => {
+  const { SOURCES } = await import('../src/content/sources.js');
+  const { AIRWAR_SRC, HITS } = await import('../src/content/airwar.js');
+  for (const k of [...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])]) assert.ok(SOURCES[k], `source ${k} is missing`);
+});
+
+test('every region with a mark has an Estonian name, and the card has a sentence for no days', () => {
+  for (const iso of Object.keys(AIRWAR_PLACES)) assert.ok(AIRWAR_TEXT.names[iso], `${iso} has no Estonian name`);
+  for (const side of ['ua', 'ru']) assert.doesNotMatch(AIRWAR_TEXT.card[side](0), /\b0 päeval/);
+});

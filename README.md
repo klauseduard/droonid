@@ -15,11 +15,19 @@ views: Eesti, Piiriala, Soome laht and Regioon, then Euroopa and Ukraina ja
 Venemaa under «Taust». **Euroopa** shows drone incidents in countries that are not at war,
 2022–2026, and some missiles and ships hit by drones; a chosen incident opens
 in a box over the map that the reader can drag aside. **Ukraina ja Venemaa**
-shows the occupied area of Ukraine and the air war between the two countries.
-Amber arrows show the directions from which Russia attacks, as Ukraine's Air
-Force names them; violet arrows show the Russian regions over which Russia's
-Ministry of Defence says it shot down Ukrainian drones. Both are counted by day
-over October and November 2026. **Regioon** shows the route from Ukraine to the targets on the Gulf
+shows the occupied area of Ukraine and the air war between the two countries,
+measured the same way for both sides: one mark per region of the defending
+country, coloured by the attacker and sized by the days, of the 61 from
+1 October to 30 November 2026, on which the defending side's own reports name
+the attacker's weapons over it. For Ukraine these are the Air Force's real-time
+posts, which place a Russian drone or missile over an oblast; for Russia, the
+Ministry of Defence's statements that it shot Ukrainian drones down over a
+region. A chart sets the days against the distance from the other side's held
+land, and a section on what the strikes hit gives figures from independent
+sources (OHCHR, the UN Commission of Inquiry, WHO, UNESCO), each checked against
+the original. The arrows that measured where Russia's attacks come from against
+where Ukraine's reach are gone from this map; Russia's launch directions remain
+on **Regioon**, which shows the route from Ukraine to the targets on the Gulf
 of Finland on a globe, and **Soome laht** the targets themselves and the
 incidents in Finland; a click on a Finnish mark shows Finland's position in
 the panel. **Eesti** shows eight named incidents and their timeline: the seven of 2026
@@ -113,6 +121,14 @@ Estonia in a run is not an estimate and must not be quoted as one.
   `places.js` and `gulf.js` are text of this model. The script also adds the sources that
   only the model uses and corrects one entry of the list of incidents abroad.
 - `data/geo.json`: map data, written by `tools/build-data.mjs`.
+- `data/airwar/ua-by-day.json` and `ru-by-day.json`: for each of the 61 days of
+  October and November 2026, the regions that the defending side's reports name,
+  each with the URL of one report. They are this model's tally of the Ukrainian
+  Air Force's real-time posts and of the Russian Ministry of Defence's
+  statements. `tools/build-airwar.mjs` reads them with Natural Earth's admin-1
+  outlines and writes `src/content/airwar-places.js` (the place of each mark and
+  its distance from the other side's held land) and `src/content/airwar-days.js`
+  (a string of 61 days for each region).
 - `test/`: tests of the simulation, of the border scene's verdicts, of the
   sources that the text names, and of the distances in the comment on the
   1400 km claim, which `test/distances.test.js` recomputes from `data/geo.json`.

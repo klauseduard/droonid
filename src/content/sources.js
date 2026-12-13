@@ -784,6 +784,11 @@ export const SOURCES = {
     "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on selle mudeli oma)",
     "u": "https://t.me/s/kpszsu"
   },
+  "kpszsuTrack": {
+    "s": "Ukraina õhuvägi, reaalajas teated 1.10.–30.11.2026",
+    "t": "Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on selle mudeli oma)",
+    "u": "https://t.me/s/kpszsu"
+  },
   "kpszsu87296": {
     "s": "Ukraina õhuvägi, 16.10.2026",
     "t": "Ukraina õhuvägi, Telegram, 16.10.2026: kokkuvõte öö kohta",
@@ -893,6 +898,51 @@ export const SOURCES = {
     "s": "Venemaa kaitseministeerium, 1.10.–30.11.2026",
     "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)",
     "u": "https://t.me/s/mod_russia"
+  },
+  "ohchrEnergy0626": {
+    "s": "ÜRO inimõiguste ülemvolinik, 29.06.2026",
+    "t": "ÜRO inimõiguste ülemvoliniku büroo, 29.06.2026: Attacks against Ukraine's energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026 (lõigud 19, 29, 62)",
+    "u": "https://ukraine.ohchr.org/sites/default/files/2026-06/2026-06-29%20PR44.pdf"
+  },
+  "ohchr091226": {
+    "s": "ÜRO inimõiguste ülemvolinik, 9.12.2026",
+    "t": "ÜRO inimõiguste ülemvoliniku büroo, 9.12.2026: aruanne inimõiguste olukorrast Ukrainas, 1.6.–30.11.2026 (lõigud 17, 19, 25, 28, 30, 31, 34)",
+    "u": "https://ukraine.ohchr.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf"
+  },
+  "hrmmuOct26": {
+    "s": "HRMMU, 11.2026",
+    "t": "ÜRO inimõiguste seiremissioon Ukrainas: Protection of civilians in Ukraine, October 2026 (PDF)",
+    "u": "https://ukraine.ohchr.org/sites/default/files/2026-11/Ukraine%20-%20protection%20of%20civilians%20in%20armed%20conflict%20%28October%29_ENG.pdf"
+  },
+  "hrmmu2025": {
+    "s": "ÜRO Ukrainas, 12.01.2026",
+    "t": "ÜRO Ukrainas (inimõiguste seiremissioon HRMMU), 12.01.2026: 2025 deadliest year for civilians in Ukraine since 2022",
+    "u": "https://ukraine.un.org/en/308241-2025-deadliest-year-civilians-ukraine-2022-un-human-rights-monitors-find"
+  },
+  "coiA81440": {
+    "s": "ÜRO Ukraina uurimiskomisjon, 19.10.2026",
+    "t": "ÜRO Ukraina sõltumatu rahvusvaheline uurimiskomisjon, aruanne Peaassambleele A/81/440, 19.10.2026",
+    "u": "https://documents.un.org/api/symbol/access?s=A/81/440&l=en&t=pdf"
+  },
+  "whoSsa": {
+    "s": "WHO rünnakute andmebaas, 30.11.2026",
+    "t": "WHO Surveillance System for Attacks on Health Care: teated Ukraina ja Venemaa kohta 24.2.2022–30.11.2026 (päring 13.12.2026)",
+    "u": "https://extranet.who.int/ssa/Index.aspx"
+  },
+  "verstkaNPZ": {
+    "s": "Verstka, 26.12.2025",
+    "t": "Verstka, 26.12.2025: ВСУ совершили более 140 атак на российские НПЗ и нефтебазы за 2025 год",
+    "u": "https://verstka.media/vsu-sovershili-bolee-140-atak-na-rossijskie-npz-i-neftebazy-za-2025-god"
+  },
+  "reutersIEA1211": {
+    "s": "Reuters (IEA), 11.12.2026",
+    "t": "Reuters, 11.12.2026 (Euronexti vahendusel): Russia's oil output plunges almost 9% in November on Ukrainian strikes, IEA says",
+    "u": "https://live.euronext.com/en/financial-news/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says"
+  },
+  "unescoSites": {
+    "s": "UNESCO, 3.12.2026",
+    "t": "UNESCO: Damaged cultural sites in Ukraine verified by UNESCO, seisuga 3.12.2026",
+    "u": "https://www.unesco.org/en/ukraine-war/damaged-cultural-sites"
   },
   "gs42879": {
     "s": "Ukraina kindralstaap, 12.11.2026",
@@ -1364,20 +1414,10 @@ export const SOURCES = {
     "t": "Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones against Ukraine in October",
     "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060826/"
   },
-  "hrmmu2025": {
-    "s": "ÜRO Ukrainas, 12.01.2026",
-    "t": "ÜRO Ukrainas (inimõiguste seiremissioon HRMMU), 12.01.2026: 2025 deadliest year for civilians in Ukraine since 2022",
-    "u": "https://ukraine.un.org/en/308241-2025-deadliest-year-civilians-ukraine-2022-un-human-rights-monitors-find"
-  },
   "hrmmuJan26": {
     "s": "ÜRO Ukrainas, 13.02.2026",
     "t": "ÜRO Ukrainas (HRMMU), 13.02.2026: Energy attacks amid unusually harsh winter are exposing Ukraine’s civilians to extreme hardship",
     "u": "https://ukraine.un.org/en/310140-energy-attacks-amid-unusually-harsh-winter-are-exposing-ukraine%E2%80%99s-civilians-extreme-hardship"
-  },
-  "hrmmuOct26": {
-    "s": "HRMMU, 11.2026",
-    "t": "ÜRO inimõiguste seiremissioon Ukrainas: Protection of civilians in Ukraine, October 2026 (PDF)",
-    "u": "https://ukraine.ohchr.org/sites/default/files/2026-11/Ukraine%20-%20protection%20of%20civilians%20in%20armed%20conflict%20%28October%29_ENG.pdf"
   },
   "zel0628": {
     "s": "Ukrainska Pravda, 28.06.2026",
