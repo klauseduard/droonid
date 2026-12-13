@@ -99,6 +99,26 @@ export const INCIDENTS = [
     ]
   },
   {
+    "id": "i0503",
+    "date": "2026-05-03",
+    "label": "03.05",
+    "name": "Peipsi ja Pihkva järv",
+    "pins": [
+      {
+        "p": [
+          27.62,
+          57.98
+        ],
+        "kind": "pass",
+        "land": false
+      }
+    ],
+    "note": "<b>03.05 Peipsi ja Pihkva järv.</b> Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale. ERR-i andmetel said ohuteavituse Võrumaa ja Ida-Virumaa.",
+    "src": [
+      "errArold0305"
+    ]
+  },
+  {
     "id": "i0519",
     "date": "2026-05-19",
     "label": "19.05",
@@ -159,6 +179,27 @@ export const INCIDENTS = [
     "note": "<b>18.07 Narva laht.</b> Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas. Lennusuuna põhjal ei peetud ohuteavitust vajalikuks.",
     "src": [
       "herem"
+    ]
+  },
+  {
+    "id": "i0901",
+    "date": "2026-09-01",
+    "label": "01.09",
+    "name": "Kagu-Eesti",
+    "pins": [
+      {
+        "p": [
+          27.6,
+          57.78
+        ],
+        "kind": "pass",
+        "land": true
+      }
+    ],
+    "note": "<b>01.09 Kagu-Eesti.</b> Kaitseväe kolonel Uku Aroldi sõnul on droone liikunud paralleelselt Eesti ja Läti idapiiriga ning tulnud ka Eestisse, mistõttu käivitati häire. Kaitseväe teatel püsis droon piiriala lähedal. ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.",
+    "src": [
+      "errArold0109",
+      "errNewsPolva0109"
     ]
   },
   {

@@ -37,6 +37,16 @@ const AAKRE_NOTE = '<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukk
     id: 'i250824', date: '2025-08-24', label: '24.08.2025', note: AAKRE_NOTE, src: ['errAakre', 'errAakre2', 'prok1223'],
     pins: [{ p: [26.21, 58.11], kind: 'crash', land: true }]
   });
+  // two incidents of 2026 that the Defence Forces confirmed to ERR but the minister's post does not name (upkeep of
+  // 14.12.2026, fifty-third language pass); their places are areas, so the marks are conditional
+  inc.push(
+    { id: 'i0503', date: '2026-05-03', label: '03.05', name: 'Peipsi ja Pihkva järv', pins: [{ p: [27.62, 57.98], kind: 'pass', land: false }],
+      note: '<b>03.05 Peipsi ja Pihkva järv.</b> Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale. ERR-i andmetel said ohuteavituse Võrumaa ja Ida-Virumaa.',
+      src: ['errArold0305'] },
+    { id: 'i0901', date: '2026-09-01', label: '01.09', name: 'Kagu-Eesti', pins: [{ p: [27.6, 57.78], kind: 'pass', land: true }],
+      note: '<b>01.09 Kagu-Eesti.</b> Kaitseväe kolonel Uku Aroldi sõnul on droone liikunud paralleelselt Eesti ja Läti idapiiriga ning tulnud ka Eestisse, mistõttu käivitati häire. Kaitseväe teatel püsis droon piiriala lähedal. ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.',
+      src: ['errArold0109', 'errNewsPolva0109'] }
+  );
   inc.sort((x, y) => x.date.localeCompare(y.date));
 }
 for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);
@@ -48,6 +58,12 @@ let guide = html.slice(html.indexOf('<div class="x-body">', a) + '<div class="x-
 guide = guide.replace(/ style="[^"]*"/g, '').replace(/class="x-cards x-two"/, 'class="cards"').replace(/class="x-card"/g, 'class="card"')
   .replace(/class="gp-label"/g, 'class="eyebrow"').replace(/class="x-ex"/g, 'class="ex"').replace(/\n\s+/g, '\n').trim();
 if ((guide.match(/class="card"/g) || []).length !== 2) throw new Error('expected two alert levels');
+// cell broadcast, planned for spring 2027 (ERR, 05.11.2026; upkeep of 14.12.2026, fifty-third language pass)
+{
+  const CH = 'Ohuteavitus saadetakse ohupiirkonnas viibijatele SMS-iga ja EE-ALARMi kaudu.';
+  if (!guide.includes(CH)) throw new Error('the alert channels sentence has changed; check the upkeep of 14.12.2026');
+  guide = guide.replace(CH, CH + ' ERR-i andmetel on välkteavitus plaanis ohuteavituskanalina kasutusele võtta 2027. aasta kevadel; katsetamise ajal võivad mõned Android-telefonid saada katseteateid.');
+}
 a = html.indexOf('<p>Üheksal korral on kaitsevägi andnud'); b = html.indexOf('</div>', a);
 const AAKRE_OLD = 'Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.';
 let record = html.slice(a, b).replace(/\n\s+/g, '\n').trim();
@@ -63,7 +79,7 @@ export const ALERT_GUIDE = ${js(guide)};
 
 export const ALERT_RECORD = ${js(record)};
 
-export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus'];
+export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 'errCB1105'];
 `);
 
 // --- Russia's accusation and the answers to it ---
@@ -301,6 +317,14 @@ const abroad = INC.map((m, k) => {
   e.text += ' Kaitsepolitsei ja prokuratuur lõpetasid uurimise 2025. aasta detsembris.';
   e.src = [...e.src, 'prok1223'];
 }
+// Pellinki: the Finnish defence ministry, as Yle reported on 4.9.2026, says the drone was found on Tuesday, which was
+// 1 September 2026; the page's list gives 2 September (upkeep of 14.12.2026)
+{
+  const e = abroad.find((x) => x.id === 'a31');
+  if (!e || e.when !== '02.09.2026' || !/Geoscan/.test(e.text)) throw new Error('the Pellinki entry has changed; check the date');
+  e.when = '01.09.2026'; e.date = '2026-09-01';
+  e.src = [...e.src, 'yleGeoscan'];
+}
 // Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
 // (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
 abroad.push(
@@ -498,6 +522,19 @@ SRC.unescoSites = { s: 'UNESCO, 3.12.2026', t: 'UNESCO: Damaged cultural sites i
 // the nuclear plants and Kaliningrad on the map «Ukraina ja Venemaa» (13.12.2026): the IAEA Director General's reports
 // to the Board, the General Conference's records and the notes that the IAEA circulates; each read in the original
 const IAEA_DOCS = 'https://www.iaea.org/sites/default/files/documents/';
+// the upkeep of 14.12.2026: two incidents of 2026 that the Defence Forces confirmed, alerts, Finland, Ust-Luga, Morozov
+SRC.errArold0305 = { s: 'ERR, 03.05.2026', t: 'ERR, 03.05.2026: Võrumaal said inimesed drooniohu hoiatuse (kaitseväe kolonel Uku Arold)', u: 'https://www.err.ee/1610012899/vorumaal-said-inimesed-drooniohu-hoiatuse' };
+SRC.errArold0109 = { s: 'ERR, 01.09.2026', t: 'ERR, 01.09.2026: Lõuna- ja Ida-Eestis said inimesed õhuohu hoiatuse (kaitseväe kolonel Uku Arold)', u: 'https://www.err.ee/1610124752/louna-ja-ida-eestis-said-inimesed-ohuohu-hoiatuse' };
+SRC.errNewsPolva0109 = { s: 'ERR News, 01.09.2026', t: 'ERR News, 01.09.2026: Local residents say drone that crossed into Estonia flew as far as Põlva', u: 'https://news.err.ee/1610125294/local-residents-say-drone-that-crossed-into-estonia-flew-as-far-as-polva' };
+SRC.errCB1105 = { s: 'ERR, 05.11.2026', t: 'ERR, 05.11.2026: EE-ALARM-i välkteavitus on testimisel, mõni seade võib juba teate saada', u: 'https://www.err.ee/1610186767/ee-alarm-i-valkteavitus-on-testimisel-moni-seade-voib-juba-teate-saada' };
+SRC.mtvStubb0712 = { s: 'MTV Uutiset, 07.12.2026', t: 'MTV Uutiset, 07.12.2026: Stubb brittilehdelle: Ukrainan ei pitäisi iskeä aluksiin Itämerellä', u: 'https://www.mtvuutiset.fi/artikkeli/stubb-brittilehdelle-ukrainan-ei-pitaisi-iskea-aluksiin-itamerella/9431594' };
+SRC.yleOrpo0812 = { s: 'Yle, 08.12.2026', t: 'Yle, 08.12.2026: peaminister Orpo ja president Zelenskõi pressikonverentsil Vantaal', u: 'https://yle.fi/a/74-20261349' };
+SRC.yleOrpo1312 = { s: 'Yle, 13.12.2026', t: 'Yle, 13.12.2026: peaminister Orpo Yle intervjuutunnis', u: 'https://yle.fi/a/74-20262144' };
+SRC.mtUL1112 = { s: 'The Moscow Times, 11.12.2026', t: 'The Moscow Times (vene keeles), 11.12.2026: Пожар возник в районе порта Усть-Луга в результате атаки БПЛА 11 декабря – власти', u: 'https://ru.themoscowtimes.com/2026/12/11/pozhar-voznik-v-rayone-porta-ust-luga-v-rezultate-ataki-bpla-11-dekabrya-vlasti-a814103' };
+SRC.meduzaUL1112 = { s: 'Meduza, 11.12.2026', t: 'Meduza, 11.12.2026: Украинские дроны вновь атаковали порт Усть-Луга в Ленинградской области', u: 'https://meduza.io/news/2026/12/11/ukrainskie-drony-vnov-atakovali-port-ust-luga-v-leningradskoy-oblasti-v-novgorode-zagorelsya-zavod-akron' };
+SRC.errSoda1753 = { s: 'ERR, 12.12.2026', t: 'ERR, 12.12.2026: Sõja 1753. päev: Venemaal said tabamuse keemia- ja pooljuhtide tehased', u: 'https://www.err.ee/1610222758/soja-1753-paev-venemaal-said-tabamuse-keemia-ja-pooljuhtide-tehased' };
+SRC.errSoda1743 = { s: 'ERR, 02.12.2026', t: 'ERR, 02.12.2026: Sõja 1743. päev (Ukrainska Pravda vahendusel)', u: 'https://www.err.ee/1610212708/soja-1743-paev-harkivis-hukkus-venemaa-runnakus-vahemalt-kuus-inimest' };
+SRC.errSoda1749 = { s: 'ERR, 08.12.2026', t: 'ERR, 08.12.2026: Sõja 1749. päev (Ukrainska Pravda vahendusel)', u: 'https://www.err.ee/1610218252/soja-1749-paev-zelenski-kutsus-liitlasi-ules-vene-rakette-ukraina-kohal-alla-tulistama' };
 SRC.iaeaGov2511 = { s: 'IAEA, 27.02.2025', t: 'IAEA peadirektori aruanne nõukogule GOV/2025/11, 27.02.2025: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 102–106)', u: IAEA_DOCS + 'gov2025-11_9.pdf' };
 SRC.iaeaGov2607 = { s: 'IAEA, GOV/2026/7', t: 'IAEA peadirektori aruanne nõukogule GOV/2026/7: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 113–126)', u: IAEA_DOCS + 'gov2026-7.pdf' };
 SRC.iaeaGov2649 = { s: 'IAEA, GOV/2026/49', t: 'IAEA peadirektori aruanne nõukogule GOV/2026/49: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 21, 121)', u: IAEA_DOCS + 'gov2026-49.pdf' };

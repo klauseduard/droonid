@@ -944,6 +944,66 @@ export const SOURCES = {
     "t": "UNESCO: Damaged cultural sites in Ukraine verified by UNESCO, seisuga 3.12.2026",
     "u": "https://www.unesco.org/en/ukraine-war/damaged-cultural-sites"
   },
+  "errArold0305": {
+    "s": "ERR, 03.05.2026",
+    "t": "ERR, 03.05.2026: Võrumaal said inimesed drooniohu hoiatuse (kaitseväe kolonel Uku Arold)",
+    "u": "https://www.err.ee/1610012899/vorumaal-said-inimesed-drooniohu-hoiatuse"
+  },
+  "errArold0109": {
+    "s": "ERR, 01.09.2026",
+    "t": "ERR, 01.09.2026: Lõuna- ja Ida-Eestis said inimesed õhuohu hoiatuse (kaitseväe kolonel Uku Arold)",
+    "u": "https://www.err.ee/1610124752/louna-ja-ida-eestis-said-inimesed-ohuohu-hoiatuse"
+  },
+  "errNewsPolva0109": {
+    "s": "ERR News, 01.09.2026",
+    "t": "ERR News, 01.09.2026: Local residents say drone that crossed into Estonia flew as far as Põlva",
+    "u": "https://news.err.ee/1610125294/local-residents-say-drone-that-crossed-into-estonia-flew-as-far-as-polva"
+  },
+  "errCB1105": {
+    "s": "ERR, 05.11.2026",
+    "t": "ERR, 05.11.2026: EE-ALARM-i välkteavitus on testimisel, mõni seade võib juba teate saada",
+    "u": "https://www.err.ee/1610186767/ee-alarm-i-valkteavitus-on-testimisel-moni-seade-voib-juba-teate-saada"
+  },
+  "mtvStubb0712": {
+    "s": "MTV Uutiset, 07.12.2026",
+    "t": "MTV Uutiset, 07.12.2026: Stubb brittilehdelle: Ukrainan ei pitäisi iskeä aluksiin Itämerellä",
+    "u": "https://www.mtvuutiset.fi/artikkeli/stubb-brittilehdelle-ukrainan-ei-pitaisi-iskea-aluksiin-itamerella/9431594"
+  },
+  "yleOrpo0812": {
+    "s": "Yle, 08.12.2026",
+    "t": "Yle, 08.12.2026: peaminister Orpo ja president Zelenskõi pressikonverentsil Vantaal",
+    "u": "https://yle.fi/a/74-20261349"
+  },
+  "yleOrpo1312": {
+    "s": "Yle, 13.12.2026",
+    "t": "Yle, 13.12.2026: peaminister Orpo Yle intervjuutunnis",
+    "u": "https://yle.fi/a/74-20262144"
+  },
+  "mtUL1112": {
+    "s": "The Moscow Times, 11.12.2026",
+    "t": "The Moscow Times (vene keeles), 11.12.2026: Пожар возник в районе порта Усть-Луга в результате атаки БПЛА 11 декабря – власти",
+    "u": "https://ru.themoscowtimes.com/2026/12/11/pozhar-voznik-v-rayone-porta-ust-luga-v-rezultate-ataki-bpla-11-dekabrya-vlasti-a814103"
+  },
+  "meduzaUL1112": {
+    "s": "Meduza, 11.12.2026",
+    "t": "Meduza, 11.12.2026: Украинские дроны вновь атаковали порт Усть-Луга в Ленинградской области",
+    "u": "https://meduza.io/news/2026/12/11/ukrainskie-drony-vnov-atakovali-port-ust-luga-v-leningradskoy-oblasti-v-novgorode-zagorelsya-zavod-akron"
+  },
+  "errSoda1753": {
+    "s": "ERR, 12.12.2026",
+    "t": "ERR, 12.12.2026: Sõja 1753. päev: Venemaal said tabamuse keemia- ja pooljuhtide tehased",
+    "u": "https://www.err.ee/1610222758/soja-1753-paev-venemaal-said-tabamuse-keemia-ja-pooljuhtide-tehased"
+  },
+  "errSoda1743": {
+    "s": "ERR, 02.12.2026",
+    "t": "ERR, 02.12.2026: Sõja 1743. päev (Ukrainska Pravda vahendusel)",
+    "u": "https://www.err.ee/1610212708/soja-1743-paev-harkivis-hukkus-venemaa-runnakus-vahemalt-kuus-inimest"
+  },
+  "errSoda1749": {
+    "s": "ERR, 08.12.2026",
+    "t": "ERR, 08.12.2026: Sõja 1749. päev (Ukrainska Pravda vahendusel)",
+    "u": "https://www.err.ee/1610218252/soja-1749-paev-zelenski-kutsus-liitlasi-ules-vene-rakette-ukraina-kohal-alla-tulistama"
+  },
   "iaeaGov2511": {
     "s": "IAEA, 27.02.2025",
     "t": "IAEA peadirektori aruanne nõukogule GOV/2025/11, 27.02.2025: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 102–106)",

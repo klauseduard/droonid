@@ -36,10 +36,10 @@ with the period stated.
 <!-- upkeep-table -->
 | Part | Where on the page | Sources | Every | Last checked | Notes |
 |---|---|---|---|---|---|
-| Incidents in Estonia | Kaardid › Eesti: markers, timeline, incident notes | minister's post, Defence Forces, ERR, prosecutor's office | 7 | 2026-12-06 | Aakre redated to 24.8.2025 on 2026-12-13; no other incident rechecked since 6.12. |
-| Alerts | tab Ohuteavitus | Defence Forces, minister, ERR, kriis.ee | 7 | 2026-12-06 | |
-| Russia's claims and the answers | Teemad › Süüdistused | Russian MFA and officials, Estonian, Latvian and Lithuanian officials, media | 7 | 2026-12-06 | |
-| Gulf of Finland and Finland | Kaardid › Soome laht | Finnish authorities, Reuters, media | 7 | 2026-12-06 | |
+| Incidents in Estonia | Kaardid › Eesti: markers, timeline, incident notes | minister's post, Defence Forces, ERR, prosecutor's office | 7 | 2026-12-14 | 14.12: nothing new 6.–14.12; added 3.5. and 1.9.2026 (Defence Forces via ERR); 2022–2024: none found; Aakre (2025) the only earlier case. |
+| Alerts | tab Ohuteavitus | Defence Forces, minister, ERR, kriis.ee | 7 | 2026-12-14 | 14.12: no new alert; added cell broadcast, planned for spring 2027. Count of nine kept (dates in ERR: 25.3, 31.3, 3.5, 19.5, 3.6, 1.9, 11.11, 21.11, 27.11). |
+| Russia's claims and the answers | Teemad › Süüdistused | Russian MFA and officials, Estonian, Latvian and Lithuanian officials, media | 7 | 2026-12-14 | 14.12: no new claim about Baltic or Finnish airspace found; mid.ru unreachable, Zakharova's briefing of 9.12 read only in part. |
+| Gulf of Finland and Finland | Kaardid › Soome laht | Finnish authorities, Reuters, media | 7 | 2026-12-14 | 14.12: Stubb 6.12, Orpo 8.12 and 13.12, Zelensky 8.12 added; Ust-Luga 11.12 and Morozov 1.12 added; Pellinki corrected to 1.9.2026. |
 | Defence: means, shoot-downs, costs | Teemad › Tõrje | Estonian MoD, allied air forces, media | 14 | 2026-12-06 | |
 | Incidents in other countries | Kaardid › Euroopa | national authorities, Wikipedia lists, media | 14 | 2026-12-06 | |
 | Air war by region | Kaardid › Ukraina ja Venemaa: marks, chart | Ukraine's Air Force (kpszsu), Russia's MoD (mod_russia) | 30 | 2026-12-13 | Period 1.10.–30.11.2026; data/airwar/*-by-day.json; extend by December or keep. |

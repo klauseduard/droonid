@@ -108,10 +108,10 @@ export const VIEWS = {
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise segamise tõttu.</p>
 ${questionList()}
 <p>Kaitseminister kirjutas 2026. aasta novembri ja detsembri vahetusel, et sel aastal on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval, enamik vaid minutiteks, ja kuus neist on kukkunud Eesti territooriumile. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
-<p>Kaardil on kaheksa juhtumit, mille koht ja kuupäev on teada: seitse 2026. aastast ja Aakre 2025. aastast. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
-      + box('Kohad ja kuupäevad: kaitseministri postitus, Aakre kuupäev ERR ja prokuratuur. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
-        'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
+      + box('Kohad ja kuupäevad: kaitseministri postitus. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
+        'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
   },
   ukraina: {

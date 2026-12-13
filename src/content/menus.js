@@ -9,7 +9,7 @@ export const MENU_BG = 'Taust';
 
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
-  { id: 'eesti', label: 'Eesti', hint: '2026. aasta juhtumid' },
+  { id: 'eesti', label: 'Eesti', hint: 'juhtumid sõja ajal' },
   { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },

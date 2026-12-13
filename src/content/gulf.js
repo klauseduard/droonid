@@ -24,8 +24,8 @@ export const GULF_PLACES = [
     html: '<p>Balti laevastiku baas Kotlini saarel. Ukraina mehitamata süsteemide vägede ja julgeolekuteenistuse teatel tabati 3. juunil 2026 kuivdokis remondis olnud korvetti. Ukraina president nimetas Kroonlinna sihtmärgina ka 4. juulil. Venemaa ei ole kumbagi tabamust kinnitanud.</p>',
     src: ['upKron', 'mtVysotsk'] },
   { id: 'morozov', kind: 'target', p: [31.0, 59.98], icon: 'target', title: 'Morozovi tehas', label: 'Morozovi tehas',
-    html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi.</p>',
-    src: ['milMorozov'] },
+    html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi. Ukrainska Pravda andmetel, mida ERR 2. ja 8. detsembril vahendas, tabati tehast uuesti 1. detsembril ja satelliidipiltide analüüsi järgi peatas see töö.</p>',
+    src: ['milMorozov', 'errSoda1743', 'errSoda1749'] },
   { id: 'naro', kind: 'target', p: [26.98, 60.0], icon: 'hit', title: 'Suursaare lähedal, 11. november 2026', label: 'Suursaar',
     html: '<p>Ust-Lugale tehtud rünnaku ajal ründas Ukraina julgeolekuteenistus Soome lahel Vene raketikorvetti Naro-Fominsk. Eesti kaitseväe diviisi ülema asetäitja sõnul sai laev mitu tabamust, pardal oli hukkunuid ja vigastatuid ning laev ei suutnud omal jõul edasi liikuda. Soome kaitsevägi kinnitas rünnakut.</p><p>Samal ööl viibis Soome õhuruumis umbes viis minutit droon; Soome uurib juhtumit kui võimalikku õhuruumi rikkumist.</p>',
     src: ['errKalmus', 'yle1211', 'yle1111'] },
@@ -62,18 +62,18 @@ export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
 <li><b>Droonide eksimine Soome territooriumile on lubamatu.</b> Kaitseminister nimetas seda taunitavaks ja ütles, et Soome on seda Ukrainale väga selgelt öelnud.</li>
 </ol>
 <p>Novembris lisandus neljas osa. Pärast seda, kui Ukraina oli rünnanud Suursaare lähedal Vene sõjalaeva, ütles kaitseminister, et Soome on Ukrainale rääkinud, kui tundlik on kitsas Soome laht keskkonna ja tsiviillaevanduse ohutuse seisukohalt. 21. novembril nimetas ta päeva sündmusi sammuks tõsisemas suunas ja lisas, et ka see tuleneb Venemaa agressioonisõjast. Ukrainal on tema sõnul õigus end täiel määral kaitsta ja Soome toetab Ukrainat, kuid Soome lahel on riske ja ohte, millega tuleb arvestada.</p>
-<p>Pärast 24. novembrit ei leidunud selle mudeli koostamisel ühtegi uut seisukohavõttu presidendilt, peaministrilt ega ministritelt.</p>
+<p>Detsembris kommenteerisid Soome riigijuhid Ukraina rünnakuid Soome lahel. President Stubb ütles Soome meedia vahendusel 6. detsembril avaldatud intervjuus The Telegraphile, et Soome ei soovi, et Ukraina ründaks Vene laevu Soome territoriaalvetes ega rahvusvahelistes vetes. Peaminister Orpo ütles Yle andmetel 8. detsembril pressikonverentsil koos Zelenskõiga, et Soomele on väga tähtis hoida Läänemere piirkonna stabiilsust ja rahvusvahelist õigust tuleb järgida kõikjal; Soome ei osale selles sõjas ja see ei tohiks üle Soome piiride levida. Zelenskõi ütles samal pressikonverentsil, et Ukraina on sõjas, vastab löökidega ainult sõjalistele sihtmärkidele, mis on varem Ukrainat rünnanud, ja peab neid õigustatud sihtmärkideks. 13. detsembril ütles Orpo Yle andmetel, et riik võib end rahvusvahelistel merealadel kaitsta, kuid Soome lahes on rahvusvahelised veed kitsad ja rannik lähedal, ning soovis äärmist ettevaatust.</p>
 <h3>Mida Soome ei ole öelnud</h3>
 <ol class="checks">
 <li><b>«Soome mõistis Ukraina rünnakud hukka.»</b> Ei. Taunitavaks nimetas kaitseminister droonide eksimist Soome territooriumile, mitte rünnakuid Venemaa sihtmärkidele.</li>
-<li><b>«Soome nõudis, et Ukraina lõpetaks rünnakud Soome lähedal.»</b> Sellist nõuet allikates ei ole. Välisminister ütles märtsis, et Soome ei esita Ukrainale nõudmisi selle kohta, milliseid sihtmärke Ukraina Venemaal ründab.</li>
+<li><b>«Soome nõudis, et Ukraina lõpetaks rünnakud Soome lähedal.»</b> Sellist nõuet ei leidunud allikates, mida selle mudeli jaoks loeti. Välisminister ütles märtsis, et Soome ei esita Ukrainale nõudmisi selle kohta, milliseid sihtmärke Ukraina Venemaal ründab. President Stubbi detsembrikuine sõnum oli soov, mitte nõue, ja puudutas Vene laevu merel, mitte sihtmärke Venemaal.</li>
 <li><b>«Soome avas õhuruumi» või «droonid stardivad Soomest».</b> Soome kaitsepolitsei nimetas aprillis tõele mittevastavaks väidet, et Soome on lubanud droone oma territooriumilt välja saata.</li>
 <li><b>«Venemaa suunab droone Soome sihilikult.»</b> President ütles 26. mail, et ei pea seda usutavaks. Uurijad nimetasid eksimise põhjustena segamist ja ilma; tahtlikkust nad ei tuvastanud.</li>
 <li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi.</li>
 <li><b>«15. mail lendas Uusimaa kohal Ukraina droon.»</b> Sel ööl anti Uusimaal ohuteade, kuid ametkondade teatel ühtegi eksinud drooni Soome ei jõudnud.</li>
 </ol>`;
 
-export const GULF_FINLAND_SRC = ['mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505'];
+export const GULF_FINLAND_SRC = ['mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505', 'mtvStubb0712', 'yleOrpo0812', 'yleOrpo1312'];
 
 /** What the drones aim at. The list of targets itself is built from the marks. */
 export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Venemaa loodeosa sihtmärkideni. Enamik sihtmärke kuulub nafta väljaveo ahelasse: sadamad, kus nafta ja naftasaadused laevadele laaditakse, ja tehas, kus naftat töödeldakse. Kaitseväe luurekeskuse ülema sõnul ekspordib Venemaa Ust-Luga ja Primorski sadama kaudu «40 kuni 50 protsenti toornaftasaadusi».</p>

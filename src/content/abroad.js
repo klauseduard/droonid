@@ -532,8 +532,8 @@ export const ABROAD = [
   },
   {
     "id": "a31",
-    "when": "02.09.2026",
-    "date": "2026-09-02",
+    "when": "01.09.2026",
+    "date": "2026-09-01",
     "country": "FI",
     "place": "Porvoo rannik",
     "p": [
@@ -544,7 +544,8 @@ export const ABROAD = [
     "result": "crash",
     "text": "Rannalt leiti Vene luuredroon Geoscan 701. Soome kaitseministri sõnul oli Venemaa lahtipääsenud droonist ette teatanud.",
     "src": [
-      "wBalt"
+      "wBalt",
+      "yleGeoscan"
     ]
   },
   {
