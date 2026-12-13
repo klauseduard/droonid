@@ -43,6 +43,7 @@ import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
 import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
+import { AS_OF } from '../content/share.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -792,7 +793,8 @@ function syncBack() { const b = $('back'); if (b) b.hidden = !(history.state && 
 function showContents() {
   const box = $('intro'), lists = menuLists('toc-item'), seen = seenSet(), [cm, cid] = where();
   setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="toc-title"><h2 id="toc-title">${CONTENTS.title}</h2><p class="note">${CONTENTS.intro}</p>`
-    + Object.keys(MENU_LABEL).map((m) => `<h3>${MENU_LABEL[m]}</h3><ul class="toc-list">${lists[m]}</ul>`).join('')
+    // one column for each menu on a wide screen, one after another on a narrow one
+    + '<div class="toc-cols">' + Object.keys(MENU_LABEL).map((m) => `<section class="toc-col"><h3>${MENU_LABEL[m]}</h3><ul class="toc-list">${lists[m]}</ul></section>`).join('') + '</div>'
     + `<p class="ui"><button type="button" class="btn" id="toc-close">${CONTENTS.close}</button></p></div>`);
   const items = [...box.querySelectorAll('.toc-item')];
   for (const b of items) {
@@ -901,6 +903,9 @@ function buildLegend() {
 function start() {
   buildMenus();
   $('about').textContent = LANDING.about;
+  // the date of the last check of the parts that are checked every week (UPKEEP.md), one constant for the header and
+  // the link preview
+  $('as-of').textContent = AS_OF;
   $('about').addEventListener('click', () => showIntro(true));
   $('contents').textContent = CONTENTS.link;
   $('contents').addEventListener('click', showContents);

@@ -8,6 +8,7 @@
     "test": "node --test",
     "data": "node tools/build-data.mjs",
     "build": "node tools/build.mjs",
+    "upkeep": "node tools/upkeep.mjs",
     "serve": "python3 -m http.server -d site 8765"
   },
   "devDependencies": {

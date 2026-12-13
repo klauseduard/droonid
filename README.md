@@ -180,6 +180,14 @@ node tools/fetch-raw.mjs
 npm run data
 ```
 
+The facts of the page age at different speeds. `UPKEEP.md` lists each part of
+the page with its sources, how often to check it, and when it was last checked;
+this command lists what is due today:
+
+```
+npm run upkeep
+```
+
 ## Publication
 
 A push to `main` runs the tests, builds `site/` and publishes it on GitHub
