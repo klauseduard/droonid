@@ -21,6 +21,7 @@ import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
 import { createTopics, topicSourceKeys } from './topics.js';
+import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { createRange } from './abroadrange.js';
@@ -62,6 +63,15 @@ function withAttacks(html, view) {
 // The notice shows once for each reader; the link «Projektist» in the header opens it again. Browser storage can be
 // missing or refuse (a private window), and then the notice shows on every visit, as before.
 const NOTICE_SEEN = 'droonid-notice-2026-12-13';
+/** The end of an example flight's panel: the next stop of the tour, and the overview of all causes. */
+function tourNav(id) {
+  const i = TOUR.order.indexOf(id);
+  if (i < 0) return '';
+  const next = SCENARIOS.find((x) => x.id === TOUR.order[i + 1]);
+  return '<p class="ui stepnav">' + (next ? `<button type="button" class="btn" data-scenario="${next.id}">${TOUR.next(next.label)}</button>` : '')
+    + `<button type="button" class="btn" data-topic="kulg">${TOUR.back}</button></p>`;
+}
+
 function showIntro(again) {
   if (!again) { try { if (localStorage.getItem(NOTICE_SEEN)) return; } catch (e) { /* show it */ } }
   const box = $('intro');
@@ -114,12 +124,14 @@ function showCommentary() {
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
-    panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml(), src: sc.src });
+    panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml() + tourNav(sc.id), src: sc.src });
     return;
   }
   const inc = INCIDENTS.find((i) => i.id === state.incident);
   if (inc) {
-    const more = inc.id === 'i1111' ? '<p class="ui"><button type="button" class="btn pri" data-scenario="nov11">Vaata rekonstruktsiooni</button></p>' : '';
+    // an incident with a reconstruction opens it
+    const rec = { i1111: 'nov11', i0519: 'mai19' }[inc.id];
+    const more = rec ? `<p class="ui"><button type="button" class="btn pri" data-scenario="${rec}">Vaata rekonstruktsiooni</button></p>` : '';
     panel.show({ eyebrow: 'Juhtum · ' + inc.date.split('-').reverse().join('.'), title: inc.name, html: `<p>${inc.note.replace(/^<b>[^<]*<\/b>\s*/, '')}</p>${more}`, src: inc.src });
     return;
   }
@@ -724,7 +736,8 @@ function buildMenus() {
   const heading = (text) => `<li class="menu-group" role="presentation">${text}</li>`;
   // the core items first; the heading «Taust» before the first item of the background
   const withBg = (list, menu) => list.map((x, i) => (x.bg && !(list[i - 1] || {}).bg ? heading(MENU_BG) : '') + item(menu, x.id, x.label, x.hint)).join('');
-  let flights = '', group = null;
+  // the first item opens the overview that explains what the example flights show
+  let flights = item('teema', 'kulg', TOUR.menu.label, TOUR.menu.hint), group = null;
   for (const sc of SCENARIOS) {
     if (!sc.group || FLIGHT_BG.includes(sc.id)) continue;
     if (sc.group !== group) { group = sc.group; flights += heading(FLIGHT_GROUPS[group] || group); }

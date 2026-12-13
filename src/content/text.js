@@ -30,15 +30,25 @@ export const QUESTIONS = {
     { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
     { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
     { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mai Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
+    { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide ja Poola kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
     { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus'] },
     { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väide, et Balti riigid avasid õhuruumi, kuidas see muutus ja millised olid vastused.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
     { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
     { q: 'Mis droonid need on?', t: 'Ülesanded, suurused, joonised ja võrdlus.', tag: 'joonis', go: ['data-topic', 'tyybid'] }
-  ]
+  ],
+  bg: {
+    heading: 'Taust',
+    items: [
+      { q: 'Mis suunast Ukraina droonid Soome lahe sihtmärkidele lähenevad?', t: 'Lähenemissuunad kaitseväe avaldatud joonise järgi ning Venemaa õhutõrje ja segamine.', tag: 'kaart', go: ['data-map', 'regioon'] },
+      { q: 'Kas droone satub ka teistesse riikidesse?', t: 'Juhtumid teistes riikides 2022–2026: Ukraina ja Vene droonid ning need, mille päritolu ei ole teada.', tag: 'kaart', go: ['data-map', 'euroopa'] },
+      { q: 'Mis toimub Venemaa sõjas Ukraina vastu?', t: 'Okupeeritud ala ning Venemaa ja Ukraina droonirünnakud kaardil.', tag: 'kaart', go: ['data-map', 'ukraina'] }
+    ]
+  }
 };
-const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3><ul>`
-  + QUESTIONS.items.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
-    + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul></nav>';
+const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
+  + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
+const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3>${qItems(QUESTIONS.items)}`
+  + `<h4>${QUESTIONS.bg.heading}</h4>${qItems(QUESTIONS.bg.items)}</nav>`;
 
 /** The page's header and first screen: the lede that a phone shows under the title on the first view, the link that
  *  opens the notice again, and the map's hints for two-finger moves on a narrow screen (MapLibre's locale keys). */

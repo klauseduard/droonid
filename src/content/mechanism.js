@@ -85,15 +85,31 @@ export const DRIFT = {
 
 /** What can affect a drone, and who does it. who: 'ru' (Russia), 'ee' (Estonia and allies), 'x' (neither). */
 export const MEANS = [
-  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Segamine', html: 'Satelliitsignaal kaob ja droon lendab edasi inertsiaalanduri järgi. Kaitseväe hinnangul eksimise peamine põhjus. Läti kaitseministeeriumi sõnul võib see muuta Ukraina droonide lennutrajektoori.', src: ['kv0412', 'modLV'] },
-  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Võltsimine', html: 'Droon saab vale asukoha ja parandab kurssi vales suunas. Eristus segamisest on lisatud selgitus.', src: [] },
-  { who: 'ru', kind: 'Venemaa · kineetiline', title: 'Õhutõrje', html: 'Tabamus hävitab drooni või kahjustab seda. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
-  { who: 'x', kind: 'Viga', title: 'Seadistus', html: 'Inimlik või tehniline viga drooni seadistustes, näiteks vale teekonnapunkt. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
+  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Segamine', flight: 'segamine', html: 'Satelliitsignaal kaob ja droon lendab edasi inertsiaalanduri järgi. Kaitseväe hinnangul eksimise peamine põhjus. Läti kaitseministeeriumi sõnul võib see muuta Ukraina droonide lennutrajektoori.', src: ['kv0412', 'modLV'] },
+  { who: 'ru', kind: 'Venemaa · elektrooniline', title: 'Võltsimine', flight: 'voltsimine', html: 'Droon saab vale asukoha ja parandab kurssi vales suunas. Eristus segamisest on lisatud selgitus.', src: [] },
+  { who: 'ru', kind: 'Venemaa · kineetiline', title: 'Õhutõrje', flight: 'tabamus', html: 'Tabamus hävitab drooni või kahjustab seda. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
+  { who: 'x', kind: 'Viga', title: 'Seadistus', flight: 'seadistus', html: 'Inimlik või tehniline viga drooni seadistustes, näiteks vale teekonnapunkt. Kaitseministri sõnul üks võimalikest põhjustest.', src: ['herem'] },
   { who: 'x', kind: 'Muu', title: 'Ilm', html: 'Soome keskkriminaalpolitsei ja piirivalve järgi mõjutasid Soomes alla kukkunud droonide eksimist satelliitnavigatsiooni segamine ja ilm. Mudel ilma ei arvesta.', src: ['mtvKRP'] },
   { who: 'ee', kind: 'Eesti ja liitlased', title: 'Avastamine ja tõrje', html: 'Radarid ja muud sensorid avastavad drooni, õhuvägi hoiatab elanikke ja liitlaste hävitajad võivad drooni teatud tingimustel alla tulistada. Kaitseministri sõnul on Eestis olemas ka püüdurdroonid.', src: ['kv0412', 'herem'] }
 ];
 
 export const MEANS_TITLE = 'Mis drooni mõjutab ja kes seda teeb';
+
+/**
+ * The example flights as a short tour of the causes (the author's decision, 13.12.2026). The overview of «Lennu kulg»
+ * opens each cause's flight from its card; each flight's panel ends with the next stop and a way back to the overview;
+ * the menu «Lennud» opens the overview first. order: the scenario ids of the tour; its first and last stops are not
+ * causes, so the label for the next stop does not call it one.
+ */
+export const TOUR = {
+  order: ['plaan', 'segamine', 'voltsimine', 'tabamus', 'seadistus', 'wave'],
+  open: 'Näidislend kaardil',
+  plain: '<p class="ui"><button type="button" class="btn" data-scenario="plaan">Plaanitud lend</button> Võrdluseks lend, mida miski ei sega: droon läbib oma teekonnapunktid ja radar näeb seda ainult lõiguti.</p>',
+  all: '<p class="ui"><button type="button" class="btn" data-scenario="wave">Vaba läbimäng</button> Nelikümmend drooni korraga: juhus otsustab, keda segatakse, keda tabab Venemaa õhutõrje ja kes eksib. Ükski läbimäng ei ole hinnang.</p>',
+  next: (label) => `Järgmine: ${label}`,
+  back: 'Kõik põhjused',
+  menu: { label: 'Lennu kulg', hint: 'miks droon kursilt kõrvale kaldub; kõik näidislennud' }
+};
 
 /**
  * The parts of the blueprint in «Drooni sees». n: the number in the drawing. The drawing is a general scheme, not a

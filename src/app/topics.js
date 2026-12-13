@@ -7,7 +7,7 @@
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
 import { SIZES_SRC, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
-import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT } from '../content/mechanism.js';
+import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
 import { TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
@@ -56,8 +56,10 @@ export function createTopics(stage, track, panel, handlers) {
         panel.show({ eyebrow: `Lennu kulg · ${c.n}/6`, title: c.title, html: c.html + navButtons(c.n, CHAIN.length), src: c.src });
       } else {
         const list = '<ol class="step-list">' + CHAIN.map((x) => `<li><button type="button" data-step="${x.n}"><b>${x.n}</b> ${x.title}</button></li>`).join('') + '</ol>';
-        const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p></div>`).join('');
-        panel.show({ eyebrow: 'Teema · Lennu kulg', title: MECH_TITLE, html: MECH_LEAD + list + `<h3>${MEANS_TITLE}</h3><div class="means">${means}</div>` + TOPIC_TEXT.toInside, src: mechanismSources() });
+        // each cause with an example flight opens it on the map; the undisturbed flight before the causes, all at once after
+        const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p>`
+          + (m.flight ? `<p class="ui"><button type="button" class="btn" data-scenario="${m.flight}">${TOUR.open}</button></p>` : '') + '</div>').join('');
+        panel.show({ eyebrow: 'Teema · Lennu kulg', title: MECH_TITLE, html: MECH_LEAD + list + `<h3>${MEANS_TITLE}</h3>${TOUR.plain}<div class="means">${means}</div>${TOUR.all}` + TOPIC_TEXT.toInside, src: mechanismSources() });
       }
       bindPane({ step: (n) => pick(n === 'all' ? null : Number(n)) });
     },
