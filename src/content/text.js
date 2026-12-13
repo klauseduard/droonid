@@ -18,6 +18,40 @@ const NAV_MORE = '<p class="ui"><button type="button" class="btn" data-topic="se
 const box = (yes, no, noLabel = 'Oletus') =>
   `<div class="ev-box"><p class="y"><b>Tõendatud</b><span>${yes}</span></p><p class="n"><b>${noLabel}</b><span>${no}</span></p></div>`;
 
+/**
+ * The first view's list of the reader's questions (the author's decision after a UX review, 13.12.2026): each button
+ * opens the view that answers its question best, so that a first-time reader sees what else the page holds. go: the
+ * attribute that the panel wires, and its value; the tag says what opens.
+ */
+export const QUESTIONS = {
+  heading: 'Mida tahad teada?',
+  items: [
+    { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
+    { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
+    { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
+    { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mai Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
+    { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus'] },
+    { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väide, et Balti riigid avasid õhuruumi, kuidas see muutus ja millised olid vastused.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
+    { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
+    { q: 'Mis droonid need on?', t: 'Ülesanded, suurused, joonised ja võrdlus.', tag: 'joonis', go: ['data-topic', 'tyybid'] }
+  ]
+};
+const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3><ul>`
+  + QUESTIONS.items.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
+    + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul></nav>';
+
+/** The page's header and first screen: the lede that a phone shows under the title on the first view, the link that
+ *  opens the notice again, and the map's hints for two-finger moves on a narrow screen (MapLibre's locale keys). */
+export const LANDING = {
+  lede: 'Venemaa sihtmärke ründavad Ukraina droonid on eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa segamise tõttu.',
+  about: 'Projektist',
+  gestures: {
+    'CooperativeGesturesHandler.MobileHelpText': 'Kaardi liigutamiseks kasuta kahte sõrme',
+    'CooperativeGesturesHandler.WindowsHelpText': 'Kaardi suurendamiseks hoia all Ctrl-klahvi ja keera hiireratast',
+    'CooperativeGesturesHandler.MacHelpText': 'Kaardi suurendamiseks hoia all ⌘ ja keera hiireratast'
+  }
+};
+
 export const VIEWS = {
   euroopa: {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
@@ -30,14 +64,15 @@ export const VIEWS = {
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
-    title: 'Kaheksa juhtumit, mille koht ja kuupäev on teada',
-    html: `<p>Kaitseministri andmetel on kaheteistkümnel päeval Eesti õhuruumi sisenenud 39 Ukraina drooni ja kuus neist on kukkunud Eesti territooriumile. Kaardil on kohad ja kuupäevad, mida kaitseminister oma postituses nimetab. Üks kuuest kukkumisest, Aakres, toimus avalike allikate järgi juba 24. augustil 2025. Kaitseminister ei nimeta kõiki kahtteist päeva ega seda, mitu drooni igal päeval sisenes. Seepärast ei näita kaart kõiki 39 drooni.</p>
-<p>Kõik need on Ukraina droonid, mis kaldusid kõrvale teel Venemaa sihtmärkideni; kaitseväe hinnangul eksitab neid peamiselt Venemaa elektrooniline segamine. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel. Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on Vene droone jõudnud.</p>
-<p class="ui"><button type="button" class="btn" data-origin-only="ru">Näita Vene droone lähiriikides</button></p>
-<p>Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
-<p>Menüüst «Lennud» saad valida näidislennu, rekonstruktsiooni või vaba läbimängu. Siis lendavad kaardil droonid ja ajajoon näitab lennu sündmusi.</p>
-<p>Mudel on isiklik projekt, mitte ametlik väljaanne. Selle koostas tehisintellekt; lähemalt vahekaardil «Allikad».</p>`
-      + box('Kohad ja kuupäevad: kaitseministri postitus. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
+    title: 'Ukraina droonid on eksinud Eesti õhuruumi',
+    // the first view: what happened and why, the reader's questions, then the scale as one dated figure and the map, so
+    // that the questions begin on the panel's first screen of a laptop and one short swipe down on a phone
+    html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise segamise tõttu.</p>
+${questionList()}
+<p>Kaitseminister kirjutas 2026. aasta novembri ja detsembri vahetusel, et sel aastal on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval, enamik vaid minutiteks, ja kuus neist on kukkunud Eesti territooriumile. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
+<p>Kaardil on kaheksa juhtumit, mille koht ja kuupäev on teada: seitse 2026. aastast ja Aakre 2025. aastast. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
+      + box('Kohad ja kuupäevad: kaitseministri postitus, Aakre kuupäev ERR ja prokuratuur. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe märgi asukoht on tinglik.', 'Lihtsustatud'),
     src: ['herem', 'kv0412', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
   },

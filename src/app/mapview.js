@@ -16,6 +16,7 @@ import { UA_AREAS } from '../content/ukraine.js';
 import { GULF_GROUPS, GULF_PLACES } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { linkTerms } from './glossary.js';
+import { LANDING } from '../content/text.js';
 import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
@@ -283,13 +284,17 @@ export function createMapView(container, geo, handlers = {}) {
   dyn.incidents = incidentFeatures();
   dyn.zones = zoneFeatures(ZONES.filter((z) => z.basis !== 'oletus'));
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches, narrowMq = window.matchMedia('(max-width: 860px)');
   const b0 = CAMERAS.eesti.box;
   const map = new maplibregl.Map({
     container, style: buildStyle(colors, Object.assign({}, data, dyn)),
     bounds: [[b0[0], b0[1]], [b0[2], b0[3]]], fitBoundsOptions: { padding: PADDING }, pitch: 0, bearing: 0,
-    minZoom: 1, maxZoom: 12, maxPitch: 60, attributionControl: false, renderWorldCopies: false
+    minZoom: 1, maxZoom: 12, maxPitch: 60, attributionControl: false, renderWorldCopies: false,
+    // on a narrow screen the map fills the width, so one finger scrolls the page and two fingers move the map
+    cooperativeGestures: narrowMq.matches, locale: LANDING.gestures
   });
+  const onNarrow = () => { if (narrowMq.matches) map.cooperativeGestures.enable(); else map.cooperativeGestures.disable(); };
+  if (narrowMq.addEventListener) narrowMq.addEventListener('change', onNarrow);
   let minScale = 0, extent = EXTENTS.regioon;
   map.transformCameraUpdate = (next) => {
     const c = next.center, out = {}, box = extent.centre;

@@ -123,6 +123,11 @@ export function createPanel(handlers) {
     });
   }
 
+  const reveal = (el) => {
+    if (!el || !window.matchMedia('(max-width: 860px)').matches) return;
+    el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
   return {
     select,
     /** Commentary: { eyebrow, title, html, src }. */
@@ -136,6 +141,9 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));
       for (const b of $('pane-selgitus').querySelectorAll('[data-topic]')) b.addEventListener('click', () => handlers.onTopic(b.dataset.topic));
       for (const b of $('pane-selgitus').querySelectorAll('[data-map]')) b.addEventListener('click', () => handlers.onMap(b.dataset.map));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-pane]')) b.addEventListener('click', () => { select(b.dataset.pane); reveal(document.querySelector('.tabs')); });
+      // on a narrow screen the panel lies below the stage, so a button that changes the stage brings the stage into view
+      for (const b of $('pane-selgitus').querySelectorAll('[data-map],[data-topic],[data-scenario],[data-origin-only]')) b.addEventListener('click', () => reveal(document.querySelector('.stage')));
     },
     /** clock: how a time in seconds is written, for runs that show the time of day. */
     setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },

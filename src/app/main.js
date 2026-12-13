@@ -28,7 +28,7 @@ import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { EXAGGERATION } from './border.js';
 import { createBorderView } from './borderview.js';
@@ -59,13 +59,17 @@ function withAttacks(html, view) {
   return html.slice(0, i) + ATTACKS_TEXT[view] + (view === 'ukraina' ? UA_STRIKES_TEXT.html : '') + html.slice(i);
 }
 
-function showIntro() {
+// The notice shows once for each reader; the link «Projektist» in the header opens it again. Browser storage can be
+// missing or refuse (a private window), and then the notice shows on every visit, as before.
+const NOTICE_SEEN = 'droonid-notice-2026-12-13';
+function showIntro(again) {
+  if (!again) { try { if (localStorage.getItem(NOTICE_SEEN)) return; } catch (e) { /* show it */ } }
   const box = $('intro');
   setHtml(box, `<div class="intro-box" role="dialog" aria-modal="true" aria-labelledby="intro-title"><h2 id="intro-title">${NOTICE.title}</h2>${NOTICE.html}`
     + `<p class="ui"><button type="button" class="btn pri" id="intro-ok">${NOTICE.ok}</button></p></div>`);
   box.hidden = false;
   const onKey = (e) => { if (e.key === 'Escape') close(); };
-  const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); };
+  const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); try { localStorage.setItem(NOTICE_SEEN, '1'); } catch (e) { /* nothing to keep */ } };
   $('intro-ok').addEventListener('click', close);
   document.addEventListener('keydown', onKey);
   $('intro-ok').focus();
@@ -360,37 +364,51 @@ export function spreadLabels(xs, gap, lo, hi) {
   return groups.map(place).flat();
 }
 
+// on a phone the timeline fits the screen's width instead of scrolling sideways
+const calNarrow = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
+
 function drawCalendar() {
   // An incident before the season (Aakre, 24 August 2025) stands on a short segment of its own, marked with its year
-  // and cut off from the season's axis by a break, so that the months keep their scale.
-  const early = INCIDENTS.filter((inc) => dayOfSeason(inc.date) < 0);
-  const e0 = 24, e1 = 96, W = 1000, x0 = early.length ? 124 : 24, x1 = 976, days = 275, X = (d) => x0 + (x1 - x0) * d / days;
-  let h = `<svg viewBox="0 0 ${W} 74" role="group" aria-label="${CALENDAR_ARIA(early.length > 0)}"><line class="axis" x1="${x0}" y1="52" x2="${x1}" y2="52"/>`;
+  // and cut off from the season's axis by a break, so that the months keep their scale. On a phone the drawing is
+  // narrower with larger text, the date labels stand on two alternating rows, and each year stands under its month.
+  const early = INCIDENTS.filter((inc) => dayOfSeason(inc.date) < 0), narrow = !!(calNarrow && calNarrow.matches);
+  const W = narrow ? 560 : 1000, H = narrow ? 100 : 74, ya = narrow ? 64 : 52, ym = narrow ? 82 : 70, gap = narrow ? 66 : 40;
+  const e0 = narrow ? 14 : 24, e1 = narrow ? 62 : 96, x0 = early.length ? (narrow ? 88 : 124) : e0, x1 = W - e0, days = 275;
+  const X = (d) => x0 + (x1 - x0) * d / days;
+  let h = `<svg class="cal${narrow ? ' narrow' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${CALENDAR_ARIA(early.length > 0)}"><line class="axis" x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}"/>`;
   if (early.length) {
-    const yr = early[0].date.slice(0, 4);
-    h += `<line class="axis" x1="${e0}" y1="52" x2="${e1}" y2="52"/><text x="${(e0 + e1) / 2}" y="70" text-anchor="middle">${yr}</text>`
-      + `<path class="axis" d="M${e1 + 6} 58l6 -12M${e1 + 14} 58l6 -12" fill="none"/>`;
+    const yr = early[0].date.slice(0, 4), mid = (e0 + e1) / 2;
+    h += `<line class="axis" x1="${e0}" y1="${ya}" x2="${e1}" y2="${ya}"/>`
+      + (narrow ? `<text x="${mid}" y="${ym}" text-anchor="middle">${MONTH_ABBR[Number(early[0].date.slice(5, 7)) - 1]}</text><text x="${mid}" y="${ym + 15}" text-anchor="middle">${yr}</text>`
+        : `<text x="${mid}" y="${ym}" text-anchor="middle">${yr}</text>`)
+      + `<path class="axis" d="M${e1 + 6} ${ya + 6}l6 -12M${e1 + 14} ${ya + 6}l6 -12" fill="none"/>`;
   }
   let d = 0;
   [31, 30, 31, 30, 31, 31, 30, 31, 30].forEach((len, i) => {
-    const name = i === 0 && early.length ? MONTHS[0] + ' 2026' : MONTHS[i];
-    h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/><text x="${X(d + len / 2)}" y="70" text-anchor="middle">${name}</text>`;
+    const name = i === 0 && early.length && !narrow ? MONTHS[0] + ' 2026' : MONTHS[i];
+    h += `<line class="tick" x1="${X(d)}" y1="${ya - 6}" x2="${X(d)}" y2="${ya + 6}"/><text x="${X(d + len / 2)}" y="${ym}" text-anchor="middle">${name}</text>`;
+    if (i === 0 && early.length && narrow) h += `<text x="${X(d + len / 2)}" y="${ym + 15}" text-anchor="middle">2026</text>`;
     d += len;
   });
-  h += `<line class="tick" x1="${X(d)}" y1="46" x2="${X(d)}" y2="58"/>`;
-  // the labels stay on one row: a group of dates too close for their labels spreads sideways around its dates, and a
+  h += `<line class="tick" x1="${X(d)}" y1="${ya - 6}" x2="${X(d)}" y2="${ya + 6}"/>`;
+  // the labels stay on their row: a group of dates too close for their labels spreads sideways around its dates, and a
   // slanted line ties each label to its dot (25, 27 and 31 March lie within 14 units of the axis). On the timeline a
   // label shows the day and month; the year stands under the axis.
   const at = (inc) => (dayOfSeason(inc.date) < 0 ? e0 + (e1 - e0) * (early.indexOf(inc) + 1) / (early.length + 1) : X(dayOfSeason(inc.date)));
   const items = INCIDENTS.map((inc) => ({ inc, x: at(inc) })).sort((a, b) => a.x - b.x);
-  const lx = spreadLabels(items.map((it) => it.x), 40, e0 + 18, x1 - 18);
+  const rows = narrow ? [0, 1] : [0], lx = [], ly = [];
+  for (const r of rows) {
+    const idx = items.map((_, i) => i).filter((i) => i % rows.length === r);
+    const xs = spreadLabels(idx.map((i) => items[i].x), gap, e0 + gap / 2 - 2, x1 - gap / 2 + 2);
+    idx.forEach((i, k) => { lx[i] = xs[k]; ly[i] = narrow ? (r ? 42 : 20) : 30; });
+  }
   items.forEach(({ inc, x }, i) => {
-    const y = 30, sel = inc.id === state.incident, c = `var(${sel ? '--pick' : '--violet'})`;
+    const y = ly[i], sel = inc.id === state.incident, c = `var(${sel ? '--pick' : '--violet'})`, hw = gap / 2 - 1;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
-      + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},52" fill="none" stroke="${c}" stroke-width="1.2"/>`
-      + `<circle cx="${x}" cy="52" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
+      + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},${ya}" fill="none" stroke="${c}" stroke-width="1.2"/>`
+      + `<circle cx="${x}" cy="${ya}" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
       + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label.slice(0, 5)}</text>`
-      + `<rect class="hit" x="${lx[i] - 19}" y="16" width="38" height="22" fill="transparent"/><circle class="hit" cx="${x}" cy="52" r="10" fill="transparent"/></g>`;
+      + `<rect class="hit" x="${lx[i] - hw}" y="${y - 16}" width="${2 * hw}" height="${narrow ? 22 : 22}" fill="transparent"/><circle class="hit" cx="${x}" cy="${ya}" r="10" fill="transparent"/></g>`;
   });
   $('track').innerHTML = h + '</svg>';
   for (const g of $('track').querySelectorAll('.ev')) {
@@ -451,6 +469,7 @@ function drawSceneControls() {
 }
 
 function drawBar() {
+  $('app').classList.toggle('landing', state.view === 'eesti' && !state.run && state.scenario === 'juhtumid');
   const scene = state.view === 'piiriala', wide = state.view === 'euroopa', topic = state.view === 'teema';
   $('transport').hidden = scene || wide || topic || !state.run;
   $('scene-ctl').hidden = !scene;
@@ -758,7 +777,11 @@ function buildLegend() {
 
 function start() {
   buildMenus();
+  $('about').textContent = LANDING.about;
+  $('about').addEventListener('click', () => showIntro(true));
+  $('lede').textContent = LANDING.lede;
   showIntro();
+  if (calNarrow && calNarrow.addEventListener) calNarrow.addEventListener('change', () => drawBar());
   initLightbox();
   initTerms((id) => go('teema', id), (target) => { const [pane, part] = target.split('#'); panel.select(pane); $(part || 'pane-' + pane).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   // a button in a map infobox opens a topic, as the same button does in the panel
