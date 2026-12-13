@@ -619,15 +619,16 @@ function go(menu, id) {
   closeMenus();
   // every choice from a menu closes the legend: it explains one view, and on a phone it covers a third of the map
   $('legend').open = false;
-  if (menu === 'lend') { openFlight(id); return; }
+  if (menu === 'lend') { openFlight(id); remember(); return; }
   clearRun();
-  if (menu === 'teema') { state.topic = id; showView('teema'); panel.select('selgitus'); return; }
+  if (menu === 'teema') { state.topic = id; showView('teema'); panel.select('selgitus'); remember(); return; }
   state.scenario = id === 'laht' ? 'laht' : 'juhtumid';
   state.gulfPanel = null;
   // an incident chosen on the map «Eesti» does not follow the reader to another map
   if (menu === 'kaart' && id !== 'eesti' && state.incident) { state.incident = null; mapView.selectIncident(null); drawCalendar(); }
   showView(id === 'laht' ? 'regioon' : id);
   panel.select('selgitus');
+  remember();
 }
 
 /** Where the page is, as a menu and an item: for the header. */
@@ -651,6 +652,42 @@ function selectIncident(id) {
   drawCalendar();
   showCommentary();
   panel.select('selgitus');
+  remember();
+}
+
+// ---------- the browser's history ----------
+// Each choice of a view, a flight or an incident is a step in the browser's history, written in the address's hash
+// (#kaart/piiriala, #lend/mai19, #kaart/eesti/i0519), so that Back returns to the previous step, as a reader expects in
+// the browser of Facebook or Messenger, and a link can open one view. Choosing another incident while one is chosen
+// replaces the step instead of adding one. The first visit keeps an address without a hash.
+let restoring = false;
+const VALID = {
+  kaart: new Set([...MAPS.map((m) => m.id), 'laht']),
+  lend: new Set(SCENARIOS.filter((x) => x.view).map((x) => x.id)),
+  teema: new Set(TOPICS.map((t) => t.id))
+};
+function hashOf() {
+  const [menu, id] = where();
+  return '#' + menu + '/' + id + (menu === 'kaart' && id === 'eesti' && state.incident ? '/' + state.incident : '');
+}
+function remember() {
+  if (restoring || typeof history === 'undefined') return;
+  const h = hashOf();
+  if (h === location.hash || (!location.hash && h === '#kaart/eesti')) return;
+  const view = (x) => x.split('/').slice(0, 2).join('/'), inc = (x) => x.split('/').length > 2;
+  const swap = inc(h) && inc(location.hash) && view(h) === view(location.hash);
+  try { if (swap) history.replaceState(null, '', h); else history.pushState(null, '', h); } catch (e) { /* a sandboxed page keeps its address */ }
+}
+/** Show the step that the address names; an unknown address shows the first view. */
+function restore() {
+  const m = /^#(kaart|lend|teema)\/([\w-]+)(?:\/(i\w+))?$/.exec(location.hash);
+  const ok = m && VALID[m[1]].has(m[2]) && (!m[3] || INCIDENTS.some((i) => i.id === m[3]));
+  restoring = true;
+  try {
+    if (ok) go(m[1], m[2]); else go('kaart', 'eesti');
+    const want = ok && m[3] ? m[3] : null;
+    if (state.view === 'eesti' && !state.run && state.incident !== want) selectIncident(want || state.incident);
+  } finally { restoring = false; }
 }
 
 /** Run a flight and show it on the map view and with the camera that the flight names. */
@@ -878,6 +915,8 @@ function start() {
   drawBar();
   showCommentary();
   syncMenus();
+  addEventListener('popstate', restore);
+  if (location.hash) restore();
 }
 
 /** Without WebGL the commentary still works; say so instead of leaving an empty stage. */
