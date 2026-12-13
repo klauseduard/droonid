@@ -52,6 +52,18 @@ const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id=
 
 /** The page's header and first screen: the lede that a phone shows under the title on the first view, the link that
  *  opens the notice again, and the map's hints for two-finger moves on a narrow screen (MapLibre's locale keys). */
+/** The table of contents and the Back button of the header (the author's decision, 13.12.2026). A draft until the
+ *  editor's pass. */
+export const CONTENTS = {
+  link: 'Sisukord',
+  title: 'Sisukord',
+  intro: 'Kõik vaated ühes loendis. Linnuke näitab vaateid, mida oled selles brauseris juba avanud.',
+  seen: 'avatud',
+  close: 'Sulge',
+  back: '‹ Tagasi',
+  backAria: 'Tagasi eelmisse vaatesse'
+};
+
 export const LANDING = {
   lede: 'Venemaa sihtmärke ründavad Ukraina droonid on eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa segamise tõttu.',
   about: 'Projektist',

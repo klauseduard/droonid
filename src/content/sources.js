@@ -944,6 +944,66 @@ export const SOURCES = {
     "t": "UNESCO: Damaged cultural sites in Ukraine verified by UNESCO, seisuga 3.12.2026",
     "u": "https://www.unesco.org/en/ukraine-war/damaged-cultural-sites"
   },
+  "iaeaGov2511": {
+    "s": "IAEA, 27.02.2025",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2025/11, 27.02.2025: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 102–106)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2025-11_9.pdf"
+  },
+  "iaeaGov2607": {
+    "s": "IAEA, GOV/2026/7",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2026/7: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 113–126)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2026-7.pdf"
+  },
+  "iaeaGov2649": {
+    "s": "IAEA, GOV/2026/49",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2026/49: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 21, 121)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2026-49.pdf"
+  },
+  "iaeaGov2665": {
+    "s": "IAEA, GOV/2026/65",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2026/65: Nuclear Safety, Security and Safeguards in Ukraine (lõik 101)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2026-65.pdf"
+  },
+  "iaeaGov2430": {
+    "s": "IAEA, GOV/2024/30",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2024/30: Nuclear Safety, Security and Safeguards in Ukraine (lõigud 36, 89–90)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2024-30.pdf"
+  },
+  "iaeaGov2632": {
+    "s": "IAEA, GOV/2026/32",
+    "t": "IAEA peadirektori aruanne nõukogule GOV/2026/32: Nuclear Safety, Security and Safeguards in Ukraine (lõik 52)",
+    "u": "https://www.iaea.org/sites/default/files/documents/gov2026-32.pdf"
+  },
+  "iaeaGc69or1": {
+    "s": "IAEA peakonverents 2025, Ukraina sõnavõtt",
+    "t": "IAEA peakonverentsi 69. istungjärgu protokoll GC(69)/OR.1, Ukraina ministri sõnavõtt (lõik 117)",
+    "u": "https://www.iaea.org/sites/default/files/gc/gc69-or1.pdf"
+  },
+  "iaeaGc69or9": {
+    "s": "IAEA peakonverents 2025, Venemaa sõnavõtt",
+    "t": "IAEA peakonverentsi 69. istungjärgu protokoll GC(69)/OR.9, Venemaa esindaja sõnavõtt (lõik 28)",
+    "u": "https://www.iaea.org/sites/default/files/gc/gc69-or9.pdf"
+  },
+  "infcirc1318": {
+    "s": "Venemaa noot IAEA-le, INFCIRC/1318",
+    "t": "Venemaa noot, mida IAEA levitab: INFCIRC/1318, september 2025 (mitteametlik tõlge)",
+    "u": "https://www.iaea.org/sites/default/files/2025-09/infcirc1318.pdf"
+  },
+  "infcirc1321": {
+    "s": "Venemaa noot IAEA-le, INFCIRC/1321",
+    "t": "Venemaa noot, mida IAEA levitab: INFCIRC/1321, oktoober 2025 (mitteametlik tõlge)",
+    "u": "https://www.iaea.org/sites/default/files/2025-10/infcirc1321.pdf"
+  },
+  "icaoA422": {
+    "s": "ICAO Assamblee, resolutsioon A42-2, oktoober 2025",
+    "t": "ICAO Assamblee 42. istungjärk, resolutsioon A42-2, oktoober 2025: satelliitnavigatsiooni häired Läänemere, Ida- ja Põhja-Euroopa piirkonnas",
+    "u": "https://www.icao.int/sites/default/files/Meetings/a42/Documents/Resolutions/a42_res_prov_en.pdf"
+  },
+  "rrtKgd": {
+    "s": "Leedu sideamet RRT, 6.08.2026",
+    "t": "Leedu side reguleerimise amet RRT, 6.08.2026: GPS trikdžiai – kodėl robotas vejapjovė gali išvažiuoti iš kiemo",
+    "u": "https://rrt.lt/naujienos/gps-trikdziai-kodel-robotas-vejapjove-gali-isvaziuoti-is-kiemo"
+  },
   "gs42879": {
     "s": "Ukraina kindralstaap, 12.11.2026",
     "t": "Ukraina relvajõudude kindralstaap, Telegram, 12.11.2026: Kirishi, Saratovi ja Omski naftatöötlemistehased",

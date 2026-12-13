@@ -58,6 +58,17 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 .aw-chart .aw-src{font:10px var(--font-mono);fill:var(--muted)}
 /* what the strikes hit: pairs of bars for one figure, scaled to the larger; unverified figures hatched */
 .hit-title{font:600 14px/1.3 var(--font-display);margin:14px 0 4px}
+/* the table of contents: every view of the three menus, the current one marked, the views already opened ticked */
+.toc-box{max-width:640px}
+.toc-box h3{font:600 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc-list .menu-group{font:600 11px var(--font-mono);color:var(--muted);margin:8px 0 2px;padding-left:8px}
+.toc-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:5px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.toc-item b{font-weight:600} .toc-item span{grid-column:1;font-size:13px;color:var(--muted)}
+.toc-item:hover,.toc-item:focus-visible{background:var(--plate);outline:none}
+.toc-item[aria-current="true"]{background:var(--plate);box-shadow:inset 3px 0 0 var(--accent)}
+.toc-seen{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;color:var(--teal-text)}
+.back-btn{font-size:13px}
 .hit-bars{display:grid;gap:6px;margin:6px 0 10px}
 .hit-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .hit-label{font-size:13px;line-height:1.35;color:var(--muted)}

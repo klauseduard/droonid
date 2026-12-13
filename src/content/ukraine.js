@@ -99,15 +99,29 @@ export const UA_AREAS = {
     src: ['pbs1012'] }
 };
 
-/** Places of the map «Ukraina», at the level of a city. The air war's facilities in Russia lie outside the map and are
- *  described in the panel text of the view. */
+/** Places of the map «Ukraina ja Venemaa», at the level of a city. The nuclear plants on both sides carry what the IAEA
+ *  observed, where it did, and each side's own claims about its own plants (the author's decision, 13.12.2026; fifty-
+ *  second language pass): the IAEA names no launching party for any drone incident, so no text does. */
 export const UA_PLACES = [
   { id: 'ua-kyiv', p: [30.52, 50.45], icon: 'poi', view: 'ukraina', title: 'Kiiev: soojuselektrijaamad',
     html: '<p>ÜRO inimõiguste seiremissiooni andmetel ründasid Venemaa relvajõud 2025. aasta oktoobrist 2026. aasta märtsini Kiievi kolme suurt soojuselektrijaama vähemalt 40 korda. Ligi 95 protsenti Kiievi kolmest miljonist elanikust saab sooja kaugküttest.</p>', src: ['hrmmuEnergy'] },
   { id: 'ua-kharkiv', p: [36.23, 49.99], icon: 'poi', view: 'ukraina', title: 'Harkiv',
     html: '<p>ÜRO inimõiguste seiremissiooni andmetel tabasid Venemaa rünnakud 2025. aasta oktoobrist 2026. aasta veebruarini Harkivi soojuselektrijaama nr 5 vähemalt kuus korda. 2026. aasta oktoobris hukkus Harkivis missiooni andmetel 19 tsiviilisikut ja sai viga 129.</p>', src: ['hrmmuEnergy', 'hrmmuOct26'] },
   { id: 'ua-zaes', p: [34.66, 47.50], icon: 'poi', view: 'ukraina', title: 'Zaporižžja tuumaelektrijaam',
-    html: '<p>Venemaa okupeeritud tuumaelektrijaam Enerhodaris. Rahvusvahelise Aatomienergiaagentuuri andmetel kaotas jaam 2026. aasta augustis sõjategevuse tõttu juba 26. korda välise toite ja pidi toetuma varudiiselgeneraatoritele.</p>', src: ['ansZnpp'] },
+    html: '<p>Venemaa okupeeritud tuumaelektrijaam Enerhodaris. Rahvusvahelise Aatomienergiaagentuuri andmetel kaotas jaam 2026. aasta augustis sõjategevuse tõttu juba 26. korda välise toite ja pidi toetuma varudiiselgeneraatoritele. IAEA meeskond nägi 7. aprillil 2024 6. reaktori kaitsekesta kupli tipus drooni tekitatud kahjustusi; kaitsekesta konstruktsioon kahjustada ei saanud. 30. mail 2026 kinnitas IAEA 6. energiaploki turbiinihoones augu, mis vastas väikese mehitamata lennuaparaadi tabamusele. Kes droonid saatis, IAEA ei ütle.</p>', src: ['ansZnpp', 'iaeaGov2430', 'iaeaGov2632'] },
+  { id: 'ua-chnpp', p: [30.10, 51.39], icon: 'poi', view: 'ukraina', title: 'Tšornobõli tuumaelektrijaam',
+    html: '<p>IAEA meeskond kuulis 14. veebruaril 2025 jaamas drooni ja plahvatust ning nägi tabamust purustatud 4. reaktori kohal oleva uue kaitsekatte ülaosas: 87 meetri kõrgusel tekkis umbes 6-meetrine auk ja põleng. IAEA hinnangul pärinesid jäänused väga tõenäoliselt Shahed-tüüpi droonist; drooni päritolu agentuur ei hinnanud. Radioaktiivseid aineid keskkonda ei paiskunud, kuid IAEA 2025. aasta novembri hinnangu järgi kaotas kaitsekate oma kaks peamist ohutusfunktsiooni ja vajab kiiret remonti, mida 2026. aasta novembriks tehtud ei olnud. 7. juunil 2026 tabas droon IAEA andmetel keelutsoonis asuvat kasutatud tuumakütuse keskhoidlat ja kahjustas mitut hoonet; saastet IAEA ei tuvastanud. Ukraina minister ütles IAEA peakonverentsil, et Venemaa korraldas 2025. aasta veebruaris kaitsekatte vastu tahtliku droonirünnaku; Venemaa seisukohta selle kohta ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    src: ['iaeaGov2511', 'iaeaGov2607', 'iaeaGov2649', 'iaeaGov2665', 'iaeaGc69or1'] },
+  // Russian plants: Russia's own claims, as circulated in IAEA documents; no IAEA assessment of them was read
+  { id: 'ru-kursk-npp', p: [35.61, 51.68], icon: 'poi', view: 'ukraina', title: 'Kurski tuumaelektrijaam',
+    html: '<p>Venemaa esindaja ütles IAEA peakonverentsil, et 24. augustil 2025 ründasid droonid Kurski tuumaelektrijaama ala. Venemaa noodi järgi, mida IAEA levitab, tõrjuti 25. septembril 2025 Ukraina droon raadioelektroonilise võitluse vahenditega, see kukkus Kurski teise tuumaelektrijaama ehitusplatsile ja plahvatas, kahjustades kaablitunnelit; kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut neile juhtumitele allikates, mida selle mudeli jaoks loeti, ei leidunud.</p>',
+    src: ['iaeaGc69or9', 'infcirc1318'] },
+  { id: 'ru-novovoronezh-npp', p: [39.20, 51.275], icon: 'poi', view: 'ukraina', title: 'Novovoroneži tuumaelektrijaam',
+    html: '<p>Venemaa noodi järgi, mida IAEA levitab, tõrjuti 6. oktoobril 2025 Ukraina droon raadioelektroonilise võitluse vahenditega, see tabas töötava 6. energiaploki jahutustorni ja plahvatas; kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut sellele allikates, mida selle mudeli jaoks loeti, ei leidunud.</p>',
+    src: ['infcirc1321'] },
+  { id: 'ru-smolensk-npp', p: [33.24, 54.17], icon: 'poi', view: 'ukraina', title: 'Smolenski tuumaelektrijaam',
+    html: '<p>Venemaa esindaja ütles IAEA peakonverentsil, et 12. septembril 2025 põrkas Ukraina droon 125 meetri kõrgusel kokku 3. energiaploki ventilatsioonitoruga ja purustas mitu akent. IAEA hinnangut sellele allikates, mida selle mudeli jaoks loeti, ei leidunud.</p>',
+    src: ['iaeaGc69or9'] },
   { id: 'ua-kherson', p: [32.62, 46.64], icon: 'poi', view: 'ukraina', title: 'Herson',
     html: '<p>ÜRO inimõiguste seiremissiooni andmetel ründasid Venemaa relvajõud Hersoni linna soojuselektrijaama 2025. aasta novembrist 2026. aasta veebruarini vähemalt kaheksa korda. 14. mail 2026 ründasid kaks lühimaadrooni Hersonis 20 minuti jooksul kahel korral ÜRO sõidukit.</p>', src: ['hrmmuEnergy'] }
 ];

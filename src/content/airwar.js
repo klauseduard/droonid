@@ -95,6 +95,12 @@ export const AIRWAR_TEXT = {
     ua: 'Ukraina õhuväe reaalajas teated Telegramis, 1.10.–30.11.2026; loendus on selle mudeli oma.',
     ru: 'Venemaa kaitseministeeriumi hommikused ja õhtused teated Telegramis, 1.10.–30.11.2026; loendus on selle mudeli oma.'
   },
+  // notes on single regions, under the card's sentence (fifty-second language pass), and their sources
+  cardNote: {
+    'RU-SPE': 'Peterburi on eraldi piirkond, mida ümbritseb Leningradi oblast. Leningradi oblastit nimetas Venemaa kaitseministeerium 61 päevast 10 päeval; kas mõni neist väidetud allatulistamistest oli linna lähedal, teadetest ei selgu.',
+    'RU-KGD': 'Kaliningradi oblast piirneb ainult Poola, Leedu ja Läänemerega; selle mudeli mõõtmise järgi on lühim tee Ukrainast sinna umbes 300 km üle Valgevene ja Poola. ICAO Assamblee kiitis 2025. aasta oktoobris heaks organisatsiooni nõukogu järelduse, et Läänemere piirkonna satelliitnavigatsiooni häired lähtuvad Venemaa territooriumilt. Leedu sideameti RRT teatel on tahtliku segamise ja võltsimise allikad tuvastatud Kaliningradi oblastis.'
+  },
+  cardNoteSrc: { 'RU-KGD': ['icaoA422', 'rrtKgd'] },
   // the panel of the map (forty-ninth language pass)
   panel: {
     head: '<p>Selle mudeli loenduse järgi teatas Ukraina õhuvägi 1. oktoobrist 30. novembrini 2026 Venemaa droonidest või rakettidest kõigi 23 kaardil märgitud oblasti kohal, 13 oblasti kohal vähemalt 54 päeval 61-st. Venemaa kaitseministeerium teatas samal ajal, et tulistas Ukraina droone alla 45 Venemaa piirkonna kohal: piiriäärsete Belgorodi, Kurski ja Brjanski oblasti kohal peaaegu iga päev, Moskva ja Moskva oblasti kohal 47 päeval.</p>',

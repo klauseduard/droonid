@@ -29,7 +29,7 @@ import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, bridge, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { EXAGGERATION } from './border.js';
 import { createBorderView } from './borderview.js';
@@ -210,7 +210,10 @@ function openAirwar(iso) {
   const r = AIRWAR.find((x) => x.iso === iso);
   if (!r) return;
   float.show({ eyebrow: AIRWAR_TEXT.cardEyebrow[r.side], title: AIRWAR_TEXT.names[r.iso] || r.name,
-    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${stripSvg(r.strip, r.side)}<p class="src">${AIRWAR_TEXT.cardSrc[r.side]}</p>` });
+    // a few regions carry a note that a reader would otherwise miss (St Petersburg inside the Leningrad oblast, Kaliningrad)
+    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${AIRWAR_TEXT.cardNote[r.iso] ? `<p>${AIRWAR_TEXT.cardNote[r.iso]}</p>` : ''}`
+      + `${stripSvg(r.strip, r.side)}<p class="src">${AIRWAR_TEXT.cardSrc[r.side]}</p>`
+      + ((AIRWAR_TEXT.cardNoteSrc[r.iso] || []).length ? `<p class="src">${AIRWAR_TEXT.cardNoteSrc[r.iso].map((k) => `<a href="${SOURCES[k].u}" rel="noopener">${sourceShort(k)}</a>`).join(' · ')}</p>` : '') });
 }
 
 /** A marker abroad clicked on the map. In the regional view, which shows only the Russian drones, it opens the Baltic
@@ -699,12 +702,17 @@ function hashOf() {
   return '#' + menu + '/' + id + (menu === 'kaart' && id === 'eesti' && state.incident ? '/' + state.incident : '');
 }
 function remember() {
-  if (restoring || typeof history === 'undefined') return;
+  if (typeof history === 'undefined') return;
+  markSeen();
+  if (restoring) return;
   const h = hashOf();
   if (h === location.hash || (!location.hash && h === '#kaart/eesti')) return;
   const view = (x) => x.split('/').slice(0, 2).join('/'), inc = (x) => x.split('/').length > 2;
   const swap = inc(h) && inc(location.hash) && view(h) === view(location.hash);
-  try { if (swap) history.replaceState(null, '', h); else history.pushState(null, '', h); } catch (e) { /* a sandboxed page keeps its address */ }
+  // each step carries its depth, so that the Back button shows only when a step inside the page lies behind
+  const i = (history.state && history.state.i) || 0;
+  try { if (swap) history.replaceState({ i }, '', h); else history.pushState({ i: i + 1 }, '', h); } catch (e) { /* a sandboxed page keeps its address */ }
+  syncBack();
 }
 /** Show the step that the address names; an unknown address shows the first view. */
 function restore() {
@@ -747,8 +755,10 @@ function openFlight(id) {
 // ---------- the menus of the header ----------
 
 /** Three disclosure menus: a button that opens a list of places. Escape or a click elsewhere closes them. */
-function buildMenus() {
-  const item = (menu, id, label, hint) => `<li><button type="button" class="menu-item" data-go="${menu}:${id}"><b>${label}</b>${hint ? `<span>${hint}</span>` : ''}</button></li>`;
+/** The items of the three menus as list HTML, { kaart, lend, teema }; the menus and the table of contents share them.
+ *  cls: the class of an item's button. */
+function menuLists(cls = 'menu-item') {
+  const item = (menu, id, label, hint) => `<li><button type="button" class="${cls}" data-go="${menu}:${id}"><b>${label}</b>${hint ? `<span>${hint}</span>` : ''}</button></li>`;
   const heading = (text) => `<li class="menu-group" role="presentation">${text}</li>`;
   // the core items first; the heading «Taust» before the first item of the background
   const withBg = (list, menu) => list.map((x, i) => (x.bg && !(list[i - 1] || {}).bg ? heading(MENU_BG) : '') + item(menu, x.id, x.label, x.hint)).join('');
@@ -761,8 +771,55 @@ function buildMenus() {
   }
   const bgFlights = SCENARIOS.filter((sc) => sc.group && FLIGHT_BG.includes(sc.id));
   if (bgFlights.length) flights += heading(MENU_BG) + bgFlights.map((sc) => item('lend', sc.id, sc.label)).join('');
-  const lists = { kaart: withBg(MAPS, 'kaart'), lend: flights, teema: withBg(TOPICS, 'teema') };
-  setHtml($('menus'), Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
+  return { kaart: withBg(MAPS, 'kaart'), lend: flights, teema: withBg(TOPICS, 'teema') };
+}
+
+// ---------- the table of contents, the Back button, and the views already seen ----------
+// The table of contents lists every view of the three menus in one window, marks the current one, and marks with a
+// tick the views that this browser has already opened (kept in browser storage, which may be missing; then nothing is
+// ticked). The Back button in the header shows once the reader has taken a step inside the page, and steps back in the
+// browser's history, which in the browsers of Facebook and Messenger is often out of sight.
+const SEEN = 'droonid-seen';
+function seenSet() { try { return new Set(JSON.parse(localStorage.getItem(SEEN) || '[]')); } catch (e) { return new Set(); } }
+function markSeen() {
+  const [m, id] = where(), s = seenSet();
+  if (s.has(m + ':' + id)) return;
+  s.add(m + ':' + id);
+  try { localStorage.setItem(SEEN, JSON.stringify([...s])); } catch (e) { /* nothing to keep */ }
+}
+function syncBack() { const b = $('back'); if (b) b.hidden = !(history.state && history.state.i > 0); }
+
+function showContents() {
+  const box = $('intro'), lists = menuLists('toc-item'), seen = seenSet(), [cm, cid] = where();
+  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="toc-title"><h2 id="toc-title">${CONTENTS.title}</h2><p class="note">${CONTENTS.intro}</p>`
+    + Object.keys(MENU_LABEL).map((m) => `<h3>${MENU_LABEL[m]}</h3><ul class="toc-list">${lists[m]}</ul>`).join('')
+    + `<p class="ui"><button type="button" class="btn" id="toc-close">${CONTENTS.close}</button></p></div>`);
+  const items = [...box.querySelectorAll('.toc-item')];
+  for (const b of items) {
+    if (seen.has(b.dataset.go)) { b.classList.add('seen'); b.insertAdjacentHTML('beforeend', `<i class="toc-seen" title="${CONTENTS.seen}" aria-label="${CONTENTS.seen}">✓</i>`); }
+    if (b.dataset.go === cm + ':' + cid) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', () => { close(); const [m, id] = b.dataset.go.split(':'); go(m, id); });
+  }
+  box.hidden = false;
+  const onKey = (e) => {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+  };
+  const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); $('contents').focus(); };
+  $('toc-close').addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', onKey);
+  (box.querySelector('.toc-item[aria-current="true"]') || items[0]).focus();
+}
+
+function buildMenus() {
+  const lists = menuLists();
+  // the Back button stands first in the row of menus
+  setHtml($('menus'), `<button type="button" class="btn back-btn" id="back" aria-label="${CONTENTS.backAria}" hidden>${CONTENTS.back}</button>` + Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
     + `<ul class="menu-list" id="menu-${m}" hidden>${lists[m]}</ul></div>`).join(''));
   for (const btn of document.querySelectorAll('.menu-btn')) btn.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -845,6 +902,8 @@ function start() {
   buildMenus();
   $('about').textContent = LANDING.about;
   $('about').addEventListener('click', () => showIntro(true));
+  $('contents').textContent = CONTENTS.link;
+  $('contents').addEventListener('click', showContents);
   $('lede').textContent = LANDING.lede;
   showIntro();
   if (calNarrow && calNarrow.addEventListener) calNarrow.addEventListener('change', () => drawBar());
@@ -945,8 +1004,13 @@ function start() {
   drawBar();
   showCommentary();
   syncMenus();
-  addEventListener('popstate', restore);
+  addEventListener('popstate', () => { restore(); syncBack(); });
   if (location.hash) restore();
+  // the first step of this page in the history has depth 0; a link from outside opens at depth 0 as well
+  try { if (!history.state) history.replaceState({ i: 0 }, '', location.href); } catch (e) { /* a sandboxed page */ }
+  $('back').addEventListener('click', () => history.back());
+  syncBack();
+  markSeen();
 }
 
 /** Without WebGL the commentary still works; say so instead of leaving an empty stage. */

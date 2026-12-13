@@ -35,7 +35,11 @@ test('marks stand in the defending country: Ukraine\'s outside the occupied area
 test('every source that the map of the war cites exists, since one missing key blanks the whole panel', async () => {
   const { SOURCES } = await import('../src/content/sources.js');
   const { AIRWAR_SRC, HITS } = await import('../src/content/airwar.js');
-  for (const k of [...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])]) assert.ok(SOURCES[k], `source ${k} is missing`);
+  const { AIRWAR_TEXT: T } = await import('../src/content/airwar.js');
+  const { UA_PLACES } = await import('../src/content/ukraine.js');
+  for (const k of [...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : []), ...Object.values(T.cardNoteSrc).flat(), ...UA_PLACES.flatMap((p) => p.src)]) {
+    assert.ok(SOURCES[k], `source ${k} is missing`);
+  }
 });
 
 test('every region with a mark has an Estonian name, and the card has a sentence for no days', () => {
