@@ -29,7 +29,7 @@ import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, bridge, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { EXAGGERATION } from './border.js';
 import { createBorderView } from './borderview.js';
@@ -120,11 +120,13 @@ function showCommentary() {
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: 'Kaart · Ukraina ja Venemaa', title: v.title, html: withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src, ...UA_STRIKES_TEXT.src] }); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + withAttacks(v.html, 'ukraina'), src: [...v.src, ...ATTACKS_TEXT.src, ...UA_STRIKES_TEXT.src] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
-    panel.show({ eyebrow: sc.group + ' · ' + sc.label, title: sc.title, html: sc.html + statsHtml() + tourNav(sc.id), src: sc.src });
+    // a flight of the background names itself so, and says how it relates to Estonia
+    const bg = FLIGHT_BG.includes(sc.id);
+    panel.show({ eyebrow: bg ? MENU_BG + ' · ' + sc.group : sc.group + ' · ' + sc.label, title: sc.title, html: (bg ? bridge(sc.id) : '') + sc.html + statsHtml() + tourNav(sc.id), src: sc.src });
     return;
   }
   const inc = INCIDENTS.find((i) => i.id === state.incident);
@@ -197,7 +199,7 @@ function showAbroad(keepScroll) {
     for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${originName(r)}, ${RESULT_NAME[r.result]}</span></button></li>`;
     list += '</ul></details>';
   }
-  panel.show({ eyebrow: 'Euroopa · 2022–2026', title: v.title, html: v.html + list + '</div>' + v.after, src: v.src, keepScroll });
+  panel.show({ eyebrow: MENU_BG + ' · Euroopa 2022–2026', title: v.title, html: bridge('euroopa') + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
 }
 
 /** A marker abroad clicked on the map. In the regional view, which shows only the Russian drones, it opens the Baltic

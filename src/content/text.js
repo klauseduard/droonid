@@ -62,6 +62,22 @@ export const LANDING = {
   }
 };
 
+/**
+ * The background views, the items that the menus list under «Taust», begin with one line that says how the view relates
+ * to the drones in Estonian airspace (the author's decision, 13.12.2026). An empty line means the view's own first
+ * sentence does it.
+ */
+export const BRIDGE = {
+  euroopa: '',
+  ukrainaMap: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu; see kaart näitab, kust Venemaa Ukrainat ründab ja milliste Venemaa piirkondade kohal Venemaa kaitseministeeriumi teatel Ukraina droone alla lasti.',
+  sees: 'Siin on samad näidislennud, mis näitavad kaardil, kuidas droon võib Eesti õhuruumi eksida, nüüd drooni seest vaadatuna.',
+  ukrainaTopic: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu; siin on selle õhusõja ulatus kuude kaupa.',
+  lt2609: 'See juhtum on siin võrdluseks: drooni tulistas alla Balti õhuturbe hävitaja, nagu 19. mail Eesti kohal.',
+  // the reconstruction's own last sentence, moved to the top, where a reader who stops early still sees it
+  lt2507: 'See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selles võib olla lõhkeainet.'
+};
+export const bridge = (key) => (BRIDGE[key] ? `<p class="bridge">${BRIDGE[key]}</p>` : '');
+
 export const VIEWS = {
   euroopa: {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
@@ -194,7 +210,7 @@ export const SCENARIOS = [
     html: `<p>Selle juhtumi droon ei olnud Ukraina oma. 28. juuli hommikul sisenes Valgevenest Leetu Vene tüüpi droon Gerbera ja lendas üle Vilniuse, kus elanikud kuulsid umbes kell 5 madalalt lendava drooni heli. Droon lendas Leedu kohal üle 100 kilomeetri ja kukkus Jonava rajoonis Gaižiūnai sõjaväe harjutusväljale.</p>
 <p>Rusud leiti alles 1. augustil. Leedu peaprokuröri sõnul oli droonis umbes kaks kilo lõhkeainet; see ei plahvatanud ja tehti kahjutuks. Leedu õhuväe staabiülem ütles, et radarid ei suuda alati tuvastada madalal ja väga madalal lendavaid sihtmärke.</p>
 <p>Leedu riikliku kriisijuhtimiskeskuse sõnul saatis Venemaa drooni teele Ukraina suunas ja Leetu sattus see kogemata. Leedu meedias väideti nimetamata allikatele viidates, et lend oli õhukaitse tahtlik proovilepanek. Pärast juhtumit palus Leedu NATO-lt täiendavat õhutõrjet.</p>
-<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad. See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selles võib olla lõhkeainet.</p>`
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad.</p>`
       + box('Sisenemine Valgevenest, lend üle Vilniuse, kellaaeg, leiukoht ja leidmise aeg, lõhkeaine, drooni tüüp, peaprokuröri ja õhuväe staabiülema sõnad, pöördumine NATO poole: AeroTime 06.08.2025. Kriisijuhtimiskeskuse hinnang ja meedias esitatud vastupidine väide: LRT 17.09.2025.',
         'Piiriületuse koht ja teekonna täpne kulg. Kiirus 160 km/h on Gerbera kohta avalikes andmetes nimetatud suurim kiirus; lennukõrgust allikad ei anna.'),
     src: ['aerotimeLT', 'lrtLT'] },

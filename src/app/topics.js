@@ -5,10 +5,10 @@
 // on the page; leaving a topic goes through the handlers, so main.js keeps the one state object.
 
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
-import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC } from '../content/text.js';
+import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC, bridge } from '../content/text.js';
 import { SIZES_SRC, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
 import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
-import { TOPICS } from '../content/menus.js';
+import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
@@ -88,8 +88,8 @@ export function createTopics(stage, track, panel, handlers) {
       if (!st) return;
       const { sigma, demo, kmh } = driftParams();
       const drift = `<h3>${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><p class="ui note">${DRIFT.note(sigma, demo, kmh)}</p></div>`;
-      panel.show({ eyebrow: 'Teema · Drooni sees', title: st.label,
-        html: st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
+      panel.show({ eyebrow: MENU_BG + ' · Drooni sees', title: st.label,
+        html: bridge('sees') + st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
           + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift + TOPIC_TEXT.toTypes,
         src: ['kv0412', 'herem'] });
       bindPane({ part: (id) => pick(id) });
@@ -230,7 +230,7 @@ export function createTopics(stage, track, panel, handlers) {
         return;
       }
       const o = UKRAINE.overview[uaMode];
-      panel.show({ eyebrow: `Teema · ${UKRAINE.label}`, title: o.title, html: o.html, src: o.src });
+      panel.show({ eyebrow: `${MENU_BG} · ${UKRAINE.label}`, title: o.title, html: bridge('ukrainaTopic') + o.html, src: o.src });
       bindPane({});
     },
     select() { if (live && live.select) live.select(sel); }
