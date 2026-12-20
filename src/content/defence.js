@@ -38,16 +38,19 @@ export const DEFENCE = {
   modes: [
     { id: 'kihid', label: 'Eesti vahendid' },
     { id: 'alla', label: 'Allatulistamised' },
-    { id: 'eelarve', label: 'Sõjalised kulud' }
+    { id: 'eelarve', label: 'Sõjalised kulud' },
+    { id: 'lend', label: 'Kuidas relvad lendavad' }
   ],
   hint: {
     kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
     alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Allikad on läbi vaadatud 20. detsembril 2026; viimane juhtum neis on 11. novembrist 2026. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
+    lend: 'Neli relva, mis stardivad samal hetkel 300 kilomeetri kauguselt: kaugus vasakult paremale, kõrgus alt üles logaritmilisel skaalal. Liiguta aega või vajuta «Esita». Hall ala jääb radari horisondist allapoole: seal ei näe sihtmärgi juures seisev radar lendavat relva.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
   note: {
     kihid: 'Ulatus on tootja või kaitseväe avaldatud suurim tabamiskaugus ja -kõrgus; tegelik ulatus sõltub sihtmärgist ja ilmast. Asukohti joonis ei näita. Vahendid, mille ulatust selle mudeli allikad ei anna, on joonise all ainult nimega.',
     alla: 'Relv on nimetatud ainult nii, nagu allikas selle nimetab. Ühegi allatulistamise hinda ei leidunud allikates, mida selle mudeli jaoks loeti.',
+    lend: 'Joonisel on üks radar sihtmärgi juures, antenn 30 meetri kõrgusel; see on oletus. Hall ala on arvutatud sileda maa ja tavalise atmosfääri jaoks; mets, pinnamood ja segajad vähendavad nähtavust veelgi. Ballistilise raketi kaar on lihtsustatud. Lennuajad on arvutatud allikate kiirustest, ainult Iskander-M-i lennuaeg on sõjandusanalüütiku hinnang.',
     eelarve: 'Allikas: Stockholmi rahu-uuringute instituudi SIPRI andmebaas, 2026. aasta aprill. Venemaa ja Ukraina arvud on SIPRI hinnangud (heledam tulp). SIPRI märgib, et Poola arvust puuduvad mõned teiste ministeeriumide kaitsekulud ja Ukraina arv sisaldab pensione ja piirivalvet, kuid mitte välisabi. Ukraina tulp on joonisel lühendatud.'
   },
   status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kaalumisel: 'kaalumisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
@@ -72,10 +75,54 @@ export const DEFENCE = {
       src: ['yleCost', 'michal0330', 'memo902', 'rtKks', 'rtMaarus162', 'kk538', 'natoArt4'] },
     eelarve: { title: 'Kui palju riigid kaitsele kulutavad',
       html: '<p>Joonisel on Stockholmi rahu-uuringute instituudi SIPRI andmed 2025. aasta kohta. SIPRI arvutab kõigi riikide sõjalised kulud ühe meetodiga, ka Venemaa ja Ukraina omad; need kaks on SIPRI hinnangud. SIPRI hinnangul olid Ukraina sõjalised kulud ligi 40 protsenti SKP-st ja Venemaa omad 7,5 protsenti.</p><p>Riikide endi 2026. aasta eelarvearvud avanevad riigi tulbal klõpsates. Need on arvutatud riigiti eri moodi ega ole omavahel täpselt võrreldavad.</p><h3>NATO 5 protsendi eesmärk</h3><p>NATO liikmed leppisid 2025. aasta Haagi tippkohtumisel kokku, et 2035. aastaks investeerivad nad igal aastal kaitsesse 5 protsenti SKP-st: vähemalt 3,5 protsenti kaitse põhivajadustele ja kuni 1,5 protsenti laiemale julgeolekule, näiteks elutähtsa taristu ja võrkude kaitsele ning tsiviilvalmidusele. Joonisel on punasena 3,5 protsendi piir, sest SIPRI sõjalised kulud on lähedased sellele, mida NATO arvestab kaitse põhikuludena, kuigi need on arvutatud teise meetodiga.</p><p>NATO enda 2026. aasta hinnangul kulutavad kaitse põhikuludeks juba üle 3,5 protsendi SKP-st Leedu (5,33), Eesti (5,10), Läti (4,92) ja Poola (4,68); Soome kulutab 2,65 protsenti. NATO andmetel täidab 2026. aastal viis liitlast ka 5 protsendi eesmärgi tervikuna. Eesti kaitseministeeriumi teatel on Eesti 2026. aasta kaitsekulud 5,43 protsenti SKP-st. Joonise 2025. aasta tulbad on väiksemad, sest kulud kasvasid 2026. aastal järsult.</p>',
-      src: ['sipriDb', 'sipriFact', 'natoHague', 'nato26', 'kmIris'] }
+      src: ['sipriDb', 'sipriFact', 'natoHague', 'nato26', 'kmIris'] },
+    // sixty-fifth language pass
+    lend: { title: 'Miks ühte relva on raskem näha ja tõrjuda kui teist',
+      html: '<p>Joonisel stardivad neli relva samal hetkel 300 kilomeetri kauguselt. Ballistiline rakett tõuseb RUSI andmetel kümnete kilomeetrite kõrgusele ja on sõjandusanalüütiku hinnangul kohal umbes viie minutiga; Ukraina kaitseministri nõuniku Serhii Beskrestnovi sõnul jõuab rakett Kiievisse 2–4 minutiga ja õhuhäire jõuab seetõttu inimesteni mõnikord hilja. Tiibrakett lendab CSIS-i andmetel 30–60 meetri kõrgusel ja droonid allikate järgi mõnekümne meetri kuni poolteise kilomeetri kõrgusel; selle mudeli arvutuse järgi peidab maakera kumerus madalal lendava relva kaugel radari eest. Seepärast on õhutõrjes vaja mitut kihti: kõrgel ja kiiresti lendava raketi vastu teisi vahendeid kui madalal ja aeglaselt lendava drooni vastu; peaministri sõnul muutub Eesti õhukaitse mitmekihiliseks.</p>'
+        + '<p>Eesti õhuruumi on eksinud Ukraina droonid. Nende lennukõrgust allikad ei anna; selle mudeli näidislennud kasutavad 80 meetrit, mis on oletus. Kaitseministri sõnul näevad radarid alla 100 meetri kõrgusel lendavat drooni vaid katkendlikult.</p>',
+      src: ['rusiIskander', 'espresoKatkov', 'kyivIndBesk', 'csisKh101', 'errMichal', 'herem'] }
   },
   ownMeans: '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuleüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
   ownMeansSrc: ['michal0330', 'ewIris', 'heremJets']
+};
+
+/**
+ * Flight profiles for the mode «Kuidas need lendavad» (sixty-fifth language pass; research/profiles/notes.md in the
+ * author's private notes). Each weapon starts 300 km from its target at the same moment. kmh is the speed the
+ * marker moves at; lowM and highM the altitude band its sources give; markM the altitude of the marker and of the radar
+ * check; arc weapons follow a simplified arc with apexKm at mid-flight. assumed: no source gives the altitude.
+ */
+export const PROFILES = {
+  distanceKm: 300,
+  radarM: 30,
+  weapons: [
+    { id: 'iskander', side: 'ru', name: 'Ballistiline rakett Iskander-M', kmh: 3600, apexKm: 50,
+      alt: 'kaare kõrgeim punkt tavaliselt umbes 50 km (RUSI)', speed: '300 km umbes 5 minutiga (sõjandusanalüütik Oleh Katkov)',
+      src: ['rusiIskander', 'espresoKatkov'] },
+    { id: 'kh101', side: 'ru', name: 'Tiibrakett Kh-101', kmh: 710, lowM: 30, highM: 60, markM: 45,
+      alt: '30–60 m, «puulatvade kõrgusel» (CSIS)', speed: 'Mach 0,58 ehk umbes 710 km/h (CSIS)',
+      src: ['csisKh101'] },
+    { id: 'geran2', side: 'ru', name: 'Vene droon Geran-2 (Shahed)', kmh: 180, lowM: 10, highM: 2000, markM: 1000,
+      alt: 'varem umbes 1–1,5 km (Ukraina sõdur, Reuters); nähtud ka 10–20 m kõrgusel (Ukraina õhuvägi); joonisel 1 km, oletus', speed: '180 km/h (CSIS)',
+      src: ['csisShahed', 'reutersJet2209', 'rbcIhnat0206'] },
+    { id: 'fp1', side: 'ua', name: 'Ukraina kaugdroon FP-1', kmh: 160, lowM: 80, highM: 80, markM: 80, assumed: true,
+      alt: 'kõrgust allikad ei anna; 80 m on selle mudeli oletus', speed: '140–180 km/h (tootja Fire Point); joonisel 160 km/h',
+      src: ['fpSite'] }
+  ],
+  text: {
+    label: 'Neli relva samal kaugusel: kõrgus ja lennuaeg',
+    axisDistance: 'kaugus sihtmärgini, km',
+    axisHeight: 'kõrgus (logaritmiline skaala)',
+    shadow: 'radari horisondi all: radar ei näe',
+    radar: 'radar',
+    target: 'sihtmärk',
+    time: 'Aeg stardist',
+    play: 'Esita', pause: 'Peata',
+    min: (m) => `${m} min`,
+    head: ['Relv', 'Lennuaeg (300 km)', 'Radari horisondi kohal enne pärale jõudmist', 'Kõrgus', 'Kiirus'],
+    arrived: 'kohal',
+    assumed: 'oletatud kõrgus'
+  }
 };
 
 export const LAYERS = [
@@ -133,5 +180,5 @@ export const BUDGETS = {
 
 export function defenceSources() {
   return [...new Set([...SHOOTDOWNS.flatMap((s) => s.src), ...Object.values(DEFENCE.overview).flatMap((o) => o.src), ...DEFENCE.ownMeansSrc,
-    ...LAYERS.flatMap((l) => l.src), ...BUDGETS.rows.flatMap((r) => r.src)])];
+    ...LAYERS.flatMap((l) => l.src), ...BUDGETS.rows.flatMap((r) => r.src), ...PROFILES.weapons.flatMap((w) => w.src)])];
 }

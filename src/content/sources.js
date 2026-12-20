@@ -959,6 +959,41 @@ export const SOURCES = {
     "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026",
     "u": "https://t.me/Aksenov82/10286"
   },
+  "rusiIskander": {
+    "s": "RUSI, 18.11.2025",
+    "t": "RUSI, 18.11.2025: Iskander: An Improved Russian Missile Tests Ukraine’s Air Defence",
+    "u": "https://www.rusi.org/explore-our-research/publications/commentary/iskander-improved-russian-missile-tests-ukraines-air-defence"
+  },
+  "espresoKatkov": {
+    "s": "Espreso, 15.03.2024",
+    "t": "Espreso, 15.03.2024: Iskander-M launch to hit takes about 300 seconds, says military expert",
+    "u": "https://global.espreso.tv/russia-ukraine-war-iskander-m-launch-to-hit-takes-about-300-seconds-missile-isnt-detected-immediately-military-expert"
+  },
+  "csisKh101": {
+    "s": "CSIS Missile Threat",
+    "t": "CSIS Missile Threat: Kh-101 / Kh-102",
+    "u": "https://missilethreat.csis.org/missile/kh-101-kh-102/"
+  },
+  "csisShahed": {
+    "s": "CSIS Missile Threat",
+    "t": "CSIS Missile Threat: Shahed-131 and -136",
+    "u": "https://missilethreat.csis.org/missile/shahed-131-and-136/"
+  },
+  "reutersJet2209": {
+    "s": "The Star (Reuters), 22.09.2026",
+    "t": "The Star (Reuters), 22.09.2026: Jet-powered Russian drones strain Ukraine’s air defences",
+    "u": "https://www.thestar.com.my/news/world/2026/09/22/jet-powered-russian-drones-strain-ukraine039s-air-defences"
+  },
+  "kyivIndBesk": {
+    "s": "Kyiv Independent, 15.07.2026",
+    "t": "Kyiv Independent, 15.07.2026: ‘A missile reaches Kyiv in 2-4 minutes’ — official explains air alarm lag during Russian ballistic strikes",
+    "u": "https://kyivindependent.com/a-missile-reaches-kyiv-in-2-4-minutes-official-explains-air-alarm-lag-during-russian-ballistic-strikes/"
+  },
+  "rbcIhnat0206": {
+    "s": "RBC-Ukraine, 02.06.2026",
+    "t": "RBC-Ukraine, 02.06.2026: Russian Shahed drones fly as low as 10 meters to evade radar, Ukraine says",
+    "u": "https://newsukraine.rbc.ua/news/russian-shahed-drones-fly-as-low-as-10-meters-1780394143.html"
+  },
   "nfp2311": {
     "s": "Notes from Poland, 23.11.2026",
     "t": "Notes from Poland, 23.11.2026: Poland confirms three objects that struck its territory were all Russian missiles",

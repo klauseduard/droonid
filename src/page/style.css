@@ -794,3 +794,31 @@ body.lb-open{overflow:hidden}
 svg.tl-detail{cursor:crosshair}
 svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke-width:1}
 .lbl.ua-target{font:600 11px var(--font-mono);color:var(--violet);letter-spacing:.02em}
+/* «Tõrje › Kuidas need lendavad»: side view of four flight profiles */
+.prof-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 8px;font:600 14px var(--font-display)}
+.prof-controls input{flex:1 1 220px;min-width:0;accent-color:var(--accent)}
+.prof-controls output{font:13px var(--font-mono);color:var(--muted)}
+.cmp.profiles .axis{stroke:var(--ink);stroke-width:1.5}
+.cmp.profiles .tick{stroke:var(--muted)}
+.cmp.profiles .shadow{fill:var(--muted);opacity:.16}
+.cmp.profiles .shadow-t{font:12px var(--font-mono);fill:var(--muted)}
+.cmp.profiles .band-w.ru{fill:var(--amber);opacity:.07}
+.cmp.profiles .band-w.ua{fill:var(--violet);opacity:.07}
+.cmp.profiles .path{fill:none;stroke-width:1.8}
+.cmp.profiles .path.ru{stroke:var(--amber)}
+.cmp.profiles .path.ua{stroke:var(--violet)}
+.cmp.profiles .path.assumed{stroke-dasharray:6 5}
+.cmp.profiles .w-name{font:600 13px var(--font-display);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.cmp.profiles .w-name.ru{fill:var(--amber)}
+.cmp.profiles .w-name.ua{fill:var(--violet)}
+.cmp.profiles .mk{stroke:var(--paper);stroke-width:2}
+.cmp.profiles .mk.ru{fill:var(--amber)}
+.cmp.profiles .mk.ua{fill:var(--violet)}
+.cmp.profiles .mk.arrived{stroke:var(--ink)}
+.cmp.profiles .radar{fill:var(--ink)}
+.prof-table{border-collapse:collapse;margin-top:12px;font-size:14px;min-width:640px}
+.prof-table th,.prof-table td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--line)}
+.prof-table thead th{font:600 13px var(--font-display);color:var(--muted)}
+.prof-table td:nth-child(2),.prof-table td:nth-child(3){font-family:var(--font-mono);white-space:nowrap}
+.prof-table th.ru{color:var(--amber)}
+.prof-table th.ua{color:var(--violet)}

@@ -1,13 +1,38 @@
-// «Tõrje»: how drones are countered near Estonia. Three modes, chosen in the bar:
+// «Tõrje»: how drones are countered near Estonia. Four modes, chosen in the bar:
 //   kihid    Estonia's means and the allied fighters by reach, distance against height, with the distance on a
 //            logarithmic axis; a click opens what the means is, who has it, and what one shot costs where a source says
 //   alla     the shoot-downs and attempts over the Baltic states and Poland on a time axis; a click opens what was used
 //   eelarve  defence spending of the region as a share of GDP, by one method for all countries
+//   lend     four weapons from one start 300 km away, side view: altitude against distance, the radar horizon of a
+//            radar at the target, markers moving at each weapon's speed, and a table of flight and warning times
 //
 // Invariant: a reach, a cost or a budget is drawn only when its source gives it; positions of units are never drawn.
 
-import { DEFENCE, SHOOTDOWNS, LAYERS, BUDGETS } from '../content/defence.js';
+import { DEFENCE, SHOOTDOWNS, LAYERS, BUDGETS, PROFILES } from '../content/defence.js';
+import { minVisibleAltM } from '../sim/horizon.js';
 import { setHtml } from './html.js';
+
+/**
+ * The flight of one weapon in the profile drawing: its altitude in metres at a distance dKm from the target, and the
+ * distance left at minute t after the start. An arc weapon follows a parabola with its apex at mid-flight; the others
+ * fly level at their marker altitude. The drawing is a sketch of the published figures, not a trajectory model.
+ */
+export function profileAltM(w, dKm, totalKm) {
+  if (w.apexKm) { const u = dKm / totalKm; return Math.max(10, w.apexKm * 1000 * 4 * u * (1 - u)); }
+  return w.markM;
+}
+export function profileDistKm(w, tMin, totalKm) { return Math.max(0, totalKm - w.kmh * tMin / 60); }
+
+/**
+ * How many minutes before arrival a weapon first rises above the radar horizon of a radar at the target: the
+ * greatest distance from the target at which the weapon is in line of sight, divided by its speed. The search steps
+ * from the start towards the target in 0.5 km steps, so the result is good to a few seconds; it is at most the
+ * whole flight time.
+ */
+export function visibleBeforeMin(w, totalKm, radarM) {
+  for (let d = totalKm; d >= 0; d -= 0.5) if (profileAltM(w, d, totalKm) >= minVisibleAltM(d, radarM)) return d / w.kmh * 60;
+  return 0;
+}
 
 const fmt = (v, d = 0) => v.toFixed(d).replace('.', ',');
 
@@ -111,11 +136,92 @@ export function createDefence(stage, bar, ui) {
     return `<p class="unit-toggle" role="group" aria-label="${DEFENCE.unitLabel}">${DEFENCE.units.map((u) => `<button type="button" class="btn" data-unit="${u.id}" aria-pressed="${u.id === unit}">${u.label}</button>`).join('')}</p>` + h + '</svg>';
   }
 
+  /**
+   * Four weapons start 300 km from the target at the same moment. Distance runs from the start on the left to the
+   * target on the right; altitude is logarithmic from 10 m to 100 km. The grey area under the radar horizon is where a
+   * radar at the target cannot see; the markers move with the time slider at each weapon's speed.
+   */
+  let tMin = 0, rafId = 0;
+  const P = PROFILES, T = P.text, D = P.distanceKm;
+  const PW = 1000, px0 = 120, px1 = 940, py0 = 330, py1 = 24;
+  const PX = (dKm) => px0 + (px1 - px0) * (1 - dKm / D);
+  const PY = (m) => py0 - (py0 - py1) * (Math.log10(Math.max(m, 10)) - 1) / (5 - 1);
+  const endMin = Math.max(...P.weapons.map((w) => D / w.kmh * 60));
+  function drawProfiles() {
+    let h = `<p class="prof-controls"><button type="button" class="btn" id="prof-play">${T.play}</button> <label for="prof-t">${T.time} <output id="prof-t-out">0 min</output></label><input type="range" id="prof-t" min="0" max="${Math.ceil(endMin)}" step="0.5" value="${tMin}"></p>`;
+    h += `<svg class="cmp profiles" viewBox="0 0 ${PW} ${py0 + 52}" role="group" aria-label="${T.label}">`;
+    // the area under the radar horizon
+    const pts = [];
+    for (let d = 0; d <= D; d += 2) pts.push(`${PX(d).toFixed(1)},${PY(minVisibleAltM(d, P.radarM)).toFixed(1)}`);
+    h += `<path class="shadow" d="M${PX(0)} ${py0}L${pts.join('L')}L${PX(D)} ${py0}Z"/><text class="shadow-t" x="${PX(D) + 8}" y="${py0 - 8}">${T.shadow}</text>`;
+    // the weapons: a band where the sources give a range, the path the marker follows, and the marker
+    P.weapons.forEach((w) => {
+      if (w.apexKm) {
+        const arc = []; for (let d = D; d >= 0; d -= 3) arc.push(`${PX(d).toFixed(1)},${PY(profileAltM(w, d, D)).toFixed(1)}`);
+        h += `<polyline class="path ${w.side}" points="${arc.join(' ')}"/>`;
+      } else {
+        if (w.highM > w.lowM) h += `<rect class="band-w ${w.side}" x="${PX(D)}" y="${PY(w.highM)}" width="${PX(0) - PX(D)}" height="${PY(w.lowM) - PY(w.highM)}"/>`;
+        h += `<line class="path ${w.side}${w.assumed ? ' assumed' : ''}" x1="${PX(D)}" x2="${PX(0)}" y1="${PY(w.markM)}" y2="${PY(w.markM)}"/>`;
+      }
+      // a label above its line, except the lowest flight, whose label goes below so that it does not touch the next line up
+      const lowest = !w.apexKm && w.markM === Math.min(...P.weapons.filter((x) => !x.apexKm).map((x) => x.markM));
+      const y = w.apexKm ? PY(profileAltM(w, D / 2, D)) - 8 : PY(w.markM) + (lowest ? 17 : -6);
+      h += `<text class="w-name ${w.side}" x="${w.apexKm ? PX(D / 2) : PX(D) + 22}" y="${y}" text-anchor="${w.apexKm ? 'middle' : 'start'}">${w.name}${w.assumed ? ' (' + T.assumed + ')' : ''}</text>`;
+      h += `<circle class="mk ${w.side}" id="pm-${w.id}" r="6" cx="${PX(D)}" cy="${PY(profileAltM(w, D, D))}"/>`;
+    });
+    // axes: distance to the target, altitude; the radar and the target at the right end
+    h += `<path class="axis" d="M${px0} ${py0}H${px1}M${px0} ${py0}V${py1}"/>`;
+    for (const d of [300, 250, 200, 150, 100, 50, 0]) h += `<path class="tick" d="M${PX(d)} ${py0}v6"/><text class="dim" x="${PX(d)}" y="${py0 + 22}" text-anchor="middle">${d}</text>`;
+    for (const [m, t] of [[10, '10 m'], [100, '100 m'], [1000, '1 km'], [10000, '10 km'], [100000, '100 km']]) h += `<path class="tick" d="M${px0} ${PY(m)}h-6"/><text class="dim" x="${px0 - 10}" y="${PY(m) + 4}" text-anchor="end">${t}</text>`;
+    h += `<text class="dim" x="${(px0 + px1) / 2}" y="${py0 + 44}" text-anchor="middle">${T.axisDistance}</text><text class="dim" x="${px0}" y="${py1 - 8}">${T.axisHeight}</text>`;
+    h += `<path class="radar" d="M${px1} ${py0}l-6 -16h12z"/><text class="dim" x="${px1 - 10}" y="${py0 - 22}" text-anchor="end">${T.radar} · ${T.target}</text>`;
+    h += '</svg>';
+    // the table: flight time over 300 km and how long before arrival each weapon is above the radar horizon
+    const fmtMin = (m) => (m < 10 ? fmt(m, 1) : fmt(m, 0)) + ' min';
+    h += `<div class="fig-scroll"><table class="prof-table"><thead><tr>${T.head.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>`;
+    for (const w of P.weapons) h += `<tr><th scope="row" class="${w.side}">${w.name}</th><td>${fmtMin(D / w.kmh * 60)}</td><td>${fmtMin(visibleBeforeMin(w, D, P.radarM))}</td><td>${w.alt}</td><td>${w.speed}</td></tr>`;
+    return h + '</tbody></table></div>';
+  }
+  function placeMarkers() {
+    for (const w of P.weapons) {
+      const el = stage.querySelector(`#pm-${w.id}`);
+      if (!el) continue;
+      const d = profileDistKm(w, tMin, D);
+      el.setAttribute('cx', PX(d).toFixed(1)); el.setAttribute('cy', PY(profileAltM(w, d, D)).toFixed(1));
+      el.classList.toggle('arrived', d === 0);
+    }
+    const out = stage.querySelector('#prof-t-out'), inp = stage.querySelector('#prof-t');
+    if (out) out.textContent = fmt(tMin, 0) + ' min';
+    if (inp && document.activeElement !== inp) inp.value = String(tMin);
+  }
+  function stopPlay() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; const b = stage.querySelector('#prof-play'); if (b) b.textContent = T.play; }
+  function bindProfiles() {
+    const inp = stage.querySelector('#prof-t'), play = stage.querySelector('#prof-play');
+    inp.addEventListener('input', () => { stopPlay(); tMin = Number(inp.value); placeMarkers(); });
+    // playback: four minutes of flight per second, so that the ballistic missile is visible and the drones arrive in about half a minute
+    play.addEventListener('click', () => {
+      if (rafId) { stopPlay(); return; }
+      if (tMin >= endMin) tMin = 0;
+      play.textContent = T.pause;
+      let last = performance.now();
+      const step = (now) => {
+        tMin = Math.min(endMin, tMin + (now - last) / 1000 * 4); last = now;
+        placeMarkers();
+        rafId = tMin < endMin ? requestAnimationFrame(step) : 0;
+        if (!rafId) stopPlay();
+      };
+      rafId = requestAnimationFrame(step);
+    });
+    placeMarkers();
+  }
+
   function draw() {
+    stopPlay();
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
-    const body = mode === 'kihid' ? drawLayers() : mode === 'alla' ? drawShootdowns() : drawBudgets();
+    const body = mode === 'kihid' ? drawLayers() : mode === 'alla' ? drawShootdowns() : mode === 'lend' ? drawProfiles() : drawBudgets();
     setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${DEFENCE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${DEFENCE.note[mode]}</p></div>`);
     for (const b of stage.querySelectorAll('[data-unit]')) b.addEventListener('click', () => { unit = b.dataset.unit; draw(); });
+    if (mode === 'lend') bindProfiles();
     for (const g of stage.querySelectorAll('[data-pick]')) {
       const go = () => ui.pick(g.dataset.pick === sel ? null : g.dataset.pick);
       g.addEventListener('click', go);
@@ -125,7 +231,7 @@ export function createDefence(stage, bar, ui) {
 
   draw();
   return {
-    stop() {},
+    stop() { stopPlay(); },
     start() {},
     select(id) { sel = id; for (const g of stage.querySelectorAll('[data-pick]')) g.classList.toggle('sel', g.dataset.pick === id); },
     get mode() { return mode; }
