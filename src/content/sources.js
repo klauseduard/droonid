@@ -1014,6 +1014,76 @@ export const SOURCES = {
     "t": "RBC-Ukraine, 02.06.2026: Russian Shahed drones fly as low as 10 meters to evade radar, Ukraine says",
     "u": "https://newsukraine.rbc.ua/news/russian-shahed-drones-fly-as-low-as-10-meters-1780394143.html"
   },
+  "hurGeran1": {
+    "s": "Ukraina sõjaväeluure: Geran-1",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: GERAN-1 UAV (Shahed-131)",
+    "u": "https://war-sanctions.gur.gov.ua/en/uav/338"
+  },
+  "mil131": {
+    "s": "Militarnyi, 14.10.2022",
+    "t": "Militarnyi, 14.10.2022: Russians began to use Shahed-131 kamikaze drones",
+    "u": "https://mil.in.ua/en/news/russians-began-to-use-shahed-131-kamikaze-drones/"
+  },
+  "janes131": {
+    "s": "Janes, 29.09.2022",
+    "t": "Janes, 29.09.2022: Ukraine conflict: Details of Iranian attack UAV released (arhiivikoopia)",
+    "u": "https://web.archive.org/web/20220929163405/https://www.janes.com/defence-news/news-detail/ukraine-conflict-details-of-iranian-attack-uav-released"
+  },
+  "alexpl131": {
+    "s": "Alexpl, Wikimedia Commons (CC BY 4.0)",
+    "t": "Alexpl, Wikimedia Commons: Shahed-131 joonis (CC BY 4.0)",
+    "u": "https://commons.wikimedia.org/wiki/File:Shahed-131-draw.svg"
+  },
+  "hurS8000": {
+    "s": "Ukraina sõjaväeluure: S8000 Banderol",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: S8000 Banderol cruise missile",
+    "u": "https://war-sanctions.gur.gov.ua/en/page-s8000-banderol"
+  },
+  "upS8000": {
+    "s": "Ukrainska Pravda, 12.05.2025",
+    "t": "Ukrainska Pravda, 12.05.2025: Ukrainian intelligence reveals details about new Russian missile Banderol used to attack Ukraine",
+    "u": "https://www.pravda.com.ua/eng/news/2025/05/12/7511859/"
+  },
+  "twzS8000": {
+    "s": "The War Zone, 12.05.2025",
+    "t": "The War Zone, 12.05.2025: New Small Russian Cruise Missile Captured By Ukrainian Intelligence",
+    "u": "https://www.twz.com/air/new-small-russian-cruise-missile-captured-by-ukraine-intelligence"
+  },
+  "upS8000b": {
+    "s": "Ukrainska Pravda, 17.08.2026",
+    "t": "Ukrainska Pravda, 17.08.2026: The Banderol: the US$100,000 \"missile spam\" Russia is using to terrorise Odesa",
+    "u": "https://www.pravda.com.ua/eng/news/2026/08/18/8049219/"
+  },
+  "milDanT": {
+    "s": "Militarnyi, 28.08.2026",
+    "t": "Militarnyi, 28.08.2026: 10 тисяч «Дань-Т» росіяни планують виготовити у 2027 році (ukraina keeles)",
+    "u": "https://militarnyi.com/uk/news/10-tysyach-dan-t-rosiyany-vygotovljat-2027/"
+  },
+  "janesDanT": {
+    "s": "Janes, 10.09.2026",
+    "t": "Janes, 10.09.2026: El Alamein 2026: Russia unveils air-launched 'export Banderol'",
+    "u": "https://www.janes.com/defence-intelligence-insights/defence-news/weapons/el-alamein-2026-russia-unveils-air-launched-export-banderol"
+  },
+  "kpDanT": {
+    "s": "Kyiv Post, 06.10.2026",
+    "t": "Kyiv Post, 06.10.2026: «Бандероль» і «Дань-Т» (ukraina keeles)",
+    "u": "https://www.kyivpost.com/uk/post/86243"
+  },
+  "aviDanT": {
+    "s": "The Aviationist, 14.11.2026",
+    "t": "The Aviationist, 14.11.2026: Russia's Mi-28 Attack Helicopter Officially Shown Launching Dan-T Low-Cost Cruise Missile",
+    "u": "https://theaviationist.com/2026/11/14/mi-28-launching-dan-t-low-cost-cruise-missile/"
+  },
+  "dexDanT": {
+    "s": "Defense Express, 17.11.2026",
+    "t": "Defense Express, 17.11.2026: russia Demonstrates Ground Launch of Dan-T Missile for the First Time",
+    "u": "https://en.defence-ua.com/news/russia_demonstrates_ground_launch_of_dan_t_missile_for_the_first_time_why_does_it_pose_a_greater_threat_to_ukraine-20450.html"
+  },
+  "rusiMini": {
+    "s": "RUSI, 25.11.2026",
+    "t": "RUSI (Robert Tollast), 25.11.2026: Russia's New Cruise Missiles and the Rapid Iteration Trap",
+    "u": "https://www.rusi.org/explore-our-research/publications/commentary/russias-new-cruise-missiles-and-rapid-iteration-trap"
+  },
   "nfp2311": {
     "s": "Notes from Poland, 23.11.2026",
     "t": "Notes from Poland, 23.11.2026: Poland confirms three objects that struck its territory were all Russian missiles",

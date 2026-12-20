@@ -65,6 +65,22 @@ export const MODELS = [
     price: { v: 80000, lo: 20000, text: '20 000–80 000', who: 'mudeli ümardatud vahemik kahest hinnangust: CSIS 20 000–50 000 dollarit; Yle 15 000–70 000 eurot', est: true },
     html: '<p>Iraani päritolu Shahed-136, mida toodetakse Venemaal. Avaldatud andmete järgi on lõhkepea ninas, kütusepaak selle taga ning mootor ja propeller sabas. Ukraina sõjaväeluure teatel viidi 2025. aastal lennuarvuti, toiteplokk ja aku ninast sappa. Kyiv Posti 2023. aasta artikli järgi leiti ühest alla kukkunud droonist SIM-kaart ja 4G-modem.</p>',
     src: ['kp23', 'csis', 'isisWarhead', 'milHUR', 'yleCost', 'alexplShahed'] },
+  // Geran-1 and S8000 «Banderol» (sixty-ninth language pass; research/models-new in the author's private notes)
+  { id: 'geran1', name: 'Geran-1 (Shahed-131)', origin: 'ru', kind: 'delta', role: 'Kaugmaa ründedroon',
+    span: 2.2, length: 2.6, sizeWho: 'Ukraina sõjaväeluure; CSIS',
+    plan: [
+      { pts: [[0.29, 0], [0.75, 0.5], [0.94, 0.5], [0.94, 0]] },
+      { pts: [[0, 0], [0.012, 0.03], [0.04, 0.048], [0.08, 0.055], [0.95, 0.055], [0.975, 0.035], [0.985, 0]] },
+      { line: [[0.82, 0.5], [0.96, 0.5]], cls: 'fin' },
+      { line: [[1, 0], [1, 0.1]], cls: 'prop' }
+    ],
+    planWho: 'Kuju on lihtsustatud ja joonistatud Geran-2 järgi, mõõtmed vastavad aga Ukraina sõjaväeluure andmetele Geran-1 kohta. Shahed-131 tiivaotste stabilisaatorid ulatuvad Janesi andmetel ainult ülespoole, nii et pealtvaates neid ei näe.',
+    engine: { text: 'Wankeli rootormootor, tagumine propeller', who: 'CSIS' },
+    speed: { v: 180, text: 'umbes 180', who: 'CSIS (sama arv ka Shahed-136 kohta)', est: true },
+    range: { v: 900, text: '900', who: 'Ukraina sõjaväeluure; CSIS: 700–1000' },
+    warhead: { v: 15, text: '15', who: 'Ukraina sõjaväeluure; CSIS: 10–20' },
+    html: '<p>Iraani droon Shahed-131 kannab Venemaal nime Geran-1. Droon on väiksem kui Shahed-136. Sellel on CSIS-i andmetel Wankeli mootor ja Ukraina sõjaväeluure andmetel 15-kilogrammine lõhkepea. Ukrainas kasutas Venemaa seda drooni Militarnyi andmetel esimest korda 13. oktoobril 2022 Kiievi oblastis. Ukraina õhuvägi loeb Shahed-131 ja Shahed-136 droonid kokku. Seetõttu ei selgu siin kasutatud allikatest, kui palju Geran-1 droone Venemaa 2026. aastal veel kasutab.</p>',
+    src: ['hurGeran1', 'csis', 'mil131', 'janes131', 'alexpl131'] },
   { id: 'geran3', name: 'Geran-3', origin: 'ru', kind: 'jet', role: 'Reaktiivmootoriga ründedroon',
     span: 3, length: 3.5, sizeWho: 'Iraani Shahed-238 mõõtmed lekkinud Iraani esitluse järgi (Militarnyi, CSIS); Vene Geran-3 kohta valitsuse andmeid ei leidunud',
     plan: [
@@ -96,6 +112,21 @@ export const MODELS = [
     price: { v: 100000, text: 'üle 100 000', who: 'ekspertide hinnang Meduza vahendusel', est: true },
     html: '<p>Ukraina sõjaväeluure teatel võeti see kasutusele 2026. aasta alguses. Stardimass on umbes 850 kilogrammi. Meduza viitab ekspertide hinnangule, mille järgi maksab Geran-5 üle 100 000 dollari, rohkem kui kaks korda nii palju kui Geran-2.</p>',
     src: ['hurGeran5', 'kpGeran5', 'milGeran5', 'meduzaG5', 'kremlinGeran5'] },
+  { id: 's8000', name: 'S8000 «Banderol»', origin: 'ru', kind: 'jet', role: 'Väike tiibrakett',
+    span: 2.2, length: 5, sizeWho: 'Ukraina sõjaväeluure: pikkus umbes 5 m, kere läbimõõt 30 cm, «suurus» umbes 2,2 m (NV loeb selle tiivaulatuseks)',
+    plan: [
+      { pts: [[0, 0], [0.02, 0.04], [0.06, 0.068], [0.97, 0.068], [1, 0.05], [1, 0]] },   // the body, 30 cm wide
+      { pts: [[0.42, 0], [0.45, 0.5], [0.52, 0.5], [0.55, 0]] },                            // the folding wing (position assumed)
+      { pts: [[0.88, 0], [0.94, 0.16], [0.98, 0.16], [0.98, 0]] }                            // the tail fins
+    ],
+    planWho: 'Kere pikkus ja läbimõõt Ukraina sõjaväeluure järgi, tiivaulatus NV tõlgenduse järgi; tiibade asukoht ja kuju ning sabastabilisaatorite suurus on tinglikud, sest ükski allikas, mida selle mudeli jaoks loeti, neid ei anna.',
+    engine: { text: 'reaktiivmootor Swiwin SW800Pro (mudellennukitele mõeldud Hiina mootor)', who: 'Ukraina sõjaväeluure' },
+    speed: { v: 650, lo: 520, text: '520–650', who: 'Ukraina sõjaväeluure: reisikiirus 520–560, suurim 620–650' },
+    range: { v: 500, text: 'kuni 500', who: 'Ukraina sõjaväeluure' },
+    warhead: { v: 150, text: 'kuni 150', who: 'Ukraina sõjaväeluure (2025); Ukrainska Pravda (2026) ja RUSI: 114' },
+    price: { v: 150000, lo: 50000, text: '50 000–150 000', who: 'Ukrainska Pravda 2026 (ajakirjaniku hinnang); The Aviationist: sageli nimetatud 100 000', est: true },
+    html: '<p>Banderol on väike tiibrakett. Sellel on Ukraina sõjaväeluure andmetel kokkuklapitavad tiivad ja mudellennukitele mõeldud Hiina reaktiivmootor. Raketti toodab luure teatel Orioni droonide tootja Kronstadt ning seda lastakse Orioni droonidelt, kõige sagedamini aga Mi-28N helikopteritelt. Teated maapinnalt laskmise kohta on vastukäivad. 2025. aasta kevadest peale on Banderoli Ukrainska Pravda andmetel kasutatud peamiselt Odessa sadamate vastu. Ukraina õhuvägi toob Banderolid oma kuukokkuvõtetes eraldi välja ja teatas 2026. aasta augustist novembrini igal kuul 86–143 hävitatud raketist. Mi-28-lt lastavat relva nimetab Venemaa kaitseministeerium Dan-T-ks. Analüütikud on eri meelt, kas Dan-T on sama rakett, selle ekspordiversioon või hoopis teine rakett.</p>',
+    src: ['hurS8000', 'upS8000', 'twzS8000', 'upS8000b', 'milDanT', 'janesDanT', 'kpDanT', 'aviDanT', 'dexDanT', 'rusiMini', 'kpszsuMonthly'] },
   { id: 'gerbera', name: 'Gerbera', origin: 'ru', kind: 'delta', role: 'Peibutusdroon',
     span: 2.5, length: 2, sizeWho: 'tiivaulatus: Ukraina sõjaväeluure; pikkus: Kyiv Post',
     plan: [
