@@ -904,6 +904,61 @@ export const SOURCES = {
     "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma",
     "u": "https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/"
   },
+  "unga73194": {
+    "s": "ÜRO Peaassamblee, 17.12.2018",
+    "t": "ÜRO Peaassamblee resolutsioon 73/194, 17. detsember 2018, punkt 7",
+    "u": "https://digitallibrary.un.org/record/1661591/files/A_RES_73_194-EN.pdf"
+  },
+  "ap2022Kerch": {
+    "s": "AP, 08.10.2022",
+    "t": "AP (PBS NewsHour): Truck bombing of Crimea bridge damages key Russian supply route, kills 3",
+    "u": "https://www.pbs.org/newshour/world/truck-bombing-of-crimea-bridge-damages-key-russian-supply-route-kills-3"
+  },
+  "ap2023Kerch": {
+    "s": "AP, 17.07.2023",
+    "t": "AP (PBS NewsHour): Russia blames Ukraine for new attack on key bridge to Crimea that killed two",
+    "u": "https://www.pbs.org/newshour/world/russia-blames-ukraine-for-new-attack-on-key-bridge-to-crimea-that-killed-two"
+  },
+  "sbu19096": {
+    "s": "SBU, 17.11.2026",
+    "t": "Ukraina julgeolekuteenistus SBU, Telegram, 17.11.2026: neli operatsiooni Krimmi silla vastu",
+    "u": "https://t.me/SBUkr/19096"
+  },
+  "gs42926": {
+    "s": "Ukraina kindralstaap, 17.11.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 17.11.2026: löök Krimmi sillale",
+    "u": "https://t.me/GeneralStaffZSU/42926"
+  },
+  "zel21848": {
+    "s": "Ukraina president, 17.11.2026",
+    "t": "Ukraina president Volodõmõr Zelenskõi, Telegram, 17.11.2026",
+    "u": "https://t.me/V_Zelenskiy_official/21848"
+  },
+  "twzKerch": {
+    "s": "TWZ, 19.11.2026",
+    "t": "TWZ, 19.11.2026: Impacts of latest Neptune missile strike on Kerch bridge seen in satellite imagery (Vantori satelliidipildid)",
+    "u": "https://www.twz.com/news-features/impacts-of-latest-neptune-missile-strike-on-kerch-bridge-seen-in-satellite-imagery"
+  },
+  "ukDiKerch": {
+    "s": "Liga.net, 28.11.2026",
+    "t": "Liga.net, 28.11.2026: Britain has released satellite images of the Crimean bridge following Ukraine's attacks (Ühendkuningriigi kaitseluure)",
+    "u": "https://news.liga.net/en/war/news/britain-has-released-satellite-images-of-the-crimean-bridge-following-ukraines-attacks"
+  },
+  "aksenov10189": {
+    "s": "Aksjonov, 17.11.2026",
+    "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 17.11.2026",
+    "u": "https://t.me/Aksenov82/10189"
+  },
+  "gs43241": {
+    "s": "Ukraina kindralstaap, 20.12.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 20.12.2026: löök silla raudteeosale",
+    "u": "https://t.me/GeneralStaffZSU/43241"
+  },
+  "aksenov10286": {
+    "s": "Aksjonov, 20.12.2026",
+    "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026",
+    "u": "https://t.me/Aksenov82/10286"
+  },
   "ttjaSanktsioonid": {
     "s": "TTJA, 17.12.2026",
     "t": "Tarbijakaitse ja Tehnilise Järelevalve Amet: Sanktsioonid (küsimus 6 ja piiratud veebilehtede nimekiri), seisuga 17.12.2026",

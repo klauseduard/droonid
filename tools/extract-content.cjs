@@ -522,6 +522,18 @@ SRC.modRu = { s: 'Venemaa kaitseministeerium, 1.10.–30.11.2026', t: 'Venemaa k
 // Ukrainian missiles against Russia and Russian missiles against Ukraine (fifty-sixth language pass); the link list of
 // all weekly summaries is in the author's private notes (research/ua-missiles/notes.md); the entry links to one of them
 SRC.modRuWeekly = { s: 'Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026', t: 'Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma', u: 'https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/' };
+// the Kerch Strait bridge (sixtieth language pass)
+SRC.unga73194 = { s: 'ÜRO Peaassamblee, 17.12.2018', t: 'ÜRO Peaassamblee resolutsioon 73/194, 17. detsember 2018, punkt 7', u: 'https://digitallibrary.un.org/record/1661591/files/A_RES_73_194-EN.pdf' };
+SRC.ap2022Kerch = { s: 'AP, 08.10.2022', t: 'AP (PBS NewsHour): Truck bombing of Crimea bridge damages key Russian supply route, kills 3', u: 'https://www.pbs.org/newshour/world/truck-bombing-of-crimea-bridge-damages-key-russian-supply-route-kills-3' };
+SRC.ap2023Kerch = { s: 'AP, 17.07.2023', t: 'AP (PBS NewsHour): Russia blames Ukraine for new attack on key bridge to Crimea that killed two', u: 'https://www.pbs.org/newshour/world/russia-blames-ukraine-for-new-attack-on-key-bridge-to-crimea-that-killed-two' };
+SRC.sbu19096 = { s: 'SBU, 17.11.2026', t: 'Ukraina julgeolekuteenistus SBU, Telegram, 17.11.2026: neli operatsiooni Krimmi silla vastu', u: 'https://t.me/SBUkr/19096' };
+SRC.gs42926 = { s: 'Ukraina kindralstaap, 17.11.2026', t: 'Ukraina relvajõudude kindralstaap, Telegram, 17.11.2026: löök Krimmi sillale', u: 'https://t.me/GeneralStaffZSU/42926' };
+SRC.zel21848 = { s: 'Ukraina president, 17.11.2026', t: 'Ukraina president Volodõmõr Zelenskõi, Telegram, 17.11.2026', u: 'https://t.me/V_Zelenskiy_official/21848' };
+SRC.twzKerch = { s: 'TWZ, 19.11.2026', t: 'TWZ, 19.11.2026: Impacts of latest Neptune missile strike on Kerch bridge seen in satellite imagery (Vantori satelliidipildid)', u: 'https://www.twz.com/news-features/impacts-of-latest-neptune-missile-strike-on-kerch-bridge-seen-in-satellite-imagery' };
+SRC.ukDiKerch = { s: 'Liga.net, 28.11.2026', t: "Liga.net, 28.11.2026: Britain has released satellite images of the Crimean bridge following Ukraine's attacks (Ühendkuningriigi kaitseluure)", u: 'https://news.liga.net/en/war/news/britain-has-released-satellite-images-of-the-crimean-bridge-following-ukraines-attacks' };
+SRC.aksenov10189 = { s: 'Aksjonov, 17.11.2026', t: 'Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 17.11.2026', u: 'https://t.me/Aksenov82/10189' };
+SRC.gs43241 = { s: 'Ukraina kindralstaap, 20.12.2026', t: 'Ukraina relvajõudude kindralstaap, Telegram, 20.12.2026: löök silla raudteeosale', u: 'https://t.me/GeneralStaffZSU/43241' };
+SRC.aksenov10286 = { s: 'Aksjonov, 20.12.2026', t: 'Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026', u: 'https://t.me/Aksenov82/10286' };
 // the official position on Russian sources (fifty-seventh language pass)
 SRC.ttjaSanktsioonid = { s: 'TTJA, 17.12.2026', t: 'Tarbijakaitse ja Tehnilise Järelevalve Amet: Sanktsioonid (küsimus 6 ja piiratud veebilehtede nimekiri), seisuga 17.12.2026', u: 'https://ttja.ee/ariklient/ettevotlus/sanktsioonid' };
 SRC.euReg2022350 = { s: 'Euroopa Liidu Nõukogu, 01.03.2022', t: 'Nõukogu määrus (EL) 2022/350, 1. märts 2022, põhjendus 8', u: 'https://eur-lex.europa.eu/legal-content/ET/TXT/?uri=CELEX:32022R0350' };
