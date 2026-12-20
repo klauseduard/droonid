@@ -989,6 +989,21 @@ export const SOURCES = {
     "t": "Kyiv Independent, 15.07.2026: ‘A missile reaches Kyiv in 2-4 minutes’ — official explains air alarm lag during Russian ballistic strikes",
     "u": "https://kyivindependent.com/a-missile-reaches-kyiv-in-2-4-minutes-official-explains-air-alarm-lag-during-russian-ballistic-strikes/"
   },
+  "kpszsuNight": {
+    "s": "Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on selle mudeli oma)",
+    "u": "https://t.me/s/kpszsu"
+  },
+  "nvJet0312": {
+    "s": "NV, 03.12.2026",
+    "t": "NV, 03.12.2026: Why Russian jet-powered Shahed drones are difficult to intercept over Kyiv",
+    "u": "https://english.nv.ua/russian-war/jet-powered-shaheds-lower-altitude-before-kyiv-why-they-are-hard-to-down-50664900.html"
+  },
+  "euronewsJet0207": {
+    "s": "Euronews, 02.07.2026",
+    "t": "Euronews, 02.07.2026: Russia steps up use of jet-powered drones against Ukraine",
+    "u": "https://www.euronews.com/my-europe/2026/07/02/russia-steps-up-use-of-jet-powered-drones-beyond-the-reach-of-ukrainian-interceptors"
+  },
   "rbcIhnat0206": {
     "s": "RBC-Ukraine, 02.06.2026",
     "t": "RBC-Ukraine, 02.06.2026: Russian Shahed drones fly as low as 10 meters to evade radar, Ukraine says",

@@ -149,11 +149,24 @@ export function createDefence(stage, bar, ui) {
   const endMin = Math.max(...P.weapons.map((w) => D / w.kmh * 60));
   function drawProfiles() {
     let h = `<p class="prof-controls"><button type="button" class="btn" id="prof-play">${T.play}</button> <label for="prof-t">${T.time} <output id="prof-t-out">0 min</output></label><input type="range" id="prof-t" min="0" max="${Math.ceil(endMin)}" step="0.5" value="${tMin}"></p>`;
+    // the key: what the grey area, the colours, the bands, the dashes and the dots mean
+    const sw = {
+      shadow: '<rect class="shadow" x="0" y="2" width="22" height="12"/>',
+      clear: '<rect class="clear" x="0" y="2" width="22" height="12"/>',
+      ru: '<line class="path ru" x1="0" x2="22" y1="8" y2="8"/>',
+      ua: '<line class="path ua" x1="0" x2="22" y1="8" y2="8"/>',
+      band: '<rect class="band-w ru key" x="0" y="2" width="22" height="12"/>',
+      assumed: '<line class="path ua assumed" x1="0" x2="22" y1="8" y2="8"/>',
+      dot: '<circle class="mk ru" cx="11" cy="8" r="5"/>'
+    };
+    h += `<ul class="prof-key">${T.key.map(([k, t]) => `<li><svg class="prof-sw" viewBox="0 0 22 16" width="22" height="16" aria-hidden="true">${sw[k]}</svg>${t}</li>`).join('')}</ul>`;
     h += `<svg class="cmp profiles" viewBox="0 0 ${PW} ${py0 + 52}" role="group" aria-label="${T.label}">`;
     // the area under the radar horizon
     const pts = [];
     for (let d = 0; d <= D; d += 2) pts.push(`${PX(d).toFixed(1)},${PY(minVisibleAltM(d, P.radarM)).toFixed(1)}`);
     h += `<path class="shadow" d="M${PX(0)} ${py0}L${pts.join('L')}L${PX(D)} ${py0}Z"/><text class="shadow-t" x="${PX(D) + 8}" y="${py0 - 8}">${T.shadow}</text>`;
+    // above the horizon line the radar sees; the label sits right of mid-distance, above the curve
+    h += `<text class="shadow-t" x="${PX(D * 0.3)}" y="${PY(minVisibleAltM(D * 0.3, P.radarM)) - 10}" text-anchor="middle">${T.sees} ↑</text>`;
     // the weapons: a band where the sources give a range, the path the marker follows, and the marker
     P.weapons.forEach((w) => {
       if (w.apexKm) {

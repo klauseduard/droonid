@@ -816,6 +816,19 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .cmp.profiles .mk.ua{fill:var(--violet)}
 .cmp.profiles .mk.arrived{stroke:var(--ink)}
 .cmp.profiles .radar{fill:var(--ink)}
+.cmp.profiles .clear{fill:var(--paper);stroke:var(--line)}
+.cmp.profiles .band-w.key{opacity:.25}
+.prof-key{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.prof-key li{display:flex;align-items:center;gap:6px}
+.prof-key svg.prof-sw{flex:none;width:22px;height:16px;overflow:visible}
+.prof-sw .shadow{fill:var(--muted);opacity:.16}
+.prof-sw .clear{fill:var(--paper);stroke:var(--line)}
+.prof-sw .band-w{fill:var(--amber);opacity:.25}
+.prof-sw .path{fill:none;stroke-width:1.8}
+.prof-sw .path.ru{stroke:var(--amber)}
+.prof-sw .path.ua{stroke:var(--violet)}
+.prof-sw .path.assumed{stroke-dasharray:6 5}
+.prof-sw .mk{fill:var(--amber);stroke:var(--paper);stroke-width:2}
 .prof-table{border-collapse:collapse;margin-top:12px;font-size:14px;min-width:640px}
 .prof-table th,.prof-table td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--line)}
 .prof-table thead th{font:600 13px var(--font-display);color:var(--muted)}

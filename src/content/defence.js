@@ -44,7 +44,7 @@ export const DEFENCE = {
   hint: {
     kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
     alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Allikad on läbi vaadatud 20. detsembril 2026; viimane juhtum neis on 11. novembrist 2026. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
-    lend: 'Neli relva, mis stardivad samal hetkel 300 kilomeetri kauguselt: kaugus vasakult paremale, kõrgus alt üles logaritmilisel skaalal. Liiguta aega või vajuta «Esita». Hall ala jääb radari horisondist allapoole: seal ei näe sihtmärgi juures seisev radar lendavat relva.',
+    lend: 'Viis relva, mis stardivad samal hetkel 300 kilomeetri kauguselt: kaugus vasakult paremale, kõrgus alt üles logaritmilisel skaalal. Liiguta aega või vajuta «Esita». Hall ala jääb radari horisondist allapoole: seal ei näe sihtmärgi juures seisev radar lendavat relva.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
   note: {
@@ -78,9 +78,10 @@ export const DEFENCE = {
       src: ['sipriDb', 'sipriFact', 'natoHague', 'nato26', 'kmIris'] },
     // sixty-fifth language pass
     lend: { title: 'Miks ühte relva on raskem näha ja tõrjuda kui teist',
-      html: '<p>Joonisel stardivad neli relva samal hetkel 300 kilomeetri kauguselt. Ballistiline rakett tõuseb RUSI andmetel kümnete kilomeetrite kõrgusele ja on sõjandusanalüütiku hinnangul kohal umbes viie minutiga; Ukraina kaitseministri nõuniku Serhii Beskrestnovi sõnul jõuab rakett Kiievisse 2–4 minutiga ja õhuhäire jõuab seetõttu inimesteni mõnikord hilja. Tiibrakett lendab CSIS-i andmetel 30–60 meetri kõrgusel ja droonid allikate järgi mõnekümne meetri kuni poolteise kilomeetri kõrgusel; selle mudeli arvutuse järgi peidab maakera kumerus madalal lendava relva kaugel radari eest. Seepärast on õhutõrjes vaja mitut kihti: kõrgel ja kiiresti lendava raketi vastu teisi vahendeid kui madalal ja aeglaselt lendava drooni vastu; peaministri sõnul muutub Eesti õhukaitse mitmekihiliseks.</p>'
+      html: '<p>Joonisel stardivad viis relva samal hetkel 300 kilomeetri kauguselt. Ballistiline rakett tõuseb RUSI andmetel kümnete kilomeetrite kõrgusele ja on sõjandusanalüütiku hinnangul kohal umbes viie minutiga; Ukraina kaitseministri nõuniku Serhii Beskrestnovi sõnul jõuab rakett Kiievisse 2–4 minutiga ja õhuhäire jõuab seetõttu inimesteni mõnikord hilja. Tiibrakett lendab CSIS-i andmetel 30–60 meetri kõrgusel ja droonid allikate järgi mõnekümne meetri kuni poolteise kilomeetri kõrgusel; selle mudeli arvutuse järgi peidab maakera kumerus madalal lendava relva kaugel radari eest. Seepärast on õhutõrjes vaja mitut kihti: kõrgel ja kiiresti lendava raketi vastu teisi vahendeid kui madalal ja aeglaselt lendava drooni vastu; peaministri sõnul muutub Eesti õhukaitse mitmekihiliseks.</p>'
+        + '<p>Euronewsi andmetel kasutab Venemaa Ukraina vastu üha rohkem reaktiivmootoriga droone. Selle mudeli loenduse järgi kirjeldas Ukraina õhuvägi oma hommikustes kokkuvõtetes 2026. aasta oktoobris reaktiivsetena 2061 Venemaa drooni 5283-st ehk 39 protsenti ja novembris 2517 drooni 5537-st ehk 45 protsenti; kogusummas on ka peibutised. Ukraina sõduri ja Beskrestnovi sõnul lendavad reaktiivdroonid mitme kilomeetri kõrgusel; Ukraina sõjaväeluure uuritud droon lendas 300–370 km/h, Geran-2 kiirus on CSIS-i andmetel 180 km/h. Ukraina õhuväe kõneisiku Juri Ihnati sõnul ei jõua püüdurdroonid, mille kiirus on kuni 300 km/h, neile järele ja nende vastu tuleb kasutada rakette.</p>'
         + '<p>Eesti õhuruumi on eksinud Ukraina droonid. Nende lennukõrgust allikad ei anna; selle mudeli näidislennud kasutavad 80 meetrit, mis on oletus. Kaitseministri sõnul näevad radarid alla 100 meetri kõrgusel lendavat drooni vaid katkendlikult.</p>',
-      src: ['rusiIskander', 'espresoKatkov', 'kyivIndBesk', 'csisKh101', 'errMichal', 'herem'] }
+      src: ['rusiIskander', 'espresoKatkov', 'kyivIndBesk', 'csisKh101', 'errMichal', 'kpszsuNight', 'reutersJet2209', 'nvJet0312', 'milGeran3', 'csisShahed', 'euronewsJet0207', 'herem'] }
   },
   ownMeans: '<p>Peaministri sõnul oli kaitseväel 2026. aasta märtsis droonide avastamiseks ja tõrjeks 12,7 mm kuulipildujad, 23 mm õhutõrjekahurid ning õhutõrjeraketid Piorun ja Mistral; droonitõrjesse investeeritakse üle 200 miljoni euro. Esimene keskmaa õhutõrjesüsteemi IRIS-T SLM tuleüksus jõudis Ämarisse 22. juunil 2026, ülejäänud kaks on oodata 2027. aastal. Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
   ownMeansSrc: ['michal0330', 'ewIris', 'heremJets']
@@ -105,12 +106,15 @@ export const PROFILES = {
     { id: 'geran2', side: 'ru', name: 'Vene droon Geran-2 (Shahed)', kmh: 180, lowM: 10, highM: 2000, markM: 1000,
       alt: 'varem umbes 1–1,5 km (Ukraina sõdur, Reuters); nähtud ka 10–20 m kõrgusel (Ukraina õhuvägi); joonisel 1 km, oletus', speed: '180 km/h (CSIS)',
       src: ['csisShahed', 'reutersJet2209', 'rbcIhnat0206'] },
+    { id: 'geran3', side: 'ru', name: 'Vene reaktiivdroon Geran-3', kmh: 340, lowM: 4000, highM: 8000, markM: 5000,
+      alt: '4–7 km (Ukraina sõdur, Reuters); 5–8 km (Serhii Beskrestnov, NV); joonisel 5 km, oletus', speed: '300–370 km/h (Ukraina sõjaväeluure, uuritud droon 2025); joonisel 340 km/h',
+      src: ['milGeran3', 'reutersJet2209', 'nvJet0312', 'euronewsJet0207'] },
     { id: 'fp1', side: 'ua', name: 'Ukraina kaugdroon FP-1', kmh: 160, lowM: 80, highM: 80, markM: 80, assumed: true,
       alt: 'kõrgust allikad ei anna; 80 m on selle mudeli oletus', speed: '140–180 km/h (tootja Fire Point); joonisel 160 km/h',
       src: ['fpSite'] }
   ],
   text: {
-    label: 'Neli relva samal kaugusel: kõrgus ja lennuaeg',
+    label: 'Viis relva samal kaugusel: kõrgus ja lennuaeg',
     axisDistance: 'kaugus sihtmärgini, km',
     axisHeight: 'kõrgus (logaritmiline skaala)',
     shadow: 'radari horisondi all: radar ei näe',
@@ -121,7 +125,11 @@ export const PROFILES = {
     min: (m) => `${m} min`,
     head: ['Relv', 'Lennuaeg (300 km)', 'Radari horisondi kohal enne pärale jõudmist', 'Kõrgus', 'Kiirus'],
     arrived: 'kohal',
-    assumed: 'oletatud kõrgus'
+    assumed: 'oletatud kõrgus',
+    // the key above the drawing (sixty-sixth language pass)
+    key: [['shadow', 'radar ei näe: radari horisondi all'], ['clear', 'radar näeb'], ['ru', 'Vene relv'], ['ua', 'Ukraina relv'],
+      ['band', 'kõrgusvahemik allikate järgi'], ['assumed', 'oletatud kõrgus'], ['dot', 'relva asukoht valitud ajal']],
+    sees: 'radar näeb'
   }
 };
 

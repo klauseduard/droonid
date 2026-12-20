@@ -77,8 +77,8 @@ export const MODELS = [
     engine: { text: 'reaktiivmootor', who: 'Ukraina sõjaväeluure' },
     speed: { v: 370, lo: 300, text: '300–370', who: 'Ukraina sõjaväeluure, uuritud droon (2025)' },
     range: { v: 1000, text: 'kuni 1000', who: 'Ukraina sõjaväeluure' },
-    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h; suurima kiiruse saavutab see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Lõhkepea massi ega hinda ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
-    src: ['milHUR', 'milGeran3', 'milShahed238', 'csis238', 'huttonGeran'] },
+    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h; suurima kiiruse saavutab see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Lõhkepea massi ega hinda ei leidunud allikates, mida selle mudeli jaoks loeti.</p><p>Selle mudeli loenduse järgi kirjeldas Ukraina õhuvägi oma hommikustes kokkuvõtetes 2026. aasta novembris reaktiivsetena 2517 Venemaa drooni 5537-st ehk 45 protsenti (oktoobris 39 protsenti); kokkuvõtted ei ütle, kui paljud neist olid Geran-3.</p>',
+    src: ['milHUR', 'milGeran3', 'milShahed238', 'csis238', 'huttonGeran', 'kpszsuNight'] },
   { id: 'geran5', name: 'Geran-5', origin: 'ru', kind: 'jet', role: 'Reaktiivmootoriga ründedroon',
     span: 3.2, length: 6.5, sizeWho: 'Ukraina sõjaväeluure',
     plan: [
