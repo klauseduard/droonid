@@ -1019,6 +1019,31 @@ export const SOURCES = {
     "t": "Ukraina relvajõudude kindralstaap, Telegram, 17.12.2026: Morozovi tehas",
     "u": "https://t.me/GeneralStaffZSU/43222"
   },
+  "cp24PL2411": {
+    "s": "CP24 (Reuters), 24.11.2026",
+    "t": "CP24 (Reuters), 24.11.2026: Poland blames Russia for drone incursion as fears grow of Ukraine conflict escalation",
+    "u": "https://www.cp24.com/news/world/2026/11/24/poland-blames-russia-for-drone-incursion-as-fears-grow-of-ukraine-conflict-escalation/"
+  },
+  "milLV2711": {
+    "s": "Läti relvajõud, 27.11.2026",
+    "t": "Läti relvajõud (mil.lv), 27.11.2026: Nacionālie bruņotie spēki informē par gaisa telpas apdraudējumu Ludzas un Balvu novados (läti keeles)",
+    "u": "https://www.mil.lv/lv/zinas/nacionalie-brunotie-speki-informe-par-gaisa-telpas-apdraudejumu-ludzas-un-balvu-novados"
+  },
+  "aerotelCGN2811": {
+    "s": "aeroTELEGRAPH, 28.11.2026",
+    "t": "aeroTELEGRAPH, 28.11.2026: Flughafen Köln/Bonn musste Betrieb wegen Drohne einstellen – mehr als 30 Umleitungen (saksa keeles)",
+    "u": "https://www.aerotelegraph.com/sicherheit/flughafen-koelnbonn-musste-betrieb-wegen-drohe-einstellen-mehr-als-30-umleitungen/2lrcvec"
+  },
+  "yleFDF1112": {
+    "s": "Yle, 11.12.2026",
+    "t": "Yle, 11.12.2026: Puolustusvoimat rajoitti jälleen ilmailua ja merialuetta itäisellä Suomenlahdella (soome keeles)",
+    "u": "https://yle.fi/a/74-20261833"
+  },
+  "yleRaja1612": {
+    "s": "Yle, 16.12.2026",
+    "t": "Yle, 16.12.2026: Itärajan lähistöllä liikkuva tuskin huomaa uutta järjestelmää, jonka avulla droonit voidaan ampua alas (soome keeles)",
+    "u": "https://yle.fi/a/74-20262674"
+  },
   "yleDrozdenko1512": {
     "s": "Yle, 15.12.2026",
     "t": "Yle, 15.12.2026: Ukrainan lennokit piinaavat Pietaria yhä pahemmin (soome keeles)",

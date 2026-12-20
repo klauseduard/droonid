@@ -1001,6 +1001,57 @@ export const ABROAD = [
     ]
   },
   {
+    "id": "a41",
+    "when": "23.11.2026",
+    "date": "2026-11-23",
+    "country": "PL",
+    "place": "Dorohuski lähedal",
+    "p": [
+      23.8,
+      51.17
+    ],
+    "origin": "ru",
+    "result": "pass",
+    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi; luba see alla tulistada anti, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziątek nimetas seda Vene seiredrooniks ja teine asetäitja Paweł Zalewski ütles, et seda on raske juhuseks pidada ja et tegu oli arvatavasti tahtliku teoga.",
+    "src": [
+      "cp24PL2411"
+    ]
+  },
+  {
+    "id": "a42",
+    "when": "27.11.2026",
+    "date": "2026-11-27",
+    "country": "LV",
+    "place": "Ludza",
+    "p": [
+      27.72,
+      56.55
+    ],
+    "origin": "unk",
+    "result": "pass",
+    "text": "Läti relvajõudude teatel liikus droon riigipiiri vahetus läheduses ja oli lühikest aega Läti territooriumil; kell 2.30 anti Ludza piirkonnas oranž õhuohu hoiatus, mis lõppes kell 2.55. Aktiveeriti NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. Drooni päritolu relvajõud ei nimetanud.",
+    "src": [
+      "milLV2711"
+    ]
+  },
+  {
+    "id": "a43",
+    "when": "27.11.2026",
+    "date": "2026-11-27",
+    "country": "DE",
+    "place": "Kölni-Bonni lennujaam",
+    "p": [
+      7.14,
+      50.87
+    ],
+    "origin": "unk",
+    "result": "seen",
+    "text": "dpa ja lennujaama andmetel nähti veidi enne kella 22 lennujaama kohal drooni ning kõik stardid ja maandumised peatati; lennujaam nimetas seda hiljem drooni nägemise kahtluseks. Lennuliiklus taastus umbes kell 0.30, kui lennujuhtimisteenistus DFS ohu lõppenuks kuulutas, ja aeroTELEGRAPHi enda analüüsi järgi suunati 32 saabuvat lendu ümber. Drooni päritolu ei ole teada.",
+    "src": [
+      "aerotelCGN2811"
+    ]
+  },
+  {
     "id": "c01",
     "when": "27.03.2026",
     "date": "2026-03-27",
