@@ -2,7 +2,8 @@
 
 import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
+import { ALERT_SMS, ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
+import { setHtml } from './html.js';
 import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
 import { closeTerm, linkTerms } from './glossary.js';
 import { NEIGHBOURS } from '../content/neighbours.js';
@@ -32,8 +33,11 @@ export function createPanel(handlers) {
   for (const t of tabs) $('tab-' + t).addEventListener('click', () => select(t));
 
   // ---------- the alert guide, rules and sources: written once ----------
-  $('pane-ohuteavitus').innerHTML = '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
-    + ALERT_GUIDE
+  // a real alert as it looked on a phone (the author's idea, 14.12.2026), with its source under it
+  const sms = `<figure class="sms"><div class="sms-phone" aria-hidden="true"><div class="sms-bar"></div><div class="sms-bubble">${ALERT_SMS.text}</div></div>`
+    + `<figcaption>${ALERT_SMS.caption}</figcaption></figure>`;
+  setHtml($('pane-ohuteavitus'), '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
+    + sms + ALERT_GUIDE
     + [SAFETY.seen, SAFETY.found].map((x) => `<h3 id="safety-${x === SAFETY.seen ? 'seen' : 'found'}">${x.title}</h3>${x.html}${srcLine(x.src)}`).join('')
     + '<h3>Näited mudelis</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, mille puhul on näha teavituse reegel.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
@@ -42,9 +46,9 @@ export function createPanel(handlers) {
     + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
     + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
     + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
-    + '</ul><h3>Senised teavitused</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
+    + '</ul><h3>Teavitused 4. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
     + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
-    + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join('');
+    + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join(''));
   $('pane-ohuteavitus').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;

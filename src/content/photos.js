@@ -61,11 +61,37 @@ export const PHOTOS = {
     alt: 'Nelja propelleri ja esikaameraga väike droon transpordikasti peal.',
     caption: 'FPV-droon Neros Archer USA armee ja merejalaväe õppusel Lõuna-Koreas 5. augustil 2026. Lasti ei ole veel kinnitatud.'
   },
-  pyydur: {
-    file: 'pyydur.jpg', w: 640, h: 360, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
-    page: 'https://commons.wikimedia.org/wiki/File:C-UAS_T3_course_(9394922).jpg',
-    alt: 'Kahe sabauimega valge droon kasti peal, juhtmetega akulaadija küljes.',
-    caption: 'USA armee teatel laetakse selle droonitõrjesüsteemi akut järgmiseks lennuks. Foto on tehtud mitme riigi droonitõrjekursusel Lipa lähedal Poolas 10. novembril 2025. Kirjeldus süsteemi nime ei anna. Foto on siin teisi droone tõrjuvate droonide näitena.'
+  // the photo round of 14.12.2026: each licence read through the Commons API that day; the captions (fifty-fifth
+  // language pass) say only what the file's own description says, and a photo that stands in for a class says so
+  giraffe: {
+    file: 'giraffe-eesti.jpg', w: 640, h: 426, licence: 'Public domain', credit: 'U.S. Army, Alexander Watkins',
+    page: 'https://commons.wikimedia.org/wiki/File:Air_Defenders_test_new_command_and_control_systems_during_Digital_Shield_1_0_in_Estonia_(9384761).jpg',
+    alt: 'Veoki kasti peal kõrgel mastil olev radariantenn hallil taeval.',
+    caption: 'Eesti radar Giraffe AMB õppusel Digital Shield 1.0 Eestis 6. novembril 2025. Õppusel katsetati uusi tehnoloogiaid, millega aktiivsete ja passiivsete andurite andmeid kiiresti Eesti juhtimis- ja teatekeskusega jagada. Foto on siin radari näitena.'
+  },
+  f35: {
+    file: 'f35-amari.jpg', w: 640, h: 426, licence: 'CC BY-SA 4.0', credit: 'Hollandi kaitseministeerium', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Dutch_F-35_fighter_at_%C3%84mari_Air_Base_(20250401gtf1001).jpg',
+    alt: 'Hall hävitaja seisab lennuvälja platsil.',
+    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Faili kirjelduse järgi pidasid Hollandi F-35-d nelja kuu jooksul NATO idatiival patrullides kinni 23 Vene lennukit.'
+  },
+  zu23: {
+    file: 'zu23-ngu.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina rahvuskaart', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Mobile_groups_of_National_Guard_of_Ukraine_hunt_for_Russian_drones_(2023-12-21)_01.jpg',
+    alt: 'Kaheraudse õhutõrjekahuri juures istub kaks sõdurit, seljaga vaataja poole.',
+    caption: 'Faili kirjelduse järgi otsivad Ukraina rahvuskaardi mobiilsed rühmad Vene droone; 21. detsember 2023. Foto on siin õhutõrjekahuri näitena.'
+  },
+  irist: {
+    file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe lääne väejuhatus', changed: 'resized',
+    page: 'https://commons.wikimedia.org/wiki/File:Ukr_af_iris-t_slm_kills.jpg',
+    alt: 'Rohelise sõiduki küljel on read valgeid rakettide, tiibrakettide ja droonide siluette.',
+    caption: 'Ukraina õhuväe piirkondliku väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi näitab sõiduk oma allatulistamiste arvu. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
+  },
+  merops: {
+    file: 'merops-start.jpg', w: 640, h: 457, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
+    page: 'https://commons.wikimedia.org/wiki/File:C-UAS_T3_course_(9394919).jpg',
+    alt: 'Hallil taeval lendab neljarootoriline droon ja selle all väike tiibadega droon, mis on just stardiseadmest välja lennanud.',
+    caption: 'Droonitõrjesüsteem lastakse välja stardiseadmest mitme riigi droonitõrjekursusel Lipa lähedal Poolas 9. novembril 2025. Sama kursuse teise foto kirjelduse järgi on süsteem MEROPS T3. Foto on siin püüdurdroonide näitena.'
   },
   f16: {
     file: 'f16-bap.jpg', w: 640, h: 360, licence: 'CC0', credit: 'Ministerie van Defensie',
@@ -94,13 +120,13 @@ export const PHOTOS = {
 };
 
 /** The photo of each drone class (by its name in TYPES), model (by id in MODELS) and means of defence (by id in LAYERS). */
-export const CLASS_PHOTO = { 'Kaugmaa ründedroon': 'shahed', 'Luuredroon': 'puma', 'FPV-ründedroon': 'fpv', 'Püüdurdroon': 'pyydur' };
+export const CLASS_PHOTO = { 'Kaugmaa ründedroon': 'shahed', 'Luuredroon': 'puma', 'FPV-ründedroon': 'fpv', 'Püüdurdroon': 'merops' };
 /** A model's photos: the first in the panel, the others as small pictures under it. */
 export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: ['shahedFoto', 'shahed'], geran5: 'geran5', gerbera: 'gerbera', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
-export const LAYER_PHOTO = { havitaja: 'f16', piorun: 'piorun', mistral: 'mistral' };
+export const LAYER_PHOTO = { iris: 'irist', kahur: 'zu23', puudur: 'merops', seire: 'giraffe', havitaja: ['f35', 'f16'], piorun: 'piorun', mistral: 'mistral' };
 
-export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0', 'CC BY 4.0': 'CC BY 4.0' };
-export const PHOTO_LICENCE_URL = { CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/' };
+export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0', 'CC BY 4.0': 'CC BY 4.0', 'CC BY-SA 4.0': 'CC BY-SA 4.0' };
+export const PHOTO_LICENCE_URL = { CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/' };
 /** What was changed in a photo, as the credit line says it. */
 export const PHOTO_CHANGED = { resized: 'vähendatud', cropped: 'kärbitud ja vähendatud' };
 export const PHOTO_WORD = 'Foto';

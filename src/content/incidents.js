@@ -79,7 +79,8 @@ export const INCIDENTS = [
           58.62
         ],
         "kind": "crash",
-        "land": false
+        "land": false,
+        "name": "Peipsi järv"
       },
       {
         "p": [
@@ -87,7 +88,8 @@ export const INCIDENTS = [
           58.286
         ],
         "kind": "crash",
-        "land": true
+        "land": true,
+        "name": "Hammaste"
       }
     ],
     "note": "<b>31.03 Peipsi järv ja Hammaste.</b> Kaks drooni kukkus alla: üks Peipsi järve, teine Hammaste piirkonda Tartumaal. <span class=\"x-tag\">Taust</span> Kaitseväe teatel sisenes sel ööl Eesti õhuruumi kuni kümme drooni. Hammaste põllult leidis kohalik elanik rusud hommikul.",

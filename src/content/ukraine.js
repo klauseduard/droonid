@@ -50,15 +50,15 @@ export const UKRAINE = {
     { id: 'loogid', label: 'Löögid Venemaa naftasadamatele' }
   ],
   hint: {
-    rynnakud: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa, Ukraina õhuväe aruannete järgi. Klõpsa tulbal, et lugeda selle kuu kohta.',
-    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
+    rynnakud: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa 2024. aasta jaanuarist 2026. aasta oktoobrini, Ukraina õhuväe aruannete järgi. Hilisemate kuude arve selle mudeli allikates ei ole. Klõpsa tulbal, et lugeda selle kuu kohta.',
+    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Allikad on läbi vaadatud 5. detsembril 2026; viimane löök neis on 10. novembrist 2026. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
   },
   note: {
-    rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et viimaste kuude arvud on tegelikust väiksemad.',
+    rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et maist oktoobrini on arvud tegelikust väiksemad.',
     loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.'
   },
-  axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024–2026',
-  strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025–2026',
+  axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024. aasta jaanuarist 2026. aasta oktoobrini',
+  strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025. aasta septembrist 10. novembrini 2026',
   monthName: ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
   monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul ISIS-e kokkuarvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
   overview: {

@@ -3,11 +3,12 @@
 
 import { AIRWAR, AIRWAR_TEXT, CLASS_DAYS, HITS } from '../content/airwar.js';
 
-/** The panel's part about the air war: the headline, the key, the chart with its caption, the method, and what the
- *  strikes hit. */
+/** The panel's part about the air war: the headline, the key, the chart with its caption, the paragraph on missiles,
+ *  the method, and what the strikes hit. */
 export function airwarPanel() {
   const t = AIRWAR_TEXT.panel;
-  return t.head + t.legend + `<h3>${t.chartTitle}</h3>` + chartSvg({ ...t.chart, names: AIRWAR_TEXT.names }, t.marked) + t.chartCaption + t.method
+  return t.head + t.legend + `<h3>${t.chartTitle}</h3>` + chartSvg({ ...t.chart, names: AIRWAR_TEXT.names }, t.marked) + t.chartCaption
+    + (t.missiles || '') + t.method
     + (HITS ? hitsHtml(HITS) : '');
 }
 

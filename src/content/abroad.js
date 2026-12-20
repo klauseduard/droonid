@@ -535,16 +535,15 @@ export const ABROAD = [
     "when": "01.09.2026",
     "date": "2026-09-01",
     "country": "FI",
-    "place": "Porvoo rannik",
+    "place": "Pellinki saarestik, Porvoo",
     "p": [
-      25.66,
-      60.33
+      25.9,
+      60.22
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Rannalt leiti Vene luuredroon Geoscan 701. Soome kaitseministri sõnul oli Venemaa lahtipääsenud droonist ette teatanud.",
+    "text": "Porvoo lähedalt Pellinki saarestikust leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve ei saanud kinnitada, kas drooni kasutas Venemaa. Soome kaitseministri sõnul oli Venemaa tsiviillennujuhtimine kadunud droonist ette teatanud.",
     "src": [
-      "wBalt",
       "yleGeoscan"
     ]
   },

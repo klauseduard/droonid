@@ -55,7 +55,8 @@ function disc(r, fill, stroke, width, dash, halo) {
 }
 
 function incident(kind, c, selected) {
-  const main = selected ? c.pick : c.violet;
+  // a selection keeps the mark's colour, which says whose drone it was, and adds an ink ring
+  const main = c.violet;
   return canvas((g) => {
     const ring = (r, col, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.arc(0, 0, r, 0, 7); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
     const dot = (r, col) => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = col; g.fill(); };
@@ -65,7 +66,7 @@ function incident(kind, c, selected) {
     else if (kind === 'pass') { dot(6, c.plate); ring(6, main, 2.2, [3.4, 2.8]); }
     else if (kind === 'shot') { dot(5.5, main); ring(10, c.teal, 2.4); }
     else if (kind === 'query') { dot(5.5, main); ring(10, c.muted, 1.8, [4.5, 3.5]); }
-    if (selected && kind !== 'shot' && kind !== 'query') ring(11, c.pick, 1.6);
+    if (selected) ring(kind === 'shot' || kind === 'query' ? 12.5 : 10, c.ink, 2.2);
   });
 }
 
@@ -83,7 +84,7 @@ function abroad(origin, shot, selected, c) {
     else if (origin === 'ru') { g.fillStyle = c.amber; g.fillRect(-r, -r, 2 * r, 2 * r); }
     else ring(r - 0.6, c.muted, 1.8, [3, 2.4]);
     if (shot) ring(r + 4.2, c.teal, 2.2);
-    if (selected) ring(r + (shot ? 7.6 : 4.4), c.pick, 2.2);
+    if (selected) ring(r + (shot ? 7.6 : 4.4), c.ink, 2.2);
   });
 }
 
@@ -102,7 +103,7 @@ function abroadKind(kind, origin, selected, c) {
     if (origin === 'ua') { g.fillStyle = c.violet; g.fill(); }
     else if (origin === 'ru') { g.fillStyle = c.amber; g.fill(); }
     else { g.fillStyle = c.plate; g.fill(); g.setLineDash([3, 2.4]); g.strokeStyle = c.muted; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
-    if (selected) { g.beginPath(); g.arc(0, 0, r + 5, 0, 7); g.strokeStyle = c.pick; g.lineWidth = 2.2; g.stroke(); }
+    if (selected) { g.beginPath(); g.arc(0, 0, r + 5, 0, 7); g.strokeStyle = c.ink; g.lineWidth = 2.2; g.stroke(); }
   });
 }
 
@@ -159,7 +160,7 @@ export function makeIcons(c) {
     'fighter': shape(fighterPath, c.teal, null, c.plate),
     'track': diamond(null, c.teal, c.plate),
     'track-coast': diamond(null, c.teal, null, [3, 3]),
-    'target': square(c.amber, c.plate, 5),
+    'target': canvas((g) => { g.beginPath(); g.arc(0, 0, 8, 0, 7); g.fillStyle = c.plate; g.fill(); g.beginPath(); g.arc(0, 0, 5.6, 0, 7); g.strokeStyle = c.amber; g.lineWidth = 2.4; g.stroke(); g.beginPath(); g.arc(0, 0, 2, 0, 7); g.fillStyle = c.amber; g.fill(); }),
     'base': triangle(c.teal, c.plate),
     'wreck': cross(c.violet, c.plate),
     'wreck-ee': cross(c.alert, c.plate),
@@ -167,7 +168,8 @@ export function makeIcons(c) {
     'hit': burst(c.amber, c.plate),
     'miss': burst(c.teal, c.plate),
     'tick': disc(3.2, c.plate, c.violet, 1.6),
-    'poi': disc(3.6, c.amber, c.plate, 1.6)
+    'seen': disc(3.6, c.plate, c.muted, 1.8),
+    'poi': canvas((g) => { const p = () => { g.beginPath(); g.moveTo(0, -6.5); g.lineTo(6.5, 0); g.lineTo(0, 6.5); g.lineTo(-6.5, 0); g.closePath(); }; p(); g.strokeStyle = c.plate; g.lineWidth = 4; g.stroke(); p(); g.fillStyle = c.ink; g.fill(); })
   };
   for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }
   for (const o of ['ua', 'ru', 'unk']) for (const shot of [false, true]) for (const sel of [false, true]) {

@@ -37,12 +37,9 @@ export const GULF_PLACES = [
   { id: 'fi-luumaki', p: [27.56, 60.92], icon: 'wreck', title: 'Luumäki, 29. märts 2026', group: 'fi-kevad' },
   { id: 'fi-parikkala', p: [29.5, 61.55], icon: 'wreck', title: 'Parikkala, 31. märts 2026', group: 'fi-kevad' },
   { id: 'fi-iitti', p: [26.34, 60.89], icon: 'wreck', title: 'Iitti, 11. aprill 2026', group: 'fi-kevad' },
-  { id: 'fi-virolahti', p: [27.7, 60.56], icon: 'tick', title: 'Virolahti, 3. mai 2026', label: 'Virolahti',
+  { id: 'fi-virolahti', p: [27.7, 60.56], icon: 'seen', title: 'Virolahti, 3. mai 2026', label: 'Virolahti',
     html: '<p>3. mai varahommikul märkas Soome õhuvägi Virolahti kohal piiri lähedal droone. Soome kaitseväe teatel ei pöördunud need sisemaale, vaid lendasid mõnda aega piiriga rööbiti ja lahkusid Soome õhuruumist ida suunas.</p><p>Alla neid ei tulistatud. Kaitseväe sõnul olid droonid Venemaa piirile liiga lähedal: rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis.</p>',
     src: ['yleFDF0405'] },
-  { id: 'fi-pellinki', p: [25.9, 60.22], icon: 'gone', title: 'Pellinki saarestik, 1. september 2026', label: 'Pellinki',
-    html: '<p>Porvoo lähedalt Pellinki saarestikust leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve ei saanud kinnitada, kas drooni kasutas Venemaa.</p><p>Soome kaitseministri sõnul oli Venemaa tsiviillennujuhtimine kadunud droonist ette teatanud.</p>',
-    src: ['yleGeoscan'] }
 ];
 
 /** One text for the four drones of spring 2026; the marks with group 'fi-kevad' open it. */

@@ -50,6 +50,12 @@ const AAKRE_NOTE = '<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukk
   inc.sort((x, y) => x.date.localeCompare(y.date));
 }
 for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);
+// 31 March has two places; each pin gets its own name, so that the map labels both (the review of 14.12.2026)
+{
+  const i = inc.find((x) => x.id === 'i0331');
+  if (!i || i.pins.length !== 2 || i.name !== 'Peipsi järv ja Hammaste') throw new Error('the incident of 31 March has changed; check its pins');
+  i.pins[0].name = 'Peipsi järv'; i.pins[1].name = 'Hammaste';
+}
 
 // --- what a threat alert means and what to do ---
 a = html.indexOf('<summary>Lisateave: mida ohuteavitus tähendab ja kuidas tegutseda</summary>');
@@ -323,7 +329,11 @@ const abroad = INC.map((m, k) => {
   const e = abroad.find((x) => x.id === 'a31');
   if (!e || e.when !== '02.09.2026' || !/Geoscan/.test(e.text)) throw new Error('the Pellinki entry has changed; check the date');
   e.when = '01.09.2026'; e.date = '2026-09-01';
-  e.src = [...e.src, 'yleGeoscan'];
+  // one entry for the one find (the review of 14.12.2026): the Gulf of Finland map drew it twice, once here and once as a
+  // place of its own; the place's wording, read in Yle's report, replaces this entry's, and the place is gone
+  e.place = 'Pellinki saarestik, Porvoo'; e.p = [25.9, 60.22];
+  e.text = 'Porvoo lähedalt Pellinki saarestikust leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve ei saanud kinnitada, kas drooni kasutas Venemaa. Soome kaitseministri sõnul oli Venemaa tsiviillennujuhtimine kadunud droonist ette teatanud.';
+  e.src = ['yleGeoscan'];
 }
 // Missiles, ships hit by drones, and drones at German airports, added by this model at the author's request
 // (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
@@ -509,6 +519,14 @@ SRC.militarnyiExpand = { s: 'Militarnõi, 05.02.2026', t: 'Militarnyi, 05.02.202
 SRC.kiNavlya = { s: 'Kyiv Independent, 19.09.2025', t: 'Kyiv Independent, 19.09.2025: Russia building new drone launch site near Ukraine border, OSINT analyst says', u: 'https://kyivindependent.com/russia-building-new-drone-launch-site-near-ukraine-border-osint-analyst-says/' };
 SRC.modRu1711 = { s: 'Venemaa kaitseministeerium, 17.11.2026', t: 'Venemaa kaitseministeerium, Telegram, 17.11.2026: löögi sihtmärgid', u: 'https://t.me/mod_russia/69077' };
 SRC.modRu = { s: 'Venemaa kaitseministeerium, 1.10.–30.11.2026', t: 'Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)', u: 'https://t.me/s/mod_russia' };
+// Ukrainian missiles against Russia and Russian missiles against Ukraine (fifty-sixth language pass); the link list of
+// all weekly summaries is in the author's private notes (research/ua-missiles/notes.md); the entry links to one of them
+SRC.modRuWeekly = { s: 'Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026', t: 'Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma', u: 'https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/' };
+// the official position on Russian sources (fifty-seventh language pass)
+SRC.ttjaSanktsioonid = { s: 'TTJA, 17.12.2026', t: 'Tarbijakaitse ja Tehnilise Järelevalve Amet: Sanktsioonid (küsimus 6 ja piiratud veebilehtede nimekiri), seisuga 17.12.2026', u: 'https://ttja.ee/ariklient/ettevotlus/sanktsioonid' };
+SRC.euReg2022350 = { s: 'Euroopa Liidu Nõukogu, 01.03.2022', t: 'Nõukogu määrus (EL) 2022/350, 1. märts 2022, põhjendus 8', u: 'https://eur-lex.europa.eu/legal-content/ET/TXT/?uri=CELEX:32022R0350' };
+SRC.kapo2526 = { s: 'Kaitsepolitseiamet, 2026', t: 'Kaitsepolitseiameti aastaraamat 2025–2026, lk 6–7', u: 'https://kapo.ee/sites/default/files/content_page_attachments/aastaraamat-2025-2026.pdf' };
+SRC.upIhnat1026 = { s: 'Ukrainska Pravda, 02.11.2026', t: 'Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones and around 150 ballistic missiles against Ukraine in October', u: 'https://www.pravda.com.ua/eng/news/2026/11/02/8060826/' };
 // what the strikes hit, on the map «Ukraina ja Venemaa» (13.12.2026); every figure checked against these on 13.12.2026
 SRC.ohchrEnergy0626 = { s: 'ÜRO inimõiguste ülemvolinik, 29.06.2026', t: 'ÜRO inimõiguste ülemvoliniku büroo, 29.06.2026: Attacks against Ukraine\'s energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026 (lõigud 19, 29, 62)', u: 'https://ukraine.ohchr.org/sites/default/files/2026-06/2026-06-29%20PR44.pdf' };
 SRC.ohchr091226 = { s: 'ÜRO inimõiguste ülemvolinik, 9.12.2026', t: 'ÜRO inimõiguste ülemvoliniku büroo, 9.12.2026: aruanne inimõiguste olukorrast Ukrainas, 1.6.–30.11.2026 (lõigud 17, 19, 25, 28, 30, 31, 34)', u: 'https://ukraine.ohchr.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf' };

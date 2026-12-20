@@ -9,7 +9,6 @@ import { setHtml } from './html.js';
 import shahed from '../content/img/shahed136-osad.jpg';
 import puma from '../content/img/puma.jpg';
 import fpv from '../content/img/fpv.jpg';
-import pyydur from '../content/img/pyydur.jpg';
 import f16 from '../content/img/f16-bap.jpg';
 import hornet from '../content/img/hornet.jpg';
 import piorun from '../content/img/piorun.jpg';
@@ -20,8 +19,13 @@ import geran5 from '../content/img/geran5-start.jpg';
 import gerbera from '../content/img/gerbera-dpsu.jpg';
 import sting from '../content/img/sting-114.jpg';
 import shahedFoto from '../content/img/shahed-politsei.jpg';
+import giraffe from '../content/img/giraffe-eesti.jpg';
+import f35 from '../content/img/f35-amari.jpg';
+import zu23 from '../content/img/zu23-ngu.jpg';
+import irist from '../content/img/irist-kills.jpg';
+import merops from '../content/img/merops-start.jpg';
 
-const SRC = { shahed, puma, fpv, pyydur, f16, hornet, piorun, mistral, an196, fp1, geran5, gerbera, sting, shahedFoto };
+const SRC = { shahed, puma, fpv, f16, hornet, piorun, mistral, an196, fp1, geran5, gerbera, sting, shahedFoto, giraffe, f35, zu23, irist, merops };
 const LARGE = 'img/large/';
 
 /** The licence as text, linked to the licence's own page where it has one (CC BY asks for that link). */

@@ -42,7 +42,7 @@ export const DEFENCE = {
   ],
   hint: {
     kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
-    alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
+    alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Allikad on läbi vaadatud 5. detsembril 2026; viimane juhtum neis on 11. novembrist 2026. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
   note: {
@@ -51,7 +51,7 @@ export const DEFENCE = {
     eelarve: 'Allikas: Stockholmi rahu-uuringute instituudi SIPRI andmebaas, 2026. aasta aprill. Venemaa ja Ukraina arvud on SIPRI hinnangud (heledam tulp). SIPRI märgib, et Poola arvust puuduvad mõned teiste ministeeriumide kaitsekulud ja Ukraina arv sisaldab pensione ja piirivalvet, kuid mitte välisabi. Ukraina tulp on joonisel lühendatud.'
   },
   status: { kasutusel: 'kasutusel', tarnimisel: 'tarnimisel', katsetamisel: 'katsetamisel', kaalumisel: 'kaalumisel', kavas: 'kavas', liitlased: 'liitlaste vahend' },
-  axisLabel: 'Allatulistamised 2025–2026',
+  axisLabel: 'Allatulistamised 2025. aasta septembrist 11. novembrini 2026',
   layersLabel: 'Eesti tõrjevahendite ulatus: kaugus ja kõrgus',
   goal: { pct: 3.5, label: 'NATO eesmärk 2035. aastaks: vähemalt 3,5 % kaitse põhikuludeks, kokku 5 % SKP-st' },
   units: [{ id: 'pct', label: 'Osakaal SKP-st' }, { id: 'usd', label: 'Summa dollarites' }],

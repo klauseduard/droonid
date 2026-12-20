@@ -899,6 +899,31 @@ export const SOURCES = {
     "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)",
     "u": "https://t.me/s/mod_russia"
   },
+  "modRuWeekly": {
+    "s": "Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026",
+    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma",
+    "u": "https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/"
+  },
+  "ttjaSanktsioonid": {
+    "s": "TTJA, 17.12.2026",
+    "t": "Tarbijakaitse ja Tehnilise Järelevalve Amet: Sanktsioonid (küsimus 6 ja piiratud veebilehtede nimekiri), seisuga 17.12.2026",
+    "u": "https://ttja.ee/ariklient/ettevotlus/sanktsioonid"
+  },
+  "euReg2022350": {
+    "s": "Euroopa Liidu Nõukogu, 01.03.2022",
+    "t": "Nõukogu määrus (EL) 2022/350, 1. märts 2022, põhjendus 8",
+    "u": "https://eur-lex.europa.eu/legal-content/ET/TXT/?uri=CELEX:32022R0350"
+  },
+  "kapo2526": {
+    "s": "Kaitsepolitseiamet, 2026",
+    "t": "Kaitsepolitseiameti aastaraamat 2025–2026, lk 6–7",
+    "u": "https://kapo.ee/sites/default/files/content_page_attachments/aastaraamat-2025-2026.pdf"
+  },
+  "upIhnat1026": {
+    "s": "Ukrainska Pravda, 02.11.2026",
+    "t": "Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones and around 150 ballistic missiles against Ukraine in October",
+    "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060826/"
+  },
   "ohchrEnergy0626": {
     "s": "ÜRO inimõiguste ülemvolinik, 29.06.2026",
     "t": "ÜRO inimõiguste ülemvoliniku büroo, 29.06.2026: Attacks against Ukraine's energy infrastructure and update on the human rights situation in Ukraine, 1 December 2025 – 31 May 2026 (lõigud 19, 29, 62)",

@@ -103,6 +103,8 @@ function markWideFigures(stage) {
         fig.before(hint);
       }
       hint.classList.toggle('on', fig.scrollWidth > fig.clientWidth + 4);
+      // a time series that does not fit opens at its newest end, once, so that a phone shows 2026 first
+      if (fig.scrollWidth > fig.clientWidth + 4 && !fig.dataset.end && fig.querySelector('svg.months, svg.claim-lanes')) { fig.scrollLeft = fig.scrollWidth; fig.dataset.end = '1'; }
     }
   };
   let queued = false;
@@ -124,7 +126,7 @@ function showCommentary() {
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
   // the map of the war: the air war's marks first (the reason to open this map), then the occupied area
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + airwarPanel() + v.html, src: [...v.src, ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])] }); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + airwarPanel() + v.html, src: [...v.src, ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -310,7 +312,7 @@ function drawAbroadTimeline() {
           : m.origin === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
             : `<circle cx="${x}" cy="${y}" r="${r - 0.8}" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>`;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${m.when} ${COUNTRY_NAME[m.country]}, ${m.place}">`
-      + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--pick)" stroke-width="2"/>` : ''}</g>`;
+      + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--ink)" stroke-width="2"/>` : ''}</g>`;
   }
   // the axis is redrawn on every change; the strip below it is made once, so that a handle keeps its drag
   let detail = $('track').querySelector('svg.tl-detail');
@@ -432,10 +434,11 @@ function drawCalendar() {
     idx.forEach((i, k) => { lx[i] = xs[k]; ly[i] = narrow ? (r ? 42 : 20) : 30; });
   }
   items.forEach(({ inc, x }, i) => {
-    const y = ly[i], sel = inc.id === state.incident, c = `var(${sel ? '--pick' : '--violet'})`, hw = gap / 2 - 1;
+    // a selection keeps the violet of a Ukrainian drone and adds an ink ring
+    const y = ly[i], sel = inc.id === state.incident, c = 'var(--violet)', hw = gap / 2 - 1;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${inc.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${inc.label} ${inc.name}">`
       + `<polyline points="${lx[i]},${y + 4} ${lx[i]},${y + 8} ${x},${y + 15} ${x},${ya}" fill="none" stroke="${c}" stroke-width="1.2"/>`
-      + `<circle cx="${x}" cy="${ya}" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`
+      + `<circle cx="${x}" cy="${ya}" r="${sel ? 6.5 : 5}" fill="${c}" stroke="var(${sel ? '--ink' : '--paper'})" stroke-width="${sel ? 2.2 : 1.5}"/>`
       + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label.slice(0, 5)}</text>`
       + `<rect class="hit" x="${lx[i] - hw}" y="${y - 16}" width="${2 * hw}" height="${narrow ? 22 : 22}" fill="transparent"/><circle class="hit" cx="${x}" cy="${ya}" r="10" fill="transparent"/></g>`;
   });
@@ -821,7 +824,8 @@ function showContents() {
 function buildMenus() {
   const lists = menuLists();
   // the Back button stands first in the row of menus
-  setHtml($('menus'), `<button type="button" class="btn back-btn" id="back" aria-label="${CONTENTS.backAria}" hidden>${CONTENTS.back}</button>` + Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
+  // on a phone the Back button shows only its arrow; its label stays for screen readers
+  setHtml($('menus'), `<button type="button" class="btn back-btn" id="back" aria-label="${CONTENTS.backAria}" hidden>‹<span class="back-word">${CONTENTS.back.replace(/^‹\s*/, ' ')}</span></button>` + Object.keys(MENU_LABEL).map((m) => `<div class="menu" data-menu="${m}"><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu-${m}"><span class="menu-name">${MENU_LABEL[m]}</span><span class="menu-now" id="menu-now-${m}"></span></button>`
     + `<ul class="menu-list" id="menu-${m}" hidden>${lists[m]}</ul></div>`).join(''));
   for (const btn of document.querySelectorAll('.menu-btn')) btn.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -871,7 +875,8 @@ function syncMenus() {
 
 function buildLegend() {
   const icons = mapView.icons(), ul = $('legend-list');
-  const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : state.view === 'regioon' ? 'regioon' : 'kaart';
+  // the map «Soome laht» is the regional view with the Gulf's places, so it has a key of its own
+  const mode = state.view === 'euroopa' ? 'euroopa' : state.view === 'ukraina' ? 'ukraina' : state.run ? 'lend' : state.scenario === 'laht' ? 'laht' : state.view === 'regioon' ? 'regioon' : 'kaart';
   ul.textContent = '';
   const swatch = {
     zone: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--amber)" fill-opacity=".12" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>',
@@ -883,6 +888,10 @@ function buildLegend() {
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
     uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--ink)" fill-opacity=".2" stroke="var(--ink)" stroke-opacity=".75" stroke-width="1.2"/></svg>',
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
+    awUa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--amber)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
+    awRu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--violet)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
+    awSize: '<svg viewBox="0 0 24 24"><circle cx="3" cy="16" r="1.6" fill="var(--muted)"/><circle cx="7.5" cy="15" r="2.6" fill="var(--muted)"/><circle cx="13" cy="14" r="3.6" fill="var(--muted)"/><circle cx="19.5" cy="12.5" r="4.4" fill="var(--muted)"/></svg>',
+    awZero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="var(--muted)" stroke-width="1.4"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--muted)" stroke-width="1.3"/></svg>'
   };
   for (const [key, text, where] of LEGEND) {
@@ -943,7 +952,7 @@ function start() {
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
       ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src, ...UA_STRIKES.flatMap((a) => a.src), ...UA_STRIKES_TEXT.src,
-      ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : [])]
+      ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])]
   });
   try {
     mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onReady: () => { if (state.run) render(); },

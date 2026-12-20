@@ -200,7 +200,7 @@ function buildStyle(c, data) {
             6, ['match', ['get', 'cls'], 3, 18, 2, 14, 1, 10, 0, 6.4, 4.8]],
           'circle-color': ['match', ['get', 'side'], 'ua', c.amber, c.violet],
           'circle-opacity': ['match', ['get', 'cls'], -1, 0, 0.82],
-          'circle-stroke-color': ['match', ['get', 'cls'], -1, ['match', ['get', 'side'], 'ua', c.amber, c.violet], c.paper],
+          'circle-stroke-color': ['match', ['get', 'cls'], -1, c.muted, c.paper],
           'circle-stroke-width': ['match', ['get', 'cls'], -1, 1.2, 1]
         } },
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
@@ -342,15 +342,16 @@ export function createMapView(container, geo, handlers = {}) {
     const marker = new maplibregl.Marker({ element: el, anchor: l.anchor, offset }).setLngLat(l.p).addTo(map);
     return Object.assign({ el, marker }, l);
   });
-  const incidentLabels = INCIDENTS.map((inc) => {
+  // one label for each pin: an incident with two places (31 March: Lake Peipsi and Hammaste) names each, with its date,
+  // so that the second pin does not read as an incident of its own
+  const incidentLabels = INCIDENTS.flatMap((inc) => inc.pins.map((pin, k) => {
     const el = document.createElement('div');
-    el.className = 'lbl inc'; el.textContent = inc.label + ' ' + inc.name;
-    const p = inc.pins[0].p;
-    const side = inc.id === 'i0331' || inc.id === 'i0603' || inc.id === 'i0325' ? 'left' : inc.id === 'i0718' ? 'bottom' : 'right';
+    el.className = 'lbl inc'; el.textContent = inc.label + ' ' + (pin.name || inc.name);
+    const side = k > 0 ? 'right' : inc.id === 'i0331' || inc.id === 'i0603' || inc.id === 'i0325' ? 'left' : inc.id === 'i0718' ? 'bottom' : 'right';
     const offset = side === 'left' ? [12, 0] : side === 'right' ? [-12, 0] : side === 'top' ? [0, 12] : [0, -12];
-    const marker = new maplibregl.Marker({ element: el, anchor: side, offset }).setLngLat(p).addTo(map);
+    const marker = new maplibregl.Marker({ element: el, anchor: side, offset }).setLngLat(pin.p).addTo(map);
     return { el, marker, id: inc.id, z0: 6.1, z1: 20 };
-  });
+  }));
   // one label that follows the selected incident abroad
   const placeLabel = (() => {
     const el = document.createElement('div');

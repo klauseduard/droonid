@@ -13,3 +13,6 @@ reference/
 DEPLOYMENT-server.md
 # Renders of the share card and the landing picture; the committed outputs are the .jpg and .webp
 share/*.png
+# The author's private sketches and research notes; kept in the main checkout, never published
+research/
+sketches/

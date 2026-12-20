@@ -37,7 +37,7 @@ test('every source that the map of the war cites exists, since one missing key b
   const { AIRWAR_SRC, HITS } = await import('../src/content/airwar.js');
   const { AIRWAR_TEXT: T } = await import('../src/content/airwar.js');
   const { UA_PLACES } = await import('../src/content/ukraine.js');
-  for (const k of [...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...(HITS ? HITS.src : []), ...Object.values(T.cardNoteSrc).flat(), ...UA_PLACES.flatMap((p) => p.src)]) {
+  for (const k of [...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : []), ...Object.values(T.cardNoteSrc).flat(), ...UA_PLACES.flatMap((p) => p.src)]) {
     assert.ok(SOURCES[k], `source ${k} is missing`);
   }
 });

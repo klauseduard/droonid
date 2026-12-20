@@ -52,6 +52,13 @@ const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id=
 
 /** The page's header and first screen: the lede that a phone shows under the title on the first view, the link that
  *  opens the notice again, and the map's hints for two-finger moves on a narrow screen (MapLibre's locale keys). */
+/** A real alert as a phone showed it, for the tab «Ohuteavitus»: the text from ERR's photo of 3.5.2026, letter for
+ *  letter («ö» where Estonian has «õ»). The caption: fifty-fifth language pass. */
+export const ALERT_SMS = {
+  text: 'Kaitsevägi: Vöimalik droonidest tuleneb öhuoht Ida-Virumaal. Drooni nähes varjuge. Lisainfo kriis.ee ja 1247.',
+  caption: 'Sellise teate said ohupiirkonnas viibijad Ida-Virumaal 3. mai 2026 varahommikul (ERR, 03.05.2026). ERR-i artiklis on teate tekstis «õ» asemel «ö».'
+};
+
 /** The table of contents and the Back button of the header (the author's decision, 13.12.2026). A draft until the
  *  editor's pass. */
 export const CONTENTS = {
@@ -98,7 +105,7 @@ export const VIEWS = {
 <p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
-      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida.', 'Lihtsustatud'),
+      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 20. novembrist 2026; Wikipedia koondloendid on läbi vaadatud 1. detsembril 2026.', 'Lihtsustatud'),
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
@@ -108,7 +115,7 @@ export const VIEWS = {
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise segamise tõttu.</p>
 ${questionList()}
 <p>Kaitseminister kirjutas 2026. aasta novembri ja detsembri vahetusel, et sel aastal on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval, enamik vaid minutiteks, ja kuus neist on kukkunud Eesti territooriumile. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
-<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Kalendris on selle mudeli allikates kirjeldatud juhtumid kuni 2026. aasta novembri lõpuni. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
@@ -357,15 +364,21 @@ export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_
 export const LEGEND = [
   ['ab-ua', 'Ukraina droon', 'euroopa'],
   ['ab-ru', 'Vene droon', 'euroopa'],
-  ['ab-ru', 'Vene droon lähiriigis', 'regioon'],
+  ['ab-ru', 'Vene droon lähiriigis, kuni 20.11.2026', 'regioon laht'],
+  ['ab-ru-shot', 'Vene droon tulistati alla', 'regioon laht'],
   ['ab-unk', 'päritolu teadmata', 'euroopa'],
   ['ab-ua-shot', 'tulistati alla', 'euroopa'],
-  ['abk-missile-ru', 'rakett', 'euroopa'],
+  ['abk-missile-ru', 'rakett', 'euroopa regioon laht'],
   ['abk-ship-unk', 'laev, mida tabasid droonid', 'euroopa'],
   ['ab-ru-sel', 'valitud märk', 'euroopa'],
   ['uaOccupied', 'okupeeritud ala: Venemaa kontrolli all olevad asulad (VIINA)', 'ukraina'],
   ['uaCrimea', 'Krimm, mille Venemaa annekteeris 2014', 'ukraina'],
   ['uaClaimed', 'neli oblastit, mille annekteerimisest Venemaa teatas 2022 (halduspiirid, mitte rindejoon)', 'ukraina'],
+  // the air war's marks (fifty-fourth language pass)
+  ['awUa', 'Ukraina oblast: päevad, mil Ukraina õhuvägi teatas Venemaa droonist või raketist', 'ukraina'],
+  ['awRu', 'Venemaa piirkond: päevad, mil Venemaa kaitseministeerium teatas Ukraina droonide allatulistamisest', 'ukraina'],
+  ['awSize', 'suurus: 1–18, 19–40, 41–53 või 54–61 päeva 61-st (1.10.–30.11.2026)', 'ukraina'],
+  ['awZero', 'ei nimetatud ühelgi päeval', 'ukraina'],
   ['poi', 'õhusõjaga seotud paik', 'ukraina'],
   ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],
@@ -373,13 +386,16 @@ export const LEGEND = [
   ['track-coast', 'ennustatud jälg: droon ei ole praegu nähtav', 'lend'],
   ['drone-ru', 'Vene tüüpi droon', 'lend'],
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
-  ['target', 'sihtmärk', 'kaart lend regioon'],
-  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon'],
+  ['target', 'sihtmärk', 'kaart lend regioon laht'],
+  ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon laht'],
   ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend regioon'],
-  ['ruDrone', 'Venemaa droonide suund Ukraina pihta, Ukraina õhuväe teatel', 'regioon ukraina'],
-  ['ruMissile', 'Venemaa rakettide suund Ukraina pihta, Ukraina õhuväe teatel', 'regioon ukraina'],
-  ['uaStrike', 'Ukraina droonide suund Venemaa piirkonda, Venemaa kaitseministeeriumi teatel', 'ukraina'],
-  ['limit', 'territoriaalmere piir', 'kaart lend regioon'],
+  ['ruDrone', 'Venemaa droonide suund Ukraina pihta, Ukraina õhuväe teatel, 1.10.–30.11.2026', 'regioon'],
+  ['ruMissile', 'Venemaa rakettide suund Ukraina pihta, Ukraina õhuväe teatel, 1.10.–30.11.2026', 'regioon'],
+  ['limit', 'territoriaalmere piir', 'kaart lend regioon laht'],
+  // the map «Soome laht» (fifty-fourth language pass)
+  ['wreck', 'Ukraina droon kukkus Soomes alla', 'laht'],
+  ['seen', 'Soome õhuvägi nägi piiri lähedal droone', 'laht'],
+  ['hit', 'Vene laev, mida tabasid droonid', 'laht'],
   ['alert', 'maakond, kus kehtib ohuteavitus', 'lend'],
   ['wreck-ee', 'droon kukkus Eestis alla', 'lend'],
   ['wreck', 'droon kukkus alla väljaspool Eestit', 'lend'],
@@ -387,11 +403,10 @@ export const LEGEND = [
   ['hit', 'droon jõudis sihtmärgini', 'lend'],
   ['ab-ru', 'Vene tüüpi droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
-  ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart regioon'],
-  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart regioon'],
-  ['inc-pass', 'juhtum: sisenes Läti poolt ja lahkus', 'kaart regioon'],
-  ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart regioon'],
-  ['inc-query', 'juhtum: aastaarv kontrollimata', 'kaart regioon']
+  ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart regioon laht'],
+  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart regioon laht'],
+  ['inc-pass', 'juhtum: sisenes Eesti õhuruumi ja lahkus', 'kaart regioon laht'],
+  ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart regioon laht']
 ];
 
 export const BASIS_LABEL = { allikas: 'allikas', taust: 'taust', oletus: 'oletus' };
