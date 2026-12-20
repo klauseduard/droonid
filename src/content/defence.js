@@ -42,7 +42,7 @@ export const DEFENCE = {
   ],
   hint: {
     kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
-    alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Allikad on läbi vaadatud 5. detsembril 2026; viimane juhtum neis on 11. novembrist 2026. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
+    alla: 'Selle mudeli allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Allikad on läbi vaadatud 20. detsembril 2026; viimane juhtum neis on 11. novembrist 2026. Täidetud ring: droon tulistati alla. Tühi ring: lasti mööda. Klõpsa märgil, et lugeda, mida kasutati.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist, kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
   note: {
@@ -105,9 +105,9 @@ export const LAYERS = [
       + '<h3>Millega hävitaja drooni alla tulistab</h3><p>Kõigil juhtudel Balti riikide kohal, kus relv on teada, oli see õhk-õhk-rakett. 2025. aasta Rutja õppusel hävitasid Hollandi F-35-d kaitseväe teatel sihtmärkdroone rakettidega AIM-9. Air & Space Forces Magazine’i andmetel on AIM-9 infrapunajuhtimisega rakett, umbes 2,9 m pikk ja 13 cm läbimõõduga. AIM-120 on radarijuhtimisega ja umbes 3,7 m pikk. Soome Yle hinnangul maksab AIM-120 umbes 1,5 miljonit eurot; Rumeenia väljaande HotNews hinnangul AIM-9X 400 000 kuni 500 000 dollarit.</p>'
       + '<h3>Mida maksab lend</h3><p>Balti riikide või liitlaste ametlikku lennutunni hinda ei leidunud allikates, mida selle mudeli jaoks loeti. Saksa valitsus vastas Bundestagile 2017. aastal, et Saksa valvepaari lennud on osa aasta lennutundide mahust ja seepärast lisakulu ei tekita; Eurofighter kulutab tunnis keskmiselt umbes 3,5 tonni kütust. Soome Yle hinnangul maksab hävitaja F-35 lennutund umbes 32 000 eurot.</p>',
     src: ['milAmari', 'milRutja25', 'asfAim9', 'asfAim120', 'yleCost', 'hotnewsAim', 'bt18'] },
-  { id: 'kerg', name: 'Kerged reaktiivlennukid', role: 'Kaalutav droonitõrje', status: 'kaalumisel',
-    html: '<p>Kaitseminister on öelnud, et Eesti suudaks järgmise nelja aasta jooksul hankida droonide tõrjeks kergeid reaktiivlennukeid, pigem viis kui viiskümmend.</p>',
-    src: ['heremJets'] }
+  { id: 'kerg', name: 'Kerghävitajad', role: 'Kavandatud õhukaitse, võimaluse korral ka droonitõrje', status: 'kavas',
+    html: '<p>ERR-i andmetel nähakse 14. detsembril esitatud riigikaitse arengukavas ette kuus kerghävitajat õhk-õhk ülesanneteks; rahuajal relvastatakse need võimaluse korral ka droonide tõrjeks. Kaitseminister Martin Heremi sõnul tuleb raha CV90 lahingumasinate arvelt.</p>',
+    src: ['errArengukava1412', 'heremJets'] }
 ];
 
 /** SIPRI, 2025: share of GDP and current US$; Russia and Ukraine are SIPRI estimates. national: each government's own

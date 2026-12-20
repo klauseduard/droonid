@@ -40,7 +40,10 @@ export const PORT_STRIKES = [
     src: ['mt0901'] },
   { id: 's261110', date: '2026-11-10', when: '10.11.2026', place: 'Ust-Luga',
     html: '<p>The Maritime Executive’i andmetel oli tulekahju nii suur, et see paistis Eestisse. Kuberner Drozdenko sõnul sai viga kolm töötajat ja alla tulistati 150 drooni.</p>',
-    src: ['mex1110'] }
+    src: ['mex1110'] },
+  { id: 's261211', date: '2026-12-11', when: '11.12.2026', place: 'Ust-Luga',
+    html: '<p>Kuberner Drozdenko teatas, et tabamuse tõttu puhkes Ust-Luga sadama piirkonnas tulekahju ja oblasti kohal tulistati alla 69 drooni. Ukraina kindralstaabi teatel rünnati samal ööl ka Novatek-Ust-Luga naftatöötlemistehast.</p>',
+    src: ['mtUL1112', 'meduzaUL1112', 'errSoda1753'] }
 ];
 
 export const UKRAINE = {
@@ -51,14 +54,14 @@ export const UKRAINE = {
   ],
   hint: {
     rynnakud: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa 2024. aasta jaanuarist 2026. aasta oktoobrini, Ukraina õhuväe aruannete järgi. Hilisemate kuude arve selle mudeli allikates ei ole. Klõpsa tulbal, et lugeda selle kuu kohta.',
-    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Allikad on läbi vaadatud 5. detsembril 2026; viimane löök neis on 10. novembrist 2026. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
+    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Allikad on läbi vaadatud 20. detsembril 2026; viimane löök neis on 11. detsembrist 2026. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
   },
   note: {
     rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et maist oktoobrini on arvud tegelikust väiksemad.',
     loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.'
   },
   axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024. aasta jaanuarist 2026. aasta oktoobrini',
-  strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025. aasta septembrist 10. novembrini 2026',
+  strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025. aasta septembrist 11. detsembrini 2026',
   monthName: ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
   monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul ISIS-e kokkuarvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
   overview: {

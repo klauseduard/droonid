@@ -757,9 +757,11 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti: tõenäoliselt kaks raketti ja üks reaktiivmootoriga droon. Ta nimetas seda Moskva provokatsiooniks. Politsei teatel leiti Mołodyczi küla lähedalt põllult rususid.",
+    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti; ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases, ja need tabasid Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused osaluses kategooriliselt tagasi.",
     "src": [
-      "star1120"
+      "star1120",
+      "nfp2311",
+      "nfp2511"
     ]
   },
   {
@@ -923,6 +925,79 @@ export const ABROAD = [
     "src": [
       "zdfLeipzig",
       "pbsLeipzig"
+    ]
+  },
+  {
+    "id": "b12",
+    "when": "18.12.2026",
+    "date": "2026-12-18",
+    "country": "RO",
+    "place": "Sulina lähedal",
+    "p": [
+      29.72,
+      45.12
+    ],
+    "kind": "ship",
+    "origin": "ru",
+    "result": "hit",
+    "text": "Rumeenia eriolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
+    "src": [
+      "agerpres1812",
+      "euronews1912"
+    ]
+  },
+  {
+    "id": "a38",
+    "when": "29.11.2026",
+    "date": "2026-11-29",
+    "country": "TR",
+    "place": "Çayeli, Rize",
+    "p": [
+      40.74,
+      41.09
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
+    "src": [
+      "sabah2911",
+      "defpost0212"
+    ]
+  },
+  {
+    "id": "a39",
+    "when": "09.12.2026",
+    "date": "2026-12-09",
+    "country": "MD",
+    "place": "Târnova, Edineți rajoon",
+    "p": [
+      27.17,
+      48.21
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Moldova kaitseministeeriumi teatel plahvatas Venemaa Ukraina-vastaste rünnakute ajal Târnova küla lähedal maapinnal droon; selle päritolu ministeerium ei nimetanud. European Pravda vahendusel teatas politsei, et see oli tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.",
+    "src": [
+      "mdMod1112",
+      "epMD0912"
+    ]
+  },
+  {
+    "id": "a40",
+    "when": "19.12.2026",
+    "date": "2026-12-19",
+    "country": "RO",
+    "place": "Must meri, Rumeenia õhuruum",
+    "p": [
+      29.9,
+      45.2
+    ],
+    "origin": "unk",
+    "result": "shot",
+    "text": "Rumeenia hävitajad F-16 tulistasid Musta mere kohal alla Rumeenia õhuruumi sisenenud drooni. Kaitseministeerium drooni päritolu ega tüüpi ei nimetanud; ministeeriumi andmetel oli see 2026. aastal seitsmes Rumeenia kohal alla tulistatud droon.",
+    "src": [
+      "observator1912",
+      "newsweekRo1912"
     ]
   },
   {

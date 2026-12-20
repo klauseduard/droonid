@@ -105,7 +105,7 @@ export const VIEWS = {
 <p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
-      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 20. novembrist 2026; Wikipedia koondloendid on läbi vaadatud 1. detsembril 2026.', 'Lihtsustatud'),
+      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 19. detsembrist 2026; Wikipedia koondloendid on läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
@@ -115,7 +115,7 @@ export const VIEWS = {
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise segamise tõttu.</p>
 ${questionList()}
 <p>Kaitseminister kirjutas 2026. aasta novembri ja detsembri vahetusel, et sel aastal on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval, enamik vaid minutiteks, ja kuus neist on kukkunud Eesti territooriumile. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
-<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Kalendris on selle mudeli allikates kirjeldatud juhtumid kuni 2026. aasta novembri lõpuni. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Kalendris on selle mudeli allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
@@ -322,6 +322,14 @@ export function eventText(e, many) {
     default: return null;
   }
 }
+
+/** The altitude band above an example flight's timeline (sixty-second language pass): its label, the top of its
+ *  scale, and the key of the shaded stretches. Reconstructions have no band. */
+export const RUN_ALT = {
+  label: (m) => `drooni kõrgus 0–${m} m`,
+  wave: (n) => `droon ${n}`,
+  tracked: 'varjutatud: droon on Eesti õhupildis'
+};
 
 /** Events that get a mark on the timeline, with the class that colours the mark. */
 export const TIMELINE_MARKS = {

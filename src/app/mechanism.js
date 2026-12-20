@@ -193,6 +193,14 @@ function partsList() {
 /** The drift of a constant heading error, as text: deg in degrees, km flown. */
 export function driftKm(deg, km) { return (km * Math.sin(deg * Math.PI / 180)).toFixed(1).replace('.', ','); }
 
+/**
+ * How far a crosswind carries a drone that reckons its position from heading and airspeed alone, while it covers `km`
+ * through the air at `kmh`: the wind moves the air mass, which such reckoning does not see, so the drone is displaced
+ * by wind speed times flight time. A good inertial sensor would register the drift, and satellite navigation would
+ * correct it; the page states the condition rather than claim which navigation a given drone uses.
+ */
+export function windKm(ms, km, kmh) { return (ms * 3.6 * km / kmh).toFixed(1).replace('.', ','); }
+
 /** The parameters behind the drift sentence: the model's typical heading error, the one of the demo flight, the speed. */
 export function driftParams() {
   return { sigma: PARAMS.driftSigmaDeg.value, demo: Math.abs(buildScenario('segamine').drones[0].force.biasDeg), kmh: PARAMS.speedKmh.value };

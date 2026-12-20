@@ -299,6 +299,10 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .track text{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
 .track .tick{stroke:var(--line);stroke-width:1}
 .track .axis{stroke:var(--ink);stroke-width:1.2}
+.track .alt-held{fill:var(--teal);opacity:.16}
+.track .alt-base{stroke:var(--line);stroke-width:1}
+.track .alt-line{fill:none;stroke:var(--violet);stroke-width:1.8;stroke-linejoin:round}
+.track .alt-now{stroke:var(--ink);stroke-width:1;opacity:.55}
 .track .ev{cursor:pointer}
 .track .ev text{fill:var(--ink);font-size:11.5px}
 .track .ev.sel text{fill:var(--ink);font-weight:700}

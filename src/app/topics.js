@@ -10,7 +10,7 @@ import { SIZES_SRC, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from
 import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
 import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
-import { chainSvg, createChain, createInside, driftKm, driftParams, mechanismSources } from './mechanism.js';
+import { chainSvg, createChain, createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { blueprintSvg } from './planform.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
@@ -87,16 +87,20 @@ export function createTopics(stage, track, panel, handlers) {
       const st = sees.flight;
       if (!st) return;
       const { sigma, demo, kmh } = driftParams();
-      const drift = `<h3>${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><p class="ui note">${DRIFT.note(sigma, demo, kmh)}</p></div>`;
+      const drift = `<h3>${DRIFT.title}</h3><div class="drift"><label for="mx-deg">${DRIFT.slider} <output id="mx-deg-out"></output><input type="range" id="mx-deg" min="1" max="15" step="1" value="${sigma}"></label><p id="mx-drift"></p><label for="mx-wind">${DRIFT.windSlider} <output id="mx-wind-out"></output><input type="range" id="mx-wind" min="0" max="20" step="1" value="10"></label><p id="mx-wind-res"></p><p class="ui note">${DRIFT.note(sigma, demo, kmh)} ${DRIFT.windNote}</p></div>`;
       panel.show({ eyebrow: MENU_BG + ' · Drooni sees', title: st.label,
         html: bridge('sees') + st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
           + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift + TOPIC_TEXT.toTypes,
-        src: ['kv0412', 'herem'] });
+        src: ['kv0412', 'herem', 'mtvKRP'] });
       bindPane({ part: (id) => pick(id) });
       const deg = document.getElementById('mx-deg');
       const out = () => { const v = Number(deg.value); document.getElementById('mx-deg-out').textContent = v + '°'; document.getElementById('mx-drift').textContent = DRIFT.result(v, driftKm(v, 100), driftKm(v, 300)); };
       deg.addEventListener('input', out);
       out();
+      const wind = document.getElementById('mx-wind');
+      const wout = () => { const v = Number(wind.value); document.getElementById('mx-wind-out').textContent = v + ' m/s'; document.getElementById('mx-wind-res').textContent = DRIFT.windResult(v, windKm(v, 100, kmh), windKm(v, 300, kmh)); };
+      wind.addEventListener('input', wout);
+      wout();
     },
     select() { if (sel == null && live && live.unselect) live.unselect(); }
   };

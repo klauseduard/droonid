@@ -24,8 +24,8 @@ export const GULF_PLACES = [
     html: '<p>Balti laevastiku baas Kotlini saarel. Ukraina mehitamata süsteemide vägede ja julgeolekuteenistuse teatel tabati 3. juunil 2026 kuivdokis remondis olnud korvetti. Ukraina president nimetas Kroonlinna sihtmärgina ka 4. juulil. Venemaa ei ole kumbagi tabamust kinnitanud.</p>',
     src: ['upKron', 'mtVysotsk'] },
   { id: 'morozov', kind: 'target', p: [31.0, 59.98], icon: 'target', title: 'Morozovi tehas', label: 'Morozovi tehas',
-    html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi. Ukrainska Pravda andmetel, mida ERR 2. ja 8. detsembril vahendas, tabati tehast uuesti 1. detsembril ja satelliidipiltide analüüsi järgi peatas see töö.</p>',
-    src: ['milMorozov', 'errSoda1743', 'errSoda1749'] },
+    html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi. Ukrainska Pravda andmetel, mida ERR 2. ja 8. detsembril vahendas, tabati tehast uuesti 1. detsembril ja satelliidipiltide analüüsi järgi peatas see töö. Ukraina kindralstaap teatas 17. detsembril, et tehas peatas töö neljaks kuuks; sõltumatut kinnitust sellele ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    src: ['milMorozov', 'errSoda1743', 'errSoda1749', 'gs43222'] },
   { id: 'naro', kind: 'target', p: [26.98, 60.0], icon: 'hit', title: 'Suursaare lähedal, 11. november 2026', label: 'Suursaar',
     html: '<p>Ust-Lugale tehtud rünnaku ajal ründas Ukraina julgeolekuteenistus Soome lahel Vene raketikorvetti Naro-Fominsk. Eesti kaitseväe diviisi ülema asetäitja sõnul sai laev mitu tabamust, pardal oli hukkunuid ja vigastatuid ning laev ei suutnud omal jõul edasi liikuda. Soome kaitsevägi kinnitas rünnakut.</p><p>Samal ööl viibis Soome õhuruumis umbes viis minutit droon; Soome uurib juhtumit kui võimalikku õhuruumi rikkumist.</p>',
     src: ['errKalmus', 'yle1211', 'yle1111'] },
@@ -78,6 +78,6 @@ export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Ven
 <p>Ukraina on teatanud ka rünnakutest sõjalistele sihtmärkidele: piirivalve jäämurdjale Viiburis, Kroonlinna mereväebaasile, lõhkeainetehasele ja novembris Balti laevastiku laevale Soome lahel. Mitut neist tabamustest ei ole Venemaa kinnitanud.</p>`;
 
 export const GULF_COUNT = `<h3>Kui palju droone</h3>
-<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Ühtegi koguarvu ei ole avaldatud. Olemas on Leningradi oblasti kuberneri teated selle kohta, mitu drooni ühel ööl alla tulistati: näiteks 150 ööl vastu 11. novembrit. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
+<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu ei leidunud allikates, mida selle mudeli jaoks loeti. Leningradi oblasti kuberner Drozdenko väitis Yle andmetel, et 2026. aastal tulistati oblasti kohal alla 1761 drooni, ja on teatanud ka üksikute ööde arve, näiteks 150 ööl vastu 11. novembrit; õnnestunud tabamuste arvu ta ei nimetanud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
-export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'herem', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111'];
+export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'herem', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512'];

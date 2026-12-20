@@ -13,7 +13,7 @@ export const MAPS = [
   { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
   { id: 'regioon', label: 'Regioon', hint: 'Ukraina droonide lähenemissuunad Soome laheni' },
-  { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022 kuni november 2026', bg: true },
+  { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022 kuni detsember 2026', bg: true },
   { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud', bg: true }
 ];
 

@@ -959,6 +959,71 @@ export const SOURCES = {
     "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026",
     "u": "https://t.me/Aksenov82/10286"
   },
+  "nfp2311": {
+    "s": "Notes from Poland, 23.11.2026",
+    "t": "Notes from Poland, 23.11.2026: Poland confirms three objects that struck its territory were all Russian missiles",
+    "u": "https://notesfrompoland.com/2026/11/23/poland-confirms-three-objects-that-struck-its-territory-were-all-russian-missiles/"
+  },
+  "nfp2511": {
+    "s": "Notes from Poland, 25.11.2026",
+    "t": "Notes from Poland, 25.11.2026: Russia denies its missiles hit Poland and accuses Warsaw of “stoking anti-Russian sentiment”",
+    "u": "https://notesfrompoland.com/2026/11/25/russia-denies-its-missiles-hit-poland-and-accuses-warsaw-of-stoking-anti-russian-sentiment/"
+  },
+  "euronews1912": {
+    "s": "Euronews, 19.12.2026",
+    "t": "Euronews, 19.12.2026: Romania blames Russia over Black Sea drone strikes",
+    "u": "https://www.euronews.com/2026/12/19/captain-missing-after-drones-strike-three-merchant-ships-in-black-sea"
+  },
+  "agerpres1812": {
+    "s": "Agerpres, 18.12.2026",
+    "t": "Agerpres, 18.12.2026: Arafat: Toate mijloacele sunt pregătite pentru intervenție în cazul navei lovite dronă în apropierea Sulinei (rumeenia keeles)",
+    "u": "https://agerpres.ro/social/2026/12/18/arafat-toate-mijloacele-sunt-pregatite-pentru-interventie-in-cazul-navei-lovite-drona-in-apropierea---1623970"
+  },
+  "defpost0212": {
+    "s": "The Defense Post, 02.12.2026",
+    "t": "The Defense Post, 02.12.2026: Turkey Identifies Drone That Exploded in Rize as Ukrainian FP-1",
+    "u": "https://thedefensepost.com/2026/12/02/turkey-identifies-drone-rize/"
+  },
+  "sabah2911": {
+    "s": "Sabah, 29.11.2026",
+    "t": "Sabah, 29.11.2026: Rize'de düşen İHA'nın Ukrayna menşeli olduğu belirlendi (türgi keeles)",
+    "u": "https://www.sabah.com.tr/rize/2026/11/29/rizede-dusen-ihanin-ukrayna-menseli-oldugu-belirlendi"
+  },
+  "mdMod1112": {
+    "s": "Moldova kaitseministeerium, 11.12.2026",
+    "t": "Moldova kaitseministeerium (army.md), 11.12.2026: Two incidents of unauthorized overflight of national airspace, recorded between December 1 and 11",
+    "u": "https://www.army.md/en/press-releases/two-incidents-unauthorized-overflight-national-airspace-recorded-between-december-1"
+  },
+  "epMD0912": {
+    "s": "European Pravda, 09.12.2026",
+    "t": "European Pravda, 09.12.2026: Police say drone that crashed in Moldova is Russian Geran",
+    "u": "https://www.eurointegration.com.ua/eng/news/2026/12/9/7251754/"
+  },
+  "observator1912": {
+    "s": "Observator, 19.12.2026",
+    "t": "Observator, 19.12.2026: Dronă intrată în spațiul aerian al României, doborâtă de piloții români deasupra Mării Negre (rumeenia keeles)",
+    "u": "https://observatornews.ro/eveniment/drona-intrata-in-spatiul-aerian-al-romaniei-doborata-de-pilotii-romani-deasupra-marii-negre-676176.html"
+  },
+  "newsweekRo1912": {
+    "s": "Newsweek România, 19.12.2026",
+    "t": "Newsweek România, 19.12.2026: Avioanele F-16 au doborât o dronă intrată în spațiul aerian al României (rumeenia keeles)",
+    "u": "https://newsweek.ro/actualitate/avioanele-f-16-din-dotarea-romaniei-au-doborat-o-drona-deasupra-marii-negre-este-a-saptea-anul-acesta"
+  },
+  "errArengukava1412": {
+    "s": "ERR, 14.12.2026",
+    "t": "ERR, 14.12.2026: Riigikaitse uues arengukavas on rõhk õhukaitsel ja süvalöögivõimel",
+    "u": "https://err.ee/1610224105/riigikaitse-uues-arengukavas-on-rohk-ohukaitsel-ja-suvaloogivoimel"
+  },
+  "gs43222": {
+    "s": "Ukraina kindralstaap, 17.12.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 17.12.2026: Morozovi tehas",
+    "u": "https://t.me/GeneralStaffZSU/43222"
+  },
+  "yleDrozdenko1512": {
+    "s": "Yle, 15.12.2026",
+    "t": "Yle, 15.12.2026: Ukrainan lennokit piinaavat Pietaria yhä pahemmin (soome keeles)",
+    "u": "https://yle.fi/a/74-20262517"
+  },
   "ttjaSanktsioonid": {
     "s": "TTJA, 17.12.2026",
     "t": "Tarbijakaitse ja Tehnilise Järelevalve Amet: Sanktsioonid (küsimus 6 ja piiratud veebilehtede nimekiri), seisuga 17.12.2026",

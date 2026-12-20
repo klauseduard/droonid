@@ -29,7 +29,7 @@ import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, RUN_ALT, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { EXAGGERATION } from './border.js';
 import { createBorderView } from './borderview.js';
@@ -450,10 +450,48 @@ function drawCalendar() {
 }
 
 const MARK_COLOR = { al: '--alert', cr: '--alert', ee: '--teal', ru: '--amber', vi: '--violet' };
+/**
+ * The band above the timeline: the altitude of one drone over the run, on one time scale with the marks below, and the
+ * stretches when the Estonian air picture holds a track of it. The drone is the only one, or in a wave the first that
+ * entered Estonia. A reconstruction has no computed air picture, and its altitude is an assumption that no source
+ * gives, so a reconstruction gets no band: drawn, the assumed altitude would read as a known fact.
+ * The scale's top is a round 100 m above the highest altitude, so the line never touches the band's top.
+ */
+function altitudeBand(run, X, x0, x1, many) {
+  if (!run.frames.some((f) => f.tracks.length)) { altNowX = null; return { svg: '', height: 0 }; }
+  const i = Math.max(0, many ? run.drones.findIndex((d) => d.eeEntries > 0) : 0), id = run.drones[i].id;
+  const fr = run.frames, H = 46, top = 14, bottom = H - 4;
+  let maxAlt = 0;
+  const aloft = (f) => f.s[i] === 1 || f.s[i] === 2;   // flying, or falling after a hit
+  for (const f of fr) if (aloft(f)) maxAlt = Math.max(maxAlt, f.d[i * 6 + 3]);
+  const scaleTop = Math.max(100, Math.ceil((maxAlt + 1) / 100) * 100), Y = (a) => bottom - (bottom - top) * a / scaleTop;
+  // tracked stretches, from the frames' track lists
+  const spans = []; let from = null;
+  for (const f of fr) {
+    const held = f.tracks.some((tr) => tr[0] === id);
+    if (held && from == null) from = f.t;
+    if (!held && from != null) { spans.push([from, f.t]); from = null; }
+  }
+  if (from != null) spans.push([from, fr[fr.length - 1].t]);
+  // at most one point per pixel of the band's width
+  const step = Math.max(1, Math.floor(fr.length / (x1 - x0))), pts = [];
+  for (let k = 0; k < fr.length; k += step) if (aloft(fr[k])) pts.push(`${X(fr[k].t).toFixed(1)},${Y(fr[k].d[i * 6 + 3]).toFixed(1)}`);
+  let svg = `<g class="alt-band">`;
+  for (const [a, b] of spans) svg += `<rect class="alt-held" x="${X(a).toFixed(1)}" y="${top}" width="${Math.max(1, X(b) - X(a)).toFixed(1)}" height="${bottom - top}"/>`;
+  svg += `<line class="alt-base" x1="${x0}" x2="${x1}" y1="${bottom}" y2="${bottom}"/>`;
+  if (pts.length > 1) svg += `<polyline class="alt-line" points="${pts.join(' ')}"/>`;
+  svg += `<text x="${x0}" y="10">${RUN_ALT.label(scaleTop)}${many ? ' · ' + RUN_ALT.wave(i + 1) : ''}</text>`;
+  if (spans.length) svg += `<text x="${x1}" y="10" text-anchor="end">${RUN_ALT.tracked}</text>`;
+  svg += `<line class="alt-now" id="alt-now" x1="${x0}" x2="${x0}" y1="${top - 2}" y2="${bottom}"/></g>`;
+  altNowX = X;
+  return { svg, height: H };
+}
+let altNowX = null;
 function drawRunTimeline() {
   const run = state.run, end = run.stats.endT, W = 1000, x0 = 8, x1 = 992, X = (t) => x0 + (x1 - x0) * t / end;
   const entered = new Set(run.drones.filter((d) => d.eeEntries > 0).map((d) => d.id)), many = run.drones.length > 1;
-  let h = `<svg viewBox="0 0 ${W} 40" aria-hidden="true"><line class="axis" x1="${x0}" y1="22" x2="${x1}" y2="22"/>`;
+  const AH = altitudeBand(run, X, x0, x1, many);
+  let h = `<svg viewBox="0 0 ${W} ${40 + AH.height}" aria-hidden="true">${AH.svg}<g transform="translate(0 ${AH.height})"><line class="axis" x1="${x0}" y1="22" x2="${x1}" y2="22"/>`;
   const stepH = end > 5 * 3600 ? 3600 : end > 2 * 3600 ? 1800 : 900;
   // with a clock time the ticks stand on round times of day, so the first one is not at the start of the run
   const first = state.clock0 == null ? 0 : (stepH - state.clock0 % stepH) % stepH;
@@ -466,7 +504,7 @@ function drawRunTimeline() {
     const tall = cls === 'al' || cls === 'cr';
     h += `<line x1="${X(e.t)}" y1="${tall ? 4 : 10}" x2="${X(e.t)}" y2="22" stroke="var(${MARK_COLOR[cls]})" stroke-width="${tall ? 2.2 : 1.4}"/>`;
   }
-  h += '</svg><label class="scrub"><input type="range" id="scrub" min="0" max="' + end + '" step="10" value="' + Math.round(state.t) + '" aria-label="Lennu aeg"></label>';
+  h += '</g></svg><label class="scrub"><input type="range" id="scrub" min="0" max="' + end + '" step="10" value="' + Math.round(state.t) + '" aria-label="Lennu aeg"></label>';
   $('track').innerHTML = '<div>' + h + '</div>';
   $('scrub').addEventListener('input', (e) => { state.t = Number(e.target.value); render(); });
 }
@@ -560,6 +598,8 @@ function render() {
   showNotice();
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);
+  const now = $('alt-now');
+  if (now && altNowX) { const x = altNowX(state.t).toFixed(1); now.setAttribute('x1', x); now.setAttribute('x2', x); }
   panel.setTime(state.t);
   hear();
 }

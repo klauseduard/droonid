@@ -46,7 +46,7 @@ export function createPanel(handlers) {
     + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
     + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
     + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
-    + '</ul><h3>Teavitused 4. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
+    + '</ul><h3>Teavitused 20. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
     + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
     + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join(''));
   $('pane-ohuteavitus').addEventListener('click', (ev) => {
