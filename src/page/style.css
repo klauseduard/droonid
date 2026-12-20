@@ -835,3 +835,9 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .prof-table td:nth-child(2),.prof-table td:nth-child(3){font-family:var(--font-mono);white-space:nowrap}
 .prof-table th.ru{color:var(--amber)}
 .prof-table th.ua{color:var(--violet)}
+.cmp.types .bar.ru-jet,.prof-sw .bar.ru-jet{fill:var(--amber);opacity:1;stroke:var(--paper);stroke-width:.6;filter:brightness(.62)}
+.cmp.types .bar.ru-s8,.prof-sw .bar.ru-s8{fill:var(--violet);opacity:.55}
+.cmp.types .gap,.prof-sw .gap{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
+.prof-sw .bar.ru{fill:var(--amber)}
+.cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)}
+.cmp.types .bar.ru-all,.prof-sw .bar.ru-all{fill:var(--amber);opacity:.45}

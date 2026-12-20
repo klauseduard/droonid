@@ -994,6 +994,11 @@ export const SOURCES = {
     "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on selle mudeli oma)",
     "u": "https://t.me/s/kpszsu"
   },
+  "kpszsuMonthly": {
+    "s": "Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026",
+    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (loendus on selle mudeli oma)",
+    "u": "https://t.me/s/kpszsu"
+  },
   "nvJet0312": {
     "s": "NV, 03.12.2026",
     "t": "NV, 03.12.2026: Why Russian jet-powered Shahed drones are difficult to intercept over Kyiv",

@@ -3,10 +3,12 @@
 //             month, with what else the sources say about it
 //   loogid    Ukraine's strikes on the Russian oil ports on the Gulf of Finland on a time axis; a click opens what each
 //             side reported
+//   tyybid    Shahed-type drones the Air Force reports destroyed each month, by type where its summaries give types
+//             (jet-powered Shahed-238 apart from August 2026); a month without a summary is drawn as an empty frame
 //
 // Invariant: every bar is one published monthly figure of MONTHLY; nothing is interpolated or estimated.
 
-import { MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
+import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
 import { setHtml } from './html.js';
 
 export function createUkraine(stage, bar, ui) {
@@ -36,6 +38,34 @@ export function createUkraine(stage, bar, ui) {
     return h + '</svg>';
   }
 
+  /** One stacked bar per month of DESTROYED: piston (or all types) below, jet above, S8000 on top; the jet share is
+   *  written above the bars that have it. A month without a summary is an empty dashed frame, never a zero bar. */
+  function drawTypes() {
+    const W = 1000, H = 380, x0 = 70, x1 = 980, y0 = 300, y1 = 40, vmax = 8000;
+    const step = (x1 - x0) / DESTROYED.length, w = step * 0.7;
+    const Y = (n) => y0 - (y0 - y1) * n / vmax;
+    const sw = { all: 'bar ru-all', piston: 'bar ru', jet: 'bar ru-jet', s8000: 'bar ru-s8', missing: 'gap' };
+    let h = `<ul class="prof-key">${UKRAINE.typeKey.map(([k, t]) => `<li><svg class="prof-sw" viewBox="0 0 22 16" aria-hidden="true"><rect class="${sw[k]}" x="1" y="2" width="20" height="12"/></svg>${t}</li>`).join('')}</ul>`;
+    h += `<svg class="cmp months types" viewBox="0 0 ${W} ${H}" role="group" aria-label="${UKRAINE.typesLabel}">`;
+    for (const n of [0, 2000, 4000, 6000, 8000]) h += `<path class="grid" d="M${x0} ${Y(n)}H${x1}"/><text class="dim" x="${x0 - 8}" y="${Y(n) + 4}" text-anchor="end">${n.toLocaleString('et-EE')}</text>`;
+    DESTROYED.forEach((r, i) => {
+      const x = x0 + i * step + (step - w) / 2;
+      let inner;
+      if (r.missing) inner = `<rect class="gap" x="0" y="${Y(2000) - y0}" width="${w}" height="${y0 - Y(2000)}"/>`;
+      else if (r.jet) {
+        const a = Y(r.piston), b = Y(r.piston + r.jet), c = Y(r.piston + r.jet + r.s8000);
+        inner = `<rect class="bar ru" x="0" y="${a - y0}" width="${w}" height="${y0 - a}"/><rect class="bar ru-jet" x="0" y="${b - y0}" width="${w}" height="${a - b}"/>`
+          + `<rect class="bar ru-s8" x="0" y="${c - y0}" width="${w}" height="${b - c}"/>`
+          + `<text class="share" x="${w / 2}" y="${c - y0 - 8}" text-anchor="middle">${Math.round(100 * r.jet / (r.jet + r.piston))} %</text>`;
+      } else { const a = Y(r.all); inner = `<rect class="bar ru-all" x="0" y="${a - y0}" width="${w}" height="${y0 - a}"/>`; }
+      inner += `<rect class="hit" x="${-(step - w) / 2}" y="${y1 - y0}" width="${step}" height="${y0 - y1}"/>`;
+      h += pickable('t' + r.month, monthLabel(r.month), inner, x, y0);
+      if (r.month.endsWith('-01')) h += `<path class="tick" d="M${x0 + i * step} ${y0}v8"/><text class="dim" x="${x0 + i * step + 4}" y="${y0 + 24}">${r.month.slice(0, 4)}</text>`;
+    });
+    h += `<path class="axis" d="M${x0} ${y0}H${x1}"/>`;
+    return h + '</svg>';
+  }
+
   /** The port strikes on a time axis from August 2025 to December 2026. */
   function drawStrikes() {
     const W = 1000, H = 250, x0 = 60, x1 = 960, AX = 125;
@@ -58,7 +88,7 @@ export function createUkraine(stage, bar, ui) {
 
   function draw() {
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
-    const body = mode === 'rynnakud' ? drawMonths() : drawStrikes();
+    const body = mode === 'rynnakud' ? drawMonths() : mode === 'tyybid' ? drawTypes() : drawStrikes();
     setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${UKRAINE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${UKRAINE.note[mode]}</p></div>`);
     for (const g of stage.querySelectorAll('[data-pick]')) {
       const go = () => ui.pick(g.dataset.pick === sel ? null : g.dataset.pick);

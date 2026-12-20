@@ -46,25 +46,72 @@ export const PORT_STRIKES = [
     src: ['mtUL1112', 'meduzaUL1112', 'errSoda1753'] }
 ];
 
+/**
+ * Shahed-type drones that Ukraine's Air Force reports destroyed or suppressed each month, from its monthly summaries on
+ * Telegram (data/airwar/kpszsu-monthly.csv; one post per month). These are the Air Force's claims of drones destroyed,
+ * not launches. all: one line for all Shahed types (to July 2026, July combined 131/136/238); piston and jet: Shahed-
+ * 131/136 and the jet-powered Shahed-238, given apart from August 2026; decoysIn: the piston line names Gerbera and
+ * Parodiya too (from October 2026); s8000: the S8000 «Banderol» line; missing: no summary was found for the month.
+ */
+export const DESTROYED = [
+  { month: '2025-01', all: 1595, post: 'https://t.me/kpszsu/27984', date: '2025-02-02' },
+  { month: '2025-02', missing: true },
+  { month: '2025-03', all: 2328, post: 'https://t.me/kpszsu/31646', date: '2025-03-30' },
+  { month: '2025-04', all: 1214, post: 'https://t.me/kpszsu/33647', date: '2025-05-01' },
+  { month: '2025-05', all: 1892, post: 'https://t.me/kpszsu/35451', date: '2025-06-01' },
+  { month: '2025-06', all: 2453, post: 'https://t.me/kpszsu/37464', date: '2025-07-01' },
+  { month: '2025-07', all: 2990, post: 'https://t.me/kpszsu/39641', date: '2025-08-01' },
+  { month: '2025-08', all: 2129, post: 'https://t.me/kpszsu/41444', date: '2025-09-01' },
+  { month: '2025-09', all: 2724, post: 'https://t.me/kpszsu/43567', date: '2025-10-01' },
+  { month: '2025-10', all: 2416, post: 'https://t.me/kpszsu/46190', date: '2025-11-01' },
+  { month: '2025-11', all: 2939, post: 'https://t.me/kpszsu/48763', date: '2025-12-01' },
+  { month: '2025-12', missing: true },
+  { month: '2026-01', all: 2725, post: 'https://t.me/kpszsu/54157', date: '2026-01-31' },
+  { month: '2026-02', all: 3238, post: 'https://t.me/kpszsu/56860', date: '2026-03-01' },
+  { month: '2026-03', missing: true },
+  { month: '2026-04', all: 4861, post: 'https://t.me/kpszsu/61145', date: '2026-05-02' },
+  { month: '2026-05', all: 5053, post: 'https://t.me/kpszsu/63683', date: '2026-06-02' },
+  { month: '2026-06', missing: true },
+  { month: '2026-07', all: 3656, post: 'https://t.me/kpszsu/71840', date: '2026-08-07' },
+  { month: '2026-08', piston: 1876, jet: 1460, decoysIn: false, s8000: 101, post: 'https://t.me/kpszsu/76361', date: '2026-09-04' },
+  { month: '2026-09', piston: 2722, jet: 1935, decoysIn: false, s8000: 86, post: 'https://t.me/kpszsu/84769', date: '2026-10-10' },
+  { month: '2026-10', piston: 4455, jet: 2688, decoysIn: true, s8000: 143, post: 'https://t.me/kpszsu/92770', date: '2026-11-03' },
+  { month: '2026-11', piston: 4177, jet: 2863, decoysIn: true, s8000: 111, post: 'https://t.me/kpszsu/103428', date: '2026-12-09' }
+];
+
 export const UKRAINE = {
   label: 'Ukraina',
   modes: [
     { id: 'rynnakud', label: 'Venemaa droonirünnakud' },
-    { id: 'loogid', label: 'Löögid Venemaa naftasadamatele' }
+    { id: 'loogid', label: 'Löögid Venemaa naftasadamatele' },
+    { id: 'tyybid', label: 'Hävitatud droonid tüüpide kaupa' }
   ],
   hint: {
     rynnakud: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa 2024. aasta jaanuarist 2026. aasta oktoobrini, Ukraina õhuväe aruannete järgi. Hilisemate kuude arve selle mudeli allikates ei ole. Klõpsa tulbal, et lugeda selle kuu kohta.',
-    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Allikad on läbi vaadatud 20. detsembril 2026; viimane löök neis on 11. detsembrist 2026. Klõpsa märgil, et lugeda, mida kumbki pool teatas.'
+    loogid: 'Selle mudeli allikates kirjeldatud Ukraina löögid Soome lahe naftasadamatele. Allikad on läbi vaadatud 20. detsembril 2026; viimane löök neis on 11. detsembrist 2026. Klõpsa märgil, et lugeda, mida kumbki pool teatas.',
+    tyybid: 'Ukraina õhuväe teatel hävitatud Shahed-tüüpi droonid kuude kaupa, 2025. aasta jaanuarist 2026. aasta novembrini. Augustist 2026 eristab õhuvägi reaktiivseid droone Shahed-238; nende osakaal on tulba kohal. Klõpsa tulbal, et näha kuu arve.',
   },
   note: {
     rynnakud: 'Arvud pärinevad Ukraina õhuväe igapäevastest aruannetest; need on kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et maist oktoobrini on arvud tegelikust väiksemad.',
-    loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.'
+    loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner, Ukraina poolelt Ukraina ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole selle mudeli jaoks sõltumatult kontrollitud.',
+    tyybid: 'Arvud pärinevad õhuväe kuukokkuvõtetest ja näitavad hävitatud, mitte välja saadetud droone. Oktoobrist 2026 on kolbmootoriga Shahedide reas ka peibutised Gerbera ja Parodija; varasemad kokkuvõtted ei ütle, millises reas peibutised olid. Nelja kuu kokkuvõtet selle mudeli otsing ei leidnud. Rakette joonisel ei ole, sest hävitatud rakettide arv ei näita, mitu raketti lasti: õhuväe kõneisiku sõnul lasti 2026. aasta oktoobris umbes 150 ballistilist raketti, kuukokkuvõtte järgi hävitati neist 11.',
   },
+  typesLabel: 'Ukraina õhuväe teatel hävitatud Shahed-tüüpi droonid kuude kaupa, 2025. aasta jaanuarist 2026. aasta novembrini',
+  typeKey: [['all', 'Shahed-tüüpi droonid kokku'], ['piston', 'kolbmootoriga Shahed-131/136 (oktoobrist koos peibutistega)'], ['jet', 'reaktiivsed Shahed-238'], ['s8000', 'S8000 «Banderol»'], ['missing', 'kokkuvõtet ei leitud']],
+  typeCard: (r) => (r.missing ? '<p>Selle kuu kokkuvõtet selle mudeli otsing ei leidnud.</p>'
+    : r.jet ? `<p>Ukraina õhuväe kuukokkuvõtte järgi hävitati sel kuul ${r.jet.toLocaleString('et-EE')} reaktiivset drooni Shahed-238 ja ${r.piston.toLocaleString('et-EE')} kolbmootoriga drooni Shahed-131/136${r.decoysIn ? ' koos peibutistega Gerbera ja Parodija' : ''}; reaktiivseid oli ${Math.round(100 * r.jet / (r.jet + r.piston))} protsenti. Lisaks teatas õhuvägi ${r.s8000} hävitatud S8000 «Banderolist».</p>`
+    : `<p>Ukraina õhuväe kuukokkuvõtte järgi hävitati sel kuul ${r.all.toLocaleString('et-EE')} Shahed-tüüpi drooni; tüüpe kokkuvõte ei erista.</p>`),
+  typePost: (r) => `Kokkuvõte avaldati ${r.date.slice(8, 10)}.${r.date.slice(5, 7)}.${r.date.slice(0, 4)}.`,
   axisLabel: 'Venemaa droonid Ukraina kohal kuude kaupa, 2024. aasta jaanuarist 2026. aasta oktoobrini',
   strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025. aasta septembrist 11. detsembrini 2026',
   monthName: ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
   monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul ISIS-e kokkuarvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
   overview: {
+    // sixty-eighth language pass
+    tyybid: { title: 'Kui suur osa Venemaa droonidest on reaktiivsed',
+      html: '<p>Ukraina õhuvägi avaldab iga kuu alguses kokkuvõtte selle kohta, mitu sihtmärki eelmisel kuul tema teatel hävitati. Augustist 2026 loetakse neis eraldi reaktiivseid droone Shahed-238: augustis oli neid 44, septembris 42, oktoobris 38 ja novembris 41 protsenti hävitatud Shahed-tüüpi droonidest. Kuna oktoobrist on kolbmootoriga Shahedide reas ka peibutised, on oktoobri ja novembri osakaalud selle mudeli hinnangul varasematest pigem väiksemad.</p>'
+        + '<p>Õhuväe hommikustes kokkuvõtetes nimetatud ründavatest droonidest kirjeldas õhuvägi selle mudeli loenduse järgi reaktiivsetena oktoobris 40 ja novembris 45 protsenti. Need kaks mõõtu ei ole samad: üks loeb öösel ründavaid droone, teine kogu kuu jooksul hävitatud droone.</p>',
+      src: ['kpszsuMonthly', 'kpszsuNight', 'upIhnat1026'] },
     rynnakud: { title: 'Venemaa sõda Ukraina vastu',
       html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. ÜRO Peaassamblee mõistis selle 2. märtsil 2022 resolutsioonis ES-11/1 hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki ja vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. Erapooletuks jäi 35 riiki.</p>'
         + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP kirjutas 2025. aasta oktoobris, et Venemaa oli alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituut ISIS on kokku arvutanud, mitu Shahed-tüüpi drooni ja peibutist oli Ukraina õhuväe aruannetes: 2025. aastal 54 538 ja 2026. aasta jaanuarist septembrini 53 335.</p>'

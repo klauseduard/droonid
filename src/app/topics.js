@@ -16,7 +16,7 @@ import { blueprintSvg } from './planform.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
 import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
 import { createDefence } from './defence.js';
-import { MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
+import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
 import { createUkraine } from './ukraine.js';
 import { CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } from '../content/photos.js';
 import { photoFigure } from './photos.js';
@@ -223,6 +223,14 @@ export function createTopics(stage, track, panel, handlers) {
         panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes[0].label}`, title: live.monthLabel(m.month),
           html: UKRAINE.monthCard(m.n) + (note ? note.html : '') + navButtons(i + 1, MONTHLY.length), src: [...(note ? note.src : []), ...UKRAINE_MONTH_SRC(m.month)] });
         bindPane({ step: (n) => pick(n === 'all' ? null : MONTHLY[Number(n) - 1].id) });
+        return;
+      }
+      const d = DESTROYED.find((x) => 't' + x.month === sel);
+      if (d) {
+        const i = DESTROYED.indexOf(d);
+        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes.find((x) => x.id === 'tyybid').label}`, title: live.monthLabel(d.month),
+          html: UKRAINE.typeCard(d) + (d.post ? `<p class="note">${UKRAINE.typePost(d)} <a href="${d.post}" target="_blank" rel="noopener">${d.post.replace('https://', '')}</a></p>` : '') + navButtons(i + 1, DESTROYED.length), src: ['kpszsuMonthly'] });
+        bindPane({ step: (n) => pick(n === 'all' ? null : 't' + DESTROYED[Number(n) - 1].month) });
         return;
       }
       const s = PORT_STRIKES.find((x) => x.id === sel);
