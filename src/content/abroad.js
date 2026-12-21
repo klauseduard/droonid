@@ -757,7 +757,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti; ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases, ja need tabasid Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused osaluses kategooriliselt tagasi.",
+    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti; ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases, ja need tabasid Poola territooriumi Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused kategooriliselt tagasi.",
     "src": [
       "star1120",
       "nfp2311",
@@ -940,7 +940,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "ru",
     "result": "hit",
-    "text": "Rumeenia eriolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
+    "text": "Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
     "src": [
       "agerpres1812",
       "euronews1912"
@@ -976,7 +976,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Moldova kaitseministeeriumi teatel plahvatas Venemaa Ukraina-vastaste rünnakute ajal Târnova küla lähedal maapinnal droon; selle päritolu ministeerium ei nimetanud. European Pravda vahendusel teatas politsei, et see oli tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.",
+    "text": "Moldova kaitseministeeriumi teatel plahvatas droon Târnova küla lähedal maapinnal ajal, mil Venemaa ründas Ukrainat; drooni päritolu ministeerium ei nimetanud. Politsei teatel, mida vahendas Ukraina väljaanne Jevropeiska Pravda, oli see tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.",
     "src": [
       "mdMod1112",
       "epMD0912"
@@ -1012,7 +1012,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "pass",
-    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi; luba see alla tulistada anti, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziątek nimetas seda Vene seiredrooniks ja teine asetäitja Paweł Zalewski ütles, et seda on raske juhuseks pidada ja et tegu oli arvatavasti tahtliku teoga.",
+    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi; drooni allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon; teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja tegu oli arvatavasti tahtliku teoga.",
     "src": [
       "cp24PL2411"
     ]
@@ -1046,7 +1046,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "dpa ja lennujaama andmetel nähti veidi enne kella 22 lennujaama kohal drooni ning kõik stardid ja maandumised peatati; lennujaam nimetas seda hiljem drooni nägemise kahtluseks. Lennuliiklus taastus umbes kell 0.30, kui lennujuhtimisteenistus DFS ohu lõppenuks kuulutas, ja aeroTELEGRAPHi enda analüüsi järgi suunati 32 saabuvat lendu ümber. Drooni päritolu ei ole teada.",
+    "text": "dpa ja lennujaama andmetel nähti veidi enne kella 22 lennujaama kohal drooni ning kõik stardid ja maandumised peatati; lennujaama hilisema teate järgi oli tegu kahtlusega, et nähti drooni. Lennuliiklus taastus umbes kell 0.30, kui lennujuhtimisteenistus DFS ohu lõppenuks kuulutas, ja aeroTELEGRAPHi enda analüüsi järgi suunati 32 saabuvat lendu ümber. Drooni päritolu ei ole teada.",
     "src": [
       "aerotelCGN2811"
     ]

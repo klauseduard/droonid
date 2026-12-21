@@ -66,14 +66,14 @@ export const PHOTOS = {
   giraffe: {
     file: 'giraffe-eesti.jpg', w: 640, h: 426, licence: 'Public domain', credit: 'U.S. Army, Alexander Watkins',
     page: 'https://commons.wikimedia.org/wiki/File:Air_Defenders_test_new_command_and_control_systems_during_Digital_Shield_1_0_in_Estonia_(9384761).jpg',
-    alt: 'Veoki kasti peal kõrgel mastil olev radariantenn hallil taeval.',
-    caption: 'Eesti radar Giraffe AMB õppusel Digital Shield 1.0 Eestis 6. novembril 2025. Õppusel katsetati uusi tehnoloogiaid, millega aktiivsete ja passiivsete andurite andmeid kiiresti Eesti juhtimis- ja teatekeskusega jagada. Foto on siin radari näitena.'
+    alt: 'Veoki kasti peal kõrgel mastil olev radariantenn halli taeva taustal.',
+    caption: 'Eesti radar Giraffe AMB õppusel Digital Shield 1.0 Eestis 6. novembril 2025. Õppusel katsetati uusi tehnoloogiaid, mille abil saab aktiivsete ja passiivsete andurite andmeid kiiresti Eesti juhtimis- ja teatekeskusega jagada. Foto on siin radari näitena.'
   },
   f35: {
     file: 'f35-amari.jpg', w: 640, h: 426, licence: 'CC BY-SA 4.0', credit: 'Hollandi kaitseministeerium', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Dutch_F-35_fighter_at_%C3%84mari_Air_Base_(20250401gtf1001).jpg',
     alt: 'Hall hävitaja seisab lennuvälja platsil.',
-    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Faili kirjelduse järgi pidasid Hollandi F-35-d nelja kuu jooksul NATO idatiival patrullides kinni 23 Vene lennukit.'
+    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Faili kirjelduse järgi tuvastasid Hollandi F-35-d nelja kuu jooksul NATO idatiival patrullides 23 Vene lennukit.'
   },
   zu23: {
     file: 'zu23-ngu.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina rahvuskaart', changed: 'resized',
@@ -82,10 +82,10 @@ export const PHOTOS = {
     caption: 'Faili kirjelduse järgi otsivad Ukraina rahvuskaardi mobiilsed rühmad Vene droone; 21. detsember 2023. Foto on siin õhutõrjekahuri näitena.'
   },
   irist: {
-    file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe lääne väejuhatus', changed: 'resized',
+    file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe väejuhatus «Lääs»', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Ukr_af_iris-t_slm_kills.jpg',
     alt: 'Rohelise sõiduki küljel on read valgeid rakettide, tiibrakettide ja droonide siluette.',
-    caption: 'Ukraina õhuväe piirkondliku väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi näitab sõiduk oma allatulistamiste arvu. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
+    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi näitab sõiduk oma allatulistamiste arvu. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
   },
   merops: {
     file: 'merops-start.jpg', w: 640, h: 457, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',

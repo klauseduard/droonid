@@ -412,7 +412,7 @@ export const LEGEND = [
   ['ab-ru', 'Vene tüüpi droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
   ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart regioon laht'],
-  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, teavituseta', 'kaart regioon laht'],
+  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, ohuteavituseta', 'kaart regioon laht'],
   ['inc-pass', 'juhtum: sisenes Eesti õhuruumi ja lahkus', 'kaart regioon laht'],
   ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart regioon laht']
 ];

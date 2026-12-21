@@ -127,7 +127,7 @@ export const SOURCES = {
     "u": "https://en.wikipedia.org/wiki/Violations_of_non-combatant_airspace_during_the_Russo-Ukrainian_war_(2022%E2%80%93present)"
   },
   "upUL": {
-    "t": "Ukrainska Pravda, 31.03.2026: Drones attack Russia’s Leningrad Oblast again, damage at port of Ust-Luga recorded",
+    "t": "Ukrajinska Pravda, 31.03.2026: Drones attack Russia’s Leningrad Oblast again, damage at port of Ust-Luga recorded",
     "u": "https://www.pravda.com.ua/eng/news/2026/03/31/8027936/"
   },
   "tassQ1": {
@@ -229,7 +229,7 @@ export const SOURCES = {
     "u": "https://en.wikipedia.org/wiki/Gerbera_(drone)"
   },
   "gerbera2": {
-    "t": "Ukrainska Pravda, 02.11.2026: Defence Intelligence reveals upgraded Gerbera drone",
+    "t": "Ukrajinska Pravda, 02.11.2026: Defence Intelligence reveals upgraded Gerbera drone",
     "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060813/"
   },
   "geran5": {
@@ -290,8 +290,8 @@ export const SOURCES = {
     "u": "https://armyinform.com.ua/en/2026/03/09/200-drones-per-day-ukrainian-company-reveals-production-scale-of-long-range-strike-systems/"
   },
   "upFP": {
-    "s": "Ukrainska Pravda, 30.10.2026",
-    "t": "Ukrainska Pravda (Reutersi vahendusel), 30.10.2026: Fire Point claims to have found workaround to strike targets in Russia without Starlink",
+    "s": "Ukrajinska Pravda, 30.10.2026",
+    "t": "Ukrajinska Pravda (Reutersi vahendusel), 30.10.2026: Fire Point claims to have found workaround to strike targets in Russia without Starlink",
     "u": "https://www.pravda.com.ua/eng/news/2026/10/30/8060568/"
   },
   "errNewsGNSS": {
@@ -355,8 +355,8 @@ export const SOURCES = {
     "u": "https://www.kyivpost.com/post/65428"
   },
   "upFP1": {
-    "s": "Ukrainska Pravda, 18.06.2026",
-    "t": "Ukrainska Pravda, 18.06.2026: Ukrainian defence company Fire Point presents upgraded FP-1/2 drones with extended range",
+    "s": "Ukrajinska Pravda, 18.06.2026",
+    "t": "Ukrajinska Pravda, 18.06.2026: Ukrainian defence company Fire Point presents upgraded FP-1/2 drones with extended range",
     "u": "https://www.pravda.com.ua/eng/news/2026/06/18/8039970/"
   },
   "huttonFP1": {
@@ -1040,8 +1040,8 @@ export const SOURCES = {
     "u": "https://war-sanctions.gur.gov.ua/en/page-s8000-banderol"
   },
   "upS8000": {
-    "s": "Ukrainska Pravda, 12.05.2025",
-    "t": "Ukrainska Pravda, 12.05.2025: Ukrainian intelligence reveals details about new Russian missile Banderol used to attack Ukraine",
+    "s": "Ukrajinska Pravda, 12.05.2025",
+    "t": "Ukrajinska Pravda, 12.05.2025: Ukrainian intelligence reveals details about new Russian missile Banderol used to attack Ukraine",
     "u": "https://www.pravda.com.ua/eng/news/2025/05/12/7511859/"
   },
   "twzS8000": {
@@ -1050,8 +1050,8 @@ export const SOURCES = {
     "u": "https://www.twz.com/air/new-small-russian-cruise-missile-captured-by-ukraine-intelligence"
   },
   "upS8000b": {
-    "s": "Ukrainska Pravda, 17.08.2026",
-    "t": "Ukrainska Pravda, 17.08.2026: The Banderol: the US$100,000 \"missile spam\" Russia is using to terrorise Odesa",
+    "s": "Ukrajinska Pravda, 17.08.2026",
+    "t": "Ukrajinska Pravda, 17.08.2026: The Banderol: the US$100,000 \"missile spam\" Russia is using to terrorise Odesa",
     "u": "https://www.pravda.com.ua/eng/news/2026/08/18/8049219/"
   },
   "milDanT": {
@@ -1120,8 +1120,8 @@ export const SOURCES = {
     "u": "https://www.army.md/en/press-releases/two-incidents-unauthorized-overflight-national-airspace-recorded-between-december-1"
   },
   "epMD0912": {
-    "s": "European Pravda, 09.12.2026",
-    "t": "European Pravda, 09.12.2026: Police say drone that crashed in Moldova is Russian Geran",
+    "s": "Jevropeiska Pravda, 09.12.2026",
+    "t": "Jevropeiska Pravda, 09.12.2026: Police say drone that crashed in Moldova is Russian Geran",
     "u": "https://www.eurointegration.com.ua/eng/news/2026/12/9/7251754/"
   },
   "observator1912": {
@@ -1190,8 +1190,8 @@ export const SOURCES = {
     "u": "https://kapo.ee/sites/default/files/content_page_attachments/aastaraamat-2025-2026.pdf"
   },
   "upIhnat1026": {
-    "s": "Ukrainska Pravda, 02.11.2026",
-    "t": "Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones and around 150 ballistic missiles against Ukraine in October",
+    "s": "Ukrajinska Pravda, 02.11.2026",
+    "t": "Ukrajinska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones and around 150 ballistic missiles against Ukraine in October",
     "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060826/"
   },
   "ohchrEnergy0626": {
@@ -1291,12 +1291,12 @@ export const SOURCES = {
   },
   "errSoda1743": {
     "s": "ERR, 02.12.2026",
-    "t": "ERR, 02.12.2026: Sõja 1743. päev (Ukrainska Pravda vahendusel)",
+    "t": "ERR, 02.12.2026: Sõja 1743. päev (Ukrajinska Pravda vahendusel)",
     "u": "https://www.err.ee/1610212708/soja-1743-paev-harkivis-hukkus-venemaa-runnakus-vahemalt-kuus-inimest"
   },
   "errSoda1749": {
     "s": "ERR, 08.12.2026",
-    "t": "ERR, 08.12.2026: Sõja 1749. päev (Ukrainska Pravda vahendusel)",
+    "t": "ERR, 08.12.2026: Sõja 1749. päev (Ukrajinska Pravda vahendusel)",
     "u": "https://www.err.ee/1610218252/soja-1749-paev-zelenski-kutsus-liitlasi-ules-vene-rakette-ukraina-kohal-alla-tulistama"
   },
   "iaeaGov2511": {
@@ -1800,13 +1800,13 @@ export const SOURCES = {
     "u": "https://www.themoscowtimes.com/2026/05/01/russia-fired-record-number-of-drones-at-ukraine-in-april-afp-analysis-a92664"
   },
   "up0709": {
-    "s": "Ukrainska Pravda, 09.07.2025",
-    "t": "Ukrainska Pravda, 09.07.2025: Biggest attack since full-scale invasion began: Russia launches over 740 drones and missiles on Ukraine",
+    "s": "Ukrajinska Pravda, 09.07.2025",
+    "t": "Ukrajinska Pravda, 09.07.2025: Biggest attack since full-scale invasion began: Russia launches over 740 drones and missiles on Ukraine",
     "u": "https://www.pravda.com.ua/eng/news/2025/07/09/7520862/"
   },
   "up0907": {
-    "s": "Ukrainska Pravda, 07.09.2025",
-    "t": "Ukrainska Pravda, 07.09.2025: New drone record: Russia launches over 800 UAVs and 13 missiles on Ukraine, 751 targets downed",
+    "s": "Ukrajinska Pravda, 07.09.2025",
+    "t": "Ukrajinska Pravda, 07.09.2025: New drone record: Russia launches over 800 UAVs and 13 missiles on Ukraine, 751 targets downed",
     "u": "https://www.pravda.com.ua/eng/news/2025/09/07/7529693/"
   },
   "mil948": {
@@ -1825,8 +1825,8 @@ export const SOURCES = {
     "u": "https://united24media.com/war-in-ukraine/ukraine-neutralizes-nearly-5000-russian-shahed-drones-in-october-general-staff-says-24013"
   },
   "upIhnat": {
-    "s": "Ukrainska Pravda, 02.11.2026",
-    "t": "Ukrainska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones against Ukraine in October",
+    "s": "Ukrajinska Pravda, 02.11.2026",
+    "t": "Ukrajinska Pravda, 02.11.2026: Russia launched over 4,000 jet-powered drones against Ukraine in October",
     "u": "https://www.pravda.com.ua/eng/news/2026/11/02/8060826/"
   },
   "hrmmuJan26": {
@@ -1835,8 +1835,8 @@ export const SOURCES = {
     "u": "https://ukraine.un.org/en/310140-energy-attacks-amid-unusually-harsh-winter-are-exposing-ukraine%E2%80%99s-civilians-extreme-hardship"
   },
   "zel0628": {
-    "s": "Ukrainska Pravda, 28.06.2026",
-    "t": "Ukrainska Pravda, 28.06.2026: Zelenskyy: “Long-range sanctions” hit two more Russian oil refineries",
+    "s": "Ukrajinska Pravda, 28.06.2026",
+    "t": "Ukrajinska Pravda, 28.06.2026: Zelenskyy: “Long-range sanctions” hit two more Russian oil refineries",
     "u": "https://www.pravda.com.ua/eng/news/2026/06/28/8041449/"
   },
   "kp59997": {
@@ -1845,8 +1845,8 @@ export const SOURCES = {
     "u": "https://www.kyivpost.com/post/59997"
   },
   "up0325": {
-    "s": "Ukrainska Pravda, 25.03.2026",
-    "t": "Ukrainska Pravda, 25.03.2026: Drone attack on Leningrad Oblast in Russia sparks fire at major Baltic port",
+    "s": "Ukrajinska Pravda, 25.03.2026",
+    "t": "Ukrajinska Pravda, 25.03.2026: Drone attack on Leningrad Oblast in Russia sparks fire at major Baltic port",
     "u": "https://www.pravda.com.ua/eng/news/2026/03/25/8027045/"
   },
   "mt0901": {
@@ -1870,8 +1870,8 @@ export const SOURCES = {
     "u": "https://mod.gov.ua/en/explainers/brave1-ukraine-defense-tech-cluster"
   },
   "up0223": {
-    "s": "Ukrainska Pravda, 23.02.2026",
-    "t": "Ukrainska Pravda, 23.02.2026: Interceptor drones down one in three Russian drones – Ukraine’s Air Force",
+    "s": "Ukrajinska Pravda, 23.02.2026",
+    "t": "Ukrajinska Pravda, 23.02.2026: Interceptor drones down one in three Russian drones – Ukraine’s Air Force",
     "u": "https://www.pravda.com.ua/eng/news/2026/02/23/8022299/"
   },
   "lvAlert": {
@@ -2025,8 +2025,8 @@ export const SOURCES = {
     "u": "https://kyivindependent.com/russian-military-icebreaker-damaged-in-unprecedented-baltic-sea-drone-strike-ukraine-claims"
   },
   "upKron": {
-    "s": "Ukrainska Pravda, 03.06.2026",
-    "t": "Ukrainska Pravda, 03.06.2026: Ukraine's Unmanned Systems Forces and Security Service hit Russian missile-carrying corvette in Kronstadt",
+    "s": "Ukrajinska Pravda, 03.06.2026",
+    "t": "Ukrajinska Pravda, 03.06.2026: Ukraine's Unmanned Systems Forces and Security Service hit Russian missile-carrying corvette in Kronstadt",
     "u": "https://www.pravda.com.ua/eng/news/2026/06/3/8037562/"
   },
   "milMorozov": {

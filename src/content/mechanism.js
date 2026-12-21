@@ -84,7 +84,7 @@ export const DRIFT = {
   // states that condition; the model does not simulate wind; the Finnish police named jamming and weather
   windSlider: 'Külgtuul',
   windResult: (ms, a, b) => (ms === 0 ? 'Tuulevaikse ilmaga ei vii tuul drooni kõrvale.'
-    : `Kui droon arvestab oma asukohta ainult suuna ja kiiruse järgi, viib külgtuul ${ms} m/s drooni lisaks 100 kilomeetri järel ${a} km ja 300 kilomeetri järel ${b} km kõrvale.`),
+    : `Kui droon arvutab oma asukoha ainult suuna ja kiiruse järgi, viib külgtuul ${ms} m/s drooni lisaks 100 kilomeetri järel ${a} km ja 300 kilomeetri järel ${b} km kõrvale.`),
   windNote: 'Tuule arvutus eeldab kiirust 150 km/h, mis on samuti mudeli oletus. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi mõjutasid Soomes alla kukkunud droonide eksimist satelliitnavigatsiooni segamine ja ilm. Selle mudeli näidislennud tuult ei arvesta.',
   note: (sigma, demo, kmh) => `Arvutus eeldab, et suunaviga on kogu aeg sama suur; tegelik viga sõltub andurist ja ilmast. Mudel kasutab segamise ajal suunaviga, mille tüüpiline suurus on ${sigma}°, ja näidislennus «Segamine» on see ${demo}°. Kiirusel ${kmh} km/h läbib droon 100 kilomeetrit ${Math.round(100 / kmh * 60)} minutiga. Mõlemad suunavea suurused on mudeli oletused.`
 };
