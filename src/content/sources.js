@@ -959,6 +959,16 @@ export const SOURCES = {
     "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026",
     "u": "https://t.me/Aksenov82/10286"
   },
+  "kiFP7": {
+    "s": "Kyiv Independent, 22.12.2026",
+    "t": "Kyiv Independent, 22.12.2026: Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says",
+    "u": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  },
+  "cp24FP7": {
+    "s": "CP24 (AP), 22.12.2026",
+    "t": "CP24 (AP), 22.12.2026: Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
+    "u": "https://www.cp24.com/news/world/2026/12/22/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-made-ballistic-missile/"
+  },
   "rusiIskander": {
     "s": "RUSI, 18.11.2025",
     "t": "RUSI, 18.11.2025: Iskander: An Improved Russian Missile Tests Ukraine’s Air Defence",
