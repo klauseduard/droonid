@@ -52,7 +52,7 @@ export const UA_STRIKES = [
     id: 'tatarstan', days: 16, label: 'Tatarstan', path: [[35.4, 50.55], [43.0, 54.3], [49.0, 55.75]],
     title: 'Tatarstan: Ukraina droonid',
     html: `<p>${named('Tatarstani', 16)} Ukraina kindralstaabi teatel tabati ööl vastu 15. novembrit kaht Nižnekamski ettevõtet ja 19. novembril Kaleikino naftapumbajaama Almetjevski lähedal. Mediazona andmetel ütles Nižnekamski linnapea, et droonid ründasid linna tööstuspiirkonda. The Moscow Timesi andmetel ei ole ametivõimud Kaleikino kohta midagi öelnud.</p>`
-      + '<p>Jelabuga lähedal Alabuga erimajandustsoonis on USA uurimiskeskuse CSIS andmetel avatud allikate järgi suur Geran-1 ja Geran-2 droonide tootmiskoht; teadete järgi toodab see üle 5500 drooni kuus.</p>',
+      + '<p>USA uurimiskeskus CSIS kirjutas avatud allikatele tuginedes, et Jelabuga lähedal Alabuga erimajandustsoonis asub suur tootmiskoht, kus valmistatakse droone Geran-1 ja Geran-2. Teadete järgi valmib seal üle 5500 drooni kuus.</p>',
     src: ['modRu', 'gs42911', 'gs42955', 'zonaNizhnekamsk', 'mtKaleikino', 'csisYelabuga']
   }),
   arrow({
@@ -71,7 +71,7 @@ export const UA_STRIKES = [
   arrow({
     id: 'perm', days: 10, label: 'Permi krai', path: [[33.9, 51.55], [45.0, 56.5], [56.1, 57.9]],
     title: 'Permi krai: Ukraina droonid',
-    html: `<p>${named('Permi kraid', 10)} Ukraina kindralstaabi teatel tabati 23. novembril koos Venemaal tegutseva vastupanuliikumisega «Tšornaja Iskra» Lukoili Permi naftatöötlemistehast. Novaja Gazeta Europe andmetel teatas Permi krai kuberner Ukraina droonide rünnakust.</p>`,
+    html: `<p>${named('Permi kraid', 10)} Ukraina kindralstaabi teatel tabasid väed 23. novembril Lukoili Permi naftatöötlemistehast ja rünnakus osales ka Venemaal tegutsev vastupanuliikumine «Tšornaja Iskra». Novaja Gazeta Europe andmetel teatas Permi krai kuberner Ukraina droonide rünnakust.</p>`,
     src: ['modRu', 'gs42981', 'ngPerm']
   }),
   arrow({

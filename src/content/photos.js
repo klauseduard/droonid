@@ -41,7 +41,7 @@ export const PHOTOS = {
     file: 'shahed-politsei.jpg', w: 640, h: 481, licence: 'CC BY 4.0', credit: 'Ukraina riiklik politsei', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Shahed_drone_in_Dnipropetrovsk_Oblast_(2024-02-09)_01.jpg',
     alt: 'Peaaegu terve valge kolmnurkse tiivaga droon lebab öösel kuivas rohus; taga on sõdur.',
-    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136), mille õhutõrje Ukraina politsei teatel Dnipropetrovski oblastis alla tõi, 9. veebruaril 2024. Demineerijad kavatsesid lõhkepea eemaldada ja kahjutuks teha ning ülejäänu uurimiseks saata.'
+    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136) Dnipropetrovski oblastis 9. veebruaril 2024. Ukraina politsei teatel tulistas selle alla õhutõrje. Demineerijad kavatsesid lõhkepea eemaldada ja kahjutuks teha ning ülejäänu uurimiseks saata.'
   },
   shahed: {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
@@ -103,7 +103,7 @@ export const PHOTOS = {
     file: 'hornet.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Marine Corps, Dominic Romero',
     page: 'https://commons.wikimedia.org/wiki/File:Missile-armed_McDonnell_Douglas_FA-18C_Hornet_of_VMFA-323_in_flight_off_Southern_California_on_6_March_2019_(190306-M-WI555-0324).JPG',
     alt: 'Hävitaja altvaade kaldes lennul mere kohal; tiibade all ja tiivaotstes on rida rakette.',
-    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul Lõuna-California ranniku lähedal 6. märtsil 2019. Foto on siin rakettide AIM-9 ja AIM-120 näitena; hävitaja ise ei ole F-16. Wikimedia Commonsi kirjelduse järgi on see relvastatud kümne AIM-120 AMRAAM-i ja kahe AIM-9X Sidewinderiga.'
+    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul Lõuna-California ranniku lähedal 6. märtsil 2019. Faili kirjelduse järgi on see relvastatud kümne AIM-120 AMRAAM-i ja kahe AIM-9X Sidewinderiga. Foto on siin rakettide AIM-9 ja AIM-120 näitena. Hävitaja ise ei ole F-16.'
   },
   piorun: {
     file: 'piorun.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Davide Dalla Massara',
