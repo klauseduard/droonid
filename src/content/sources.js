@@ -781,12 +781,12 @@ export const SOURCES = {
   },
   "kpszsu": {
     "s": "Ukraina õhuvägi, 1.10.–30.11.2026",
-    "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on selle mudeli oma)",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on tehtud selle ülevaate jaoks)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsuTrack": {
     "s": "Ukraina õhuvägi, reaalajas teated 1.10.–30.11.2026",
-    "t": "Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on selle mudeli oma)",
+    "t": "Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on tehtud selle ülevaate jaoks)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsu87296": {
@@ -896,12 +896,12 @@ export const SOURCES = {
   },
   "modRu": {
     "s": "Venemaa kaitseministeerium, 1.10.–30.11.2026",
-    "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)",
+    "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on tehtud selle ülevaate jaoks)",
     "u": "https://t.me/s/mod_russia"
   },
   "modRuWeekly": {
     "s": "Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026",
-    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma",
+    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel (nädalakokkuvõtete arvud on selle ülevaate jaoks kokku liidetud)",
     "u": "https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/"
   },
   "unga73194": {
@@ -959,6 +959,16 @@ export const SOURCES = {
     "t": "Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026",
     "u": "https://t.me/Aksenov82/10286"
   },
+  "kiFP7": {
+    "s": "Kyiv Independent, 22.12.2026",
+    "t": "Kyiv Independent, 22.12.2026: Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says",
+    "u": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  },
+  "cp24FP7": {
+    "s": "CP24 (AP), 22.12.2026",
+    "t": "CP24 (AP), 22.12.2026: Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
+    "u": "https://www.cp24.com/news/world/2026/12/22/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-made-ballistic-missile/"
+  },
   "rusiIskander": {
     "s": "RUSI, 18.11.2025",
     "t": "RUSI, 18.11.2025: Iskander: An Improved Russian Missile Tests Ukraine’s Air Defence",
@@ -991,12 +1001,12 @@ export const SOURCES = {
   },
   "kpszsuNight": {
     "s": "Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026",
-    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on selle mudeli oma)",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on tehtud selle ülevaate jaoks)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsuMonthly": {
     "s": "Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026",
-    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (loendus on selle mudeli oma)",
+    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (Shahed-238 osakaalud on arvutatud selle ülevaate jaoks)",
     "u": "https://t.me/s/kpszsu"
   },
   "nvJet0312": {

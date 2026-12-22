@@ -29,11 +29,11 @@ export const QUESTIONS = {
     { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
     { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
     { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
-    { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mai Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
+    { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mail Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
     { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide ja Poola kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
     { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus'] },
-    { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väide, et Balti riigid avasid õhuruumi, kuidas see muutus ja millised olid vastused.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
-    { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ühegi Vene drooni viibimist Eesti õhuruumis ei ole selle mudeli allikate järgi kinnitatud. Lätti, Leetu, Soome ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
+    { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väidetest, et Balti riigid avasid oma õhuruumi Venemaa ründamiseks. Väited ja vastused neile kronoloogilises järjekorras.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
+    { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ülevaate koostamisel ei leitud kinnitust, et mõni Vene droon oleks olnud Eesti õhuruumis. Lätti, Leetu, Soome ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
     { q: 'Mis droonid need on?', t: 'Ülesanded, suurused, joonised ja võrdlus.', tag: 'joonis', go: ['data-topic', 'tyybid'] }
   ],
   bg: {
@@ -64,7 +64,7 @@ export const ALERT_SMS = {
 export const CONTENTS = {
   link: 'Sisukord',
   title: 'Sisukord',
-  intro: 'Kõik vaated ühes loendis. Linnuke näitab vaateid, mida oled selles brauseris juba avanud.',
+  intro: 'Kõik vaated ühes loendis. Linnukesega on märgitud vaated, mida oled selles brauseris juba avanud.',
   seen: 'avatud',
   close: 'Sulge',
   back: '‹ Tagasi',
@@ -72,7 +72,7 @@ export const CONTENTS = {
 };
 
 export const LANDING = {
-  lede: 'Venemaa sihtmärke ründavad Ukraina droonid on eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa segamise tõttu.',
+  lede: 'Kaitseväe hinnangul on Venemaa sihtmärke ründavaid Ukraina droone Eesti õhuruumi sattunud peamiselt Venemaa elektroonilise segamise tagajärjel.',
   about: 'Projektist',
   gestures: {
     'CooperativeGesturesHandler.MobileHelpText': 'Kaardi liigutamiseks kasuta kahte sõrme',
@@ -88,12 +88,12 @@ export const LANDING = {
  */
 export const BRIDGE = {
   euroopa: '',
-  ukrainaMap: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu; kaart näitab, milliste Ukraina oblastite kohal teatas Ukraina õhuvägi Venemaa droonidest ja rakettidest ning milliste Venemaa piirkondade kohal teatas Venemaa kaitseministeerium Ukraina droonide allatulistamisest.',
+  ukrainaMap: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu. Kaart näitab, milliste Ukraina oblastite kohal oli Ukraina õhuväe teatel Venemaa droone ja rakette ning milliste Venemaa piirkondade kohal tulistati Venemaa kaitseministeeriumi teatel alla Ukraina droone.',
   sees: 'Siin on samad näidislennud, mis näitavad kaardil, kuidas droon võib Eesti õhuruumi eksida, nüüd drooni seest vaadatuna.',
   ukrainaTopic: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu; siin on selle õhusõja ulatus kuude kaupa.',
   lt2609: 'See juhtum on siin võrdluseks: drooni tulistas alla Balti õhuturbe hävitaja, nagu 19. mail Eesti kohal.',
   // the reconstruction's own last sentence, moved to the top, where a reader who stops early still sees it
-  lt2507: 'See on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selles võib olla lõhkeainet.'
+  lt2507: 'See juhtum on siin võrdluseks: madalal lendavat drooni on raske näha, kelle oma see ka ei oleks, ja selles võib olla lõhkeainet.'
 };
 export const bridge = (key) => (BRIDGE[key] ? `<p class="bridge">${BRIDGE[key]}</p>` : '');
 
@@ -102,10 +102,10 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis nähtud lennujaamade ja sõjaväebaaside kohal droone, mille päritolu ei ole kindlaks tehtud. Need on kaardil eraldi märgiga.</p>
-<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk; värv näitab päritolu nagu droonidel.</p>
+<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
-      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 19. detsembrist 2026; Wikipedia koondloendid on läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
+      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 19. detsembrist 2026. Wikipedia koondartiklid on läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
@@ -114,8 +114,8 @@ export const VIEWS = {
     // that the questions begin on the panel's first screen of a laptop and one short swipe down on a phone
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise segamise tõttu.</p>
 ${questionList()}
-<p>Kaitseminister kirjutas 2026. aasta novembri ja detsembri vahetusel, et sel aastal on Eesti õhuruumi sisenenud 39 Ukraina drooni kaheteistkümnel päeval, enamik vaid minutiteks, ja kuus neist on kukkunud Eesti territooriumile. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
-<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leidnud selle mudeli otsing avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Kalendris on selle mudeli allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Kaitseminister kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
+<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseministri postitus. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
@@ -123,28 +123,28 @@ ${questionList()}
   },
   ukraina: {
     title: 'Ukraina ja Venemaa',
-    html: `<p>Hall värv näitab okupeeritud ala. See on joonistatud nende asulate põhjal, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle mudeli arvutuse järgi on see umbes 20 protsenti Ukraina territooriumist. Katkendjoon näitab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Ikoonid näitavad õhusõjaga seotud paiku. Klõpsa ikoonil, ringil või alal, et lugeda lähemalt.</p>
+    html: `<p>Hall värv tähistab okupeeritud ala. See on joonistatud nende asulate põhjal, mis on VIINA andmebaasi järgi Venemaa kontrolli all. Selle ülevaate jaoks tehtud arvutuse järgi on see umbes 20 protsenti Ukraina territooriumist. Katkendjoon tähistab Krimmi, mille Venemaa annekteeris 2014. aastal, ja nelja oblastit, mille annekteerimisest Venemaa teatas 2022. aastal. Ikoonidega on märgitud õhusõjaga seotud paigad. Klõpsa ikoonil, ringil või alal, et lugeda lähemalt.</p>
 <h3>Väljaspool kaarti</h3>
 <p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
-<p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis; Ukraina ametlikku kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud ja Liibüa Tripoli valitsus eitab kokkulepet. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
+<p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis. Ukraina ametlikku kinnitust sellele ei leitud. Liibüa Tripoli valitsuse kaitseministeerium eitab, et Misrata baasi kohta on sõlmitud kokkulepe. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
 <p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
     src: ['viina', 'pbs1012', 'kiSpider', 'meduzaSpider', 'ifxBenghazi', 'apBenghazi', 'cnnAfrica', 'le360Libya', 'ifxMfaMali']
   },
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
-    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit: kiirusel 150 km/h kestab see lend ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi järeldab neid suundi Venemaa õhutõrjepositsioonide paigutusest ja õhuhäirete järjestusest: nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
+    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Ukraina lähimast punktist on Ust-Lugani umbes 860 kilomeetrit. Kui droon lendab 150 km/h, kulub tal selleks ligi kuus tundi.</p>
+<p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi on need suunad järeldanud sellest, kus on Venemaa õhutõrjepositsioonid ja millises järjekorras antakse õhuhäireid. Nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust ülevaate koostamisel ei leitud. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on kantud üle kaitseväe avaldatud jooniselt «Drooniintsidendid 2026»; ülekandmine on ligikaudne. Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+      + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on ligikaudselt üle kantud kaitseväe avaldatud jooniselt «Drooniintsidendid 2026». Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
         'Läbimängudes lisab mudel katkendringi ka Ust-Luga ja Primorski ümber. See sihtmärkide lähikaitse on mudeli oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Joonise läänepoolseim ring asub Valgevenes; seal droone mudelis ainult segatakse, kuid ei tabata.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
     title: 'Miks radar ei näe ja miks ei tulistata',
-    html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti, paremal Venemaa; droon põikab mõneks minutiks üle piiri.</p>
-<p>Vaade vastab kahele küsimusele: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool «Radar» või «Kahur». Ülal on maastik ruumiliselt, all joonis, mis küsimust selgitab. Sammud näitavad peamisi olukordi; seejärel saab liugureid ise liigutada.</p>
-<p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõige näitab maad radarist drooni suunas; selle kõrgus on meetrites ja kaugus kilomeetrites, nii et kõrgused paistavad venitatuna. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale.</p>
+    html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti ja paremal Venemaa. Droon põikab mõneks minutiks üle piiri.</p>
+<p>Vaade vastab kahele küsimusele: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool «Radar» või «Kahur». Ülal on maastiku ruumiline vaade ja all joonis, mis küsimust selgitab. Sammud näitavad peamisi olukordi; seejärel saab liugureid ise liigutada.</p>
+<p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõikel on maapind radarist drooni suunas. Kõrgus on joonisel meetrites ja kaugus kilomeetrites, seega on kõrgused välja venitatud. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale.</p>
 <p><b>Kahur</b> ei tulista Venemaa poole. Peale selle kukub kõik õhku lastu lõpuks alla: mürsk, mis drooni ei taba, lendab edasi laskeulatuse piirini. Kui see koht on küla lähedal, ei tulistata mudelis selles suunas. Plaanil on keelatud suunad viirutatud, külgvaade näitab mürsu teekonda.</p>
 <p>Ruumilises vaates on kõrgused ja maakera kumerus 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha.</p>` + SENSORS_MORE,
     after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
@@ -200,9 +200,9 @@ export const SCENARIOS = [
     src: ['herem'] },
   { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [22.6, 53.4, 29.4, 59.3], pitch: 20 }, speed: 300, start: 0,
     title: '11. november, Krabi',
-    html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnast Eesti õhuruumi. Kaitseministri sõnul oli droon seal väga lühikest aega ja liikus Venemaa suunas. Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.</p>
+    html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnast Eesti õhuruumi. Kaitseministri sõnul oli droon seal väga lühikest aega ja liikus Venemaa suunas. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust.</p>
 <p>Leedu kohal püüdsid liitlaste hävitajad drooni alla tulistada. Wikipedia koondloendi järgi tulistas Itaalia hävitaja Biržai lähedal raketi, mis ei tabanud. Eesti kohal olid Türgi hävitajad õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ühtegi drooni alla ei tulistatud: kaitseministri sõnul ei olnud droonid kohas, kus neid oleks saanud ohutult alla tulistada, sest Venemaa piiri lähedal oleks tulistamine tähendanud laskmist Venemaa territooriumile.</p>
-<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad; mudeli reeglid siin midagi ei arvuta. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Drooni edasist lendu Eesti allikad ei kirjelda. Wikipedia koondloendi järgi jõudis droon Venemaa õhuruumi; kukkumisest ei teata ükski allikas, mida mudeli koostamisel loeti.</p>`
+<p>Rekonstruktsioon näitab ainult seda, mida allikad kirjeldavad; mudeli reeglid siin midagi ei arvuta. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Drooni edasist lendu Eesti allikad ei kirjelda. Wikipedia koondloendi järgi jõudis droon Venemaa õhuruumi; teateid kukkumisest ülevaate koostamisel ei leitud.</p>`
       + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike viibimine, liikumine Venemaa suunas, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus (Druskininkai, Marijampolė, Kaunas, Panevėžys, Pasvalys), Itaalia hävitaja rakett ja ohuteavitus kaheksas maakonnas: Wikipedia koondartiklid, mis viitavad LRT ja ERR-i teadetele.',
         'Teekonna täpne kulg linnade vahel ning Lätis ja Eestis. Kiirus 400 km/h on valitud kaitseväe nimetatud vahemikust 250–600 km/h, sest see sobib lühikese viibimisega; kiirusel 150 km/h kestaks ülelend 19 minutit. Hävitajate ooteala asukoht. Ohuteavituse algusaega allikad ei anna; kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
     src: ['herem', 'err1111', 'wBalt', 'wList'] },
@@ -219,7 +219,7 @@ export const SCENARIOS = [
     title: '15. september, Leedu',
     html: `<p>Ööl vastu 15. septembrit 2026 tulistas liitlaste hävitaja esimest korda drooni alla ka Leedu kohal. Enne keskööd märkasid Leedu radarid Valgevene poolt lähenevat objekti. See lendas Vilniusest lõuna poolt mööda, üle Lentvarise ja Trakai rajooni, ning jõudis Kaišiadoryse rajooni lõunaossa Kaunase veehoidla lähedale. Umbes kell 0.20 tabas seda Pratkūnai küla juures Šiauliaist õhku tõusnud Itaalia hävitaja Eurofighter rakett. Leedu riikliku kriisijuhtimiskeskuse juhi sõnul kestis kõik umbes pool tundi.</p>
 <p>Rusudest leiti lõhkeaine, mis tehti kahjutuks. Kannatanutest ega kahjust ei teatatud. Droon kukkus põllule mõne kilomeetri kaugusel Kruonise pumphüdroelektrijaamast; Leedu õhuväe ülema sõnul ei ole andmeid, et droon oleks olnud suunatud elektrijaama pihta.</p>
-<p>Kelle droon see oli? Leedu presidendi sõnul oli see esialgsetel andmetel Gerbera-tüüpi ja tõenäoliselt Vene droon, mis oli mõeldud Ukraina vastu ja mille Ukraina elektroonilise võitluse vahendid kursilt kõrvale viisid. Samal päeval ütles president ka, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult, et hoida ühiskonda pinges. Leedu kaitseminister kinnitas 17. septembril, et droon oli Vene oma ja selle sihtmärk oli Ukrainas; peaminister ütles samal päeval, et selgust veel ei ole. Uurimise lõpptulemust ei olnud mudeli koostamise ajaks avaldatud.</p>
+<p>Kelle droon see oli? Leedu presidendi sõnul oli see esialgsetel andmetel Gerbera-tüüpi ja tõenäoliselt Vene droon, mis oli mõeldud Ukraina vastu ja mille Ukraina elektroonilise võitluse vahendid kursilt kõrvale viisid. Samal päeval ütles president ka, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult, et hoida ühiskonda pinges. Leedu kaitseminister kinnitas 17. septembril, et droon oli Vene oma ja selle sihtmärk oli Ukrainas; peaminister ütles samal päeval, et selgust veel ei ole. Uurimise lõpptulemust ei olnud ülevaate koostamise ajaks avaldatud.</p>
 <p>Nagu 19. mail Eestis, tulistati ka siin alles siis, kui hävitaja oli sihtmärgi tuvastanud. Leedu õhuväe ülema sõnul tiheda asustuse kohal drooni alla ei tulistata.</p>`
       + box('Kellaajad, teekond Vilniusest lõuna poolt üle Lentvarise ja Trakai rajooni, allatulistamise koht ja hävitajad: Leedu relvajõudude ja kriisijuhtimiskeskuse teated. Lõhkeaine ja hinnangud drooni päritolule: kaitseministri, presidendi ja peaministri sõnad.',
         'Piiriületuse koht ja aeg: neid ei ole avaldatud. Kiirus 200 km/h tuleneb poolest tunnist ja oletatud teekonnast; ametlikku arvu ei ole. Lennukõrgus. Hävitajate teekond Šiauliaist. Raketi tüüpi ega laskude arvu ei ole avaldatud.'),
@@ -344,7 +344,7 @@ export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass:
 /** Shown in a box on every visit until the reader closes it, as in the author's game «Auvere läheb katki». */
 export const NOTICE = {
   title: 'Enne kui alustad',
-  html: '<p>Selle mudeli koostas minu palvel tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on minu isiklik projekt ja eelkõige katse ennast harida, mitte ametlik väljaanne. Ma ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, simuleeritud lendudes kui ka tekstides.</p>'
+  html: '<p>Selle ülevaate koostas minu palvel tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on minu isiklik projekt ja eelkõige katse ennast harida, mitte ametlik väljaanne. Ma ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, simuleeritud lendudes kui ka tekstides.</p>'
     + '<p>Simuleeritud lennud on kas näited või ligikaudsed rekonstruktsioonid. Droonide tegelikke teekondi ei ole avaldatud; rekonstruktsioonid toetuvad üksikutele kohtadele ja kellaaegadele, mida allikad nimetavad. Iga väite juures on nimetatud selle allikas.</p>',
   ok: 'Sain aru'
 };
@@ -360,7 +360,7 @@ export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis on VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Klõpsa märgil või alal, et lugeda lähemalt.';
+export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis olid VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Klõpsa märgil või alal, et lugeda lähemalt.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
@@ -438,11 +438,11 @@ export const ASSUME = {
 /** caution: the author's sentences on the claim that Russia steers drones on purpose. */
 export const CLAIMS_ABOUT_RUSSIA = (caution) => `<p>Sama mõõdupuuga tuleb hinnata ka väiteid, mida Eesti, tema liitlased ja Ukraina esitavad Venemaa kohta. Neid on kolm ja need ei ole ühtviisi tõendatud.</p>
 <ol class="checks">
-<li><b>Droone eksitab Venemaa elektrooniline segamine.</b> Nii hindab kaitsevägi. Hinnangut toetab nii see, et sisenemised on koondunud idapiiri äärde, kui ka kaitsepolitsei hinnang 2025. aasta augustis Eestisse kukkunud drooni kohta: see oli Ukraina droon, mille Venemaa segamine kursilt kõrvale viis. Ühegi üksiku drooni kohta ei ole avaldatud andmeid, mis segamist tõendaksid. Kaitseminister nimetab võimalike põhjustena ka seadistusviga ja õhutõrje tabamust ning 11. novembri juhtumile ei ole tema sõnul kellelgi tõestatud selgitust.</li>
+<li><b>Droone eksitab Venemaa elektrooniline segamine.</b> Nii hindab kaitsevägi. Selle kasuks räägivad kaks asjaolu: droonid on Eesti õhuruumi sisenenud peamiselt idapiiri lähedal ja kaitsepolitsei hinnangul viis 2025. aasta augustis Eestisse kukkunud Ukraina drooni kursilt kõrvale Venemaa segamine. Ühegi üksiku drooni kohta ei ole avaldatud andmeid, mis segamist tõendaksid. Kaitseminister nimetas võimalike põhjustena ka seadistusviga ja õhutõrje tabamust. 11. novembri juhtumi kohta ei olnud tema sõnul kellelgi tõendatud selgitust.</li>
 <li><b>Venemaa suunab droone Balti riikidesse sihilikult.</b> ${caution}</li>
-<li><b>Vene droonid naaberriikide kohal on tahtlik proovilepanek.</b> Leedus on seda väidetud kahel korral. 2025. aasta juuli juhtumi kohta kirjutas seda meedia nimetamata allikatele viidates. 2026. aasta septembris ütles president, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult. Mõlemal korral oli ametlik hinnang siiski, et droon oli teel Ukrainasse ja sattus Leetu kogemata. Allikates, mida selle mudeli jaoks loeti, tahtlikkuse kohta tõendeid ei esitata.</li>
+<li><b>Vene droonid naaberriikide kohal on tahtlik proovilepanek.</b> Leedus on seda väidetud kahel korral. 2025. aasta juuli juhtumi kohta kirjutas seda meedia nimetamata allikatele viidates. 2026. aasta septembris ütles president, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult. Mõlemal korral oli ametlik hinnang siiski, et droon oli teel Ukrainasse ja sattus Leetu kogemata. Ülevaate koostamisel ei leitud tõendeid tahtlikkuse kohta.</li>
 </ol>`;
 
-export const CLAIM_WEIGHT = `<p>Väidete kaal ei ole võrdne. Venemaa väidet, et Eesti avas õhuruumi, saab kontrollida kauguse, arvude ja kohtade järgi ning need räägivad selle vastu. Hinnang segamise kohta sobib sellega, kus droonid Eestisse satuvad, kuid toetub andmetele, mida ei avaldata. Sihilikku suunamist ega tahtlikku proovilepanekut ei ole seni tõendatud.</p>`;
+export const CLAIM_WEIGHT = `<p>Väidete kaal ei ole võrdne. Venemaa väidet, et Eesti avas õhuruumi, saab kontrollida kauguse, arvude ja kohtade järgi ning need räägivad selle vastu. Hinnang segamise kohta sobib kokku sellega, kus droonid Eestisse satuvad, kuid toetub andmetele, mida kaitsevägi ei avalda. Sihilikku suunamist ega tahtlikku proovilepanekut ei ole seni tõendatud.</p>`;
 
 export const CLAIMS_RU_SRC = ['errAakre', 'lrtLT', 'lrtPres26', 'tv3Pres26', 'lrtKaunas26'];

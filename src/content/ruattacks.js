@@ -39,7 +39,7 @@ export const ATTACKS = [
   arrow({
     id: 'kursk', kind: 'droon', days: 46, label: 'Kursk', path: [[36.19, 51.73], [35.4, 51.0], [34.7, 50.4]],
     title: 'Kursk, Venemaa: droonid ja ballistilised raketid',
-    html: '<p>Ukraina õhuvägi nimetas Kurski suunda 61 päevast 46 päeva teadetes. Kurski oblastist lasti õhuväe teatel 9 päeval ka ballistilisi rakette. Satelliidipiltidega kinnitatud Shahedi stardipaika Kurski juures ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>Ukraina õhuvägi nimetas Kurski suunda 61 päevast 46 päeva teadetes. Kurski oblastist lasti õhuväe teatel 9 päeval ka ballistilisi rakette. Satelliidipiltidega kinnitatud Shahedi stardipaika Kurski juures ülevaate koostamisel ei leitud.</p>',
     src: ['kpszsu', 'kpszsu92274', 'kpszsu99285']
   }),
   arrow({
@@ -88,7 +88,7 @@ export const ATTACKS = [
 
 /** The paragraph in the panel of the maps «Ukraina» and «Regioon»: what the arrows show, and what they do not. */
 export const ATTACKS_TEXT = {
-  ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Õhuvägi nimetab suunad oma hommikustes kokkuvõtetes; selle mudeli loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu iga päev. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
+  ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Hommikustes kokkuvõtetes nimetab õhuvägi suunad. Selle ülevaate jaoks tehtud loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu iga päev. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
     + '<p>USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Venemaa kaitseministeerium teatab samadel öödel täppisrelvadega antud löökidest ja nimetab sihtmärke, näiteks 17. novembril ettevõtteid Kiievis ja Zaporižžjas, kuid mitte stardipaiku.</p>',
   regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa saatis 1. oktoobrist 30. novembrini 2026 Ukraina õhuväe teatel droone ja rakette Ukraina pihta; lähemalt kaardil «Ukraina ja Venemaa». USA uurimisinstituudi ISIS kokkuarvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes tähistavad Vene droone, mis on nendesse riikidesse jõudnud; viimane neist on 20. novembrist 2026.</p>',
   src: ['kpszsu', 'isisOct26', 'modRu1711']

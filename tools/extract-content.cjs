@@ -77,13 +77,41 @@ if (!record.includes(AAKRE_OLD)) throw new Error('the alert record on Aakre has 
 // Aakre happened in 2025 by the public sources (see above), so the record dates it after the minister's words
 record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus see droon 24. augustil 2025.');
 if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two paragraphs on the alerts given so far');
+// Style pass of 22.12.2026 (a fresh editor; the author approves in the review round): exact sentence
+// replacements in the alert texts and the incident notes. Each must apply exactly once.
+const STYLE = [
+  ["Eestis on õhuohu hoiatamisel kaks taset.", "Õhuohu hoiatustel on Eestis kaks ohutaset."],
+  ["Seni on antud ainult esimest.", "Seni on antud ainult esimese taseme hoiatusi."],
+  ["Antakse siis, kui plahvatusoht asustatud alal hinnatakse kõrgeks.", "See hoiatus antakse siis, kui plahvatusohtu asustatud alal hinnatakse kõrgeks."],
+  ["31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teised maakonnad, sest droonid liikusid edasi.", "31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning droonide edasi liikudes ka teiste maakondade elanikud."],
+  ["Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.", "Millal see droon Eesti õhuruumi sisenes, ei ole teada, ja seetõttu ei saanud õhuvägi teavitust anda."],
+  ["Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale.", "Kolonel Uku Aroldi sõnul põikas droon Peipsi ja Pihkva järve kohal Eesti õhuruumi, oli seal mõnda aega ja liikus teadaolevalt kahju tegemata tagasi Venemaale."],
+  ["ERR-i andmetel said ohuteavituse Võrumaa ja Ida-Virumaa.", "ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal."],
+  ["Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia õhukaitselennuk.", "Rumeenia hävitaja tulistas drooni Umbusi ja Kamari küla piirkonnas alla."],
+  ["Õhuväe radar nägi seda 3. juunil, siis radaripilt kadus.", "Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt."],
+  ["Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.", "Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust."],
+  ["Kaitseväe sõnul laiendab ala liitlaste hävitajate püüdmisoperatsioon ning Eesti õhuruumis võib korraga olla mitu drooni.", "Kaitseväe sõnul võib ohuala laieneda liitlaste hävitajate droonitõrjeoperatsiooni käigus ning Eesti õhuruumis võib korraga olla mitu drooni."],
+  ["ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.", "ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud."],
+  ["3. juunil 2026 nägi õhuväe radar Eesti õhuruumi sisenenud drooni, seejärel radaripilt kadus.", "3. juunil 2026 märkas õhuväe radar Eesti õhuruumi sisenenud drooni, mis seejärel radarilt kadus."],
+  ["Droone kukub Leedus, Lätis ja Eestis; Eestis tabab üks neist 25. märtsil Auvere elektrijaama korstnat.", "Droone kukub Leedus, Lätis ja Eestis. 25. märtsil tabab üks neist Auvere elektrijaama korstnat."],
+  ["Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks.", "Samal päeval edastab kanal väite, et NATO riigid osalesid rünnakus, ja avaldab arvamust, et see annaks põhjuse sõjaks."],
+  ["Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada.", "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud: kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada."],
+  ["Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist.", "Eesti välisministeerium annab Venemaa asjurile üle noodi ja nõuab, et Venemaa lõpetaks valeväidete levitamise ja ähvardamise."],
+  ["31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.", "Sellega ei nõustunud 31 protsenti ja 25 protsenti ei osanud seisukohta väljendada."],
+  ["Linnulennult on lähimast Ukraina alast Leningradi oblastis asuva Ust-Luga sadamani umbes 860 kilomeetrit.", "Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel."],
+  ["Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 drooni tuhandetest, enamik vaid minutiteks.", "Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks."],
+  ["Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis.", "Balti uuriv väljaanne Re:Baltica on uurinud, kuidas väide märtsis sündis."],
+  ["Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku Venemaa vastuse eest.", "Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku vastuse eest."]
+];
+const styleUsed = new Set();
+const restyle = (x) => { for (const [o, n] of STYLE) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, n); styleUsed.add(o); } return x; };
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
 `// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from
 // reference/page.html by tools/extract-content.cjs. Change it there or in the script, not here.
 
-export const ALERT_GUIDE = ${js(guide)};
+export const ALERT_GUIDE = ${restyle(js(guide))};
 
-export const ALERT_RECORD = ${js(record)};
+export const ALERT_RECORD = ${restyle(js(record))};
 
 export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 'errCB1105'];
 `);
@@ -142,7 +170,7 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
   if (!v09 || !v09.text.includes('Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri')) throw new Error('claim v09 has changed; check the distance comment');
-  v09.note = 'Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit.';
+  v09.note = 'Selle ülevaate jaoks tehtud arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit.';
   const fig = html.indexOf('</figure>', sec);
   const after = html.slice(fig, html.indexOf('<p class="x-src"', fig)).match(/<p>[\s\S]*?<\/p>/g);
   if (!after || after.length !== 2) throw new Error('expected two paragraphs after the accusation timeline');
@@ -165,15 +193,15 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 
 // copied from reference/page.html by tools/extract-content.cjs. Channels, programmes and persons are not named
 // here on purpose; the names are in the sources.
 
-export const CLAIMS = ${js(claims)};
+export const CLAIMS = ${restyle(js(claims))};
 
-export const CLAIM_OPENING = ${js(opening)};
+export const CLAIM_OPENING = ${restyle(js(opening))};
 
-export const CLAIM_AFTER = ${js(after.join('\n'))};
+export const CLAIM_AFTER = ${restyle(js(after.join('\n')))};
 
-export const CLAIM_CHECK = ${js(check)};
+export const CLAIM_CHECK = ${restyle(js(check))};
 
-export const CLAIM_CAUTION = ${js(caution)};
+export const CLAIM_CAUTION = ${restyle(js(caution))};
 
 export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
 `);
@@ -246,11 +274,11 @@ export const TYPES_MORE = ${js(more)};
 `// What else detects drones, and the Rõuge drone as an example of a radar track that breaks off. The author's text,
 // copied from reference/page.html by tools/extract-content.cjs.
 
-export const SENSORS_PLAN = ${js('<p>' + m[1].trim() + '</p>')};
+export const SENSORS_PLAN = ${restyle(js('<p>' + m[1].trim() + '</p>'))};
 
-export const SENSORS = ${js(sensors)};
+export const SENSORS = ${restyle(js(sensors))};
 
-export const ROUGE_TRACK = ${js(rouge)};
+export const ROUGE_TRACK = ${restyle(js(rouge))};
 `);
 }
 
@@ -372,9 +400,9 @@ abroad.push(
 // Upkeep of 20.12.2026 (sixty-third language pass): incidents of 29.11.-19.12.2026
 abroad.push(
   { id: 'b12', when: '18.12.2026', date: '2026-12-18', country: 'RO', place: 'Sulina lähedal', p: [29.72, 45.12], kind: 'ship', origin: 'ru', result: 'hit',
-    text: 'Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.', src: ['agerpres1812', 'euronews1912'] },
+    text: 'Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leitud.', src: ['agerpres1812', 'euronews1912'] },
   { id: 'a38', when: '29.11.2026', date: '2026-11-29', country: 'TR', place: 'Çayeli, Rize', p: [40.74, 41.09], origin: 'ua', result: 'crash',
-    text: 'Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.', src: ['sabah2911', 'defpost0212'] },
+    text: 'Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leitud.', src: ['sabah2911', 'defpost0212'] },
   { id: 'a39', when: '09.12.2026', date: '2026-12-09', country: 'MD', place: 'Târnova, Edineți rajoon', p: [27.17, 48.21], origin: 'ru', result: 'crash',
     text: 'Moldova kaitseministeeriumi teatel plahvatas droon Târnova küla lähedal maapinnal ajal, mil Venemaa ründas Ukrainat; drooni päritolu ministeerium ei nimetanud. Politsei teatel, mida vahendas Ukraina väljaanne Jevropeiska Pravda, oli see tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.', src: ['mdMod1112', 'epMD0912'] },
   { id: 'a40', when: '19.12.2026', date: '2026-12-19', country: 'RO', place: 'Must meri, Rumeenia õhuruum', p: [29.9, 45.2], origin: 'unk', result: 'shot',
@@ -514,10 +542,10 @@ SRC.rtMaarus162 = { s: 'Valitsuse määrus nr 162', t: 'Riigi Teataja: Pädeva �
 SRC.memo902 = { s: 'Seletuskiri 902 SE, 04.05.2026', t: 'Riigikogu: korrakaitseseaduse muutmise seaduse eelnõu 902 SE seletuskiri, 04.05.2026', u: 'https://api.riigikogu.ee/api/files/82d0f035-7dfd-4d2b-b5ee-14103677cd98/download' };
 SRC.kk538 = { s: 'Kaitseminister, 19.05.2026', t: 'Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026', u: 'https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download' };
 SRC.errPevkur1905 = { s: 'ERR, 19.05.2026', t: 'ERR, 19.05.2026: Pevkur: drooni alla laskmisel riskid alati jäävad', u: 'https://www.err.ee/1610028472/pevkur-drooni-alla-laskmisel-riskid-alati-jaavad' };
-SRC.kpszsu = { s: 'Ukraina õhuvägi, 1.10.–30.11.2026', t: 'Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on selle mudeli oma)', u: 'https://t.me/s/kpszsu' };
+SRC.kpszsu = { s: 'Ukraina õhuvägi, 1.10.–30.11.2026', t: 'Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on tehtud selle ülevaate jaoks)', u: 'https://t.me/s/kpszsu' };
 // the Air Force's real-time posts, which place each Russian drone or missile in an oblast: the source of the marks on the
 // map «Ukraina ja Venemaa» (13.12.2026); the per-day list of oblasts with one post for each is in data/airwar/ua-by-day.json
-SRC.kpszsuTrack = { s: 'Ukraina õhuvägi, reaalajas teated 1.10.–30.11.2026', t: 'Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on selle mudeli oma)', u: 'https://t.me/s/kpszsu' };
+SRC.kpszsuTrack = { s: 'Ukraina õhuvägi, reaalajas teated 1.10.–30.11.2026', t: 'Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on tehtud selle ülevaate jaoks)', u: 'https://t.me/s/kpszsu' };
 SRC.kpszsu87296 = { s: 'Ukraina õhuvägi, 16.10.2026', t: 'Ukraina õhuvägi, Telegram, 16.10.2026: kokkuvõte öö kohta', u: 'https://t.me/kpszsu/87296' };
 SRC.kpszsu97092 = { s: 'Ukraina õhuvägi, 18.11.2026', t: 'Ukraina õhuvägi, Telegram, 18.11.2026: kokkuvõte öö kohta', u: 'https://t.me/kpszsu/97092' };
 SRC.kpszsu82542 = { s: 'Ukraina õhuvägi, 3.10.2026', t: 'Ukraina õhuvägi, Telegram, 3.10.2026: kokkuvõte öö kohta', u: 'https://t.me/kpszsu/82542' };
@@ -539,10 +567,10 @@ SRC.militarnyiPA = { s: 'Militarnõi, 31.01.2026', t: 'Militarnyi, 31.01.2026: S
 SRC.militarnyiExpand = { s: 'Militarnõi, 05.02.2026', t: 'Militarnyi, 05.02.2026: Russia expands Shahed drone sites', u: 'https://militarnyi.com/en/news/russia-expands-shahed-drone-sites/' };
 SRC.kiNavlya = { s: 'Kyiv Independent, 19.09.2025', t: 'Kyiv Independent, 19.09.2025: Russia building new drone launch site near Ukraine border, OSINT analyst says', u: 'https://kyivindependent.com/russia-building-new-drone-launch-site-near-ukraine-border-osint-analyst-says/' };
 SRC.modRu1711 = { s: 'Venemaa kaitseministeerium, 17.11.2026', t: 'Venemaa kaitseministeerium, Telegram, 17.11.2026: löögi sihtmärgid', u: 'https://t.me/mod_russia/69077' };
-SRC.modRu = { s: 'Venemaa kaitseministeerium, 1.10.–30.11.2026', t: 'Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on selle mudeli oma)', u: 'https://t.me/s/mod_russia' };
+SRC.modRu = { s: 'Venemaa kaitseministeerium, 1.10.–30.11.2026', t: 'Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on tehtud selle ülevaate jaoks)', u: 'https://t.me/s/mod_russia' };
 // Ukrainian missiles against Russia and Russian missiles against Ukraine (fifty-sixth language pass); the link list of
 // all weekly summaries is in the author's private notes (research/ua-missiles/notes.md); the entry links to one of them
-SRC.modRuWeekly = { s: 'Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026', t: 'Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on selle mudeli oma', u: 'https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/' };
+SRC.modRuWeekly = { s: 'Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026', t: 'Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel (nädalakokkuvõtete arvud on selle ülevaate jaoks kokku liidetud)', u: 'https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/' };
 // the Kerch Strait bridge (sixtieth language pass)
 SRC.unga73194 = { s: 'ÜRO Peaassamblee, 17.12.2018', t: 'ÜRO Peaassamblee resolutsioon 73/194, 17. detsember 2018, punkt 7', u: 'https://digitallibrary.un.org/record/1661591/files/A_RES_73_194-EN.pdf' };
 SRC.ap2022Kerch = { s: 'AP, 08.10.2022', t: 'AP (PBS NewsHour): Truck bombing of Crimea bridge damages key Russian supply route, kills 3', u: 'https://www.pbs.org/newshour/world/truck-bombing-of-crimea-bridge-damages-key-russian-supply-route-kills-3' };
@@ -556,14 +584,17 @@ SRC.aksenov10189 = { s: 'Aksjonov, 17.11.2026', t: 'Krimmi Venemaa määratud ju
 SRC.gs43241 = { s: 'Ukraina kindralstaap, 20.12.2026', t: 'Ukraina relvajõudude kindralstaap, Telegram, 20.12.2026: löök silla raudteeosale', u: 'https://t.me/GeneralStaffZSU/43241' };
 SRC.aksenov10286 = { s: 'Aksjonov, 20.12.2026', t: 'Krimmi Venemaa määratud juhi Sergei Aksjonovi Telegrami kanal, 20.12.2026', u: 'https://t.me/Aksenov82/10286' };
 // flight profiles in «Tõrje › Kuidas need lendavad» (research/profiles in the author's private notes)
+// Ukraine's FP-7 ballistic missile (the author's request, 22.12.2026)
+SRC.kiFP7 = { s: 'Kyiv Independent, 22.12.2026', t: 'Kyiv Independent, 22.12.2026: Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says', u: 'https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/' };
+SRC.cp24FP7 = { s: 'CP24 (AP), 22.12.2026', t: 'CP24 (AP), 22.12.2026: Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile', u: 'https://www.cp24.com/news/world/2026/12/22/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-made-ballistic-missile/' };
 SRC.rusiIskander = { s: 'RUSI, 18.11.2025', t: 'RUSI, 18.11.2025: Iskander: An Improved Russian Missile Tests Ukraine’s Air Defence', u: 'https://www.rusi.org/explore-our-research/publications/commentary/iskander-improved-russian-missile-tests-ukraines-air-defence' };
 SRC.espresoKatkov = { s: 'Espreso, 15.03.2024', t: 'Espreso, 15.03.2024: Iskander-M launch to hit takes about 300 seconds, says military expert', u: 'https://global.espreso.tv/russia-ukraine-war-iskander-m-launch-to-hit-takes-about-300-seconds-missile-isnt-detected-immediately-military-expert' };
 SRC.csisKh101 = { s: 'CSIS Missile Threat', t: 'CSIS Missile Threat: Kh-101 / Kh-102', u: 'https://missilethreat.csis.org/missile/kh-101-kh-102/' };
 SRC.csisShahed = { s: 'CSIS Missile Threat', t: 'CSIS Missile Threat: Shahed-131 and -136', u: 'https://missilethreat.csis.org/missile/shahed-131-and-136/' };
 SRC.reutersJet2209 = { s: 'The Star (Reuters), 22.09.2026', t: 'The Star (Reuters), 22.09.2026: Jet-powered Russian drones strain Ukraine’s air defences', u: 'https://www.thestar.com.my/news/world/2026/09/22/jet-powered-russian-drones-strain-ukraine039s-air-defences' };
 SRC.kyivIndBesk = { s: 'Kyiv Independent, 15.07.2026', t: 'Kyiv Independent, 15.07.2026: ‘A missile reaches Kyiv in 2-4 minutes’ — official explains air alarm lag during Russian ballistic strikes', u: 'https://kyivindependent.com/a-missile-reaches-kyiv-in-2-4-minutes-official-explains-air-alarm-lag-during-russian-ballistic-strikes/' };
-SRC.kpszsuNight = { s: 'Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026', t: 'Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on selle mudeli oma)', u: 'https://t.me/s/kpszsu' };
-SRC.kpszsuMonthly = { s: 'Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026', t: 'Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (loendus on selle mudeli oma)', u: 'https://t.me/s/kpszsu' };
+SRC.kpszsuNight = { s: 'Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026', t: 'Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on tehtud selle ülevaate jaoks)', u: 'https://t.me/s/kpszsu' };
+SRC.kpszsuMonthly = { s: 'Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026', t: 'Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (Shahed-238 osakaalud on arvutatud selle ülevaate jaoks)', u: 'https://t.me/s/kpszsu' };
 SRC.nvJet0312 = { s: 'NV, 03.12.2026', t: 'NV, 03.12.2026: Why Russian jet-powered Shahed drones are difficult to intercept over Kyiv', u: 'https://english.nv.ua/russian-war/jet-powered-shaheds-lower-altitude-before-kyiv-why-they-are-hard-to-down-50664900.html' };
 SRC.euronewsJet0207 = { s: 'Euronews, 02.07.2026', t: 'Euronews, 02.07.2026: Russia steps up use of jet-powered drones against Ukraine', u: 'https://www.euronews.com/my-europe/2026/07/02/russia-steps-up-use-of-jet-powered-drones-beyond-the-reach-of-ukrainian-interceptors' };
 SRC.rbcIhnat0206 = { s: 'RBC-Ukraine, 02.06.2026', t: 'RBC-Ukraine, 02.06.2026: Russian Shahed drones fly as low as 10 meters to evade radar, Ukraine says', u: 'https://newsukraine.rbc.ua/news/russian-shahed-drones-fly-as-low-as-10-meters-1780394143.html' };
@@ -832,8 +863,9 @@ fs.writeFileSync(path.join(ROOT, 'src/content/incidents.js'),
 // violation, no alert), shot (destroyed by a fighter), pass (entered from Latvia and left), query (the year needs
 // checking). The notes are the page's own Estonian text; change them on the page, not here.
 
-export const INCIDENTS = ${js(inc)};
+export const INCIDENTS = ${restyle(js(inc))};
 `);
+for (const [o] of STYLE) if (!styleUsed.has(o)) throw new Error('style pair not applied: ' + o);
 fs.writeFileSync(path.join(ROOT, 'src/content/sources.js'),
 `// The source list of the source page (reference/page.html, the object SRC), copied by tools/extract-content.cjs,
 // plus the two map sources. s: short name, t: full reference, u: address.
