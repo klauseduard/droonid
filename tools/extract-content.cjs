@@ -77,13 +77,31 @@ if (!record.includes(AAKRE_OLD)) throw new Error('the alert record on Aakre has 
 // Aakre happened in 2025 by the public sources (see above), so the record dates it after the minister's words
 record = record.replace(AAKRE_OLD, AAKRE_OLD + ' Avalike allikate järgi kukkus see droon 24. augustil 2025.');
 if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two paragraphs on the alerts given so far');
+// Style pass of 22.12.2026 (a fresh editor; the author approves in the review round): exact sentence
+// replacements in the alert texts and the incident notes. Each must apply exactly once.
+const STYLE = [
+  ["Eestis on õhuohu hoiatamisel kaks taset.", "Õhuohu eest hoiatatakse Eestis kahel tasemel."],
+  ["Seni on antud ainult esimest.", "Seni on antud ainult esimese taseme hoiatusi."],
+  ["Antakse siis, kui plahvatusoht asustatud alal hinnatakse kõrgeks.", "See hoiatus antakse siis, kui plahvatusohtu asustatud alal hinnatakse kõrgeks."],
+  ["31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teised maakonnad, sest droonid liikusid edasi.", "31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teiste maakondade elanikud, sest droonid liikusid edasi."],
+  ["Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.", "Millal see droon Eesti õhuruumi sisenes, ei ole teada, ja seetõttu ei saanud õhuvägi teavitust anda."],
+  ["Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale.", "Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus tollase teadmise järgi kahju tegemata tagasi Venemaale."],
+  ["ERR-i andmetel said ohuteavituse Võrumaa ja Ida-Virumaa.", "ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal."],
+  ["Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia õhukaitselennuk.", "Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia hävitaja."],
+  ["Õhuväe radar nägi seda 3. juunil, siis radaripilt kadus.", "Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt."],
+  ["Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.", "Miks droon kursilt kõrvale kaldus, selle kohta ei ole kellelgi tõendatud selgitust."],
+  ["Kaitseväe sõnul laiendab ala liitlaste hävitajate püüdmisoperatsioon ning Eesti õhuruumis võib korraga olla mitu drooni.", "Kaitseväe sõnul võib ohuala laieneda liitlaste hävitajate droonitõrjeoperatsiooni käigus ning Eesti õhuruumis võib korraga olla mitu drooni."],
+  ["ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.", "ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud."]
+];
+const styleUsed = new Set();
+const restyle = (x) => { for (const [o, n] of STYLE) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, n); styleUsed.add(o); } return x; };
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
 `// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from
 // reference/page.html by tools/extract-content.cjs. Change it there or in the script, not here.
 
-export const ALERT_GUIDE = ${js(guide)};
+export const ALERT_GUIDE = ${restyle(js(guide))};
 
-export const ALERT_RECORD = ${js(record)};
+export const ALERT_RECORD = ${restyle(js(record))};
 
 export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 'errCB1105'];
 `);
@@ -835,8 +853,9 @@ fs.writeFileSync(path.join(ROOT, 'src/content/incidents.js'),
 // violation, no alert), shot (destroyed by a fighter), pass (entered from Latvia and left), query (the year needs
 // checking). The notes are the page's own Estonian text; change them on the page, not here.
 
-export const INCIDENTS = ${js(inc)};
+export const INCIDENTS = ${restyle(js(inc))};
 `);
+for (const [o] of STYLE) if (!styleUsed.has(o)) throw new Error('style pair not applied: ' + o);
 fs.writeFileSync(path.join(ROOT, 'src/content/sources.js'),
 `// The source list of the source page (reference/page.html, the object SRC), copied by tools/extract-content.cjs,
 // plus the two map sources. s: short name, t: full reference, u: address.
