@@ -1,7 +1,7 @@
 // Drone types by task. The author's text and drawings, copied from reference/page.html by tools/extract-content.cjs.
 // The drawings are general symbols, not drawings of particular models.
 
-export const TYPES_INTRO = "<p>Sõna «droon» katab väga erinevaid lennuvahendeid. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised tüübid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse.</p>";
+export const TYPES_INTRO = "<p>Droonideks nimetatakse väga erinevaid lennuvahendeid. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised tüübid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse.</p>";
 
 export const TYPES = [
   {
@@ -9,13 +9,13 @@ export const TYPES = [
     "task": "Tabab kaugeid paikseid sihtmärke",
     "name": "Kaugmaa ründedroon",
     "text": "Lendab ette antud teekonda sadamate, naftatehaste, lennuväljade ja elektrijaamadeni ning hävib tabamusel. Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.",
-    "examples": "Ukraina An-196 Ljutõi ja FP-1, Venemaa Geran-2 ehk Shahed-136. Soomes tuvastati üks alla kukkunud droonidest kui An-196, Leedus kui FP-1."
+    "examples": "Ukraina An-196 Ljutõi ja FP-1, Venemaa Geran-2 ehk Shahed-136. Üks Soomes alla kukkunud droonidest osutus An-196-ks ja Leedus alla kukkunud droon FP-1-ks."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Noolekujulise reaktiivdrooni pealtvaade.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M100 43L74 14h14l34 29z\"/><path d=\"M100 53L74 82h14l34 -29z\"/><path d=\"M42 43L32 29h9l15 14z\"/><path d=\"M42 53L32 67h9l15 -14z\"/><path d=\"M30 43h112q20 0 30 5q-10 5 -30 5h-112z\"/></g></svg>",
     "task": "Sama ülesanne, mitu korda kiiremini",
     "name": "Reaktiivmootoriga ründedroon",
-    "text": "Lendab kiirusega kuni umbes 600 km/h. Propellerdrooni jaoks mõeldud püüdurdroon jääb sellele alla. Kaitseministri sõnul on õhutõrje tõhusus nende vastu väiksem.",
+    "text": "Lendab kiirusega kuni umbes 600 km/h. Propellerdroonide tõrjeks mõeldud püüdurdroon ei jõua sellele järele. Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu vähem tõhus.",
     "examples": "Venemaa Geran-3 ja Geran-5. 2026. aasta sügisel lendasid sellised droonid koondloendi järgi Rumeenia ja Moldova kohal."
   },
   {
@@ -44,7 +44,7 @@ export const TYPES = [
     "task": "Tõrjub teisi droone",
     "name": "Püüdurdroon",
     "text": "Kiire väike droon, mis jõuab õhus teisele droonile järele ja rammib seda või lõhkeb selle kõrval. Maksab tuhandeid, õhutõrjerakett sadu tuhandeid.",
-    "examples": "Ukraina Sting: kuni 315 km/h, umbes 2000 kuni 2500 dollarit. Eesti ettevõtte Alatyr Group P4P on mõeldud kuni 500 km/h lendavate sihtmärkide jaoks. Kaitseministri sõnul on püüdurdroonid Eestis olemas."
+    "examples": "Ukraina Sting: kuni 315 km/h, umbes 2000 kuni 2500 dollarit. Eesti ettevõtte Alatyr Group toode P4P on mõeldud kuni 500 km/h lendavate sihtmärkide jaoks. Kaitseministri sõnul on püüdurdroonid Eestis olemas."
   }
 ];
 
