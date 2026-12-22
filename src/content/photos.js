@@ -67,7 +67,7 @@ export const PHOTOS = {
     file: 'giraffe-eesti.jpg', w: 640, h: 426, licence: 'Public domain', credit: 'U.S. Army, Alexander Watkins',
     page: 'https://commons.wikimedia.org/wiki/File:Air_Defenders_test_new_command_and_control_systems_during_Digital_Shield_1_0_in_Estonia_(9384761).jpg',
     alt: 'Veoki kasti peal kõrgel mastil olev radariantenn halli taeva taustal.',
-    caption: 'Eesti radar Giraffe AMB õppusel Digital Shield 1.0 Eestis 6. novembril 2025. Õppusel katsetati uusi tehnoloogiaid, mille abil saab aktiivsete ja passiivsete andurite andmeid kiiresti Eesti juhtimis- ja teatekeskusega jagada. Foto on siin radari näitena.'
+    caption: 'Eesti radar Giraffe AMB õppusel Digital Shield 1.0 Eestis 6. novembril 2025. Õppusel katsetati uusi tehnoloogiaid, mille abil saab aktiivsete ja passiivsete andurite andmeid kiiresti Eesti juhtimis- ja teatekeskusele edastada. Foto on siin radari näitena.'
   },
   f35: {
     file: 'f35-amari.jpg', w: 640, h: 426, licence: 'CC BY-SA 4.0', credit: 'Hollandi kaitseministeerium', changed: 'resized',
@@ -79,18 +79,18 @@ export const PHOTOS = {
     file: 'zu23-ngu.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina rahvuskaart', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Mobile_groups_of_National_Guard_of_Ukraine_hunt_for_Russian_drones_(2023-12-21)_01.jpg',
     alt: 'Kaheraudse õhutõrjekahuri juures istub kaks sõdurit, seljaga vaataja poole.',
-    caption: 'Faili kirjelduse järgi otsivad Ukraina rahvuskaardi mobiilsed rühmad Vene droone; 21. detsember 2023. Foto on siin õhutõrjekahuri näitena.'
+    caption: 'Faili kirjelduse järgi otsivad Ukraina rahvuskaardi mobiilsed rühmad Vene droone. 21. detsembril 2023 tehtud foto on siin õhutõrjekahuri näitena.'
   },
   irist: {
     file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe väejuhatus «Lääs»', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Ukr_af_iris-t_slm_kills.jpg',
     alt: 'Rohelise sõiduki küljel on read valgeid rakettide, tiibrakettide ja droonide siluette.',
-    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi näitab sõiduk oma allatulistamiste arvu. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
+    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi on sõiduki küljele märgitud, mitu sihtmärki see on alla tulistanud. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
   },
   merops: {
     file: 'merops-start.jpg', w: 640, h: 457, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
     page: 'https://commons.wikimedia.org/wiki/File:C-UAS_T3_course_(9394919).jpg',
-    alt: 'Hallil taeval lendab neljarootoriline droon ja selle all väike tiibadega droon, mis on just stardiseadmest välja lennanud.',
+    alt: 'Hallis taevas lendab neljarootoriline droon ja selle all väike tiibadega droon, mis on just stardiseadmest välja lennanud.',
     caption: 'Droonitõrjesüsteem lastakse välja stardiseadmest mitme riigi droonitõrjekursusel Lipa lähedal Poolas 9. novembril 2025. Sama kursuse teise foto kirjelduse järgi on süsteem MEROPS T3. Foto on siin püüdurdroonide näitena.'
   },
   f16: {
@@ -108,13 +108,13 @@ export const PHOTOS = {
   piorun: {
     file: 'piorun.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Davide Dalla Massara',
     page: 'https://commons.wikimedia.org/wiki/File:Exercise_Shield_2024_(8343265).jpg',
-    alt: 'Rakett lendab sinises taevas; põõsastes on kaks sõdurit, ühel neist stardiseade õlal.',
+    alt: 'Rakett lendab sinises taevas; põõsastes on kaks sõdurit, ühel neist laskeseade õlal.',
     caption: 'Poola sõdurid lasevad õppusel Shield 24 Horvaatias 12. aprillil 2024 õhku kaasaskantava õhutõrjeraketi Piorun.'
   },
   mistral: {
     file: 'mistral.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Paolo Bovo',
     page: 'https://commons.wikimedia.org/wiki/File:Mistral_3_of_the_Croatian_army.jpg',
-    alt: 'Kaks kiivris sõdurit kolmjalal seisva raketiheitja juures mere kaldal.',
+    alt: 'Kaks kiivris sõdurit kolmjalal seisva laskeseadme juures mere kaldal.',
     caption: 'Horvaatia sõdurid valmistuvad õppusel Shield 24 Horvaatias 12. aprillil 2024 laskma õhutõrjeraketti Mistral.'
   }
 };

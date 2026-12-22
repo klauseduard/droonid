@@ -14,7 +14,7 @@
 import { widthKm } from './ruattacks.js';
 
 const arrow = (a) => Object.assign(a, { kind: 'ukraina', halfKm: widthKm('droon', a.days) });
-const named = (region, days) => `Venemaa kaitseministeerium nimetas ${region} 61 päevast ${days} päeva teadetes nende piirkondade seas, mille kohal tulistati ministeeriumi sõnul alla Ukraina droone.`;
+const named = (region, days) => `Venemaa kaitseministeerium nimetas ${region} 61 päeva jooksul ${days} päeval nende piirkondade hulgas, mille kohal tema teatel tulistati alla Ukraina droone.`;
 
 export const UA_STRIKES = [
   arrow({
@@ -45,13 +45,13 @@ export const UA_STRIKES = [
   arrow({
     id: 'samara', days: 24, label: 'Samara oblast', path: [[35.9, 50.2], [43.5, 52.4], [50.0, 53.2]],
     title: 'Samara oblast: Ukraina droonid',
-    html: `<p>${named('Samara oblastit', 24)} Ukraina kindralstaabi teatel tabati ööl vastu 25. novembrit Samara (Kuibõševi) ja Sõzrani naftatöötlemistehast. The Moscow Timesi andmetel ütles Samara oblasti kuberner, et oblasti kohal lasti alla 145 drooni ja üks inimene hukkus.</p>`,
+    html: `<p>${named('Samara oblastit', 24)} Ukraina kindralstaabi teatel tabati ööl vastu 25. novembrit Samara (Kuibõševi) ja Sõzrani naftatöötlemistehast. The Moscow Timesi andmetel ütles Samara oblasti kuberner, et oblasti kohal tulistati alla 145 drooni ja üks inimene hukkus.</p>`,
     src: ['modRu', 'gs42995', 'mtSamara']
   }),
   arrow({
     id: 'tatarstan', days: 16, label: 'Tatarstan', path: [[35.4, 50.55], [43.0, 54.3], [49.0, 55.75]],
     title: 'Tatarstan: Ukraina droonid',
-    html: `<p>${named('Tatarstani', 16)} Ukraina kindralstaabi teatel tabati ööl vastu 15. novembrit kaht Nižnekamski ettevõtet ja 19. novembril Kaleikino naftapumbajaama Almetjevski lähedal. Mediazona andmetel ütles Nižnekamski linnapea, et droonid ründasid linna tööstuspiirkonda; Kaleikino kohta ei ole ametivõimud The Moscow Timesi andmetel kommenteerinud.</p>`
+    html: `<p>${named('Tatarstani', 16)} Ukraina kindralstaabi teatel tabati ööl vastu 15. novembrit kaht Nižnekamski ettevõtet ja 19. novembril Kaleikino naftapumbajaama Almetjevski lähedal. Mediazona andmetel ütles Nižnekamski linnapea, et droonid ründasid linna tööstuspiirkonda. The Moscow Timesi andmetel ei ole ametivõimud Kaleikino kohta midagi öelnud.</p>`
       + '<p>Jelabuga lähedal Alabuga erimajandustsoonis on USA uurimiskeskuse CSIS andmetel avatud allikate järgi suur Geran-1 ja Geran-2 droonide tootmiskoht; teadete järgi toodab see üle 5500 drooni kuus.</p>',
     src: ['modRu', 'gs42911', 'gs42955', 'zonaNizhnekamsk', 'mtKaleikino', 'csisYelabuga']
   }),
@@ -59,7 +59,7 @@ export const UA_STRIKES = [
     id: 'leningrad', days: 10, label: 'Leningradi oblast', path: [[33.0, 52.2], [32.0, 56.0], [30.3, 59.4]],
     title: 'Leningradi oblast: Ukraina droonid',
     html: `<p>${named('Leningradi oblastit', 10)} Teel sinna asuvad Novgorodi oblast, mida ministeerium nimetas 14 päeval, ja Eestiga piirnev Pihkva oblast, mida ta nimetas 11 päeval.</p>`
-      + '<p>Ukraina kindralstaabi teatel tabati ööl vastu 9. novembrit Kiriši naftatöötlemistehast ja ööl vastu 11. novembrit Ust-Luga sadama naftaterminali. Meduza andmetel ütles Leningradi oblasti kuberner, et ööl vastu 9. novembrit lasti oblasti kohal alla 113 drooni; Ust-Luga kohta ütles ta, et droonirünnaku tõttu puhkes sadamas tulekahju ja kolm inimest sai viga.</p>',
+      + '<p>Ukraina kindralstaabi teatel tabati ööl vastu 9. novembrit Kiriši naftatöötlemistehast ja ööl vastu 11. novembrit Ust-Luga sadama naftaterminali. Meduza andmetel ütles Leningradi oblasti kuberner, et ööl vastu 9. novembrit tulistati oblasti kohal alla 113 drooni. Ust-Luga kohta ütles ta, et droonirünnaku tõttu puhkes sadamas tulekahju ja kolm inimest sai viga.</p>',
     src: ['modRu', 'gs42879', 'gs42872', 'meduzaKirishi', 'expertUstLuga']
   }),
   arrow({
@@ -77,13 +77,13 @@ export const UA_STRIKES = [
   arrow({
     id: 'siber', days: 3, label: 'Uural ja Lääne-Siber', path: [[34.5, 51.15], [50.0, 57.0], [73.2, 55.0]],
     title: 'Uural ja Lääne-Siber: Ukraina droonid',
-    html: '<p>Sverdlovski, Tjumeni ja Omski oblastit nimetas Venemaa kaitseministeerium kolmel päeval, kõigil neil õhtustes teadetes. Ukraina kindralstaabi teatel tabati Omski naftatöötlemistehast 8. oktoobril ja 11. novembril; Omsk on Ukrainast umbes 2300 km kaugusel. Kyiv Independenti andmetel teatas Omski oblasti kuberner 11. novembril, et oblastit ründavad Ukraina droonid, ja palus elanikel siseruumidesse jääda.</p>',
+    html: '<p>Sverdlovski, Tjumeni ja Omski oblastit nimetas Venemaa kaitseministeerium kolmel päeval, iga kord õhtuses teates. Ukraina kindralstaabi teatel tabati Omski naftatöötlemistehast 8. oktoobril ja 11. novembril. Omsk on Ukrainast umbes 2300 km kaugusel. Kyiv Independenti andmetel teatas Omski oblasti kuberner 11. novembril, et oblastit ründavad Ukraina droonid, ja palus elanikel siseruumidesse jääda.</p>',
     src: ['modRu', 'gs42522', 'gs42879', 'kiOmsk']
   })
 ];
 
 /** The paragraph on Ukraine's arrows in the panel of the map «Ukraina ja Venemaa». */
 export const UA_STRIKES_TEXT = {
-  html: '<p>Violetsed nooled näitavad Venemaa piirkondi, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone. Ministeerium nimetab need piirkonnad hommikuses ja õhtuses teates; noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi; neid nooltega ei näidata. Ministeeriumi teadete järgi lasti oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni; need summad on arvutatud selle ülevaate jaoks. Need arvud ja Ukraina õhuväe arvud ei ole võrreldavad: üks pool loeb alla tulistatud droone, teine saadetud droone.</p>',
+  html: '<p>Violetsed nooled osutavad Venemaa piirkondadele, mille kohal Venemaa kaitseministeeriumi teatel tulistati alla Ukraina droone. Ministeerium nimetab neid piirkondi hommikustes ja õhtustes teadetes. Noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi. Neid nooltega ei näidata. Ministeeriumi teadete järgi tulistati oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni; need summad on arvutatud selle ülevaate jaoks. Neid arve ei saa Ukraina õhuväe arvudega võrrelda: üks pool loendab alla tulistatud droone, teine saadetud droone.</p>',
   src: ['modRu']
 };
