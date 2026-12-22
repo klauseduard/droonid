@@ -13,7 +13,7 @@ export const SAFETY = {
       + '<li>Liigu objektist eemale, hoiata ka läheduses viibivaid inimesi ja ära lase kedagi leitud eseme lähedusse.</li>'
       + '<li>Ära tee alla kukkunud droonist pilte ega jaga infot sotsiaalmeedias.</li><li>Ära jaga objekti asukohta sotsiaalmeedias: nii väldid uudishimulike kogunemist sündmuskohale ja vähendad ohtu teistele inimestele.</li>'
       + '</ul>'
-      + '<p>Teata ka siis, kui sa ei ole kindel, mis esemega on tegu: päästeameti demineerimiskeskuse juhataja sõnul oskab täpse hinnangu anda ainult spetsialist. Päästeameti lõhkekehajuhendi järgi helistajat ei karistata, kui ese ei osutu ohtlikuks. Päästeameti teates tsiteeritud mereväe ülema sõnul võib droonitükke leida nii maismaal, randades kui ka meres või siseveekogudes. Ülevaate koostamisel ei leitud ühtegi ametlikku juhist, mis annaks ohutu kauguse meetrites.</p>',
+      + '<p>Teata ka siis, kui sa ei ole kindel, mis esemega on tegu: Päästeameti demineerimiskeskuse juhataja sõnul oskab täpse hinnangu anda ainult spetsialist. Päästeameti lõhkekehajuhendi järgi helistajat ei karistata, kui ese ei osutu ohtlikuks. Päästeameti teates tsiteeritud mereväe ülema sõnul võib droonitükke leida nii maismaal, randades kui ka meres või siseveekogudes. Ülevaate koostamisel ei leitud ühtegi ametlikku juhist, mis annaks ohutu kauguse meetrites.</p>',
     src: ['paasteDroon2711', 'kriisDroonioht', 'paasteMuudid']
   },
   seen: {
@@ -21,7 +21,7 @@ export const SAFETY = {
     html: '<p>Kriis.ee juhiste järgi tuleb iga kahtlase lennuobjekti puhul olla ettevaatlik ka siis, kui ametlikku hoiatust ei ole. Kui kuuled taevas võrri või mopeedi häält, aga ei näe pimedal ajal midagi, võib suure tõenäosusega olla tegu ründedrooniga.</p>'
       + '<ul class="steps">'
       + '<li>Veendu oma ohutuses: vajadusel liigu kiiresti lähimasse siseruumi, võimalikult madalale ning eemale ustest ja akendest.</li>'
-      + '<li>Kui oled looduses, otsi päästeameti juhise järgi looduslik barjäär, näiteks kraav, vall või tihedam mets, ja varju selle taha. Ära jää lagedale.</li>'
+      + '<li>Kui oled looduses, otsi Päästeameti juhise järgi looduslik barjäär, näiteks kraav, vall või tihedam mets, ja varju selle taha. Ära jää lagedale.</li>'
       + '<li>Helista kohe 112, teata asukoht ja anna edasi nii palju detaile, kui kuuled või näed.</li>'
       + '</ul>'
       + '<p>Lisateavet olukorra kohta saab kriis.ee veebilehelt ja riigiinfo telefonilt 1247.</p>',

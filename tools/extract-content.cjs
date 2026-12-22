@@ -101,7 +101,10 @@ const STYLE = [
   ["Linnulennult on lähimast Ukraina alast Leningradi oblastis asuva Ust-Luga sadamani umbes 860 kilomeetrit.", "Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel."],
   ["Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 drooni tuhandetest, enamik vaid minutiteks.", "Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks."],
   ["Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis.", "Balti uuriv väljaanne Re:Baltica on uurinud, kuidas väide märtsis sündis."],
-  ["Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku Venemaa vastuse eest.", "Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku vastuse eest."]
+  ["Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku Venemaa vastuse eest.", "Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku vastuse eest."],
+  // Style pass, section 5 (22.12.2026): sensors.
+  ["kuid kuuleb mõne kilomeetri kaugusele", "kuid kuuleb ainult mõne kilomeetri kaugusele"],
+  ["seega vajab ta teiselt sensorilt suunda", "seega peab mõni teine sensor näitama kaamerale suunda"],
 ];
 const styleUsed = new Set();
 const restyle = (x) => { for (const [o, n] of STYLE) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, n); styleUsed.add(o); } return x; };
