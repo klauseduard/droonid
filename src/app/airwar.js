@@ -68,7 +68,7 @@ export function chartSvg(labels, mark = []) {
     for (const d of [1, 19, 41, 54, 61]) h += `<text class="aw-tick" x="${left - 4}" y="${Y(d) + 3}" text-anchor="end">${d}</text>`;
     h += `<line x1="${left}" y1="${Y(0)}" x2="${W - right}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="0.8"/>`;
     for (const r of AIRWAR.filter((x) => x.side === side)) {
-      h += `<circle cx="${X(r.km).toFixed(1)}" cy="${Y(r.days).toFixed(1)}" r="3.2" fill="${r.days ? c : 'none'}" stroke="${r.days ? 'var(--paper)' : c}" stroke-width="0.8" data-iso="${r.iso}"><title>${r.name}: ${r.days}</title></circle>`;
+      h += `<circle cx="${X(r.km).toFixed(1)}" cy="${Y(r.days).toFixed(1)}" r="3.2" fill="${r.days ? c : 'none'}" stroke="${r.days ? 'var(--paper)' : c}" stroke-width="0.8" data-iso="${r.iso}"><title>${labels.names[r.iso] || r.name}: ${r.days}</title></circle>`;
       if (mark.includes(r.iso)) h += `<text class="aw-lbl" x="${(X(r.km) + 5).toFixed(1)}" y="${(Y(r.days) - 4).toFixed(1)}">${labels.names[r.iso] || r.name}</text>`;
     }
   });

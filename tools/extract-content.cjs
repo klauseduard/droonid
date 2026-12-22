@@ -91,7 +91,17 @@ const STYLE = [
   ["Õhuväe radar nägi seda 3. juunil, siis radaripilt kadus.", "Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt."],
   ["Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.", "Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust."],
   ["Kaitseväe sõnul laiendab ala liitlaste hävitajate püüdmisoperatsioon ning Eesti õhuruumis võib korraga olla mitu drooni.", "Kaitseväe sõnul võib ohuala laieneda liitlaste hävitajate droonitõrjeoperatsiooni käigus ning Eesti õhuruumis võib korraga olla mitu drooni."],
-  ["ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.", "ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud."]
+  ["ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.", "ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud."],
+  ["3. juunil 2026 nägi õhuväe radar Eesti õhuruumi sisenenud drooni, seejärel radaripilt kadus.", "3. juunil 2026 märkas õhuväe radar Eesti õhuruumi sisenenud drooni, mis seejärel radarilt kadus."],
+  ["Droone kukub Leedus, Lätis ja Eestis; Eestis tabab üks neist 25. märtsil Auvere elektrijaama korstnat.", "Droone kukub Leedus, Lätis ja Eestis. 25. märtsil tabab üks neist Auvere elektrijaama korstnat."],
+  ["Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks.", "Samal päeval edastab kanal väite, et NATO riigid osalesid rünnakus ja see annab alust sõjaks."],
+  ["Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada.", "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud: kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada."],
+  ["Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist.", "Eesti välisministeerium annab Venemaa asjurile üle noodi ja nõuab, et Venemaa lõpetaks valeväidete levitamise ja ähvardamise."],
+  ["31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.", "Sellega ei nõustunud 31 protsenti ja 25 protsenti ei osanud seisukohta öelda."],
+  ["Linnulennult on lähimast Ukraina alast Leningradi oblastis asuva Ust-Luga sadamani umbes 860 kilomeetrit.", "Ust-Luga sadam asub Leningradi oblastis, lähimast Ukraina alast linnulennult umbes 860 kilomeetri kaugusel."],
+  ["Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 drooni tuhandetest, enamik vaid minutiteks.", "Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks."],
+  ["Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis.", "Balti uuriv väljaanne Re:Baltica on uurinud, kuidas väide märtsis sündis."],
+  ["Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku Venemaa vastuse eest.", "Üksteist päeva hiljem hoiatas Venemaa välisministeeriumi pressiesindaja Balti riike võimaliku vastuse eest."]
 ];
 const styleUsed = new Set();
 const restyle = (x) => { for (const [o, n] of STYLE) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, n); styleUsed.add(o); } return x; };
@@ -183,15 +193,15 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 
 // copied from reference/page.html by tools/extract-content.cjs. Channels, programmes and persons are not named
 // here on purpose; the names are in the sources.
 
-export const CLAIMS = ${js(claims)};
+export const CLAIMS = ${restyle(js(claims))};
 
-export const CLAIM_OPENING = ${js(opening)};
+export const CLAIM_OPENING = ${restyle(js(opening))};
 
-export const CLAIM_AFTER = ${js(after.join('\n'))};
+export const CLAIM_AFTER = ${restyle(js(after.join('\n')))};
 
-export const CLAIM_CHECK = ${js(check)};
+export const CLAIM_CHECK = ${restyle(js(check))};
 
-export const CLAIM_CAUTION = ${js(caution)};
+export const CLAIM_CAUTION = ${restyle(js(caution))};
 
 export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
 `);
@@ -264,11 +274,11 @@ export const TYPES_MORE = ${js(more)};
 `// What else detects drones, and the Rõuge drone as an example of a radar track that breaks off. The author's text,
 // copied from reference/page.html by tools/extract-content.cjs.
 
-export const SENSORS_PLAN = ${js('<p>' + m[1].trim() + '</p>')};
+export const SENSORS_PLAN = ${restyle(js('<p>' + m[1].trim() + '</p>'))};
 
-export const SENSORS = ${js(sensors)};
+export const SENSORS = ${restyle(js(sensors))};
 
-export const ROUGE_TRACK = ${js(rouge)};
+export const ROUGE_TRACK = ${restyle(js(rouge))};
 `);
 }
 

@@ -50,7 +50,7 @@ test('the distances in the comment on claim v09 follow from the map data', () =>
 });
 
 test('the checklist line on distance names both shortest lines', () => {
-  assert.ok(CLAIM_CHECK.includes('umbes 860 kilomeetrit'));
+  assert.ok(CLAIM_CHECK.includes('umbes 860 kilomeetri'));
   assert.ok(CLAIM_CHECK.includes('umbes 880 kilomeetrit'));
 });
 
