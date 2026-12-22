@@ -80,16 +80,16 @@ if ((record.match(/<p>/g) || []).length !== 2) throw new Error('expected two par
 // Style pass of 22.12.2026 (a fresh editor; the author approves in the review round): exact sentence
 // replacements in the alert texts and the incident notes. Each must apply exactly once.
 const STYLE = [
-  ["Eestis on õhuohu hoiatamisel kaks taset.", "Õhuohu eest hoiatatakse Eestis kahel tasemel."],
+  ["Eestis on õhuohu hoiatamisel kaks taset.", "Õhuohu hoiatustel on Eestis kaks ohutaset."],
   ["Seni on antud ainult esimest.", "Seni on antud ainult esimese taseme hoiatusi."],
   ["Antakse siis, kui plahvatusoht asustatud alal hinnatakse kõrgeks.", "See hoiatus antakse siis, kui plahvatusohtu asustatud alal hinnatakse kõrgeks."],
-  ["31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teised maakonnad, sest droonid liikusid edasi.", "31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teiste maakondade elanikud, sest droonid liikusid edasi."],
+  ["31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning hiljem ka teised maakonnad, sest droonid liikusid edasi.", "31. märtsi öösel said hoiatuse esmalt Ida- ja Lääne-Virumaa elanikud ning droonide edasi liikudes ka teiste maakondade elanikud."],
   ["Selle õhuruumi sisenemise aega ei teata ja seetõttu ei saanud õhuvägi teavitust anda.", "Millal see droon Eesti õhuruumi sisenes, ei ole teada, ja seetõttu ei saanud õhuvägi teavitust anda."],
-  ["Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale.", "Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus tollase teadmise järgi kahju tegemata tagasi Venemaale."],
+  ["Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus praeguse teadmise järgi kahju tegemata tagasi Venemaale.", "Kolonel Uku Aroldi sõnul põikas droon Peipsi ja Pihkva järve kohal Eesti õhuruumi, oli seal mõnda aega ja liikus teadaolevalt kahju tegemata tagasi Venemaale."],
   ["ERR-i andmetel said ohuteavituse Võrumaa ja Ida-Virumaa.", "ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal."],
-  ["Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia õhukaitselennuk.", "Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia hävitaja."],
+  ["Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia õhukaitselennuk.", "Rumeenia hävitaja tulistas drooni Umbusi ja Kamari küla piirkonnas alla."],
   ["Õhuväe radar nägi seda 3. juunil, siis radaripilt kadus.", "Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt."],
-  ["Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.", "Miks droon kursilt kõrvale kaldus, selle kohta ei ole kellelgi tõendatud selgitust."],
+  ["Kõrvalekaldumise põhjusele ei ole kellelgi tõestatud selgitust.", "Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust."],
   ["Kaitseväe sõnul laiendab ala liitlaste hävitajate püüdmisoperatsioon ning Eesti õhuruumis võib korraga olla mitu drooni.", "Kaitseväe sõnul võib ohuala laieneda liitlaste hävitajate droonitõrjeoperatsiooni käigus ning Eesti õhuruumis võib korraga olla mitu drooni."],
   ["ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.", "ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud."]
 ];

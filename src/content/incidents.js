@@ -115,7 +115,7 @@ export const INCIDENTS = [
         "land": false
       }
     ],
-    "note": "<b>03.05 Peipsi ja Pihkva järv.</b> Kaitseväe kolonel Uku Aroldi sõnul puutus droon Eesti õhuruumi Peipsi ja Pihkva järve kohal, oli seal mõnda aega ja liikus tollase teadmise järgi kahju tegemata tagasi Venemaale. ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal.",
+    "note": "<b>03.05 Peipsi ja Pihkva järv.</b> Kolonel Uku Aroldi sõnul põikas droon Peipsi ja Pihkva järve kohal Eesti õhuruumi, oli seal mõnda aega ja liikus teadaolevalt kahju tegemata tagasi Venemaale. ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal.",
     "src": [
       "errArold0305"
     ]
@@ -135,7 +135,7 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>19.05 Põltsamaa vald.</b> Droon hävitati Umbusi ja Kamari küla piirkonnas; selle tulistas alla Rumeenia hävitaja. <span class=\"x-tag\">Taust</span> Balti õhuturbe F-16 tabas drooni keskpäeval. See oli esimene kord, kui liitlaste hävitaja Eesti kohal drooni alla tulistas.",
+    "note": "<b>19.05 Põltsamaa vald.</b> Rumeenia hävitaja tulistas drooni Umbusi ja Kamari küla piirkonnas alla. <span class=\"x-tag\">Taust</span> Balti õhuturbe F-16 tabas drooni keskpäeval. See oli esimene kord, kui liitlaste hävitaja Eesti kohal drooni alla tulistas.",
     "src": [
       "herem",
       "err1905"
@@ -219,7 +219,7 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Miks droon kursilt kõrvale kaldus, selle kohta ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
+    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
     "src": [
       "herem",
       "err1111"
