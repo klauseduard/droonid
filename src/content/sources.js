@@ -901,7 +901,7 @@ export const SOURCES = {
   },
   "modRuWeekly": {
     "s": "Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026",
-    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on tehtud selle ülevaate jaoks",
+    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel (nädalakokkuvõtete arvud on selle ülevaate jaoks kokku liidetud)",
     "u": "https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/"
   },
   "unga73194": {
@@ -1006,7 +1006,7 @@ export const SOURCES = {
   },
   "kpszsuMonthly": {
     "s": "Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026",
-    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (Shahed-238 osakaalud on arvutatud selle ülevaate jaoks)",
     "u": "https://t.me/s/kpszsu"
   },
   "nvJet0312": {
