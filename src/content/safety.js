@@ -13,7 +13,7 @@ export const SAFETY = {
       + '<li>Liigu objektist eemale, hoiata ka läheduses viibivaid inimesi ja ära lase kedagi leitud eseme lähedusse.</li>'
       + '<li>Ära tee alla kukkunud droonist pilte ega jaga infot sotsiaalmeedias.</li><li>Ära jaga objekti asukohta sotsiaalmeedias: nii väldid uudishimulike kogunemist sündmuskohale ja vähendad ohtu teistele inimestele.</li>'
       + '</ul>'
-      + '<p>Teata ka siis, kui sa ei ole kindel, mis esemega on tegu: päästeameti demineerimiskeskuse juhataja sõnul oskab täpse hinnangu anda ainult spetsialist. Päästeameti lõhkekehajuhendi järgi helistajat ei karistata, kui ese ei osutu ohtlikuks. Päästeameti teates tsiteeritud mereväe ülema sõnul võib droonitükke leida nii maismaal, randades kui ka meres või siseveekogudes. Ohutut kaugust meetrites ei anna ükski ametlik juhis, mida selle mudeli jaoks loeti.</p>',
+      + '<p>Teata ka siis, kui sa ei ole kindel, mis esemega on tegu: päästeameti demineerimiskeskuse juhataja sõnul oskab täpse hinnangu anda ainult spetsialist. Päästeameti lõhkekehajuhendi järgi helistajat ei karistata, kui ese ei osutu ohtlikuks. Päästeameti teates tsiteeritud mereväe ülema sõnul võib droonitükke leida nii maismaal, randades kui ka meres või siseveekogudes. Ülevaate koostamisel ei leitud ühtegi ametlikku juhist, mis annaks ohutu kauguse meetrites.</p>',
     src: ['paasteDroon2711', 'kriisDroonioht', 'paasteMuudid']
   },
   seen: {

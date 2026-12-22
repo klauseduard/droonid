@@ -940,7 +940,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "ru",
     "result": "hit",
-    "text": "Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
+    "text": "Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leitud.",
     "src": [
       "agerpres1812",
       "euronews1912"
@@ -958,7 +958,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leidunud allikates, mida selle mudeli jaoks loeti.",
+    "text": "Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leitud.",
     "src": [
       "sabah2911",
       "defpost0212"

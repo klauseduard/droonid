@@ -23,7 +23,7 @@ export const MODELS = [
       { line: [[0.72, 0], [0.72, 0.065]], cls: 'prop' },                                // the pusher propeller
       { line: [[0.48, 0.5], [0.58, 0.5]], cls: 'fin' }                                  // the winglets
     ],
-    planWho: 'Kahe sabatalaga madaltiibne lennuk, tiivatippude plaadid ja tagumine tõukepropeller Militarnyi kirjelduse järgi; osade asukohad on hinnangulised fotode põhjal. Saba kuju ei kirjelda ükski allikas, mida selle mudeli jaoks loeti; joonisel on see lihtsustatud.',
+    planWho: 'Kahe sabatalaga madaltiibne lennuk, tiivatippude plaadid ja tagumine tõukepropeller Militarnyi kirjelduse järgi; osade asukohad on hinnangulised fotode põhjal. Saba kuju allikates ei kirjeldata; joonisel on see lihtsustatud.',
     engine: { text: 'sisepõlemismootor, tagumine propeller', who: 'Militarnyi' },
     range: { v: 1000, text: '1000', who: 'Ukroboronprom 2022; hilisemates meediateadetes kuni 2000' },
     warhead: { v: 75, lo: 50, text: '50–75', who: 'Ukraina sõjaväeluure: põhiversioonis 50, Saratovi rünnakus 75' },
@@ -62,7 +62,7 @@ export const MODELS = [
     speed: { v: 185, text: 'üle 185', who: 'Kyiv Post' },
     range: { v: 2500, lo: 1000, text: '1000–2500', who: 'CSIS: analüütikute ja USA kaitseluure hinnangud', est: true },
     warhead: { v: 90, lo: 50, text: '50–90', who: 'Ukraina sõjaväeluure: suurenes 2025. aastal 50-lt 90-le' },
-    price: { v: 80000, lo: 20000, text: '20 000–80 000', who: 'mudeli ümardatud vahemik kahest hinnangust: CSIS 20 000–50 000 dollarit; Yle 15 000–70 000 eurot', est: true },
+    price: { v: 80000, lo: 20000, text: '20 000–80 000', who: 'ümardatud vahemik kahest hinnangust: CSIS 20 000–50 000 dollarit; Yle 15 000–70 000 eurot', est: true },
     html: '<p>Iraani päritolu Shahed-136, mida toodetakse Venemaal. Avaldatud andmete järgi on lõhkepea ninas, kütusepaak selle taga ning mootor ja propeller sabas. Ukraina sõjaväeluure teatel viidi 2025. aastal lennuarvuti, toiteplokk ja aku ninast sappa. Kyiv Posti 2023. aasta artikli järgi leiti ühest alla kukkunud droonist SIM-kaart ja 4G-modem.</p>',
     src: ['kp23', 'csis', 'isisWarhead', 'milHUR', 'yleCost', 'alexplShahed'] },
   // Geran-1 and S8000 «Banderol» (sixty-ninth language pass; research/models-new in the author's private notes)
@@ -93,7 +93,7 @@ export const MODELS = [
     engine: { text: 'reaktiivmootor', who: 'Ukraina sõjaväeluure' },
     speed: { v: 370, lo: 300, text: '300–370', who: 'Ukraina sõjaväeluure, uuritud droon (2025)' },
     range: { v: 1000, text: 'kuni 1000', who: 'Ukraina sõjaväeluure' },
-    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h; suurima kiiruse saavutab see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Ukraina õhuväe kõneisiku Juri Ihnati sõnul ei jõua püüdurdroonid, mille kiirus on kuni 300 km/h, reaktiivdroonidele järele ja nende vastu tuleb kasutada rakette. Lõhkepea massi ega hinda ei leidunud allikates, mida selle mudeli jaoks loeti.</p><p>Selle mudeli loenduse järgi kirjeldas Ukraina õhuvägi oma hommikustes kokkuvõtetes 2026. aasta novembris reaktiivsetena 2517 Venemaa drooni 5537-st ehk 45 protsenti (oktoobris 40 protsenti); kokkuvõtted ei ütle, kui paljud neist olid Geran-3.</p>',
+    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h; suurima kiiruse saavutab see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Ukraina õhuväe kõneisiku Juri Ihnati sõnul ei jõua püüdurdroonid, mille kiirus on kuni 300 km/h, reaktiivdroonidele järele ja nende vastu tuleb kasutada rakette. Lõhkepea massi ega hinna kohta andmeid ei leitud.</p><p>Selle ülevaate jaoks tehtud loenduse järgi kirjeldas Ukraina õhuvägi oma hommikustes kokkuvõtetes 2026. aasta novembris reaktiivsetena 2517 Venemaa drooni 5537-st ehk 45 protsenti (oktoobris 40 protsenti); kokkuvõtted ei ütle, kui paljud neist olid Geran-3.</p>',
     src: ['milHUR', 'milGeran3', 'milShahed238', 'csis238', 'huttonGeran', 'kpszsuNight', 'euronewsJet0207'] },
   { id: 'geran5', name: 'Geran-5', origin: 'ru', kind: 'jet', role: 'Reaktiivmootoriga ründedroon',
     span: 3.2, length: 6.5, sizeWho: 'Ukraina sõjaväeluure',
@@ -119,7 +119,7 @@ export const MODELS = [
       { pts: [[0.42, 0], [0.45, 0.5], [0.52, 0.5], [0.55, 0]] },                            // the folding wing (position assumed)
       { pts: [[0.88, 0], [0.94, 0.16], [0.98, 0.16], [0.98, 0]] }                            // the tail fins
     ],
-    planWho: 'Kere pikkus ja läbimõõt Ukraina sõjaväeluure järgi, tiivaulatus NV tõlgenduse järgi; tiibade asukoht ja kuju ning sabastabilisaatorite suurus on tinglikud, sest ükski allikas, mida selle mudeli jaoks loeti, neid ei anna.',
+    planWho: 'Kere pikkus ja läbimõõt Ukraina sõjaväeluure järgi, tiivaulatus NV tõlgenduse järgi; tiibade asukoht ja kuju ning sabastabilisaatorite suurus on tinglikud, sest allikad neid ei anna.',
     engine: { text: 'reaktiivmootor Swiwin SW800Pro (mudellennukitele mõeldud Hiina mootor)', who: 'Ukraina sõjaväeluure' },
     speed: { v: 650, lo: 520, text: '520–650', who: 'Ukraina sõjaväeluure: reisikiirus 520–560, suurim 620–650' },
     range: { v: 500, text: 'kuni 500', who: 'Ukraina sõjaväeluure' },
@@ -160,11 +160,11 @@ export const MODELS = [
   { id: 'parodija', name: 'Parodija', origin: 'ru', kind: 'wing', role: 'Peibutusdroon',
     engine: { text: 'kolbmootor, propeller ninas', who: 'The War Zone; ISIS: kahetaktiline mootor DLE55RA' },
     price: { v: 10000, text: 'umbes 10 000', who: 'The War Zone’i autori hinnang', est: true },
-    html: '<p>Vineerist peibutusdroon. Ukraina sõjaväeluure teatel ei ole sellel lõhkepead; see on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil selle radaripeegeldust. Uurimisinstituudi ISIS järgi on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmeid, kiirust ega lennukaugust ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>Vineerist peibutusdroon. Ukraina sõjaväeluure teatel ei ole sellel lõhkepead; see on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil selle radaripeegeldust. Uurimisinstituudi ISIS järgi on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmete, kiiruse ega lennukauguse kohta andmeid ei leitud.</p>',
     src: ['hurParodija', 'isisDecoy', 'twzParodija'] },
   { id: 'sting', name: 'Sting', origin: 'def', kind: 'quad', role: 'Püüdurdroon, kasutusel Ukrainas',
     span: 0.4, length: 0.4, sizeEst: ['span'], sizeText: '≈ 0,4 m × 0,3–0,45 m', dimText: { length: '0,3–0,45' },
-    sizeWho: 'pikkus 30–45 cm: Al Jazeera (infograafik, 2026); aeronaut.media hindab joonistel 30–35 cm. Laiust ei leidunud allikates, mida selle mudeli jaoks loeti; umbes 0,4 m on selle mudeli hinnang fotode põhjal',
+    sizeWho: 'pikkus 30–45 cm: Al Jazeera (infograafik, 2026); aeronaut.media hindab joonistel 30–35 cm. Laiuse kohta andmeid ei leitud; umbes 0,4 m on selle ülevaate jaoks fotode põhjal tehtud hinnang',
     plan: [
       { pts: [[0.38, 0], [0.4, 0.32], [0.54, 0.32], [0.56, 0]] },                            // the small wings
       { pts: [[0.62, 0], [0.62, 0.44], [0.7, 0.44], [0.7, 0]] },                             // the pylon of the four rotors
@@ -180,16 +180,16 @@ export const MODELS = [
   { id: 'merops', name: 'Merops', origin: 'def', kind: 'wing', role: 'Püüdurdroon, kasutusel Poolas ja Rumeenias',
     speed: { v: 280, text: 'üle 280', who: 'USA sõjaväeametnikud Business Insideri vahendusel; Militarnyi' },
     price: { v: 15000, lo: 14500, text: '14 500–15 000', who: 'USA ametnikud NATO lehel: umbes 14 500; Business Insider ja The War Zone: umbes 15 000' },
-    html: '<p>USA püüdurdroon (AS-3 Surveyor). NATO teatel laenas USA armee 2025. aasta lõpus operatsiooni Eastern Sentry raames Poolale ja Rumeeniale kümneid Meropsi püüdurdroone. Poola relvastusagentuuri teatel kuulub Merops droonitõrjesüsteemi SAN koosseisu, mille Poola tellis 2026. aasta jaanuaris. Leedu valitsus kiitis 2026. aasta aprillis heaks 48 lõhkepeata drooni katseostu. Business Insideri andmetel hävitab Merops lahingus sihtmärgi, lõhkedes selle kõrval; kui see mööda lendab, laskub see langevarjuga maha. Mõõtmeid ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>USA püüdurdroon (AS-3 Surveyor). NATO teatel laenas USA armee 2025. aasta lõpus operatsiooni Eastern Sentry raames Poolale ja Rumeeniale kümneid Meropsi püüdurdroone. Poola relvastusagentuuri teatel kuulub Merops droonitõrjesüsteemi SAN koosseisu, mille Poola tellis 2026. aasta jaanuaris. Leedu valitsus kiitis 2026. aasta aprillis heaks 48 lõhkepeata drooni katseostu. Business Insideri andmetel hävitab Merops lahingus sihtmärgi, lõhkedes selle kõrval; kui see mööda lendab, laskub see langevarjuga maha. Mõõtmete kohta andmeid ei leitud.</p>',
     src: ['natoMerops', 'biMerops', 'milMerops', 'twzMerops', 'dlapilotaSan', 'lrtMerops'] },
   { id: 'blaze', name: 'BLAZE', origin: 'def', kind: 'quad', role: 'Püüdurdroon, Läti tootja Origin Robotics',
     range: { v: 10, text: 'üle 10', who: 'tootja (EDR, 2025)' },
     warhead: { v: 0.8, text: '0,8', who: 'tootja (EDR, 2025)' },
-    html: '<p>Läti kaitseminister Andris Sprūds teatas 6. veebruaril 2026, et Läti, Eesti ja Belgia said esimesed püüdurdroonid BLAZE. Kaitsevägi katsetas BLAZE’i 2026. aasta märtsis Rutjal droonitõrje õppusel. Läti kaitseminister Raivis Melnis ütles 2026. aasta augustis, et Läti hakkas neid ostma 2025. aasta lõpus ja et alguses lõhkepäid ei ostetud. Kiirust, hinda ega mõõtmeid ei leidunud allikates, mida selle mudeli jaoks loeti.</p>',
+    html: '<p>Läti kaitseminister Andris Sprūds teatas 6. veebruaril 2026, et Läti, Eesti ja Belgia said esimesed püüdurdroonid BLAZE. Kaitsevägi katsetas BLAZE’i 2026. aasta märtsis Rutjal droonitõrje õppusel. Läti kaitseminister Raivis Melnis ütles 2026. aasta augustis, et Läti hakkas neid ostma 2025. aasta lõpus ja et alguses lõhkepäid ei ostetud. Kiiruse, hinna ega mõõtmete kohta andmeid ei leitud.</p>',
     src: ['lsmBlaze', 'milRutja26', 'lsmBlazeMelnis', 'edrBlaze'] },
   { id: 'aim9', name: 'Rakett AIM-9', origin: 'def', kind: 'none', only: ['hind'], role: 'Lühimaa õhk-õhk-rakett, NATO hävitajate relv',
     price: { v: 400000, text: 'umbes 400 000', who: 'Kyiv Independent (meediateated)', est: true },
-    html: '<p>Kyiv Independenti andmetel tabati Poola kohal 2025. aasta septembris alla tulistatud droonidest kolm selliste rakettidega. Rumeenia väljaanne HotNews kirjutas anonüümsetele sõjaväeallikatele viidates, et 19. mail 2026 tulistas Rumeenia F-16 Eesti kohal drooni alla raketiga AIM-9X. Valitsuste avaldustes, mida selle mudeli jaoks loeti, neid andmeid ei kinnitata.</p>',
+    html: '<p>Kyiv Independenti andmetel tabati Poola kohal 2025. aasta septembris alla tulistatud droonidest kolm selliste rakettidega. Rumeenia väljaanne HotNews kirjutas anonüümsetele sõjaväeallikatele viidates, et 19. mail 2026 tulistas Rumeenia F-16 Eesti kohal drooni alla raketiga AIM-9X. Valitsuste avaldustest nende andmete kinnitust ei leitud.</p>',
     src: ['kiAim', 'hotnewsAim'] },
   { id: 'aim120', name: 'Rakett AIM-120', origin: 'def', kind: 'none', only: ['hind'], role: 'Keskmaa õhk-õhk-rakett, NATO hävitajate relv',
     price: { v: 2000000, lo: 1500000, text: '1,5–2 miljonit', who: 'Militarnyi (müügilepingute põhjal)', est: true },

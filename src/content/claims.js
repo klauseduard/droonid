@@ -96,7 +96,7 @@ export const CLAIMS = [
     "src": [
       "errAbi"
     ],
-    "note": "Mudeli arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit."
+    "note": "Selle ülevaate jaoks tehtud arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit."
   },
   {
     "id": "v10",

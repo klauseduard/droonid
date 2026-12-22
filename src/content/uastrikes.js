@@ -32,7 +32,7 @@ export const UA_STRIKES = [
   arrow({
     id: 'saratov', days: 26, label: 'Saratovi oblast', path: [[37.1, 49.3], [41.5, 50.6], [45.9, 51.5]],
     title: 'Saratovi oblast: Ukraina droonid',
-    html: `<p>${named('Saratovi oblastit', 26)} Ukraina kindralstaabi teatel tabati 7. novembril Saratovi naftatöötlemistehast; sõltumatut kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud.</p>`
+    html: `<p>${named('Saratovi oblastit', 26)} Ukraina kindralstaabi teatel tabati 7. novembril Saratovi naftatöötlemistehast. Sõltumatut kinnitust sellele ei leitud.</p>`
       + '<p>Saratovi oblastis asub strateegiliste pommitajate lennubaas Engels-2. Kyiv Independenti andmetel teatasid Vene Telegrami kanalid 16. juulil 2026, et baasi tabasid Ukraina droonid; Ukraina sõjavägi seda ei kommenteerinud.</p>',
     src: ['modRu', 'gs42879', 'kiEngels']
   }),
@@ -65,7 +65,7 @@ export const UA_STRIKES = [
   arrow({
     id: 'baskortostan', days: 10, label: 'Baškortostan', path: [[36.6, 49.75], [45.5, 53.2], [55.8, 54.7]],
     title: 'Baškortostan: Ukraina droonid',
-    html: `<p>${named('Baškortostani', 10)} Ukraina kindralstaabi teatel tabati 8. oktoobril Salavati naftakeemiakompleksi; sõltumatut kinnitust allikatest, mida selle mudeli jaoks loeti, ei leidunud.</p>`,
+    html: `<p>${named('Baškortostani', 10)} Ukraina kindralstaabi teatel tabati 8. oktoobril Salavati naftakeemiakompleksi. Sõltumatut kinnitust sellele ei leitud.</p>`,
     src: ['modRu', 'gs42520']
   }),
   arrow({
@@ -84,6 +84,6 @@ export const UA_STRIKES = [
 
 /** The paragraph on Ukraine's arrows in the panel of the map «Ukraina ja Venemaa». */
 export const UA_STRIKES_TEXT = {
-  html: '<p>Violetsed nooled näitavad Venemaa piirkondi, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone. Ministeerium nimetab need piirkonnad hommikuses ja õhtuses teates; noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi; neid nooltega ei näidata. Ministeeriumi teadete järgi lasti oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni; need summad on selle mudeli arvutatud. Need arvud ja Ukraina õhuväe arvud ei ole võrreldavad: üks pool loeb alla tulistatud droone, teine saadetud droone.</p>',
+  html: '<p>Violetsed nooled näitavad Venemaa piirkondi, mille kohal Venemaa kaitseministeeriumi teatel lasti alla Ukraina droone. Ministeerium nimetab need piirkonnad hommikuses ja õhtuses teates; noole laius näitab, mitmel päeval 61-st piirkonda nimetati, mitte droonide arvu. Noole algus Ukrainas ja kuju on tinglikud. Peaaegu iga päev nimetab ministeerium piiriäärseid Belgorodi, Kurski ja Brjanski oblastit ning okupeeritud Krimmi; neid nooltega ei näidata. Ministeeriumi teadete järgi lasti oktoobris alla 18 958 ja novembris 15 848 Ukraina drooni; need summad on arvutatud selle ülevaate jaoks. Need arvud ja Ukraina õhuväe arvud ei ole võrreldavad: üks pool loeb alla tulistatud droone, teine saadetud droone.</p>',
   src: ['modRu']
 };
