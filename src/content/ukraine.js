@@ -110,7 +110,7 @@ export const UKRAINE = {
     // sixty-eighth language pass
     tyybid: { title: 'Kui suur osa Venemaa droonidest on reaktiivsed',
       html: '<p>Ukraina õhuvägi avaldab iga kuu alguses kokkuvõtte selle kohta, mitu sihtmärki eelmisel kuul tema teatel hävitati. Augustist 2026 loetakse neis eraldi reaktiivmootoriga droone Shahed-238: augustis oli neid 44, septembris 42, oktoobris 38 ja novembris 41 protsenti hävitatud Shahed-tüüpi droonidest. Kuna oktoobrist on kolbmootoriga Shahedide reas ka peibutised, on oktoobri ja novembri osakaalud ülevaate hinnangul varasematest pigem väiksemad.</p>'
-        + '<p>Selle ülevaate jaoks tehtud loenduse järgi kirjeldas õhuvägi oma hommikustes kokkuvõtetes reaktiivsetena oktoobris 40 ja novembris 45 protsenti ründavatest droonidest. Need kaks näitajat ei ole samad: üks loeb öösel ründavaid droone, teine kogu kuu jooksul hävitatud droone.</p>',
+        + '<p>Hommikustes kokkuvõtetes kirjeldas õhuvägi reaktiivsetena oktoobris 40 ja novembris 45 protsenti ründavatest droonidest (protsendid on arvutatud selle ülevaate jaoks). Need kaks näitajat ei ole samad: üks loeb öösel ründavaid droone, teine kogu kuu jooksul hävitatud droone.</p>',
       src: ['kpszsuMonthly', 'kpszsuNight', 'upIhnat1026'] },
     rynnakud: { title: 'Venemaa sõda Ukraina vastu',
       html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. ÜRO Peaassamblee mõistis selle 2. märtsil 2022 resolutsioonis ES-11/1 hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki ja vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. Erapooletuks jäi 35 riiki.</p>'

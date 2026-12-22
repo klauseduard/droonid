@@ -781,12 +781,12 @@ export const SOURCES = {
   },
   "kpszsu": {
     "s": "Ukraina õhuvägi, 1.10.–30.11.2026",
-    "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (selle ülevaate jaoks on kokku loetud, kui sageli iga suunda nimetati)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsuTrack": {
     "s": "Ukraina õhuvägi, reaalajas teated 1.10.–30.11.2026",
-    "t": "Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (oblastite loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe reaalajas teated Venemaa droonide ja rakettide asukoha kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (selle ülevaate jaoks on kokku loetud, mitmel päeval iga oblastit nimetati)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsu87296": {
@@ -896,12 +896,12 @@ export const SOURCES = {
   },
   "modRu": {
     "s": "Venemaa kaitseministeerium, 1.10.–30.11.2026",
-    "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (piirkondade loendus on tehtud selle ülevaate jaoks)",
+    "t": "Venemaa kaitseministeeriumi hommikused ja õhtused teated Ukraina droonide allatulistamise kohta 1.10.–30.11.2026, Telegrami kanal mod_russia (selle ülevaate jaoks on kokku loetud, mitmel päeval iga piirkonda nimetati)",
     "u": "https://t.me/s/mod_russia"
   },
   "modRuWeekly": {
     "s": "Venemaa kaitseministeerium, nädalakokkuvõtted 03.10.–27.11.2026",
-    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; loendus on tehtud selle ülevaate jaoks",
+    "t": "Venemaa kaitseministeeriumi nädalakokkuvõtted Ukraina rakettide allatulistamise kohta, 03.10.–27.11.2026, TASS-i vahendusel; raketid on selle ülevaate jaoks kokku loetud",
     "u": "https://news.rambler.ru/army/57329877-rossiyskie-sredstva-pvo-sbili-za-nedelyu-6-9-tys-bespilotnikov-vsu/"
   },
   "unga73194": {
@@ -1001,12 +1001,12 @@ export const SOURCES = {
   },
   "kpszsuNight": {
     "s": "Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026",
-    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonid on selle ülevaate jaoks kokku loetud)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsuMonthly": {
     "s": "Ukraina õhuvägi, kuukokkuvõtted 01.2025–11.2026",
-    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe kuukokkuvõtted hävitatud õhusihtmärkidest, jaanuar 2025 – november 2026, Telegrami kanal kpszsu (arvud on selle ülevaate jaoks kokku kogutud ja osakaalud arvutatud)",
     "u": "https://t.me/s/kpszsu"
   },
   "nvJet0312": {
