@@ -23,7 +23,7 @@ export const MONTH_NOTES = {
   '2025-09': { html: '<p>Ööl vastu 7. septembrit 2025 teatas Ukraina õhuvägi 810 Shahed-tüüpi droonist ja peibutisest. See on suurim ühe öö arv, mis ülevaate koostamisel leiti. Õhuväe andmetel tulistati neist alla või tõrjuti elektrooniliselt 747.</p><p>AFP andmetel tulistas õhuvägi septembris alla või tõrjus elektrooniliselt 87 protsenti Venemaa droonidest.</p>', src: ['up0907', 'afpSep25'] },
   '2026-03': { html: '<p>23. märtsi õhtust 24. märtsi õhtuni 2026 teatas Ukraina õhuvägi 948 droonist, millest hävitati 906. Ukraina kaitseministeeriumi andmetel oli märtsis Shahed-tüüpi ja muid droone 6463 ning neist tõrjuti 90 protsenti.</p>', src: ['mil948', 'modMar26'] },
   '2026-04': { html: '<p>AFP andmetel tulistas Ukraina aprillis alla 88 protsenti kõigist droonidest ja rakettidest.</p>', src: ['afpApr26'] },
-  '2026-05': { html: '<p>See on rea suurim arv. ISIS-e sõnul ei kata õhuväe igapäevased aruanded alates maist alati tervet ööpäeva, nii et sellest kuust peale on rea arvud tegelikust väiksemad.</p>', src: ['isisSep26'] },
+  '2026-05': { html: '<p>See on rea suurim arv. Instituudi sõnul ei kata õhuväe igapäevased aruanded alates maist alati tervet ööpäeva, nii et sellest kuust peale on rea arvud tegelikust väiksemad.</p>', src: ['isisSep26'] },
   '2026-10': { html: '<p>Ametlikes kuukokkuvõtetes on arvud suuremad, kui igapäevastest aruannetest kokku tuleb. Ukraina kindralstaabi andmetel oli oktoobris Shahed-tüüpi ründedroone 6473 ja neist hävitati 4859. Õhuväe kõneisiku Juri Ihnati sõnul oli tavalisi droone, peibutised kaasa arvatud, 4740 ja reaktiivmootoriga droone üle 4000. Allikad loendavad eri asju: kindralstaabi arv hõlmab ainult Shahed-tüüpi ründedroone, õhuväe kõneisiku arv ka peibutisi Gerbera ja Parodija.</p><p>Kindralstaabi andmetel tõrjuti 89 protsenti tavalistest ja 66 protsenti reaktiivdroonidest.</p>', src: ['isisOct26', 'u24Oct26', 'upIhnat'] }
 };
 
@@ -92,7 +92,7 @@ export const UKRAINE = {
     tyybid: 'Ukraina õhuväe teatel hävitatud Shahed-tüüpi droonid kuude kaupa, 2025. aasta jaanuarist 2026. aasta novembrini. Alates 2026. aasta augustist loendab õhuvägi reaktiivmootoriga droone Shahed-238 eraldi. Nende osakaal on kirjas tulba kohal. Klõpsa tulbal, et näha kuu arve.',
   },
   note: {
-    rynnakud: 'Arvud on Ukraina õhuväe igapäevastest aruannetest kokku arvutanud USA uurimisinstituut ISIS. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et maist oktoobrini on arvud tegelikust väiksemad.',
+    rynnakud: 'Arvud on Ukraina õhuväe igapäevastest aruannetest kokku arvutanud Washingtonis asuv Teaduse ja rahvusvahelise julgeoleku instituut. 2024. aasta arvud on arvutatud varasema meetodiga. Alates 2026. aasta maist ei kata aruanded alati tervet ööpäeva, nii et maist oktoobrini on arvud tegelikust väiksemad.',
     loogid: 'Iga löögi juures on kirjas, kes sellest teatas: Venemaa poolelt Leningradi oblasti kuberner ja Ukraina poolelt ametnikud, lisaks ajakirjanikud. Kummagi poole teateid ei ole ülevaate koostamisel sõltumatult kontrollitud.',
     tyybid: 'Arvud pärinevad õhuväe kuukokkuvõtetest ja käivad hävitatud, mitte välja saadetud droonide kohta. Alates 2026. aasta oktoobrist on kolbmootoriga Shahedide reas ka peibutised Gerbera ja Parodija. Varasematest kokkuvõtetest ei selgu, millises reas peibutised olid. Ülevaate koostamisel ei leitud kuukokkuvõtet 2025. aasta veebruari ja detsembri ning 2026. aasta märtsi ja juuni kohta. Rakette joonisel ei ole, sest hävitatud rakettide arvust ei selgu, mitu raketti lasti. Õhuväe kõneisiku sõnul lasti 2026. aasta oktoobris umbes 150 ballistilist raketti, kuukokkuvõtte järgi hävitati neist aga 11.',
   },
@@ -105,7 +105,7 @@ export const UKRAINE = {
   axisLabel: 'Venemaa saadetud Shahed-tüüpi droonid ja peibutised kuude kaupa, 2024. aasta jaanuarist 2026. aasta oktoobrini',
   strikesLabel: 'Ukraina löögid Soome lahe naftasadamatele, 2025. aasta septembrist 11. detsembrini 2026',
   monthName: ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
-  monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul ISIS-e arvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
+  monthCard: (n) => `<p>Ukraina õhuväe igapäevastes aruannetes oli sel kuul Teaduse ja rahvusvahelise julgeoleku instituudi arvutuse järgi ${n.toLocaleString('et-EE')} Shahed-tüüpi drooni ja peibutist.</p>`,
   overview: {
     // sixty-eighth language pass
     tyybid: { title: 'Kui suur osa Venemaa droonidest on reaktiivsed',
@@ -114,7 +114,7 @@ export const UKRAINE = {
       src: ['kpszsuMonthly', 'kpszsuNight', 'upIhnat1026'] },
     rynnakud: { title: 'Venemaa sõda Ukraina vastu',
       html: '<p>24. veebruaril 2022 kuulutas Venemaa välja «sõjalise erioperatsiooni» Ukrainas. ÜRO Peaassamblee mõistis selle 2. märtsil 2022 resolutsioonis ES-11/1 hukka ja taunis «kõige karmimalt» Venemaa agressiooni Ukraina vastu. Resolutsioon nõuab, et Venemaa viiks oma väed viivitamata ja tingimusteta Ukraina territooriumilt välja. Poolt hääletas 141 riiki ja vastu viis: Valgevene, Põhja-Korea, Eritrea, Venemaa ja Süüria. Erapooletuks jäi 35 riiki.</p>'
-        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP kirjutas 2025. aasta oktoobris, et Venemaa oli alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. USA uurimisinstituut ISIS on kokku arvutanud, mitu Shahed-tüüpi drooni ja peibutist oli Ukraina õhuväe aruannetes: 2025. aastal 54 538 ja 2026. aasta jaanuarist septembrini 53 335.</p>'
+        + '<p>Venemaa ründab Ukrainat kaugdroonidega. AFP kirjutas 2025. aasta oktoobris, et Venemaa oli alates 10. maist 2025 saatnud droone Ukraina kohale igal ööl. Washingtonis asuv Teaduse ja rahvusvahelise julgeoleku instituut (ingl Institute for Science and International Security) on kokku arvutanud, mitu Shahed-tüüpi drooni ja peibutist oli Ukraina õhuväe aruannetes: 2025. aastal 54 538 ja 2026. aasta jaanuarist septembrini 53 335.</p>'
         + '<h3>Tsiviilohvrid ja energiataristu</h3>'
         + '<p>ÜRO inimõiguste seiremissiooni andmetel hukkus 2025. aastal Ukrainas rakettide ja kaugdroonide tõttu 682 tsiviilisikut ja sai viga 4443. Missiooni sõnul kasvas tsiviilohvrite arv, sest Venemaa relvajõud hakkasid alates 2025. aasta juunist kaugrelvi järsult rohkem kasutama. 2026. aasta jaanuarist oktoobrini hukkus kõigi relvade tõttu kokku 2957 tsiviilisikut ja sai viga 17 218.</p>'
         + '<p>2026. aasta jaanuaris kahjustasid Venemaa rünnakud missiooni andmetel energiataristut vähemalt 17 piirkonnas ja Kiievis. Pealinnas jäi pärast elektrijaamade tabamist korduvalt ilma keskkütteta ligi 6000 kortermaja.</p>'
@@ -132,7 +132,7 @@ export const UKRAINE = {
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
-    html: '<p>Sõjas Ukraina vastu kasutab Venemaa kaugdroone. AFP kirjutas 2025. aasta oktoobris, et alates 10. maist oli Venemaa saatnud droone Ukraina kohale igal ööl. USA uurimisinstituudi ISIS arvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
+    html: '<p>Sõjas Ukraina vastu kasutab Venemaa kaugdroone. AFP kirjutas 2025. aasta oktoobris, et alates 10. maist oli Venemaa saatnud droone Ukraina kohale igal ööl. Washingtonis asuva Teaduse ja rahvusvahelise julgeoleku instituudi arvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button></p>',
     src: ['unRes', 'afpSep25', 'isisSep26'] }
 };
 

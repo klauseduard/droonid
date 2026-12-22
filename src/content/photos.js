@@ -41,7 +41,7 @@ export const PHOTOS = {
     file: 'shahed-politsei.jpg', w: 640, h: 481, licence: 'CC BY 4.0', credit: 'Ukraina riiklik politsei', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Shahed_drone_in_Dnipropetrovsk_Oblast_(2024-02-09)_01.jpg',
     alt: 'Peaaegu terve valge kolmnurkse tiivaga droon lebab öösel kuivas rohus; taga on sõdur.',
-    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136) Dnipropetrovski oblastis 9. veebruaril 2024. Ukraina politsei teatel tulistas selle alla õhutõrje. Demineerijad kavatsesid lõhkepea eemaldada ja kahjutuks teha ning ülejäänu uurimiseks saata.'
+    caption: 'Peaaegu terve Vene droon Geran-2 (Shahed-136) Dnipropetrovski oblastis. Oblasti politsei teatas 9. veebruaril 2024, et õhutõrje oli selle mõni päev varem Venemaa rünnaku ajal alla toonud. Demineerijad kavatsesid lõhkepea eemaldada ja hävitada, asjatundjad aga drooni lahti võtta ja uurida.'
   },
   shahed: {
     file: 'shahed136-osad.jpg', w: 640, h: 437, licence: 'Public domain', credit: 'U.S. Navy',
@@ -73,25 +73,25 @@ export const PHOTOS = {
     file: 'f35-amari.jpg', w: 640, h: 426, licence: 'CC BY-SA 4.0', credit: 'Hollandi kaitseministeerium', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Dutch_F-35_fighter_at_%C3%84mari_Air_Base_(20250401gtf1001).jpg',
     alt: 'Hall hävitaja seisab lennuvälja platsil.',
-    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Faili kirjelduse järgi tuvastasid Hollandi F-35-d nelja kuu jooksul NATO idatiival patrullides 23 Vene lennukit.'
+    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Hollandi kaitseministeeriumi teatel lendasid F-35-d NATO idatiival patrullides nelja kuu jooksul 23 Vene lennukile vastu.'
   },
   zu23: {
     file: 'zu23-ngu.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina rahvuskaart', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Mobile_groups_of_National_Guard_of_Ukraine_hunt_for_Russian_drones_(2023-12-21)_01.jpg',
     alt: 'Kaheraudse õhutõrjekahuri juures istub kaks sõdurit, seljaga vaataja poole.',
-    caption: 'Faili kirjelduse järgi otsivad Ukraina rahvuskaardi mobiilsed rühmad Vene droone. 21. detsembril 2023 tehtud foto on siin õhutõrjekahuri näitena.'
+    caption: 'Ukraina rahvuskaardi brigaadi «Rubiž» õhutõrjujad õppusel. Brigaad kirjutas 2023. aasta detsembris, et tema mobiilsed tulegrupid kaitsevad iga päev Ukraina taevast kamikaze-droonide eest. Foto on siin õhutõrjekahuri näitena.'
   },
   irist: {
     file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe väejuhatus «Lääs»', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Ukr_af_iris-t_slm_kills.jpg',
     alt: 'Rohelise sõiduki küljel on read valgeid rakettide, tiibrakettide ja droonide siluette.',
-    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Faili kirjelduse järgi on sõiduki küljele märgitud, mitu sihtmärki see on alla tulistanud. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
+    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Sõiduki küljel on rida rakettide ja droonide siluette. Kaader pärineb väejuhatuse videost, mis räägib õhutõrjujate ja lendurite alla tulistatud sihtmärkidest. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
   },
   merops: {
     file: 'merops-start.jpg', w: 640, h: 457, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
     page: 'https://commons.wikimedia.org/wiki/File:C-UAS_T3_course_(9394919).jpg',
     alt: 'Hallis taevas lendab neljarootoriline droon ja selle all väike tiibadega droon, mis on just stardiseadmest välja lennanud.',
-    caption: 'Droonitõrjesüsteem lastakse välja stardiseadmest mitme riigi droonitõrjekursusel Lipa lähedal Poolas 9. novembril 2025. Sama kursuse teise foto kirjelduse järgi on süsteem MEROPS T3. Foto on siin püüdurdroonide näitena.'
+    caption: 'Droonitõrjesüsteem lastakse välja stardiseadmest mitme riigi droonitõrjekursusel Lipa lähedal Poolas 9. novembril 2025. USA armee nimetab sama kursuse teise foto allkirjas drooni MEROPS T3-ks. Foto on siin püüdurdroonide näitena.'
   },
   f16: {
     file: 'f16-bap.jpg', w: 640, h: 360, licence: 'CC0', credit: 'Ministerie van Defensie',
@@ -103,7 +103,7 @@ export const PHOTOS = {
     file: 'hornet.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Marine Corps, Dominic Romero',
     page: 'https://commons.wikimedia.org/wiki/File:Missile-armed_McDonnell_Douglas_FA-18C_Hornet_of_VMFA-323_in_flight_off_Southern_California_on_6_March_2019_(190306-M-WI555-0324).JPG',
     alt: 'Hävitaja altvaade kaldes lennul mere kohal; tiibade all ja tiivaotstes on rida rakette.',
-    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul Lõuna-California ranniku lähedal 6. märtsil 2019. Faili kirjelduse järgi on see relvastatud kümne AIM-120 AMRAAM-i ja kahe AIM-9X Sidewinderiga. Foto on siin rakettide AIM-9 ja AIM-120 näitena. Hävitaja ise ei ole F-16.'
+    caption: 'USA merejalaväe hävitaja F/A-18C Hornet õppelennul Lõuna-California ranniku lähedal 6. märtsil 2019. USA merejalaväe teatel on see relvastatud kümne AIM-120 AMRAAM-i ja kahe AIM-9X Sidewinderiga. Foto on siin rakettide AIM-9 ja AIM-120 näitena. Hävitaja ise ei ole F-16.'
   },
   piorun: {
     file: 'piorun.jpg', w: 640, h: 427, licence: 'Public domain', credit: 'U.S. Army, Davide Dalla Massara',

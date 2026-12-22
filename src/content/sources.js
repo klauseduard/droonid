@@ -370,7 +370,7 @@ export const SOURCES = {
     "u": "https://www.kyivpost.com/post/25204"
   },
   "isisWarhead": {
-    "s": "ISIS, 2024",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 2024",
     "t": "Institute for Science and International Security, 2024: Alabuga’s Shahed 136 (Geran 2) Warheads: A Dangerous Escalation",
     "u": "https://isis-online.org/isis-reports/detail/alabugas-shahed-136-geran-2-warheads-a-dangerous-escalation/"
   },
@@ -535,7 +535,7 @@ export const SOURCES = {
     "u": "https://www.edrmagazine.eu/?p=46802"
   },
   "isisDecoy": {
-    "s": "ISIS, 18.12.2024",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 18.12.2024",
     "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",
     "u": "https://isis-online.org/isis-reports/detail/russian-decoy-drones-that-depend-on-western-parts-pose-a-great-challenge"
   },
@@ -618,6 +618,21 @@ export const SOURCES = {
     "s": "Militarnyi, 11.11.2026",
     "t": "Militarnyi, 11.11.2026: NATO Fighter Jets Twice Fail to Shoot Down Unknown Drone Over Lithuania",
     "u": "https://militarnyi.com/en/news/nato-fighter-jets-twice-fail-to-shoot-down-unknown-drone-over-lithuania/"
+  },
+  "yleFi": {
+    "s": "Yle, 24.09.2025",
+    "t": "Yle, 24.09.2025: Asiantuntijat kertovat: Näin paljon Venäjän droonien torjuminen eri keinoilla maksaa (soome keeles)",
+    "u": "https://yle.fi/a/74-20183127"
+  },
+  "ukdjMica": {
+    "s": "UK Defence Journal, 05.08.2026",
+    "t": "UK Defence Journal, 05.08.2026: French Rafale shot down drone over Latvia in Baltic first",
+    "u": "https://ukdefencejournal.org.uk/french-rafale-shot-down-drone-over-latvia-in-baltic-first/"
+  },
+  "milRutja26Et": {
+    "s": "Kaitsevägi, 06.03.2026",
+    "t": "Kaitsevägi, 06.03.2026: Kaitsevägi harjutas Rutjal koos liitlastega mehitamata õhusõidukite tõrjumist",
+    "u": "https://mil.ee/uudised/kaitsevagi-harjutas-rutjal-koos-liitlastega-mehitamata-ohusoidukite-torjumist/"
   },
   "yleCost": {
     "s": "ERR, 24.09.2025",
@@ -1780,22 +1795,22 @@ export const SOURCES = {
     "u": "https://news.un.org/en/story/2022/03/1113152"
   },
   "isis2024": {
-    "s": "ISIS, 09.2024",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 09.2024",
     "t": "Institute for Science and International Security, 26.09.2024: Update: Alabuga’s Production Rate of Shahed 136 Drones",
     "u": "https://isis-online.org/isis-reports/update-alabugas-production-rate-of-shahed-136-drones"
   },
   "isis2025": {
-    "s": "ISIS, 03.2025",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 03.2025",
     "t": "Institute for Science and International Security, 05.03.2025: Updated Analysis of Russian Shahed 136 Deployment Against Ukraine",
     "u": "https://isis-online.org/isis-reports/detail/updated-analysis-of-russian-shahed-136-deployment-against-ukraine"
   },
   "isisSep26": {
-    "s": "ISIS, 10.2026",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 10.2026",
     "t": "Institute for Science and International Security, 13.10.2026: September 2026 Updated Analysis of Russian Shahed-type UAV Deployment Against Ukraine (PDF)",
     "u": "https://isis-online.org/uploads/isis-reports/documents/September_2026-Updated-Analysis-of-Russian-Shahed-type-UAVs-Deployment-Against-Ukraine.pdf"
   },
   "isisOct26": {
-    "s": "ISIS, 11.2026",
+    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 11.2026",
     "t": "Institute for Science and International Security, 10.11.2026: Monthly Analysis of Russian Shahed 136 Deployment Against Ukraine – Updated",
     "u": "https://isis-online.org/isis-reports/monthly-analysis-of-russian-shahed-136-deployment-against-ukraine-updated"
   },
