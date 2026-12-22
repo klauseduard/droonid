@@ -132,7 +132,7 @@ ${questionList()}
   },
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
-    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Lähimast Ukraina alast on Ust-Lugani umbes 860 kilomeetrit. Kui droon lendab 150 km/h, kulub tal selleks ligi kuus tundi.</p>
+    html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Ukraina lähimast punktist on Ust-Lugani umbes 860 kilomeetrit. Kui droon lendab 150 km/h, kulub tal selleks ligi kuus tundi.</p>
 <p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi on need suunad järeldanud sellest, kus on Venemaa õhutõrjepositsioonid ja millises järjekorras antakse õhuhäireid. Nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust mudeli koostamisel ei leidunud. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
 <p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
 <p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
@@ -438,11 +438,11 @@ export const ASSUME = {
 /** caution: the author's sentences on the claim that Russia steers drones on purpose. */
 export const CLAIMS_ABOUT_RUSSIA = (caution) => `<p>Sama mõõdupuuga tuleb hinnata ka väiteid, mida Eesti, tema liitlased ja Ukraina esitavad Venemaa kohta. Neid on kolm ja need ei ole ühtviisi tõendatud.</p>
 <ol class="checks">
-<li><b>Droone eksitab Venemaa elektrooniline segamine.</b> Nii hindab kaitsevägi. Selle kasuks räägivad kaks asjaolu: droonid on Eesti õhuruumi sisenenud peamiselt idapiiri lähedal ja kaitsepolitsei hinnangul viis 2025. aasta augustis Eestisse kukkunud Ukraina drooni kursilt kõrvale Venemaa segamine. Ühegi üksiku drooni kohta ei ole avaldatud andmeid, mis segamist tõendaksid. Kaitseminister nimetab võimalike põhjustena ka seadistusviga ja õhutõrje tabamust. 11. novembri juhtumi kohta ei ole tema sõnul kellelgi tõendatud selgitust.</li>
+<li><b>Droone eksitab Venemaa elektrooniline segamine.</b> Nii hindab kaitsevägi. Selle kasuks räägivad kaks asjaolu: droonid on Eesti õhuruumi sisenenud peamiselt idapiiri lähedal ja kaitsepolitsei hinnangul viis 2025. aasta augustis Eestisse kukkunud Ukraina drooni kursilt kõrvale Venemaa segamine. Ühegi üksiku drooni kohta ei ole avaldatud andmeid, mis segamist tõendaksid. Kaitseminister nimetas võimalike põhjustena ka seadistusviga ja õhutõrje tabamust. 11. novembri juhtumi kohta ei olnud tema sõnul kellelgi tõendatud selgitust.</li>
 <li><b>Venemaa suunab droone Balti riikidesse sihilikult.</b> ${caution}</li>
 <li><b>Vene droonid naaberriikide kohal on tahtlik proovilepanek.</b> Leedus on seda väidetud kahel korral. 2025. aasta juuli juhtumi kohta kirjutas seda meedia nimetamata allikatele viidates. 2026. aasta septembris ütles president, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult. Mõlemal korral oli ametlik hinnang siiski, et droon oli teel Ukrainasse ja sattus Leetu kogemata. Allikates, mida selle mudeli jaoks loeti, tahtlikkuse kohta tõendeid ei esitata.</li>
 </ol>`;
 
-export const CLAIM_WEIGHT = `<p>Väidete kaal ei ole võrdne. Venemaa väidet, et Eesti avas õhuruumi, saab kontrollida kauguse, arvude ja kohtade järgi ning need räägivad selle vastu. Hinnang segamise kohta sobib kokku sellega, kus droonid Eestisse satuvad, kuid toetub andmetele, mida ei avaldata. Sihilikku suunamist ega tahtlikku proovilepanekut ei ole seni tõendatud.</p>`;
+export const CLAIM_WEIGHT = `<p>Väidete kaal ei ole võrdne. Venemaa väidet, et Eesti avas õhuruumi, saab kontrollida kauguse, arvude ja kohtade järgi ning need räägivad selle vastu. Hinnang segamise kohta sobib kokku sellega, kus droonid Eestisse satuvad, kuid toetub andmetele, mida kaitsevägi ei avalda. Sihilikku suunamist ega tahtlikku proovilepanekut ei ole seni tõendatud.</p>`;
 
 export const CLAIMS_RU_SRC = ['errAakre', 'lrtLT', 'lrtPres26', 'tv3Pres26', 'lrtKaunas26'];

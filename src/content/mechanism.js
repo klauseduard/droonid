@@ -13,7 +13,7 @@ export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole enamasti lennu ajal pi
 export const TOPIC_TEXT = {
   toInside: '<p class="ui"><button type="button" class="btn" data-topic="sees">Drooni sees</button> Viis näidislendu drooni seest vaadatuna.</p>',
   claimsHint: 'Igal väitel ja vastusel on seal oma märk. Klõpsa märgil, et lugeda väidet või vastust.',
-  claimsMap: 'Kaardil on mõõdetud lühim tee lähimast Ukraina alast Ust-Lugani.',
+  claimsMap: 'Kaardil on mõõdetud lühim tee Ukraina lähimast punktist Ust-Lugani.',
   claimsStage: 'Klõpsa märgil, et avada väide või vastus.',
   backToFlight: 'Lennu juurde',
   toTypes: '<p class="ui"><button type="button" class="btn" data-topic="tyybid">Droonitüübid</button> Joonis on kõigi kaugmaadroonide üldistatud skeem, sest nad navigeerivad samal põhimõttel. Tüüpide mõõtmed, mootorid ja lõhkepead on teemas «Droonitüübid»; kuidas tüübid mõne osa poolest erinevad, on kirjas selle osa juures.</p>'

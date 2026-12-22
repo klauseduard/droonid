@@ -213,8 +213,8 @@ export const COMPARE = {
   hint: {
     klassid: 'Kuus droonitüüpi ülesande järgi. Klõpsa tüübil, et lugeda, mida see teeb ja millised mudelid sellesse kuuluvad.',
     mudelid: 'Droonid samas mõõtkavas. Klõpsa droonil, et näha selle andmeid.',
-    kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks lähimast Ukraina alast Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
-    kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust lähimast Ukraina alast Ust-Lugani. Tegelik teekond on sirgest pikem.',
+    kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks Ukraina lähimast punktist Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon näitab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
+    kaugus: 'Lennukaugus. Punane joon näitab linnulennulist kaugust Ukraina lähimast punktist Ust-Lugani. Tegelik teekond on sirgest pikem.',
     lohkepea: 'Lõhkepea mass.',
     hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, Merops Poolas ja Rumeenias, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsevad Eestis NATO Balti õhuturbe raames liitlaste hävitajad; mida Eesti kohal kasutati ja millised vahendid on Eestil endal, näitab teema «Tõrje».'
   },
@@ -228,7 +228,7 @@ export const COMPARE = {
   dims: { span: 'tiivaulatus', width: 'laius', length: 'pikkus' },
   priceUnit: 'USD',
   toTarget: 860, toBorder: 30,
-  toTargetLabel: '860 km: lähimast Ukraina alast Ust-Lugani',
+  toTargetLabel: '860 km: Ukraina lähimast punktist Ust-Lugani',
   fighterMin: (kmh) => `hävitaja väikseim kiirus ${kmh} km/h`,
   race: { play: 'Esita võidulend', label: '860 kilomeetri võidulend', start: 'Ukraina', end: 'Ust-Luga', clock: (t) => `lennuaeg ${t}` },
   note: 'Arvud on tootjate, valitsuste, analüütikute ja ajakirjanike avaldatud ligikaudsed väärtused; iga arvu juures on drooni andmetes kirjas, kes selle esitab. Heledam tulp on hinnang, mitte tootja või valitsuse avaldatud arv.',

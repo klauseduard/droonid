@@ -55,7 +55,7 @@ export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
 <p>Soome seisukoht koosneb märtsist saadik kolmest osast, mida peaminister ja kaitseminister on korranud.</p>
 <ol class="checks">
 <li><b>Ukrainal on õigus end kaitsta.</b> Peaminister kordas seda ka 21. novembril, päeval, mil Soome lahel sai droonirünnakus kahjustada Vene kaubalaev.</li>
-<li><b>Soome ei osale Ukraina operatsioonides ja keelab nendeks oma õhuruumi kasutada.</b> Kaitseminister ütles 4. mail, et Ukraina peab oma operatsioone kavandama nii, et droonide eksimise oht Venemaa segamise korral väheneks.</li>
+<li><b>Soome ei osale Ukraina operatsioonides ja keelab oma õhuruumi nendeks kasutada.</b> Kaitseminister ütles 4. mail, et Ukraina peab oma operatsioone kavandama nii, et droonide eksimise oht Venemaa segamise korral väheneks.</li>
 <li><b>Droonide eksimine Soome territooriumile on lubamatu.</b> Kaitseminister nimetas seda taunitavaks ja ütles, et Soome on seda Ukrainale väga selgelt öelnud.</li>
 </ol>
 <p>Novembris lisandus neljas osa. Pärast seda, kui Ukraina oli rünnanud Suursaare lähedal Vene sõjalaeva, ütles kaitseminister, et Soome on Ukrainale rääkinud, kui tundlik on kitsas Soome laht keskkonna ja tsiviillaevanduse ohutuse seisukohalt. 21. novembril nimetas ta päeva sündmusi sammuks tõsisemas suunas ja lisas, et ka see tuleneb Venemaa agressioonisõjast. Ukrainal on tema sõnul õigus end täiel määral kaitsta ja Soome toetab Ukrainat, kuid Soome lahel on riske ja ohte, millega tuleb arvestada.</p>
@@ -79,6 +79,6 @@ export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Ven
 <p>Ukraina on teatanud ka rünnakutest sõjalistele sihtmärkidele: piirivalve jäämurdjale Viiburis, Kroonlinna mereväebaasile, lõhkeainetehasele ja novembris Balti laevastiku laevale Soome lahel. Mitut neist tabamustest ei ole Venemaa kinnitanud.</p>`;
 
 export const GULF_COUNT = `<h3>Kui palju droone</h3>
-<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu ei leidunud allikates, mida selle mudeli jaoks loeti. Yle andmetel väitis Leningradi oblasti kuberner Drozdenko, et 2026. aastal tulistati oblasti kohal alla 1761 drooni. Ta on teatanud ka üksikute ööde arve, näiteks 150 drooni ööl vastu 11. novembrit. Mitu drooni sihtmärki tabas, seda ta ei öelnud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas, et 25. märtsi rünnakus kasutati umbes sada drooni.</p>`;
+<p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu ei leidunud allikates, mida selle mudeli jaoks loeti. Yle andmetel väitis Leningradi oblasti kuberner Drozdenko, et 2026. aasta algusest on oblasti kohal alla tulistatud 1761 drooni. Ta nimetas ka üksikute ööde arve, näiteks 150 drooni ööl vastu 11. novembrit. Mitu drooni sihtmärki tabas, seda ta ei öelnud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
 export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'herem', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512'];
