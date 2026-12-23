@@ -157,7 +157,7 @@ function showGulf() {
   for (const p of targets) list += `<li data-place="${p.id}"><b>${p.title}</b> ${strip(p.html)}</li>`;
   list += '</ul><p class="ui">Klõpsa sihtmärgil, et näha seda kaardil. Ristid Soome alal tähistavad sinna kukkunud droone.</p>';
   const src = [...new Set([...GULF_TARGETS_SRC, ...targets.flatMap((p) => p.src)])];
-  panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Ukraina droonid on teel Venemaa naftasadamate ja tehaste poole.',
+  panel.show({ eyebrow: 'Soome laht · 2025–2026', title: 'Ukraina droonid on teel Venemaa naftasadamate ja tehaste poole',
     html: GULF_TARGETS_INTRO + list + GULF_COUNT + '<h3>Soome</h3><p class="ui"><button type="button" class="btn" data-gulf="soome">Soome seisukoht</button> Mida Soome ametivõimud on öelnud ja mida mitte.</p>', src });
   const pane = $('pane-selgitus');
   for (const li of pane.querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
@@ -359,8 +359,8 @@ function statsHtml() {
   const s = state.run.stats, cell = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   if (s.drones > 1) {
     return '<div class="stats">' + cell(s.drones, 'drooni startis') + cell(s.hitTarget, 'jõudis sihtmärgini') + cell(s.destroyedByRussia, 'hävitas Venemaa õhutõrje')
-      + cell(s.crashed, 'kukkus alla või sukeldus mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
-      + `<p class="ui">Läbimäng nr ${state.seed}. Nupp «Uus läbimäng» annab teistsuguse tulemuse; sageli ei jõua Eestisse ükski droon.</p>`;
+      + cell(s.crashed, 'kukkus alla või sukeldus sihtmärgist mööda') + cell(s.enteredEE, 'sisenes Eesti õhuruumi') + cell(s.endedInEE, 'lõpetas lennu Eestis') + '</div>'
+      + `<p class="ui">Läbimäng nr ${state.seed}. Nupuga «Uus läbimäng» saab uue tulemuse. Sageli ei jõua Eestisse ükski droon.</p>`;
   }
   if (state.spec.scripted && !state.spec.scripted.alerts.length) return '';
   if (state.spec.scripted) return '<div class="stats">' + cell(s.minutesInEE, 'min Eesti õhuruumis') + cell(state.spec.scripted.alerts.length, 'maakonnas ohuteavitus') + cell(s.shotDown, s.shotDown === 1 ? 'droon tulistati alla' : 'drooni tulistati alla') + '</div>';
@@ -564,7 +564,7 @@ function syncSound() {
   const on = !!(sound && sound.on), l = state.listener;
   $('sound').setAttribute('aria-pressed', on ? 'true' : 'false');
   $('sound').disabled = !l;
-  $('sound').title = l ? '' : 'Selles lennus ei lenda droon ühegi kuulaja lähedalt mööda';
+  $('sound').title = l ? '' : 'Sellel lennul ei möödu droon ühegi kuulaja lähedalt';
   mapView.setListener(on && state.run ? l : null);
   $('sound-note').hidden = !(on && l);
   if (on && l) $('sound-note').textContent = 'Sünteesitud heli, mitte salvestis. Kostab nii, nagu kuulaja seisaks ' + (l.name ? 'kaardil märgitud kohas (' + l.name + ').' : 'kaardil märgitud kohas.');

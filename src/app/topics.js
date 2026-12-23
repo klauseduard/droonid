@@ -133,7 +133,7 @@ export function createTopics(stage, track, panel, handlers) {
         return;
       }
       const more = TYPES_MORE.map((x) => `<h3>${x.title[0].toUpperCase() + x.title.slice(1)}</h3>${x.html}`).join('');
-      panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet.',
+      panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonil on sõjas mitu ülesannet',
         html: TYPES_INTRO + `<p class="ui">${COMPARE.panelHint}</p>` + more,
         src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((x) => x.src), ...modelSources()]) });
     },
@@ -186,9 +186,9 @@ export function createTopics(stage, track, panel, handlers) {
         return;
       }
       panel.show({ eyebrow: 'Teema · Süüdistused', title: 'Venemaa süüdistab Eestit õhuruumi avamises. Eesti ja Ukraina lükkavad selle tagasi.',
-        html: CLAIM_OPENING + `<p class="ui">${TOPIC_TEXT.claimsHint}</p>` + CLAIM_AFTER + '<h3>Mida saab Venemaa väite kohta kontrollida</h3>' + CLAIM_CHECK
+        html: CLAIM_OPENING + `<p class="ui">${TOPIC_TEXT.claimsHint}</p>` + CLAIM_AFTER + '<h3>Mida saab Venemaa väitest kontrollida</h3>' + CLAIM_CHECK
           + `<p class="ui"><button type="button" class="btn" data-map="regioon">Ava Regiooni kaart</button> ${TOPIC_TEXT.claimsMap}</p>`
-          + `<h3>Väited Venemaa kohta: sama mõõdupuu</h3>${CLAIMS_ABOUT_RUSSIA(CLAIM_CAUTION.replace(/^.*?sihilikult\. /, ''))}${CLAIM_WEIGHT}`,
+          + `<h3>Väited Venemaa kohta</h3>${CLAIMS_ABOUT_RUSSIA(CLAIM_CAUTION.replace(/^.*?sihilikult\. /, ''))}${CLAIM_WEIGHT}`,
         src: uniq([...CLAIM_SRC, ...CLAIMS_RU_SRC]) });
     },
     select() { drawClaims(); }

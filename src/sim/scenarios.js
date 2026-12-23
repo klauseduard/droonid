@@ -122,21 +122,32 @@ export const DEMOS = {
  *   minister, ERR 11.11.2026          about 03:30, from the direction of Latvia, in Estonian airspace for a very short
  *                                     time, moving towards Russia; Turkish fighters were airborne over Estonia before
  *                                     any drone entered; no drone was shot down
- *   Wikipedia, citing LRT 11.11.2026  entered Lithuania from Belarus towards Druskininkai, then Marijampolė, Kaunas,
- *                                     Panevėžys, Pasvalys, then Latvia; fighters tried to shoot it down near Biržai
+ *   Lithuania's chief of the Defence  a fourth drone, noticed about 01:20, came from Belarus, crossed briefly into Poland,
+ *   Staff, LRT 11.11.2026             turned sharply and flew back over Lithuania; identified at Kaunas; two attempts to
+ *                                     shoot it down, one missile missed; the alert was called off about 02:30
+ *   head of the crisis centre,        in at Druskininkai, then Marijampolė, Kaunas, Panevėžys, out at Pasvalys; one attempt
+ *   Šiaurės Rytai 13.11.2026          in Panevėžys district, one in Biržai district; in Latvia only after 03:00
+ *   Alkas.lt 11.11.2026               red alerts: Druskininkai 00:38, Marijampolė 01:18, Kaunas 01:29, where residents
+ *                                     noticed the drone a few minutes later; the first Estonian alerts about 03:15
  *   Wikipedia list (citation unread)  an Italian Eurofighter fired one missile, which missed; the drone "subsequently
  *                                     returned to Russian airspace"
  *   Wikipedia, citing ERR 11.11.2026  threat alerts in eight Estonian counties that night
  * No source read for this model reports that the drone crashed, and none says that fighters approached it over Estonia.
  *
- * Assumptions: the exact line between the named towns and through Latvia and Estonia (it crosses the border once on
- * the way in and once on the way out); the speed, 400 km/h, taken from the Defence Forces' range of 250–600 km/h,
- * because at the minister's example speed of 150 km/h the crossing would last 19 minutes, which is not "very short";
- * the place where the fighters wait. The path stops shortly after the border, because no source describes the rest.
+ * The speed is computed: about 360 km of this path lie between Kaunas (about 01:30) and the Estonian border (about
+ * 03:30), so 180 km/h on average. With that the drone passes Druskininkai at 00:42, Marijampolė at 01:11 and Kaunas at
+ * 01:28, each within ten minutes of the red alert there, and leaves Lithuania at about 02:20, before the alert was
+ * called off. Until 23.12.2026 the speed was 400 km/h, chosen to make the stay in Estonia short; it put the drone over
+ * Kaunas after the end of the alert. One statement does not fit 180 km/h: Latvia only after 03:00.
+ *
+ * Assumptions: the exact line between the named towns and through Poland, Latvia and Estonia (it crosses the border
+ * once on the way in and once on the way out); the line from Krabi runs straight east, about ten minutes and nearly the
+ * shortest way to Russia, because the minister called the stay very short; one even speed; the place where the fighters
+ * wait. The path stops shortly after the border, because no source describes the rest.
  */
-export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [23.35, 54.56], [23.9, 54.9], [24.36, 55.73], [24.4, 56.06], [24.75, 56.2],
-  [26.72, 57.5], [26.87, 57.64], [27.3, 57.7], [27.56, 57.76], [27.82, 57.817]];
-const NOV11_KMH = 400;
+export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [23.4, 54.14], [23.35, 54.56], [23.9, 54.9], [24.36, 55.73], [24.4, 56.06], [24.75, 56.2],
+  [26.82, 57.52], [26.9, 57.64], [27.39, 57.62], [27.65, 57.62]];
+const NOV11_KMH = 180;
 const NOV11_COUNTIES = ['Lääne-Virumaa', 'Ida-Virumaa', 'Jõgevamaa', 'Viljandimaa', 'Tartumaa', 'Valgamaa', 'Põlvamaa', 'Võrumaa'];
 
 export function nov11Scenario() {
@@ -153,7 +164,8 @@ export function nov11Scenario() {
         { t: 0, key: 'nov11-havitajad' },
         { t: 0, key: 'nov11-teavitus' },
         { t: at(1), key: 'nov11-leedu', p: path[1] },
-        { t: at(6), key: 'nov11-birzai', p: path[6], icon: 'miss' }
+        { t: at(2), key: 'nov11-poola', p: path[2] },
+        { t: at(7), key: 'nov11-birzai', p: path[7], icon: 'miss' }
       ]
     },
     drones: [{ start: path[0], script: { path, end: 'stop', startKey: 'alg-valgevene' }, launchT: 0, altM: 80, speedKmh: NOV11_KMH, rangeKm: 2000, kind: 'strike', label: '11.11' }]

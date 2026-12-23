@@ -789,6 +789,26 @@ export const SOURCES = {
     "t": "Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)",
     "u": "https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105"
   },
+  "lrtNov11": {
+    "s": "LRT, 11.11.2026",
+    "t": "LRT, 11.11.2026: „Neramiausia naktis“: naikintuvai droną bandė numušti du kartus, tačiau nepavyko (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3111046/neramiausia-naktis-naikintuvai-drona-bande-numusti-du-kartus-taciau-nepavyko"
+  },
+  "alkasNov11": {
+    "s": "Alkas.lt, 11.11.2026",
+    "t": "Alkas.lt, 11.11.2026: Lietuvą perskrido dronas: naikintuvams jo numušti nepavyko (leedu keeles)",
+    "u": "https://alkas.lt/2026/11/11/lietuva-perskrido-dronas-nato-naikintuvams-numusti-nepavyko-2026-11-11/"
+  },
+  "siaureNov11": {
+    "s": "Šiaurės Rytai, 13.11.2026",
+    "t": "Šiaurės Rytai, 13.11.2026: NATO naikintuvas droną bandė numušti Vabalninko apylinkėse (leedu keeles)",
+    "u": "https://siaure.lt/nato-naikintuvas-drona-bande-numusti-vabalninko-apylinkese/"
+  },
+  "lounaPM1905": {
+    "s": "Lõuna Postimees, 19.05.2026",
+    "t": "Lõuna Postimees, 19.05.2026: Rumeenia hävitaja lasi Võrtsjärve ja Põltsamaa vahel alla drooni",
+    "u": "https://lounapostimees.postimees.ee/8473804/rumeenia-havitaja-lasi-vortsjarve-ja-poltsamaa-vahel-alla-drooni"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

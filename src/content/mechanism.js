@@ -5,7 +5,7 @@
 
 import { NAV_ANTENNA, NAV_LINK, NAV_PLAN, NAV_POSITION } from './navigation.js';
 
-export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata.';
+export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata';
 
 export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole enamasti lennu ajal pilooti: otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on.</p><p class="ui">Joonisel on lennu kulg stardist sihtmärgini. Klõpsa numbril joonisel või allpool, et lugeda, mis selles kohas toimub.</p>';
 
