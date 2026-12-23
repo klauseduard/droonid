@@ -11,7 +11,7 @@ export const MENU_BG = 'Taust';
 export const MAPS = [
   { id: 'eesti', label: 'Eesti', hint: 'juhtumid sõja ajal' },
   { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' },
-  { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja juhtumid Soomes' },
+  { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja Lõuna-Soome juhtumid' },
   { id: 'regioon', label: 'Regioon', hint: 'mis suunast Ukraina droonid Soome lahele lähenevad' },
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026', bg: true },
   { id: 'ukraina', label: 'Ukraina ja Venemaa', hint: 'okupeeritud ala ning Venemaa ja Ukraina droonirünnakud', bg: true }

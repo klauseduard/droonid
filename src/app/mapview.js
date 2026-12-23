@@ -293,7 +293,7 @@ export function createMapView(container, geo, handlers = {}) {
   let showAirwar = false;
   let showUkraine = false;
   let alerted = '';
-  let showNov11 = true, showScheme = true, showGulf = false;
+  let showNov11 = false, showScheme = true, showGulf = false;
   let selectedIncident = null;
 
   // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.

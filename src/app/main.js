@@ -27,7 +27,7 @@ import { setHtml } from './html.js';
 import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
-import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS } from '../content/gulf.js';
+import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS, GULF_NORTH } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, RUN_ALT, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
@@ -178,10 +178,11 @@ function showFinland() {
   }
   const src = [...new Set([...GULF_FINLAND_SRC, ...fi.flatMap((p) => (p.group ? GULF_GROUPS[p.group].src : p.src) || [])])];
   panel.show({ eyebrow: 'Soome laht · Soome', title: 'Soome seisukoht ja see, mida Soome ei ole öelnud',
-    html: '<p class="ui"><button type="button" class="btn" data-gulf="sihtmargid">‹ Sihtmärgid</button></p><h3>Juhtumid Soomes</h3>' + list + '</ul>' + GULF_FINLAND, src });
+    html: '<p class="ui"><button type="button" class="btn" data-gulf="sihtmargid">‹ Sihtmärgid</button></p><h3>Juhtumid Soomes</h3>' + list + '</ul>' + GULF_NORTH + GULF_FINLAND, src });
   const pane = $('pane-selgitus');
   for (const li of pane.querySelectorAll('[data-place]')) li.addEventListener('click', () => mapView.openPlace(li.dataset.place));
   for (const b of pane.querySelectorAll('[data-gulf]')) b.addEventListener('click', () => { state.gulfPanel = null; showGulf(); });
+  for (const b of pane.querySelectorAll('[data-map]')) b.addEventListener('click', () => go('kaart', b.dataset.map));
 }
 
 /** The widest view: the commentary, the selected incident, and the list by country. */
@@ -671,10 +672,11 @@ function showView(view, keepCamera) {
     mapView.setUkraine(view === 'ukraina');
     const gulf = state.scenario === 'laht';
     if (!keepCamera) mapView.fly(CAMERAS[wide ? state.abroad.area : gulf ? 'laht' : view]);
-    if (wide) mapView.setLayers({ scheme: false, nov11: state.abroad.show.unk, incidents: false });
+    // the path of 11 November belongs to its reconstruction only: on the other maps it stood alone among the marks
+    if (wide) mapView.setLayers({ scheme: false, nov11: false, incidents: false });
     else if (view === 'ukraina') mapView.setLayers({ scheme: false, nov11: false, incidents: false });
     else if (gulf) mapView.setLayers({ scheme: false, nov11: false, incidents: true, gulf: true });
-    else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
+    else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !!state.run && state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();
   if (scene) drawBar();
@@ -1049,7 +1051,6 @@ function start() {
     if (m && !a.show[m.origin]) a.selected = null;
     syncAbroadButtons();
     mapView.setAbroad({ show: a.show, selected: a.selected });
-    mapView.setLayers({ scheme: false, nov11: a.show.unk, incidents: false });
     drawAbroadTimeline(); showAbroad(true);
   });
   for (const b of document.querySelectorAll('[data-bzmode]')) b.addEventListener('click', () => {
