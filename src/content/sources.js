@@ -117,13 +117,13 @@ export const SOURCES = {
     "u": "https://kaitseministeerium.ee/sites/default/files/documents/2026-06/20260206_2026_aasta_riigikaitses.pdf"
   },
   "wBalt": {
-    "s": "Wikipedia, Balti riikide koondartikkel",
-    "t": "Wikipedia: 2026 drone incursions into the Baltic states and Finland (koondartikkel, vaadatud 01.12.2026)",
+    "s": "Ingliskeelne Vikipeedia: droonijuhtumid Balti riikides ja Soomes",
+    "t": "Vikipeedia (inglise keeles): 2026 drone incursions into the Baltic states and Finland (artikkel 2026. aasta droonijuhtumitest Balti riikides ja Soomes, vaadatud 01.12.2026)",
     "u": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland"
   },
   "wList": {
-    "s": "Wikipedia, koondloend",
-    "t": "Wikipedia: Violations of non-combatant airspace during the Russo-Ukrainian war (koondloend, vaadatud 01.12.2026)",
+    "s": "Ingliskeelne Vikipeedia: õhuruumi rikkumiste loend",
+    "t": "Vikipeedia (inglise keeles): Violations of non-combatant airspace during the Russo-Ukrainian war (loend õhuruumi rikkumistest riikides, mis ise ei sõdi, vaadatud 01.12.2026)",
     "u": "https://en.wikipedia.org/wiki/Violations_of_non-combatant_airspace_during_the_Russo-Ukrainian_war_(2022%E2%80%93present)"
   },
   "upUL": {
@@ -214,8 +214,8 @@ export const SOURCES = {
     "u": "https://www.globalmilitary.net/aircraft/liutyi/"
   },
   "fp1": {
-    "s": "Wikipedia, FP-1",
-    "t": "Wikipedia: Fire Point FP-1",
+    "s": "Ingliskeelne Vikipeedia: FP-1",
+    "t": "Vikipeedia (inglise keeles): Fire Point FP-1",
     "u": "https://en.wikipedia.org/wiki/Fire_Point_FP-1"
   },
   "csis": {
@@ -224,8 +224,8 @@ export const SOURCES = {
     "u": "https://missilethreat.csis.org/missile/shahed-131-and-136/"
   },
   "gerbera": {
-    "s": "Wikipedia, Gerbera",
-    "t": "Wikipedia: Gerbera (drone)",
+    "s": "Ingliskeelne Vikipeedia: Gerbera",
+    "t": "Vikipeedia (inglise keeles): Gerbera (drone)",
     "u": "https://en.wikipedia.org/wiki/Gerbera_(drone)"
   },
   "gerbera2": {

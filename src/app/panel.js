@@ -39,7 +39,7 @@ export function createPanel(handlers) {
   setHtml($('pane-ohuteavitus'), '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
     + sms + ALERT_GUIDE
     + [SAFETY.seen, SAFETY.found].map((x) => `<h3 id="safety-${x === SAFETY.seen ? 'seen' : 'found'}">${x.title}</h3>${x.html}${srcLine(x.src)}`).join('')
-    + '<h3>Näited kaardil</h3><p class="ui">Iga näitega avaneb kaardil lend või juhtum, kus on näha, millal ohuteavitus antakse ja millal mitte.</p><ul class="examples">'
+    + '<h3>Näited kaardil</h3><p class="ui">Kui klõpsad näitel, avaneb kaardil lend või juhtum, kus on näha, millal ohuteavitus antakse ja millal mitte.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
     + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
     + '<li><button type="button" data-example="seadistus" data-jump="no-alert-water"><b>Teavitust ei anta.</b> Droon on Eesti õhuruumis Peipsi järve kohal ega liigu maismaa poole. Näidislend «Vale teekonnapunkt».</button></li>'
@@ -81,7 +81,7 @@ export function createPanel(handlers) {
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele ülevaade toetub</h2>'
       + '<p>Ülevaade toetub kahele ametlikule selgitusele. Üks on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest. Teine on õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026. Ülejäänu pärineb avalikest allikatest, mis on nimetatud iga väite juures ja loetletud allpool.</p>'
       + '<p>Ülevaade on isiklik projekt, mitte ametlik väljaanne. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
-      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
+      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning simulatsioonis neid ei kujutata. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
     for (const k of Object.keys(SOURCES)) {
       if (!used.has(k)) continue;
       const s = SOURCES[k];
