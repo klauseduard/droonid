@@ -559,6 +559,8 @@ let lastNow = 0, rafId = 0;
 
 // ---------- sound ----------
 let sound = null;
+/** The page's one sound, made on the first click that needs it. */
+const theSound = () => (sound = sound || createSound());
 /** Show or hide the listener and the note beside the button, to match the state of the sound. */
 function syncSound() {
   const on = !!(sound && sound.on), l = state.listener;
@@ -1005,7 +1007,8 @@ function start() {
       onTopic: (id) => go('teema', id),
       onScenario: (id) => go('lend', id),
       onMap: (id) => go('kaart', id),
-      runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; }
+      runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; },
+      sound: theSound
     });
   } catch (err) {
     console.error(String((err && err.stack) || err));
@@ -1016,7 +1019,7 @@ function start() {
   buildLegend();
   $('play').addEventListener('click', () => setPlaying(!state.playing));
   $('sound').addEventListener('click', () => {
-    if (!sound) sound = createSound();
+    theSound();
     if (sound.on) sound.stop(); else if (!sound.start()) { $('sound').disabled = true; $('sound').title = 'See brauser ei võimalda heli esitada'; return; }
     syncSound();
     hear();

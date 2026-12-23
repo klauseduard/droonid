@@ -3,6 +3,7 @@
 :root{
   --paper:#eceee8; --plate:#f6f7f2; --ink:#17212b; --muted:#5b6770; --line:#c6ccc3; --grid-line:rgba(23,33,43,0.055);
   --teal:#1a7076;--teal-text:#1a646b; --amber:#8f5406; --violet:#5f43bd; --alert:#9e104c; --pick:#cf6a1e; --accent:#17212b; --forest:#687350; --forest-text:#4a5536;
+  --heat:#d3331d; --heat-text:#b3260f; --fire:#ffe7a3;   /* the engines of «Mootor»: hot gas, words about it, the flame */
   --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
   --font-body:"Literata",Georgia,"Times New Roman",serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -12,12 +13,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#0e141a; --plate:#151d25; --ink:#e3e7e4; --muted:#8d99a2; --line:#2b3640; --grid-line:rgba(227,231,228,0.045);
-    --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; color-scheme:dark;
+    --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; --heat:#ff6a4d; --heat-text:#ff8a70; --fire:#ffe7a3; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0e141a; --plate:#151d25; --ink:#e3e7e4; --muted:#8d99a2; --line:#2b3640; --grid-line:rgba(227,231,228,0.045);
-  --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; color-scheme:dark;
+  --teal:#58c2c9;--teal-text:#58c2c9; --amber:#ebae45; --violet:#ac94ff; --alert:#f2557a; --pick:#f08a45; --accent:#e3e7e4; --forest:#97a37c; --forest-text:#b3bd98; --heat:#ff6a4d; --heat-text:#ff8a70; --fire:#ffe7a3; color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -906,3 +907,49 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
   .ctl-now{padding-bottom:0}
   .ctl-h{padding-left:10px;margin-top:14px}
 }
+/* the mode «Mootor» of «Droonitüübid»: the two engines on a general drone, each with a sound and a cutaway */
+.mot{max-width:1100px;margin:0 auto;width:100%}
+.mot-l{border-top:1px solid var(--line);padding:10px 0 12px}
+.mot-l h3{font:700 17px/1.2 var(--font-display);margin:0}
+.mot-l .task{font:13px/1.35 var(--font-display);color:var(--muted);margin:1px 0 0}
+.mot-d{padding-top:6px} .mot-d svg{display:block;overflow:visible}
+.mot svg text{font:14px var(--font-display);fill:var(--ink)}
+.mot svg text.hotx{fill:var(--heat-text);font-weight:600}
+.mot svg text.v{font:800 24px var(--font-display);letter-spacing:-.02em}
+/* the halo keeps a label readable where the smallest phones bring it to the wing */
+.mot .mot-d svg text{paint-order:stroke;stroke:var(--plate);stroke-width:4px;stroke-linejoin:round}
+.mot svg.narrow text{font-size:13px} .mot svg.narrow text.v{font-size:16px}
+.mot svg tspan.u{font:12px var(--font-mono);letter-spacing:0;fill:var(--muted)}
+.mot .body{fill:var(--plate);stroke:var(--muted);stroke-width:1.4;stroke-linejoin:round}
+.mot .part,.mot .tube{fill:var(--plate);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.mot .tube{stroke:none} .mot .wall{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.mot .solid,.mot .prop{fill:var(--ink)}
+.mot .shaft{stroke:var(--ink);stroke-width:3;fill:none} .mot .rod{stroke:var(--ink);stroke-width:3.4;fill:none}
+.mot .hot{fill:var(--heat)}
+.mot .s1{stop-color:var(--heat);stop-opacity:.95} .mot .s2{stop-color:var(--heat);stop-opacity:.22} .mot .s0{stop-color:var(--heat);stop-opacity:0}
+.mot .edge{fill:none;stroke:var(--line);stroke-width:1.6}
+.mot .air{stroke:var(--ink);stroke-width:1.5;fill:none} .mot .air.jet{stroke-width:3} .mot .fly{stroke:var(--ink);stroke-width:4;fill:none}
+.mot .air.hd,.mot .fly.hd{fill:var(--ink);stroke:none}
+.mot svg.narrow tspan.u{font-size:11px}
+.mot-s{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:4px}
+.mot-s .btn{min-width:74px;min-height:36px}
+.mot-s p{margin:0;font:14px/1.4 var(--font-display)}
+.mot>.note{border-top:1px solid var(--line);padding-top:8px;margin:0}
+
+/* the cutaways: below the lanes, or beside them when the stage is wide enough; each stands level with its lane */
+.mot-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px}
+.mot-h h3{font:700 17px/1.2 var(--font-display);margin:0;flex:1 1 auto} .mot-h p{flex:1 0 100%;margin:0;font:13px/1.35 var(--font-display);color:var(--muted)}
+.mot-c{padding:10px 0 12px} .mot-c h4{font:600 14px/1.2 var(--font-display);margin:0 0 2px} .mot-c p{margin:2px 0 0;font:14px/1.4 var(--font-display)}
+.mot-c svg{width:100%;max-width:400px}
+.mot-c svg text{font-size:13px}
+.mot-c .wall{stroke-width:2.6;stroke-linecap:round} .mot-c .shaft{stroke-width:7} .mot-c .rod{stroke-width:8;stroke:var(--muted)}
+.mot-c .pist{fill:var(--muted);stroke:var(--ink);stroke-width:1.4} .mot-c .hub{fill:var(--plate);stroke:var(--ink);stroke-width:1.4}
+.mot-c .flash{fill:var(--fire);stroke:none} .mot-c.jet .hot{stroke:var(--heat);stroke-width:.8} .mot-c .dot{fill:var(--ink)} .mot-c .puff{fill:var(--heat)} .mot-c .hubs{fill:var(--plate);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.mot-c .gap{stroke:var(--plate);stroke-width:1.8;fill:none} .mot-c .lead{stroke:var(--muted);stroke-width:1;fill:none}
+.mot-c .air{stroke-width:2.4} .mot-c .air.big{stroke-width:4} .mot .s3{stop-color:var(--heat);stop-opacity:.45}
+.mot-c .streak{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:12 18;stroke-linecap:round} .mot-c .streak.hotter{stroke:var(--plate);stroke-dasharray:22 26}
+.mot.two{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto auto auto auto;column-gap:26px;align-content:start}
+.mot.two>*{grid-column:1} .mot.two>.stage-hint{grid-row:1;margin:0;align-self:center} .mot.two .mot-l.piston{grid-row:2} .mot.two .mot-l.jet{grid-row:3}
+.mot.two .mot-h{grid-column:2;grid-row:1;border:0;padding:0 0 8px} .mot.two .mot-c{grid-column:2;border-top:1px solid var(--line);border-left:1px solid var(--line);padding-left:16px;margin-left:-16px} .mot.two .mot-c.piston{grid-row:2} .mot.two .mot-c.jet{grid-row:3} .mot.two>.note{grid-column:1/-1;grid-row:4}
+/* at 1400 x 900 the whole view fits the stage */
+.mot.two .mot-l,.mot.two .mot-c{padding-top:8px;padding-bottom:9px} .mot.two>.note{font-size:13px}

@@ -3,6 +3,7 @@
 // explanation of navigation is in navigation.js and is quoted, not rewritten.
 // New public text: it needs the author's approval before a public release.
 
+import { ENGINES } from './engines.js';
 import { NAV_ANTENNA, NAV_LINK, NAV_PLAN, NAV_POSITION } from './navigation.js';
 
 export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata';
@@ -135,7 +136,7 @@ export const PARTS = [
   { id: 'ins', n: 5, title: 'Inertsiaalandur', html: `<p>${NAV_POSITION}</p><p>Transpordiameti lennutegevuse osakonna juhataja selgitas sama lennukite kohta: inertsiaalsüsteemides tekivad aja jooksul vead, mida tavaliselt parandatakse satelliitnavigatsiooni andmetega.</p>`, src: ['errNewsGNSS'] },
   { id: 'kytus', n: 6, title: 'Kütusepaak', html: '<p>Kütusevaru määrab, kui kaugele droon suudab lennata. Avalike andmete järgi lendavad kaugmaa ründedroonid mudeliti umbes 900 kuni 3400 kilomeetri kaugusele.</p>', src: ['liutyi2', 'fpSite', 'csis', 'hurGeran1'] },
   { id: 'modem', n: 7, title: 'Side', html: SIDE, src: SIDE_SRC, control: true },
-  { id: 'mootor', n: 8, title: 'Mootor ja propeller', html: '<p>Enamik kaugmaa ründedroone on kolbmootoriga ja lendab kiirusega umbes 140 kuni üle 185 km/h. Reaktiivmootoriga droon lendab kuni umbes 600 km/h.</p><p>Avaldatud kirjelduste järgi on Ukraina droonidel An-196 ja FP-1 propeller taga ning FP-1-l on kaks sabatala. Nende sisemist paigutust ei ole avaldatud.</p>', src: ['csis', 'liutyi2', 'geran5', 'liutyi', 'huttonFP1'] },
+  { id: 'mootor', n: 8, title: 'Mootor ja propeller', html: `<p>${ENGINES.part}</p><p>Avaldatud kirjelduste järgi on Ukraina droonidel An-196 ja FP-1 propeller taga ning FP-1-l on kaks sabatala. Nende sisemist paigutust ei ole avaldatud.</p>`, src: ['liutyi', 'huttonFP1'], engine: true },
   { id: 'tuurid', n: 9, title: 'Tüürid', html: '<p>Tüüride abil hoiab lennuarvuti drooni kursil. Kahjustatud droon ei pruugi enam kurssi hoida: simulatsioonis kaldub ta siis kõrvale ja kukub mõne aja pärast alla. Kahjustatud drooni käitumine on oletus.</p>', src: [] },
   { id: 'kaamera', n: 10, title: 'Kaamera (mõnel droonil)', html: '<p>Ukraina droonitootja Fire Point teatas 2026. aasta märtsis, et katsetab navigeerimisviisi, mis võrdleb kaamerapilti kaardiga ega vaja satelliitnavigatsiooni. Kas Eesti lähedal lennanud droonidel oli kaamera, ei ole teada.</p>', src: ['armyFP'] }
 ];

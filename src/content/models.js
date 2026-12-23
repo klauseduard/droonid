@@ -6,6 +6,7 @@
 // «andmed puuduvad» instead of guessing. A figure with text and no v is shown as that phrase, without a bar.
 
 import { CONTROL } from './control.js';
+import { ENGINES } from './engines.js';
 
 /**
  * origin: ua Ukrainian strike drone, ru Russian strike, reconnaissance or decoy drone, def a means of defence (shown for comparison).
@@ -227,6 +228,7 @@ export const COMPARE = {
     { id: 'klassid', label: 'Ülesanded' },
     { id: 'mudelid', label: 'Mudelid' },
     { id: 'kiirus', label: 'Kiirus' },
+    { id: 'mootor', label: ENGINES.mode },
     { id: 'kaugus', label: 'Lennukaugus' },
     { id: 'juht', label: CONTROL.mode },
     { id: 'lohkepea', label: 'Lõhkepea' },

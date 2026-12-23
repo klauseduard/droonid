@@ -1,7 +1,8 @@
-// «Droonitüübid»: the drone classes and the models side by side. Seven modes, chosen in the bar:
+// «Droonitüübid»: the drone classes and the models side by side. Eight modes, chosen in the bar:
 //   klassid   the six classes of drones by task, as cards; a click opens the class and its models in the panel
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
+//   mootor    the piston engine and the jet engine: speed, heat and sound (src/app/engines.js); nothing in it is picked
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
 //   juht      who steers a drone, and how far a command reaches (src/app/control.js); its rows are picked as «ctl-…»
 //   lohkepea  warhead mass
@@ -10,10 +11,12 @@
 // Invariant: every bar and every time is computed from one published figure of MODELS and drawn only when the
 // figure exists; a missing figure is drawn as «andmed puuduvad», never estimated.
 
+import { ENGINES } from '../content/engines.js';
 import { MODELS, COMPARE } from '../content/models.js';
 import { TYPES, TYPES_NOTE } from '../content/dronetypes.js';
 import { PARAMS } from '../sim/rules.js';
 import { createControl } from './control.js';
+import { createEngines } from './engines.js';
 import { setHtml } from './html.js';
 import { planParts } from './planform.js';
 
@@ -49,11 +52,12 @@ function silhouette(m, s) {
 }
 
 /**
- * stage, bar: the elements; ui.model(id) when the reader clicks a model, ui.mode(mode) when the mode changes.
+ * stage, bar: the elements; ui.model(id) when the reader clicks a model, ui.mode(mode) when the mode changes, ui.sound()
+ * the page's one sound.
  * start: the mode to open with. Returns { stop, select(id), mode }.
  */
 export function createCompare(stage, bar, ui, start = 'klassid') {
-  let mode = start, sel = null, raf = 0, control = null;
+  let mode = start, sel = null, raf = 0, control = null, engines = null;
   const models = MODELS;
   const shown = (key) => models.filter((m) => m[key] && m[key].v != null);
 
@@ -174,6 +178,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
   function draw() {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (control) { control.stop(); control = null; }
+    if (engines) { engines.stop(); engines = null; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     bar.querySelector('#cmp-play').hidden = mode !== 'kiirus';
     if (mode === 'juht') {
@@ -181,6 +186,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
       control.select(rowOf(sel));
       return;
     }
+    if (mode === 'mootor') { engines = createEngines(stage, ENGINES, ui.sound); return; }
     const body = mode === 'klassid' ? drawClasses()
       : mode === 'mudelid' ? drawModels()
       : mode === 'kiirus' ? drawSpeed()
@@ -199,7 +205,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
 
   draw();
   return {
-    stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (control) control.stop(); },
+    stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (control) control.stop(); if (engines) engines.stop(); },
     start() {},
     select(id) { sel = id; if (control) { control.select(rowOf(id)); return; } for (const g of stage.querySelectorAll('[data-model]')) g.classList.toggle('sel', g.dataset.model === id); },
     get mode() { return mode; }
