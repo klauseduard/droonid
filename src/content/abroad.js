@@ -13,14 +13,17 @@ export const ABROAD = [
     "country": "HR",
     "place": "Zagreb",
     "p": [
-      15.98,
-      45.81
+      15.95,
+      45.785
     ],
     "origin": "unk",
     "result": "crash",
-    "text": "Nõukogude päritolu luuredroon Tu-141 lendas üle Rumeenia ja Ungari ning kukkus pealinna. Ukraina ja Venemaa eitasid mõlemad seotust.",
+    "text": "Nõukogude päritolu luuredroon Tu-141 kukkus Zagrebis Jaruni linnaossa. Rumeenia kaitseministeeriumi teatel tuli see Ukrainast. Zagrebisse lendas see üle Rumeenia ja Ungari. Horvaatia uurijate sõnul oli droonil lennukipomm, mis kukkumisel plahvatas, ja kahjustada sai 96 sõidukit. Nii Ukraina kui ka Venemaa eitasid seotust ja avalikult ei ole teada, kelle droon see oli.",
     "src": [
-      "wList"
+      "novilistJarun",
+      "indexRumeenia",
+      "indexJarun",
+      "tportalJarun"
     ]
   },
   {
@@ -47,14 +50,15 @@ export const ABROAD = [
     "country": "LV",
     "place": "Rēzekne piirkond",
     "p": [
-      27.02,
-      56.62
+      27.08,
+      56.71
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Valgevene kaudu saabunud Vene droon kukkus alla.",
+    "text": "Valgevenest tulnud Shahed-tüüpi Vene droon kukkus lagedale väljale. Lõhkepea ei plahvatanud ja Läti relvajõud tegid selle kahjutuks. Relvajõudude juhataja sõnul oli droon suunatud Ukraina, mitte Läti vastu.",
     "src": [
-      "wList"
+      "lvModShahed24",
+      "lsmShahed0909"
     ]
   },
   {
@@ -64,14 +68,16 @@ export const ABROAD = [
     "country": "LT",
     "place": "Gaižiūnai harjutusväli",
     "p": [
-      24.33,
-      55.07
+      24.39,
+      55.02
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Valgevenest tulnud Gerbera-tüüpi droon, milles oli kaks kilo lõhkeainet, lendas üle Vilniuse ja kukkus sõjaväe harjutusväljale.",
+    "text": "Valgevenest tulnud droon, mida viimati nähti Vilniuse lähedal, kukkus sõjaväe harjutusväljale ja leiti alles neli päeva hiljem. Selles oli umbes kaks kilo lõhkeainet, mis ei plahvatanud ja tehti kohapeal kahjutuks. Leedu peaprokuröri sõnul oli see arvatavasti Gerbera-tüüpi droon. Riikliku kriisijuhtimiskeskuse esialgse hinnangu järgi saatis Venemaa drooni Ukraina suunas ja Leetu sattus see kogemata.",
     "src": [
-      "wList"
+      "bnsGerbera2807",
+      "lrtGrunskiene0508",
+      "lrtNkvc1609"
     ]
   },
   {
@@ -81,14 +87,15 @@ export const ABROAD = [
     "country": "PL",
     "place": "Osiny, Łukówi maakond",
     "p": [
-      22.2,
-      51.93
+      22.09,
+      51.867
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Droon kukkus öösel põllule ja plahvatas. Radarid seda ei märganud.",
+    "text": "Droon kukkus öösel maisipõllule ja plahvatas. Kaitseminister Władysław Kosiniak-Kamysz nimetas seda Vene drooniks ja ütles, et radarid ei olnud õhuruumi rikkumist märganud. Lublini prokuratuur pidas tõenäoliseks, et droon tuli Valgevenest.",
     "src": [
-      "wList"
+      "wnpOsiny",
+      "prokOsiny2108"
     ]
   },
   {
@@ -140,15 +147,18 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Tundmatute droonide tõttu suleti lennujaam mitmeks tunniks. Samal ajal nähti droone Oslo lennujaama juures.",
+    "text": "Pärast teateid droonidest suleti lennujaam ligi neljaks tunniks. Samal ööl suleti samal põhjusel ka Oslo lennujaam. Taani politsei ei suutnud tõendada ega välistada, et Kopenhaageni lennujaama kohal oli droone, ja lõpetas uurimise 2026. aasta juunis. Norra politsei ei suutnud tuvastada, kas Oslos droone oli, ja lõpetas uurimise 2025. aasta novembris, sest tõenditest ei piisanud.",
     "src": [
-      "wList"
+      "politiDK2506",
+      "ingKbh1003",
+      "tuOslo",
+      "nrkGardermoen"
     ]
   },
   {
     "id": "a09",
-    "when": "02.11.2025",
-    "date": "2025-11-02",
+    "when": "31.10.–02.11.2025",
+    "date": "2025-10-31",
     "country": "BE",
     "place": "Kleine Brogeli lennubaas",
     "p": [
@@ -157,15 +167,17 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Droone nähti lennubaasi ja teiste sõjaväeobjektide kohal.",
+    "text": "Ühel nädalavahetusel teatati kolm korda droonidest lennubaasi kohal, samuti Leopoldsburgi ja Marche-en-Famenne’i sõjaväealadel. Kaitseminister Theo Franckeni teatel oli ühel neist õhtutest baasi kohal kolm kahtlast drooni, kuid kätte ei saadud ei droone ega nende juhte. 2026. aasta aprillis uuris föderaalprokuratuur umbes 40 juhtumit üle Belgia ega olnud veel järeldusteni jõudnud. Ringhäälingu VRT andmetel ei olnud siis selge seegi, kas üldse oli tegu droonidega.",
     "src": [
-      "wList"
+      "vrtKBjammer",
+      "vrtKB0211",
+      "vrtPano1304"
     ]
   },
   {
     "id": "a10",
-    "when": "22.11.2025",
-    "date": "2025-11-22",
+    "when": "21.–22.11.2025",
+    "date": "2025-11-21",
     "country": "NL",
     "place": "Volkeli lennubaas",
     "p": [
@@ -174,9 +186,12 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Sõdurid tulistasid baasi kohal lennanud droone, kuid rususid ei leitud. Eindhoveni lennujaam oli mitu tundi suletud.",
+    "text": "Hollandi kaitseministeeriumi teatel lendasid 21. ja 22. novembri õhtul lennubaasi kohal droonid ja esimesel õhtul püüdsid õhuväelased neid alla tulistada. Teisel õhtul peatati pärast teateid droonidest ka Eindhoveni lennujaama lennuliiklus umbes kaheks tunniks. 2026. aasta jaanuaris teatas sõjaväepolitsei, et ei ole leitud ühtegi drooni ega kahtlusalust. Ministeeriumi teatele sõltumatut kinnitust ei leitud ja droonide päritolu ei ole teada.",
     "src": [
-      "wList"
+      "defNL2311",
+      "nosEindhoven2211",
+      "kst30806",
+      "obVolkel2601"
     ]
   },
   {
@@ -201,16 +216,17 @@ export const ABROAD = [
     "when": "15.12.2025",
     "date": "2025-12-15",
     "country": "TR",
-    "place": "Põhja-Türgi",
+    "place": "Ankarast ida pool",
     "p": [
-      33.3,
-      40.9
+      33.4,
+      40.3
     ],
     "origin": "unk",
     "result": "shot",
-    "text": "Türgi F-16 tulistas alla Musta mere kohalt lähenenud kontrollimatu drooni.",
+    "text": "Türgi hävitaja F-16 tulistas alla drooni, mis tuli Musta mere kohalt ja oli kaitseministeeriumi teatel kontrolli alt väljunud. Ajalehe Yeni Şafak andmetel juhtus see asustamata alal Elmadaği ja Çankırı vahel. Ministeerium ei öelnud, kelle droon see oli, kuid nõudis nii Ukrainalt kui ka Venemaalt suuremat ettevaatust.",
     "src": [
-      "wList"
+      "bianetMsb1812",
+      "yenisafakElmadag"
     ]
   },
   {
@@ -238,15 +254,16 @@ export const ABROAD = [
     "country": "LT",
     "place": "Lavysase järv, Varėna rajoon",
     "p": [
-      24.63,
-      54.12
+      24.41,
+      54.17
     ],
     "origin": "ua",
     "result": "crash",
     "text": "Droon plahvatas järvejääl. Leedu peaministri sõnul oli see Venemaa sihtmärgi poole teel olnud Ukraina droon.",
     "src": [
-      "wBalt",
-      "wList"
+      "lrtLavysas2303",
+      "laikasLavysas2403",
+      "lrtUrm2503"
     ]
   },
   {
@@ -256,14 +273,16 @@ export const ABROAD = [
     "country": "LV",
     "place": "Krāslava piirkond",
     "p": [
-      27.55,
-      55.95
+      27.72,
+      56.14
     ],
     "origin": "ua",
     "result": "crash",
     "text": "Venemaalt sisenenud droon kukkus alla ja plahvatas. Läti kinnitas rusude põhjal, et droon oli Ukraina oma.",
     "src": [
-      "lsm"
+      "lsm",
+      "nbsKraslava2503",
+      "lsmKraslava2503"
     ]
   },
   {
@@ -333,13 +352,15 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks Venemaalt tulnud drooni kukkusid alla. Üks neist plahvatas naftahoidlas ja kahjustas tühje mahuteid. Uudisteportaali BNN andmetel kaotas peaminister Siliņa usalduse kaitseminister Sprūdsi vastu selle pärast, kuidas droonijuhtumitega tegeldi, ja nõudis tema lahkumist. Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talt toetuse võttis. 28. mail kinnitas Läti Seim uue valitsuse.",
+    "text": "Kaks Venemaalt tulnud drooni kukkusid samasse naftahoidlasse, plahvatasid ja kahjustasid tühje mahuteid. Kolmas lendas Venemaale tagasi. Läti relvajõudude teatel olid need Ukraina droonid, mis sattusid Lätti Venemaa elektroonilise võitluse mõjul. 10. mail astus kaitseminister Andris Sprūds peaminister Evika Siliņa nõudel tagasi. Siliņa põhjendas seda droonijuhtumite ja kaitsevaldkonna üldise olukorraga. 14. mail astus tagasi ka Siliņa, sest Sprūdsi erakond teda enam ei toetanud.",
     "src": [
-      "meduzaLV",
-      "wBalt",
-      "bnnSpruds",
-      "aj0528",
-      "mk0528"
+      "modLV",
+      "vpRezekne0805",
+      "nraRezekne1805",
+      "lsmPudans0705",
+      "mkSpruds1005",
+      "lvpSilina1405",
+      "lsmSilina1405"
     ]
   },
   {
@@ -350,13 +371,15 @@ export const ABROAD = [
     "place": "Samsun",
     "p": [
       36.33,
-      41.29
+      41.267
     ],
-    "origin": "ua",
+    "origin": "unk",
     "result": "crash",
-    "text": "Droon kukkus linna ja kahjustas kahte hoonet. Teadete järgi oli see Ukraina peibutusdroon.",
+    "text": "Droon kukkus varahommikul linna ja kahjustas eri allikate järgi kahte kuni viit maja. Vigastatuid ei olnud. Üks Türgi ajaleht kirjutas, et see oli Ukraina peibutusdroon Maya. Ülevaate koostamisel ei leitud ühegi ametiasutuse teadet drooni päritolu kohta.",
     "src": [
-      "wList"
+      "bianetSamsun",
+      "sozcuSamsun",
+      "vitrinSamsun"
     ]
   },
   {
@@ -406,9 +429,11 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "crash",
-    "text": "Droon kukkus järve ja plahvatas. Sensorid selle sisenemist ei märganud ja hoiatust ei antud.",
+    "text": "Droon kukkus järve ja plahvatas. Relvajõudude sensorid ei tuvastanud, et droon õhuruumi sisenes. Mõningaid märke oli, kuid relvajõudude sõnul neist hoiatuseks ei piisanud. Drooni päritolu ei ole teada.",
     "src": [
-      "wBalt"
+      "vpDridzis2305",
+      "lsmDridzis2305",
+      "lsmDridzis2405"
     ]
   },
   {
@@ -456,12 +481,15 @@ export const ABROAD = [
       27.52,
       56.63
     ],
-    "origin": "ua",
+    "origin": "unk",
     "result": "shot",
-    "text": "Balti õhuturbes osalev Prantsuse Rafale tulistas alla Venemaalt tulnud drooni. Teadete järgi oli see Ukraina peibutusdroon.",
+    "text": "Balti õhuturbe Prantsuse hävitaja Rafale tulistas alla Läti õhuruumi sisenenud drooni. See oli esimene Läti kohal alla tulistatud droon. Rusude otsimine lõpetati järgmisel päeval tulemusteta. Drooni tüüp ja päritolu ei ole teada.",
     "src": [
-      "wBalt",
-      "wList"
+      "lvMod0608",
+      "avi0608",
+      "lsmBerzgale0806",
+      "lsmBerzgale0906",
+      "jaunsBerzgale0906"
     ]
   },
   {
@@ -512,8 +540,8 @@ export const ABROAD = [
     "result": "shot",
     "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud drooni. Läti relvajõudude teatel oli see Ukraina droon.",
     "src": [
-      "wBalt",
-      "lvNaf0820"
+      "lvNaf0820",
+      "lsmRugaji1408"
     ]
   },
   {
@@ -1035,9 +1063,11 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "pass",
-    "text": "Läti relvajõudude teatel liikus droon riigipiiri vahetus läheduses ja oli lühikest aega Läti territooriumil. Kell 2.30 anti Ludza piirkonnas oranž õhuohu hoiatus, mis lõppes kell 2.55. Aktiveeriti NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. Drooni päritolu relvajõud ei nimetanud.",
+    "text": "Läti relvajõudude teatel liikus droon otse riigipiiri ääres ja oli lühikest aega Läti kohal. Ludza piirkonnas kehtis kell 2.30–2.55 oranž õhuohu hoiatus. Kaasati NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. 30. novembril teatasid relvajõud, et põgusa vaatluse järgi oli droon tõenäoliselt Ukraina päritolu, kuid kindlalt ei saa seda kinnitada.",
     "src": [
-      "milLV2711"
+      "milLV2711",
+      "nraLudza3011",
+      "lsmLudza3011"
     ]
   },
   {

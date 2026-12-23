@@ -914,6 +914,246 @@ export const SOURCES = {
     "t": "Energy Education (Calgary ülikool): Two stroke engine",
     "u": "https://energyeducation.ca/encyclopedia/Two_stroke_engine"
   },
+  "vpRezekne0805": {
+    "s": "Läti riigipolitsei, 08.05.2026",
+    "t": "Läti riigipolitsei (LV portāls), 08.05.2026: Valsts policija sniedz papildu informāciju: notikuši divu dronu triecieni naftas bāzei Rēzeknē (läti keeles)",
+    "u": "https://lvportals.lv/dienaskartiba/389501-valsts-policija-sniedz-papildu-informaciju-notikusi-divu-dronu-triecieni-naftas-bazei-rezekne-2026"
+  },
+  "nraRezekne1805": {
+    "s": "NRA, 18.05.2026",
+    "t": "Neatkarīgā (nra.lv), 18.05.2026: Zināma Rēzeknē nokritušo dronu izcelsme; abi bija aprīkoti ar sprāgstvielām (läti keeles)",
+    "u": "https://nra.lv/latvija/regionos/521334-zinama-rezekne-nokrituso-dronu-izcelsme.htm"
+  },
+  "lsmPudans0705": {
+    "s": "LSM, 07.05.2026",
+    "t": "LSM, 07.05.2026: NBS komandieris: Tehniskie līdzekļi dronu pamanīšanā pievīla (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/07.05.2026-nbs-komandieris-tehniskie-lidzekli-dronu-pamanisana-pievila.a646155/"
+  },
+  "mkSpruds1005": {
+    "s": "Läti valitsus, 10.05.2026",
+    "t": "Läti valitsus (LV portāls), 10.05.2026: Ministru prezidente pieprasa aizsardzības ministra Andra Sprūda atkāpšanos no amata (läti keeles)",
+    "u": "https://lvportals.lv/dienaskartiba/389517-ministru-prezidente-pieprasa-aizsardzibas-ministra-andra-spruda-atkapsanos-no-amata-2026"
+  },
+  "lvpSilina1405": {
+    "s": "LV portāls, 14.05.2026",
+    "t": "LV portāls, 14.05.2026: Ministru prezidente Evika Siliņa paziņo par demisiju (läti keeles)",
+    "u": "https://lvportals.lv/norises/389716-ministru-prezidente-evika-silina-pazino-par-demisiju-2026"
+  },
+  "lsmSilina1405": {
+    "s": "LSM, 14.05.2026",
+    "t": "LSM, 14.05.2026: VIDEO: Premjere Evika Siliņa demisionē – krīt jau iepriekš faktiski izjukusī valdība. Ziņu speciālizlaidums (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/14.05.2026-tiesraide-evika-silina-sniedz-pazinojumu-medijiem-zinu-specializlaidums.a647072/"
+  },
+  "vpDridzis2305": {
+    "s": "Läti riigipolitsei, 23.05.2026",
+    "t": "Läti riigipolitsei (LV portāls), 23.05.2026: Informācija par nokritušu dronu Dridža ezerā, Krāslavas novadā (PAPILDINĀTS plkst. 19.20) (läti keeles)",
+    "u": "https://lvportals.lv/dienaskartiba/390133-informacija-par-nokritusu-dronu-dridza-ezera-kraslavas-novada-papildinats-plkst-19-20-2026"
+  },
+  "lsmDridzis2305": {
+    "s": "LSM, 23.05.2026",
+    "t": "LSM, 23.05.2026: Dridža ezerā iekritis un uzsprādzis drons, cietušo nav; aculiecinieks dalās ar redzēto (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/23.05.2026-dridza-ezera-iekritis-un-uzspradzis-drons-cietuso-nav-aculiecinieks-dalas-ar-redzeto.a648439/"
+  },
+  "lsmDridzis2405": {
+    "s": "LSM, 24.05.2026",
+    "t": "LSM, 24.05.2026: NBS noslēguši drona atlūzu meklēšanas darbus Drīdža ezerā (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/24.05.2026-nbs-noslegusi-drona-atluzu-meklesanas-darbus-dridza-ezera.a648507/"
+  },
+  "lsmBerzgale0806": {
+    "s": "LSM, 08.06.2026",
+    "t": "LSM, 08.06.2026: Latvijā pirmo reizi notriec no ārzemēm ielidojušu dronu (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/08.06.2026-latvija-pirmo-reizi-notriec-no-arzemem-ielidojusu-dronu.a650545/"
+  },
+  "lsmBerzgale0906": {
+    "s": "LSM, 09.06.2026",
+    "t": "LSM, 09.06.2026: Pirmdien notriektā drona atlūzu meklēšanu neplāno turpināt (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/09.06.2026-pirmdien-notriekta-drona-atluzu-meklesanu-neplano-turpinat.a650696/"
+  },
+  "jaunsBerzgale0906": {
+    "s": "Jauns.lv, 09.06.2026",
+    "t": "Jauns.lv, 09.06.2026: Dienesti pārtraukuši meklēt pirmdien Rēzeknes novadā notriektā drona atlūzas (läti keeles)",
+    "u": "https://jauns.lv/raksts/zinas/713302-dienesti-partraukusi-meklet-pirmdien-rezeknes-novada-notriekta-drona-atluzas"
+  },
+  "nraLudza3011": {
+    "s": "NRA, 30.11.2026",
+    "t": "Neatkarīgā (nra.lv, LETA), 30.11.2026: NBS sniedz skaidrojumu par pagājušās nedēļas dronu Ludzas novadā (läti keeles)",
+    "u": "https://nra.lv/latvija/regionos/535575-nbs-sniedz-skaidro-no-kurienes-ludzas-novada-ielidoja-drons.htm"
+  },
+  "lsmLudza3011": {
+    "s": "LSM, 30.11.2026",
+    "t": "LSM, 30.11.2026: Ludzas novadā aizvadītajā nedēļā ielidojušais drons, visticamāk, bija no Ukrainas (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/30.11.2026-ludzas-novada-aizvaditaja-nedela-ielidojusais-drons-visticamak-bija-no-ukrainas.a674107/"
+  },
+  "bnsGerbera2807": {
+    "s": "BNS, 28.07.2025",
+    "t": "BNS, 28.07.2025: Į Lietuvą iš Baltarusijos įskrido dar vienas bepilotis orlaivis (dar papildytas) (leedu keeles)",
+    "u": "https://bns.lt/en/naujiena/i-lietuva-is-baltarusijos-iskrido-dar-vienas-bepilotis-orlaivis-dar-papildytas-8qi72uer"
+  },
+  "lrtGrunskiene0508": {
+    "s": "LRT, 05.08.2025",
+    "t": "LRT, 05.08.2025: Grunskienė: poligone nukritęs dronas gabeno sprogstamąjį užtaisą (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2634389/grunskiene-poligone-nukrites-dronas-gabeno-sprogstamaji-uztaisa"
+  },
+  "lrtNkvc1609": {
+    "s": "LRT, 16.09.2025",
+    "t": "LRT, 16.09.2025: NKVC neigia pasirodžiusią informaciją, jog nukritęs dronas buvo paleistas iš Baltarusijos (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2679951/ziniasklaida-liepa-lietuvoje-nukrites-dronas-su-sprogmenimis-esa-paleistas-baltarusijoje"
+  },
+  "lvModShahed24": {
+    "s": "Läti kaitseministeerium, september 2024",
+    "t": "Läti kaitseministeerium, september 2024: The Russian out of control drone that crashed in Gaigalava parish was a \"Shahed\" type drone",
+    "u": "https://mod.gov.lv/en/news/russian-out-control-drone-crashed-gaigalava-parish-was-shahed-type-drone"
+  },
+  "lsmShahed0909": {
+    "s": "LSM, 09.09.2024",
+    "t": "LSM, 09.09.2024: NBS: Rēzeknes novadā nokritušais Krievijas «Šahed» drons bija aprīkots ar sprāgstvielu (läti keeles)",
+    "u": "https://lsm.lv/raksts/zinas/latvija/09.09.2024-nbs-rezeknes-novada-nokritusais-krievijas-sahed-drons-bija-aprikots-ar-spragstvielu.a568086"
+  },
+  "lsmKozlovskis1205": {
+    "s": "LSM, 12.05.2026",
+    "t": "LSM, 12.05.2026: Iekšlietu ministrs par Rēzeknē nokritušajiem droniem: Iedzīvotājus šūnu apraidē varēja brīdināt ātrāk (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/12.05.2026-iekslietu-ministrs-par-rezekne-nokritusajiem-droniem-iedzivotajus-sunu-apraide-vareja-bridinat-atrak.a646696/"
+  },
+  "lrtLavysas2303": {
+    "s": "LRT, 23.03.2026",
+    "t": "LRT, 23.03.2026: Lietuvos kariuomenė naktį skridusio drono nepastebėjo, rastas vidaus degimo variklis (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2876536/tiesiogiai-lietuvos-kariuomenes-komentaras-apie-nakti-varenos-rajone-sprogusi-drona"
+  },
+  "laikasLavysas2403": {
+    "s": "Laikas.lt, 24.03.2026",
+    "t": "Laikas.lt, 24.03.2026: Kas iš tiesų kirto Lietuvos dangų: Ruginienė įvardijo, kieno buvo dronas, tačiau abejonių lieka (leedu keeles)",
+    "u": "https://www.laikas.lt/kas-is-tiesu-kirto-lietuvos-dangu-ruginiene-ivardijo-kieno-buvo-dronas-taciau-abejoniu-lieka-210422/"
+  },
+  "lrtUrm2503": {
+    "s": "LRT, 25.03.2026",
+    "t": "LRT, 25.03.2026: URM: apie drono incidentą Varėnoje Lietuva informavo NATO sąjungininkus (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2878343/urm-apie-drono-incidenta-varenoje-lietuva-informavo-nato-sajungininkus"
+  },
+  "nbsKraslava2503": {
+    "s": "Läti relvajõud, 25.03.2026",
+    "t": "Läti relvajõud (LV portāls), 25.03.2026: Latvijā nokritušais drons identificēts kā Ukrainas izcelsmes (läti keeles)",
+    "u": "https://lvportals.lv/dienaskartiba/387760-latvija-nokritusais-drons-identificets-ka-ukrainas-izcelsmes-2026"
+  },
+  "lsmKraslava2503": {
+    "s": "LSM, 25.03.2026",
+    "t": "LSM, 25.03.2026: Latvijā no Krievijas ielidojis un nokritis Ukrainas drons (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/25.03.2026-latvija-no-krievijas-ielidojis-un-nokritis-ukrainas-drons.a640307/"
+  },
+  "lsmRugaji1408": {
+    "s": "LSM, 14.08.2026",
+    "t": "LSM, 14.08.2026: Aizsardzības ministrs: Lēmums par drona notriekšanu pieņemts, lai tas nenodarītu kaitējumu Latvijas iedzīvotājiem (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/14.08.2026-aizsardzibas-ministrs-lemums-par-drona-notrieksanu-pienemts-lai-tas-nenodaritu-kaitejumu-latvijas-iedzivotajiem.a658827/"
+  },
+  "politiDK2506": {
+    "s": "Taani politsei, 25.06.2026",
+    "t": "Rigspolitiet, 25.06.2026: Politiet har styrket indsatsen på droneområdet (taani keeles)",
+    "u": "https://politi.dk/rigspolitiet/nyhedsliste/politiet-har-styrket-indsatsen-paa-droneomraadet/2026/06/25"
+  },
+  "ingKbh1003": {
+    "s": "Ingeniøren, 10.03.2026",
+    "t": "Ingeniøren, 10.03.2026: Var der droner eller ej? Detaljer om lufthavnsmystik må vente til efter valget (taani keeles)",
+    "u": "https://ing.dk/artikel/var-der-droner-eller-ej-detaljer-om-lufthavnsmystik-maa-vente-til-efter-valget"
+  },
+  "nrkGardermoen": {
+    "s": "NRK, 06.11.2025",
+    "t": "NRK, 06.11.2025: Politiet henlegger dronesak på Gardermoen (norra keeles)",
+    "u": "https://www.nrk.no/stor-oslo/politiet-henlegger-dronesak-pa-gardermoen-1.17641826"
+  },
+  "bianetSamsun": {
+    "s": "Bianet, 16.05.2026",
+    "t": "Bianet (AA järgi), 16.05.2026: Samsun’da İHA düştü: Olayla ilgili inceleme başlatıldı (türgi keeles)",
+    "u": "https://bianet.org/haber/samsunda-iha-dustu-olayla-ilgili-inceleme-baslatildi-319690"
+  },
+  "sozcuSamsun": {
+    "s": "Sözcü, 16.05.2026",
+    "t": "Sözcü, 16.05.2026: Samsun’da sokak ortasına İHA düştü (türgi keeles)",
+    "u": "https://www.sozcu.com.tr/samsun-da-sokak-ortasina-iha-dustu-p320116"
+  },
+  "vitrinSamsun": {
+    "s": "Haber Vitrini, 17.05.2026",
+    "t": "Haber Vitrini (ajalehe Doğu Haber järgi), 17.05.2026: Samsun’da caddeye düşen İHA bakın hangi ülkeye ait (türgi keeles)",
+    "u": "https://www.habervitrini.com/haber/samsunda-caddeye-dusen-iha-bakin-hangi-ulkeye-ait-1778965600325"
+  },
+  "defNL2311": {
+    "s": "Hollandi kaitseministeerium, 23.11.2025",
+    "t": "Ministerie van Defensie, 23.11.2025: Update: Optreden tegen drones boven vliegvelden (hollandi keeles)",
+    "u": "https://www.defensie.nl/nieuws/251123-optreden-tegen-drones-boven-vliegbasis-volkel"
+  },
+  "nosEindhoven2211": {
+    "s": "NOS, 22.11.2025",
+    "t": "NOS, 22.11.2025: Vliegverkeer Eindhoven twee uur plat, Defensie neemt maatregelen tegen drones (hollandi keeles)",
+    "u": "https://nos.nl/artikel/2591558-vliegverkeer-eindhoven-twee-uur-plat-defensie-neemt-maatregelen-tegen-drones"
+  },
+  "kst30806": {
+    "s": "Hollandi kaitseministri kiri parlamendile, 25.11.2025",
+    "t": "Tweede Kamer, 30 806 nr. 59, 25.11.2025: Brief van de minister en staatssecretaris van Defensie (hollandi keeles)",
+    "u": "https://zoek.officielebekendmakingen.nl/kst-30806-59.html"
+  },
+  "obVolkel2601": {
+    "s": "Omroep Brabant, 26.01.2026",
+    "t": "Omroep Brabant, 26.01.2026: Onderzoek naar drones boven vliegbases Volkel en Eindhoven ‘loopt dood’ (hollandi keeles)",
+    "u": "https://www.omroepbrabant.nl/nieuws/6002583/onderzoek-naar-drones-boven-vliegbases-volkel-en-eindhoven-loopt-dood"
+  },
+  "bianetMsb1812": {
+    "s": "Türgi kaitseministeerium, 18.12.2025",
+    "t": "Bianet, 18.12.2025: MSB’den düşürülen İHA’yla ilgili açıklama: Süreç başarıyla sonuçlandırılmıştır (kaitseministeeriumi avaldus, türgi keeles)",
+    "u": "https://bianet.org/haber/msbden-dusurulen-ihayla-ilgili-aciklama-surec-basariyla-sonuclandirilmistir-314648"
+  },
+  "yenisafakElmadag": {
+    "s": "Yeni Şafak, 17.12.2025",
+    "t": "Yeni Şafak, 17.12.2025: Kaçak İHA’nın menşei araştırılacak (türgi keeles)",
+    "u": "https://www.yenisafak.com/gundem/kacak-ihanin-mensei-arastirilacak-4779159"
+  },
+  "novilistJarun": {
+    "s": "Novi list, 13.04.2022",
+    "t": "Novi list, 13.04.2022: Aviobomba u dronu koji je pao na Zagreb imala je improvizirani eksploziv, ali bez TNT-a (horvaadi keeles)",
+    "u": "https://www.novilist.hr/novosti/hrvatska/aviobomba-u-dronu-koji-je-pao-na-zagreb-imala-je-improvizirani-eksploziv-bez-tnt-a-zapis-crne-kutije-je-unisten/"
+  },
+  "indexRumeenia": {
+    "s": "Rumeenia kaitseministeerium (Index), 11.03.2022",
+    "t": "Index, 11.03.2022: Rumunjska o letjelici koja je pala u Zagrebu: Nismo je stigli oboriti (Rumeenia kaitseministeeriumi avaldus, horvaadi keeles)",
+    "u": "https://www.index.hr/vijesti/clanak/rumunjska-o-letjelici-nismo-je-stigli-oboriti-izasla-je-iz-zemlje-nakon-3-minute/2346588.aspx"
+  },
+  "indexJarun": {
+    "s": "Index, 11.03.2022",
+    "t": "Index, 11.03.2022: Banožić: Znamo odakle je došla letjelica (horvaadi keeles)",
+    "u": "https://www.index.hr/vijesti/clanak/banozic-znamo-odakle-je-dosla-letjelica/2346689.aspx"
+  },
+  "tportalJarun": {
+    "s": "tportal, 21.12.2026",
+    "t": "tportal, 21.12.2026: Slučaj koji je uznemirio Zagrepčane ponovno u fokusu: Odgovori bi mogli ostati tajna desetljećima (horvaadi keeles)",
+    "u": "https://www.tportal.hr/vijesti/clanak/slucaj-koji-je-uznemirio-zagrepcane-ponovno-u-fokusu-odgovori-bi-mogli-ostati-tajna-desetljecima-20261221"
+  },
+  "vrtKBjammer": {
+    "s": "VRT, 02.11.2025",
+    "t": "VRT NWS, 02.11.2025: Anti-dronewapen ingezet boven luchtmachtbasis van Kleine-Brogel (hollandi keeles)",
+    "u": "https://www.vrt.be/vrtnws/nl/2025/11/02/weer-drones-gesignaleerd-boven-luchtmachtbasis-van-kleine-brogel/"
+  },
+  "vrtKB0211": {
+    "s": "VRT, 02.11.2025",
+    "t": "VRT NWS, 02.11.2025: Alweer drones boven luchtmachtbasis van Kleine-Brogel: politiehelikopter ingezet, maar opnieuw zonder resultaat (hollandi keeles)",
+    "u": "https://www.vrt.be/vrtnws/nl/2025/11/02/opnieuw-drones-in-kleine-brogel/"
+  },
+  "vrtPano1304": {
+    "s": "VRT, 15.04.2026",
+    "t": "VRT NWS, 15.04.2026: Hoe groot was de dreiging en waarom wees Defensie naar Rusland? Pano vindt geen bewijs van vijandige drones boven België (hollandi keeles)",
+    "u": "https://www.vrt.be/vrtnws/nl/2026/04/13/pano-waar-zijn-de-drones/"
+  },
+  "wnpOsiny": {
+    "s": "WNP, 20.08.2025",
+    "t": "WNP, 20.08.2025: Incydent pod Osinami. Szef MON: to prowokacja rosyjska (poola keeles)",
+    "u": "https://www.wnp.pl/bezpieczenstwo/incydent-pod-osinami-szef-mon-to-prowokacja-rosyjska,975891.html"
+  },
+  "prokOsiny2108": {
+    "s": "Lublini ringkonnaprokuratuur, 21.08.2025",
+    "t": "Prokuratura Okręgowa w Lublinie, 21.08.2025: Działania prokuratury na miejscu eksplozji dronu w miejscowości Osiny pow. łukowski (poola keeles)",
+    "u": "https://www.gov.pl/web/po-lublin/dzialania-prokuratury-na-miejscu-eksplozji-dronu-w-miejscowosci-osiny-pow-lukowski"
+  },
+  "tuOslo": {
+    "s": "Teknisk Ukeblad, 23.09.2025",
+    "t": "Teknisk Ukeblad, 23.09.2025: Oslo lufthavn måtte stenge etter droneobservasjoner (norra keeles)",
+    "u": "https://www.tu.no/artikler/oslo-lufthavn-matte-stenge-etter-droneobservasjoner/562586"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
