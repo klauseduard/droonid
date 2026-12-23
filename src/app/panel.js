@@ -39,13 +39,13 @@ export function createPanel(handlers) {
   setHtml($('pane-ohuteavitus'), '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
     + sms + ALERT_GUIDE
     + [SAFETY.seen, SAFETY.found].map((x) => `<h3 id="safety-${x === SAFETY.seen ? 'seen' : 'found'}">${x.title}</h3>${x.html}${srcLine(x.src)}`).join('')
-    + '<h3>Näited kaardil</h3><p class="ui">Iga näide avab kaardil lennu või juhtumi, mille puhul on näha teavituse reegel.</p><ul class="examples">'
+    + '<h3>Näited kaardil</h3><p class="ui">Kui klõpsad näitel, avaneb kaardil lend või juhtum, kus on näha, millal ohuteavitus antakse ja millal mitte.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
     + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
     + '<li><button type="button" data-example="seadistus" data-jump="no-alert-water"><b>Teavitust ei anta.</b> Droon on Eesti õhuruumis Peipsi järve kohal ega liigu maismaa poole. Näidislend «Vale teekonnapunkt».</button></li>'
     + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
-    + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
-    + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Õhupiiri lühiajaline rikkumine, teavituseta.</button></li>'
+    + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
+    + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
     + '</ul><h3>Teavitused 20. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
     + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
     + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join(''));
@@ -79,9 +79,9 @@ export function createPanel(handlers) {
     for (const r of RULES) for (const k of r.src) used.add(k);
     for (const k of handlers.sourceKeys || []) used.add(k);
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele ülevaade toetub</h2>'
-      + '<p>Ülevaade toetub kahele ametlikule selgitusele. Üks on kaitseminister Martin Heremi postitus novembri ja detsembri vahetusest. Teine on õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026. Ülejäänu pärineb avalikest allikatest, mis on nimetatud iga väite juures ja loetletud allpool.</p>'
+      + '<p>Ülevaade toetub kahele ametlikule selgitusele. Üks on kaitseminister Martin Heremi postitus novembri ja detsembri vahetuselt. Suurema osa postitusest avaldas ka ERR. Teine on õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026. Ülejäänu pärineb avalikest allikatest, mis on nimetatud iga väite juures ja loetletud allpool.</p>'
       + '<p>Ülevaade on isiklik projekt, mitte ametlik väljaanne. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
-      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning mudel neid ei kujuta. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
+      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning simulatsioonis neid ei kujutata. Rekonstruktsioonide teekonnad on ligikaudsed ja toetuvad üksikutele kohtadele ja kellaaegadele, mida allikad nimetavad. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
     for (const k of Object.keys(SOURCES)) {
       if (!used.has(k)) continue;
       const s = SOURCES[k];

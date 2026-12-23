@@ -3,7 +3,7 @@
 
 export const SOURCES = {
   "herem": {
-    "s": "Kaitseministri postitus",
+    "s": "Kaitseminister Martin Heremi postitus",
     "t": "Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026",
     "u": "https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539"
   },
@@ -117,13 +117,13 @@ export const SOURCES = {
     "u": "https://kaitseministeerium.ee/sites/default/files/documents/2026-06/20260206_2026_aasta_riigikaitses.pdf"
   },
   "wBalt": {
-    "s": "Wikipedia, Balti riikide koondartikkel",
-    "t": "Wikipedia: 2026 drone incursions into the Baltic states and Finland (koondartikkel, vaadatud 01.12.2026)",
+    "s": "Ingliskeelne Vikipeedia: droonijuhtumid Balti riikides ja Soomes",
+    "t": "Vikipeedia (inglise keeles): 2026 drone incursions into the Baltic states and Finland (artikkel 2026. aasta droonijuhtumitest Balti riikides ja Soomes, vaadatud 01.12.2026)",
     "u": "https://en.wikipedia.org/wiki/2026_drone_incursions_into_the_Baltic_states_and_Finland"
   },
   "wList": {
-    "s": "Wikipedia, koondloend",
-    "t": "Wikipedia: Violations of non-combatant airspace during the Russo-Ukrainian war (koondloend, vaadatud 01.12.2026)",
+    "s": "Ingliskeelne Vikipeedia: õhuruumi rikkumiste loend",
+    "t": "Vikipeedia (inglise keeles): Violations of non-combatant airspace during the Russo-Ukrainian war (loend õhuruumi rikkumistest riikides, mis ise ei sõdi, vaadatud 01.12.2026)",
     "u": "https://en.wikipedia.org/wiki/Violations_of_non-combatant_airspace_during_the_Russo-Ukrainian_war_(2022%E2%80%93present)"
   },
   "upUL": {
@@ -214,8 +214,8 @@ export const SOURCES = {
     "u": "https://www.globalmilitary.net/aircraft/liutyi/"
   },
   "fp1": {
-    "s": "Wikipedia, FP-1",
-    "t": "Wikipedia: Fire Point FP-1",
+    "s": "Ingliskeelne Vikipeedia: FP-1",
+    "t": "Vikipeedia (inglise keeles): Fire Point FP-1",
     "u": "https://en.wikipedia.org/wiki/Fire_Point_FP-1"
   },
   "csis": {
@@ -224,8 +224,8 @@ export const SOURCES = {
     "u": "https://missilethreat.csis.org/missile/shahed-131-and-136/"
   },
   "gerbera": {
-    "s": "Wikipedia, Gerbera",
-    "t": "Wikipedia: Gerbera (drone)",
+    "s": "Ingliskeelne Vikipeedia: Gerbera",
+    "t": "Vikipeedia (inglise keeles): Gerbera (drone)",
     "u": "https://en.wikipedia.org/wiki/Gerbera_(drone)"
   },
   "gerbera2": {
@@ -789,6 +789,91 @@ export const SOURCES = {
     "t": "Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)",
     "u": "https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105"
   },
+  "lrtNov11": {
+    "s": "LRT, 11.11.2026",
+    "t": "LRT, 11.11.2026: „Neramiausia naktis“: naikintuvai droną bandė numušti du kartus, tačiau nepavyko (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/3111046/neramiausia-naktis-naikintuvai-drona-bande-numusti-du-kartus-taciau-nepavyko"
+  },
+  "alkasNov11": {
+    "s": "Alkas.lt, 11.11.2026",
+    "t": "Alkas.lt, 11.11.2026: Lietuvą perskrido dronas: naikintuvams jo numušti nepavyko (leedu keeles)",
+    "u": "https://alkas.lt/2026/11/11/lietuva-perskrido-dronas-nato-naikintuvams-numusti-nepavyko-2026-11-11/"
+  },
+  "siaureNov11": {
+    "s": "Šiaurės Rytai, 13.11.2026",
+    "t": "Šiaurės Rytai, 13.11.2026: NATO naikintuvas droną bandė numušti Vabalninko apylinkėse (leedu keeles)",
+    "u": "https://siaure.lt/nato-naikintuvas-drona-bande-numusti-vabalninko-apylinkese/"
+  },
+  "lounaPM1905": {
+    "s": "Lõuna Postimees, 19.05.2026",
+    "t": "Lõuna Postimees, 19.05.2026: Rumeenia hävitaja lasi Võrtsjärve ja Põltsamaa vahel alla drooni",
+    "u": "https://lounapostimees.postimees.ee/8473804/rumeenia-havitaja-lasi-vortsjarve-ja-poltsamaa-vahel-alla-drooni"
+  },
+  "steno2511": {
+    "s": "Riigikogu stenogramm, 25.11.2026",
+    "t": "Riigikogu stenogramm, 25.11.2026: infotund, «Ukraina droonid Eesti õhuruumis» (kaitseminister Martin Heremi vastused)",
+    "u": "https://stenogrammid.riigikogu.ee/et/202611251200"
+  },
+  "kk569": {
+    "s": "Kaitseminister Hanno Pevkur, 10.07.2026",
+    "t": "Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026",
+    "u": "https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download"
+  },
+  "mil2503": {
+    "s": "Kaitsevägi, 25.03.2026",
+    "t": "Kaitsevägi, 25.03.2026: Täpsustused ohuteavitussüsteemi rakendamisest",
+    "u": "https://mil.ee/uudised/tapsustused-ohuteavitussusteemi-rakendamisest/"
+  },
+  "errTeavitus1111": {
+    "s": "ERR, 11.11.2026 (ohuteavitused)",
+    "t": "ERR, 11.11.2026: Riik ja sidefirmad eitavad mobiilside katkestamist öise õhuohuteate ajal",
+    "u": "https://www.err.ee/1610192710/riik-ja-sidefirmad-eitavad-mobiilside-katkestamist-oise-ohuohuteate-ajal"
+  },
+  "lpm1111": {
+    "s": "Lõuna-Eesti Postimees, 11.11.2026",
+    "t": "Lõuna-Eesti Postimees, 11.11.2026: Kaheksa maakonda said droonihoiatuse",
+    "u": "https://lounapostimees.postimees.ee/8581115/kaheksa-maakonda-said-droonihoiatuse"
+  },
+  "lvMod1111": {
+    "s": "Läti kaitseministeerium, 11.11.2026",
+    "t": "Läti kaitseministeerium, 11.11.2026: Naktī uz 11. novembri Latvijas gaisa telpā ielidojuši trīs bezpilota lidaparāti (läti keeles)",
+    "u": "https://www.mod.gov.lv/lv/zinas/nakti-uz-11-novembri-latvijas-gaisa-telpa-ielidojusi-tris-bezpilota-lidaparati"
+  },
+  "sargs1111": {
+    "s": "Sargs.lv, 11.11.2026",
+    "t": "Sargs.lv, 11.11.2026: Naktī Latvijas gaisa telpā ielidojuši trīs gaisa mērķi, viens šķērsojis valsti no Lietuvas līdz Igaunijai (läti keeles)",
+    "u": "https://www.sargs.lv/lv/latvija/2026-11-11/nakti-latvijas-gaisa-telpa-ielidojusi-tris-gaisa-merki-viens-skersojis-valsti-no"
+  },
+  "lsm1111": {
+    "s": "LSM, 11.11.2026",
+    "t": "LSM, 11.11.2026: Atcelti brīdinājumi saistībā ar gaisa telpas apdraudējumu – trīs droni pametuši Latvijas gaisa telpu (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/10.11.2026-atcelti-bridinajumi-saistiba-ar-gaisa-telpas-apdraudejumu-tris-droni-pametusi-latvijas-gaisa-telpu-precizets.a671411/"
+  },
+  "d24Poola1211": {
+    "s": "Defence24, 12.11.2026",
+    "t": "Defence24, 12.11.2026: Dron naruszył polską przestrzeń powietrzną? Sprzeczne głosy z Polski i Litwy (poola keeles)",
+    "u": "https://defence24.pl/polityka-obronna/dron-naruszyl-polska-przestrzen-powietrzna-sprzeczne-glosy-z-polski-i-litwy"
+  },
+  "kiberFP7": {
+    "s": "КіберБорошно, 22.12.2026",
+    "t": "КіберБорошно Telegramis, 22.12.2026: FP-7 tabamuse koht (ukraina keeles)",
+    "u": "https://t.me/kiber_boroshno/13880"
+  },
+  "dniproFP7": {
+    "s": "Dnipro Osint, 22.12.2026",
+    "t": "Dnipro Osint Telegramis, 22.12.2026: kaks FP-7 tabamust samas kohas (ukraina keeles)",
+    "u": "https://t.me/DniproOfficial/8529"
+  },
+  "insFP7": {
+    "s": "The Insider, 22.12.2026",
+    "t": "The Insider, 22.12.2026: Украина впервые показала попадание своей баллистической ракеты FP-7 — по базе российских военных в Херсонской области (vene keeles)",
+    "u": "https://theins.ru/news/300965"
+  },
+  "errFP7": {
+    "s": "ERR, 23.12.2026",
+    "t": "ERR, 23.12.2026: Analüütikud: Ukraina hävitas oma uue raketiga Vene droonijuhtide baasi",
+    "u": "https://www.err.ee/1610232721/analuutikud-ukraina-havitas-oma-uue-raketiga-vene-droonijuhtide-baasi"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
@@ -940,8 +1025,8 @@ export const SOURCES = {
     "u": "https://api.riigikogu.ee/api/files/82d0f035-7dfd-4d2b-b5ee-14103677cd98/download"
   },
   "kk538": {
-    "s": "Kaitseminister, 19.05.2026",
-    "t": "Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026",
+    "s": "Kaitseminister Hanno Pevkur, 19.05.2026",
+    "t": "Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026",
     "u": "https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download"
   },
   "errPevkur1905": {

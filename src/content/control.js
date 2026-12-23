@@ -59,7 +59,7 @@ export const CONTROL = {
   },
   panel: {
     all: {
-      title: 'Kaugmaa ründedrooni ei juhi lennu ajal üldjuhul keegi.',
+      title: 'Kaugmaa ründedrooni ei juhi lennu ajal üldjuhul keegi',
       html: '<p>Kaugmaa ründedrooni teekond sisestatakse enne starti ja edasi lendab droon iseseisvalt. Tuhande kilomeetri kaugusele raadiosidet üldjuhul ei peeta. Seepärast ei jõua käsk ka eksinud droonini ja tagasi seda kutsuda ei saa. Ülevaate koostamisel ei leitud ühtegi juhtumit, kus Eestisse, Lätti, Leetu või Soome eksinud droon oleks lennu ajal ümber suunatud või tagasi kutsutud.</p>'
         + '<p>Joonisele on märgitud Ust-Luga sadam, mis on Ukraina lähimast punktist linnulennult umbes 860 kilomeetri ja Eesti piirist umbes 30 kilomeetri kaugusel. FPV-ründedroon ja Orlan-10 nii kaugele ei lenda.</p>'
         + '<h3>Miks mõnda drooni juhib inimene ja mõnda mitte</h3>'

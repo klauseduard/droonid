@@ -208,7 +208,9 @@ export function makeDefence(world, P, rng, opts = {}) {
 
   return {
     fighters,
-    alertedCounties: () => (scripted && scripted.alertFromS != null && now < scripted.alertFromS ? [] : [...alerts.keys()]),
+    // a reconstruction may give one time for all its alerts (alertFromS), or one for each county (alertAtS)
+    alertedCounties: () => (scripted && scripted.alertFromS != null && now < scripted.alertFromS ? []
+      : [...alerts.keys()].filter((c) => !(scripted && scripted.alertAtS && now < scripted.alertAtS[c]))),
     /** Ids of the drones that a fighter is flying beside. */
     escorted: () => new Set(fighters.filter((f) => f.state === 'shadow' && f.droneId != null).map((f) => f.droneId)),
     /** emit(type, drone or null, extra). dronesById: Map of id -> drone. */

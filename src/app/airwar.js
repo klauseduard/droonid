@@ -43,7 +43,7 @@ const MONTHS = [['okt', 0], ['nov', 31]];
 /** 61 cells, one per day from 1 October: filled on a day on which the region is named. */
 export function stripSvg(strip, side) {
   const cell = 5, W = strip.length * cell, H = 30, c = side === 'ua' ? 'var(--amber)' : 'var(--violet)';
-  let h = `<svg class="aw-strip" viewBox="0 0 ${W} ${H}" role="img" aria-label="${[...strip].filter((x) => x === '1').length} päeva 61-st">`;
+  let h = `<svg class="aw-strip" viewBox="0 0 ${W} ${H}" role="img" aria-label="nimetatud 61 päeva jooksul ${[...strip].filter((x) => x === '1').length} päeval">`;
   [...strip].forEach((x, i) => {
     h += `<rect x="${i * cell + 0.5}" y="2" width="${cell - 1}" height="12" fill="${x === '1' ? c : 'none'}" stroke="${x === '1' ? 'none' : 'var(--line)'}" stroke-width="0.8"/>`;
   });

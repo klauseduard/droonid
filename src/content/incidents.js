@@ -41,9 +41,10 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>25.03 Auvere.</b> Droon tabas Auvere elektrijaama korstnat. <span class=\"x-tag\">Taust</span> Jaam asub umbes kahe kilomeetri kaugusel Venemaa piirist. Vigastatuid ei olnud ja jaama töö ei katkenud. Samal ööl kukkus Ukraina droon alla ka Lätis.",
+    "note": "<b>25.03 Auvere.</b> Droon tabas Auvere elektrijaama korstent. <span class=\"x-tag\">Taust</span> Jaam asub umbes kahe kilomeetri kaugusel Venemaa piirist. Vigastatuid ei olnud ja jaama töö ei katkenud. Samal ööl kukkus Ukraina droon alla ka Lätis.",
     "src": [
-      "herem",
+      "mil2503",
+      "valitsus2503",
       "lsm"
     ]
   },
@@ -64,7 +65,8 @@ export const INCIDENTS = [
     ],
     "note": "<b>27.03 Peipsi järv.</b> Droonid rikkusid õhupiiri lühikest aega Peipsi järve piirkonnas. Lennusuuna põhjal ei peetud ohuteavitust vajalikuks. <span class=\"x-tag\">Taust</span> Samal päeval rünnati Ust-Luga sadamat.",
     "src": [
-      "herem"
+      "err1202",
+      "upUL"
     ]
   },
   {
@@ -94,9 +96,9 @@ export const INCIDENTS = [
     ],
     "note": "<b>31.03 Peipsi järv ja Hammaste.</b> Kaks drooni kukkus alla: üks Peipsi järve, teine Hammaste piirkonda Tartumaal. <span class=\"x-tag\">Taust</span> Kaitseväe teatel sisenes sel ööl Eesti õhuruumi kuni kümme drooni. Hammaste põllult leidis kohalik elanik rusud hommikul.",
     "src": [
-      "herem",
-      "err3103",
       "errArold",
+      "err1202",
+      "err3103",
       "pm3103"
     ]
   },
@@ -137,7 +139,8 @@ export const INCIDENTS = [
     ],
     "note": "<b>19.05 Põltsamaa vald.</b> Rumeenia hävitaja tulistas drooni Umbusi ja Kamari küla piirkonnas alla. <span class=\"x-tag\">Taust</span> Balti õhuturbe F-16 tabas drooni keskpäeval. See oli esimene kord, kui liitlaste hävitaja Eesti kohal drooni alla tulistas.",
     "src": [
-      "herem",
+      "mil1905",
+      "err1202",
       "err1905"
     ]
   },
@@ -156,9 +159,10 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>03.06 Rõuge piirkond.</b> Üks droon kukkus Rõuge piirkonda. <span class=\"x-tag\">Taust</span> Kaitsepolitsei sõnul oli see Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet. Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt. Plaani küla elanik leidis drooni heina niites 10. juunil.",
+    "note": "<b>03.06 Rõuge piirkond.</b> Üks droon kukkus Rõuge piirkonda. <span class=\"x-tag\">Taust</span> Kaitsepolitsei sõnul oli see Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet. Plaani küla elanik leidis 10. juunil heina niites drooni. Toonase kaitseministri Hanno Pevkuri sõnul võib see olla sama droon, mille kaitseväe radarid tuvastasid 3. juuni varahommikul.",
     "src": [
-      "herem",
+      "kk569",
+      "err1202",
       "tv3",
       "vt"
     ]
@@ -180,7 +184,7 @@ export const INCIDENTS = [
     ],
     "note": "<b>18.07 Narva laht.</b> Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas. Lennusuuna põhjal ei peetud ohuteavitust vajalikuks.",
     "src": [
-      "herem"
+      "err1202"
     ]
   },
   {
@@ -219,9 +223,10 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
+    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseminister Martin Heremi sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
     "src": [
-      "herem",
+      "lvMod1111",
+      "err1202",
       "err1111"
     ]
   }

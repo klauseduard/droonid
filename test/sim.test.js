@@ -66,14 +66,22 @@ test('11 November: a script of sourced facts, with nothing computed by the rules
   assert.ok(distKm(enter.p, [26.834, 57.609]) < 5, 'entry near Krabi');
   assert.equal(r.events.filter((e) => e.type === 'enter-ee').length, 1, 'one entry');
   assert.equal(r.events.filter((e) => e.type === 'exit-ee').length, 1, 'one exit');
-  assert.ok(exit.seconds < 600, 'a very short time over Estonia: ' + exit.seconds + ' s');
+  // 31 km from Krabi to Russia at the average speed that the reported times give
+  assert.ok(exit.seconds < 690, 'a very short time over Estonia: ' + exit.seconds + ' s');
   assert.ok(world.inRussia(r.drones[0].pos), 'the path ends just inside Russia');
   // no event that the model would have to decide
   for (const type of ['detected', 'track-lost', 'alert', 'scramble', 'airborne', 'intercept', 'no-fire', 'fire-missed', 'shot-down', 'crash']) {
     assert.ok(!types(r).includes(type), 'no computed event: ' + type);
   }
-  assert.deepEqual(r.events.filter((e) => e.type === 'note').map((e) => e.key), ['nov11-havitajad', 'nov11-teavitus', 'nov11-leedu', 'nov11-birzai']);
-  assert.equal(r.frames[10].alerts.length, 8, 'the eight counties of that night');
+  assert.deepEqual(r.events.filter((e) => e.type === 'note').map((e) => e.key), ['nov11-havitajad', 'nov11-leedu', 'nov11-poola', 'nov11-birzai', 'nov11-lati', 'nov11-teavitus', 'nov11-teavitus2']);
+  // the Defence Forces sent the alerts in two steps, 18 minutes before and 15 minutes after the entry (03:12 and 03:45)
+  const alertsAt = (min) => r.frames.findLast((f) => f.t <= enter.t + min * 60).alerts.length;
+  assert.deepEqual([alertsAt(-60), alertsAt(-10), alertsAt(10), r.frames.at(-1).alerts.length], [0, 6, 6, 8], 'six counties, then all eight');
+  // the towns are passed within ten minutes of the alert there; the clock is counted from 03:30 at the border
+  const clock = (near) => { const f = r.frames.reduce((a, b) => (distKm([b.d[0], b.d[1]], near) < distKm([a.d[0], a.d[1]], near) ? b : a)); return 210 + (f.t - enter.t) / 60; };
+  for (const [name, at, min] of [['Druskininkai', [23.97, 54.02], 38], ['Marijampolė', [23.35, 54.56], 78], ['Kaunas', [23.9, 54.9], 89], ['Madona', [25.95, 56.88], 178]]) {
+    assert.ok(Math.abs(clock(at) - min) <= 10, `${name}: ${clock(at).toFixed(0)} min after midnight, alert at ${min}`);
+  }
   assert.equal(r.frames[10].tracks.length, 0, 'no computed air picture');
   assert.equal(r.drones[0].status, STATUS.LEFT);
 });
