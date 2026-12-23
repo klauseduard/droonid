@@ -126,19 +126,27 @@ export const DEMOS = {
  *   Staff, LRT 11.11.2026             turned sharply and flew back over Lithuania; identified at Kaunas; two attempts to
  *                                     shoot it down, one missile missed; the alert was called off about 02:30
  *   head of the crisis centre,        in at Druskininkai, then Marijampolė, Kaunas, Panevėžys, out at Pasvalys; one attempt
- *   Šiaurės Rytai 13.11.2026          in Panevėžys district, one in Biržai district; in Latvia only after 03:00
- *   Alkas.lt 11.11.2026               red alerts: Druskininkai 00:38, Marijampolė 01:18, Kaunas 01:29, where residents
- *                                     noticed the drone a few minutes later; the first Estonian alerts about 03:15
+ *   LRT 11.11, Šiaurės Rytai 13.11    in Panevėžys district, one in Biržai district
+ *   Polish Operational Command,       does not confirm a violation of Polish airspace: "possibly a weather anomaly"
+ *   Defence24 12.11.2026
+ *   LRT, Alkas.lt 11.11.2026          red alerts: Druskininkai 00:38, Marijampolė 01:18, Kaunas 01:29; a resident of
+ *                                     Panevėžys saw the drone shortly before 02:05
+ *   Latvian armed forces (mod.gov.lv, alerts for this drone: Aizkraukle 02:24, Madona and Cēsis 02:58, Smiltene and
+ *   sargs.lv, LSM) 11.11.2026         Gulbene 03:08 and 03:18; it crossed Jēkabpils, Madona, Cēsis, Smiltene and Gulbene
+ *                                     municipalities and left Latvia at about 03:20
+ *   ERR 11.11.2026                    alerts by the Defence Forces: six southern counties 03:12, Lääne-Virumaa and
+ *                                     Ida-Virumaa 03:45
  *   Wikipedia list (citation unread)  an Italian Eurofighter fired one missile, which missed; the drone "subsequently
  *                                     returned to Russian airspace"
  *   Wikipedia, citing ERR 11.11.2026  threat alerts in eight Estonian counties that night
  * No source read for this model reports that the drone crashed, and none says that fighters approached it over Estonia.
  *
  * The speed is computed: about 360 km of this path lie between Kaunas (about 01:30) and the Estonian border (about
- * 03:30), so 180 km/h on average. With that the drone passes Druskininkai at 00:42, Marijampolė at 01:11 and Kaunas at
- * 01:28, each within ten minutes of the red alert there, and leaves Lithuania at about 02:20, before the alert was
- * called off. Until 23.12.2026 the speed was 400 km/h, chosen to make the stay in Estonia short; it put the drone over
- * Kaunas after the end of the alert. One statement does not fit 180 km/h: Latvia only after 03:00.
+ * 03:30), so 180 km/h on average. With that the drone passes the towns of Lithuania and the municipalities of Latvia
+ * within about ten minutes of the alert there, and crosses into Latvia at about 02:28. Until 23.12.2026 the speed was
+ * 400 km/h, chosen to make the stay in Estonia short; it put the drone over Kaunas after the end of the alert.
+ * Šiaurės Rytai writes that the drone reached Latvia after 03:00; that is the time of the alerts in Cēsis, Smiltene
+ * and Gulbene, and the Latvian forces describe it as already flying on over Latvia at 03:00.
  *
  * Assumptions: the exact line between the named towns and through Poland, Latvia and Estonia (it crosses the border
  * once on the way in and once on the way out); the line from Krabi runs straight east, about ten minutes and nearly the
@@ -146,26 +154,29 @@ export const DEMOS = {
  * wait. The path stops shortly after the border, because no source describes the rest.
  */
 export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [23.4, 54.14], [23.35, 54.56], [23.9, 54.9], [24.36, 55.73], [24.4, 56.06], [24.75, 56.2],
-  [26.82, 57.52], [26.9, 57.64], [27.39, 57.62], [27.65, 57.62]];
+  [25.6, 56.5], [25.95, 56.88], [26.05, 57.12], [26.45, 57.36], [26.82, 57.52], [26.9, 57.64], [27.39, 57.62], [27.65, 57.62]];
 const NOV11_KMH = 180;
 const NOV11_COUNTIES = ['Lääne-Virumaa', 'Ida-Virumaa', 'Jõgevamaa', 'Viljandimaa', 'Tartumaa', 'Valgamaa', 'Põlvamaa', 'Võrumaa'];
 
 export function nov11Scenario() {
   const path = NOV11_PATH;
   const at = (vertex) => Math.round(lineLengthKm(path.slice(0, vertex + 1)) / NOV11_KMH * 3600 / 10) * 10;
+  const inEstonia = at(13);   // 03:30, the vertex just inside the border at Krabi; the alerts are counted from it
   return {
     id: 'nov11', kind: 'reconstruction', seed: 11, zones: [], bounds: [20, 52.5, 33, 61],
     // local time when the drone enters Estonia; the page shows clock times counted back and forward from it
     clockAtEntryS: 3.5 * 3600,
     scripted: {
       alerts: NOV11_COUNTIES,
+      alertAtS: Object.fromEntries(NOV11_COUNTIES.map((c) => [c, inEstonia + (/Virumaa$/.test(c) ? 15 : -18) * 60])),   // 03:45 and 03:12
       hold: [25.9, 58.35],
       notes: [
         { t: 0, key: 'nov11-havitajad' },
-        { t: 0, key: 'nov11-teavitus' },
         { t: at(1), key: 'nov11-leedu', p: path[1] },
         { t: at(2), key: 'nov11-poola', p: path[2] },
-        { t: at(7), key: 'nov11-birzai', p: path[7], icon: 'miss' }
+        { t: at(7), key: 'nov11-birzai', p: path[7], icon: 'miss' },
+        { t: inEstonia - 18 * 60, key: 'nov11-teavitus' },
+        { t: inEstonia + 15 * 60, key: 'nov11-teavitus2' }
       ]
     },
     drones: [{ start: path[0], script: { path, end: 'stop', startKey: 'alg-valgevene' }, launchT: 0, altM: 80, speedKmh: NOV11_KMH, rangeKm: 2000, kind: 'strike', label: '11.11' }]
