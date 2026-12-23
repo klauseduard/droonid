@@ -48,7 +48,7 @@ export const DEFENCE = {
   ],
   hint: {
     kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
-    alla: 'Ülevaate allikates kirjeldatud juhtumid, kus Balti riikide, Poola või Soome kohal on drooni alla tulistatud või püütud alla tulistada. Viimane juhtum oli 23. detsembril 2026 Soomes ja esialgu ei olnud teada, kas seal tulistati alla droon või rakett. Teiste juhtumite allikad on viimati läbi vaadatud 20. detsembril 2026. Täidetud ring: tulistati alla. Tühi ring: lasti mööda. Klõpsa ringil, et lugeda, mida tulistamisel kasutati.',
+    alla: 'Ülevaate allikates kirjeldatud juhtumid, kus Balti riikide, Poola või Soome kohal on drooni alla tulistatud või püütud alla tulistada. Viimane juhtum oli 23. detsembril 2026 Soomes ja esialgu ei olnud teada, kas seal tulistati alla droon või rakett. Teisi juhtumeid kirjeldavad allikad on viimati läbi vaadatud 20. detsembril 2026. Täidetud ring: tulistati alla. Tühi ring: lasti mööda. Klõpsa ringil, et lugeda, mida tulistamisel kasutati.',
     lend: 'Viis relva, mis stardivad samal hetkel 300 kilomeetri kauguselt: kaugus vasakult paremale, kõrgus alt üles logaritmilisel skaalal. Vali liuguriga aeg või vajuta «Esita». Hall ala jääb radarihorisondist allapoole: seal ei näe sihtmärgi juures seisev radar lendavat drooni ega raketti.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist (SKP), kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
