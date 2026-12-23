@@ -28,7 +28,7 @@ export const ABROAD = [
   },
   {
     "id": "a02",
-    "when": "09.2023–2025",
+    "when": "09.2023–10.2026",
     "date": "2023-09-01",
     "country": "RO",
     "place": "Doonau delta, Plauru",
@@ -38,9 +38,11 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Vene droonide rususid on Ukraina Doonau-sadamate vastaskaldalt leitud korduvalt alates 2023. aasta septembrist.",
+    "text": "Ukraina Doonau-sadamate vastaskaldalt on droonide rususid leitud korduvalt alates 2023. aasta septembrist. Rumeenia kaitseministeeriumi teatel olid 2024. aasta juulis Plauru lähedalt leitud rusud Vene Geran-tüüpi drooni omad. 2026. aasta oktoobris teatas ministeerium, et Plauru lähedal kukkus alla ese, mis võis olla droon. Selle päritolu ministeerium ei nimetanud.",
     "src": [
-      "wList"
+      "mapnPlauru23",
+      "mapnPlauru24",
+      "mapnPlauru26"
     ]
   },
   {
@@ -206,9 +208,11 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Droon lendas mitu tundi Rumeenia sisemaa kohal ja kukkus elumaja õuele.",
+    "text": "Droon kukkus elumaja õuele Puiești külas, üle 50 km kaugusel riigipiirist. Viga ei saanud keegi. Rumeenia kaitseminister nimetas seda Vene drooniks ja ütles, et esialgse hinnangu järgi lõhkeainet selles ei olnud. Tema sõnul oli see tõenäoliselt sama droon, mida hävitajad olid hommikul jälitanud, kuid mitte alla tulistanud.",
     "src": [
-      "wList"
+      "rfePuiesti",
+      "hotnewsPuiesti",
+      "veridicaPuiesti"
     ]
   },
   {
@@ -450,7 +454,9 @@ export const ABROAD = [
     "result": "crash",
     "text": "Geran-2 tabas korterelamu katust. Kaks inimest sai vigastada.",
     "src": [
-      "wList"
+      "mapnGalati",
+      "mapnGalati163",
+      "mapnGalati29"
     ]
   },
   {
@@ -516,14 +522,16 @@ export const ABROAD = [
     "country": "BG",
     "place": "Kardam",
     "p": [
-      28.11,
-      43.75
+      28.15,
+      43.785
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Rumeenia suunalt tulnud droon plahvatas põllul gaasijuhtme kompressorjaama lähedal. Kaitseministeeriumi hinnangul oli see tõenäoliselt Ukraina peibutusdroon Maya.",
+    "text": "Rumeenia poolt tulnud droon plahvatas 100 m kaugusel piirist ja umbes kilomeetri kaugusel gaasijuhtme kompressorjaamast, kuid viga ei saanud keegi. Kaks päeva hiljem ütles Bulgaaria kaitseminister sõjaväeluure esialgsele ettekandele viidates, et see oli Ukrainas valmistatud peibutusdroon Maya. 14. augustil ootas Bulgaaria Ukrainalt veel vastust küsimusele, kas droon startis sealt. Ministri sõnul ei väitnud Bulgaarias keegi, et see saadeti riiki tahtlikult.",
     "src": [
-      "bbBG"
+      "bgGov0808",
+      "bntKardam",
+      "bntKardam14"
     ]
   },
   {
@@ -586,13 +594,16 @@ export const ABROAD = [
     "country": "MD",
     "place": "Mihăileni, Rîșcani rajoon",
     "p": [
-      27.55,
-      47.95
+      27.62,
+      48.03
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Vene droon lendas läbi Moldova ja Rumeenia õhuruumi ning kukkus Moldovas põllule.",
+    "text": "Droon tuli Ukraina poolt Moldovasse, lendas Rumeeniasse ja sealt tagasi ning kukkus Mihăileni küla lähedal alla ja plahvatas. Viga ei saanud keegi. Moldova politsei teatel oli droonil lõhkelaeng ja reaktiivmootor ning selle osad sarnanesid Geran-tüüpi drooni omadega. Politsei ega kaitseministeerium ei öelnud otse, kelle droon see oli.",
     "src": [
+      "mdMod0809",
+      "nmMihaileni",
+      "mapnMihaileni",
       "kiMD"
     ]
   },
@@ -620,16 +631,19 @@ export const ABROAD = [
     "when": "03.10.2026",
     "date": "2026-10-03",
     "country": "MD",
-    "place": "Ștefan Vodă rajoon",
+    "place": "Crocmaz, Ștefan Vodă rajoon",
     "p": [
-      29.75,
-      46.47
+      29.98,
+      46.45
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Venemaa rünnaku ajal Ukrainale plahvatasid droonid Moldova neljas rajoonis. Põlesid põllud ja kahjustada said põllumajandushooned.",
+    "text": "Viis lennuvahendit plahvatas Moldova neljas rajoonis ajal, mil Venemaa ründas Ukrainat. Viga ei saanud keegi, kuid kahes kohas puhkes maastikupõleng ja ühel hoonel purunesid aknad. Kaitseministeerium teatas samal päeval, et plahvatas kolm raketti ja kaks drooni, novembris aga nimetas neid kõiki droonideks. Politsei leidis uuritud kohtadest osi, mis sarnanesid Vene tiibraketi S8000 «Banderol» omadega.",
     "src": [
-      "kpMD"
+      "mdMod0310",
+      "mdModOkt",
+      "nmBanderol",
+      "nmMold0310"
     ]
   },
   {
@@ -674,15 +688,18 @@ export const ABROAD = [
     "when": "17.11.2026",
     "date": "2026-11-17",
     "country": "MD",
-    "place": "Chișinău",
+    "place": "Cheltuitori, Chișinău",
     "p": [
-      28.86,
-      47
+      28.93,
+      47.07
     ],
     "origin": "ru",
-    "result": "pass",
-    "text": "Õhuruum suleti, kui Shahed-tüüpi droon liikus pealinna suunas. Presidendi sõnul rikkus päeva jooksul õhuruumi mitu Vene drooni.",
+    "result": "crash",
+    "text": "Shahed-tüüpi droon lendas üle Moldova pealinna Chișinău ja plahvatas Cheltuitori küla lähedal. Riigi õhuruum suleti ajutiselt. Kaitseministeeriumi andmetel plahvatas sel päeval kokku neli drooni ja veel kahest kohast leiti droonide rususid. President Maia Sandu sõnul rikkus õhuruumi mitu Vene drooni, üks neist pealinna kohal.",
     "src": [
+      "mdMod1711",
+      "mdModNov20",
+      "mdModNov",
       "euMD"
     ]
   },
@@ -717,9 +734,10 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid. Viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.",
+    "text": "Rakett kukkus Naslavcea küla põhjaserva ja purustas majade aknaid, kuid viga ei saanud keegi. Siseministeeriumi esimese teate järgi oli selle alla tulistanud Ukraina õhutõrje. Pärast sõjaväelaste ärakuulamist ütles parlamendikomisjoni juht, et see oli Venemaal valmistatud tiibrakett Kalibr, kuid allakukkumise põhjust ei õnnestunud kindlaks teha. Moldova saatis välja ühe Venemaa saatkonna töötaja.",
     "src": [
-      "mt2022md"
+      "agerNasl",
+      "nmNasl"
     ]
   },
   {
@@ -882,9 +900,12 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Üks neist, Alfa Watan, uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.",
+    "text": "Mere- ja õhudroonid ründasid öösel kaht kaubalaeva umbes 70 meremiili kaugusel Bulgaaria rannikust. Üks neist, Alfa Watan, uppus ja meeskonnast ei leitud kedagi. Rahvusringhäälingu BNT andmetel oli laeval 12 meremeest, Süüria ametniku sõnul 10. Ukraina president süüdistas rünnakus Venemaad, kuid Bulgaaria ei olnud oma välisministri sõnul seda kinnitanud.",
     "src": [
-      "aj1006"
+      "bgGov0610",
+      "bntAlfa",
+      "bntSyria",
+      "bntPetrova"
     ]
   },
   {
@@ -892,18 +913,21 @@ export const ABROAD = [
     "when": "13.10.2026",
     "date": "2026-10-13",
     "country": "BG",
-    "place": "Krapetsi lähedal",
+    "place": "Must meri, Krapetsist ida pool",
     "p": [
-      28.75,
+      28.96,
       43.63
     ],
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Samal ööl tabasid droonid ka teist laeva. Peaminister Radevi sõnul ei ole selgeid tõendeid, kes on neis rünnakutes süüdi, kuid loogiliselt võttes on tulemus Venemaale kasulik.",
+    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi külast 17 meremiili ida pool, väljaspool Bulgaaria territoriaalmerd. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Kaitseministri sõnul olid droonid eeldatavasti Vene omad, kuid peaminister ütles, et kindlaid tõendeid selle kohta ei ole. Samal ööl tabasid droonid ka laeva Chelsea 3. Selle rünnaku uurijad ei teadnud detsembris veel, kelle droonid need olid.",
     "src": [
+      "bgGov1310",
       "aj1013",
-      "apRadev"
+      "bntStoyanov",
+      "bgGov1510",
+      "bntChelsea"
     ]
   },
   {

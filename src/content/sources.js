@@ -1154,6 +1154,166 @@ export const SOURCES = {
     "t": "Teknisk Ukeblad, 23.09.2025: Oslo lufthavn måtte stenge etter droneobservasjoner (norra keeles)",
     "u": "https://www.tu.no/artikler/oslo-lufthavn-matte-stenge-etter-droneobservasjoner/562586"
   },
+  "mdMod1711": {
+    "s": "Moldova kaitseministeerium, 17.11.2026",
+    "t": "Moldova kaitseministeerium (army.md), 17.11.2026: Informează! (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/informeaza-39"
+  },
+  "mdModNov20": {
+    "s": "Moldova kaitseministeerium, 20.11.2026",
+    "t": "Moldova kaitseministeerium (army.md), 20.11.2026: Zece incidente aeriene în Republica Moldova, în perioada 14–20 noiembrie 2026 (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/zece-incidente-aeriene-republica-moldova-perioada-14-20-noiembrie-2026"
+  },
+  "mdModNov": {
+    "s": "Moldova kaitseministeerium, 01.12.2026",
+    "t": "Moldova kaitseministeerium (army.md), 01.12.2026: Amenințări aeriene în creștere: în noiembrie, Republica Moldova a înregistrat cel mai mare număr lunar de incidente din 2026 (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/amenintari-aeriene-crestere-noiembrie-republica-moldova-inregistrat-cel-mai"
+  },
+  "mdMod0310": {
+    "s": "Moldova kaitseministeerium, 03.10.2026",
+    "t": "Moldova kaitseministeerium (army.md), 03.10.2026: Precizează (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/precizeaza"
+  },
+  "mdModOkt": {
+    "s": "Moldova kaitseministeerium, 02.11.2026",
+    "t": "Moldova kaitseministeerium (army.md), 02.11.2026: În luna octombrie, spațiul aerian al Republicii Moldova a fost încălcat de 19 ori, iar șase drone au explodat la sol (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/luna-octombrie-spatiul-aerian-al-republicii-moldova-fost-incalcat-de-19-ori-iar"
+  },
+  "nmBanderol": {
+    "s": "NewsMaker, 03.10.2026",
+    "t": "NewsMaker, 03.10.2026: Cratere, componente similare Banderol, elemente provenite din partea de luptă: detalii de la Poliție după survolările și exploziile din 3 octombrie (rumeenia keeles)",
+    "u": "https://newsmaker.md/ro/cratere-componente-similare-rachetei-banderol-detalii-de-la-poli%c8%9bie-dup%c4%83-exploziile-din-3-octombrie"
+  },
+  "nmMold0310": {
+    "s": "NewsMaker, 03.10.2026",
+    "t": "NewsMaker, 03.10.2026: Mai multe drone au survolat Moldova sâmbătă: explozii și fragmente depistate la Căușeni, Hîncești, Ștefan Vodă și Anenii Noi (rumeenia keeles)",
+    "u": "https://newsmaker.md/ro/mai-multe-drone-au-survolat-moldova-s%c3%a2mb%c4%83t%c4%83-explozii-%c8%99i-fragmente-depistate-la-c%c4%83u%c8%99eni-h%c3%aence%c8%99ti-%c8%99tefan-vod%c4%83-%c8%99i-anenii-noi"
+  },
+  "bgGov1310": {
+    "s": "Bulgaaria valitsus, 13.10.2026",
+    "t": "Bulgaaria valitsus (government.bg), 13.10.2026: Премиерът Румен Радев свика извънредно заседание на Съвета по сигурността заради нова атака срещу търговски кораб на 18 мили източно от Бяла (bulgaaria keeles)",
+    "u": "https://www.government.bg/bg/prestsentar/novini/premierat-rumen-radev-svika-izvanredno-zasedanie-na-saveta-po-sigurnostta-zaradi-nova-ataka-sreshtu-targovski-korab-na-18-mili-iztochno-ot-byala"
+  },
+  "bntStoyanov": {
+    "s": "BNT, 13.10.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 13.10.2026: Димитър Стоянов: Очакваме дроновете, атакували кораби край Крапец, да са руски (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/dimitar-stoyanov-ochakvame-dronovete-atakuvali-korabi-krai-krapec-da-sa-ruski-1416897news.html"
+  },
+  "bgGov1510": {
+    "s": "Bulgaaria valitsus, 15.10.2026",
+    "t": "Bulgaaria valitsus (government.bg), 15.10.2026: Премиерът Румен Радев в Брюксел: Агресията срещу цивилни и търговски кораби е недопустима и затова ще предложим мораториум върху каквито и да е военни удари срещу тях в Черно море (bulgaaria keeles)",
+    "u": "https://www.government.bg/bg/prestsentar/novini/premierat-rumen-radev-v-bryuksel-agresiyata-sreshtu-tsivilni-i-targovski-korabi-e-nedopustima-i-zatova-shte-predlozhim-moratorium-varhu-kakvito-i-da-e-voenni-udari-sreshtu-tyah-v-cherno-more"
+  },
+  "bntChelsea": {
+    "s": "BNT, 10.12.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 10.12.2026: Специално: Екип на БНТ се качи на борда на кораба „Челси 3“, разследващите откриха огромни пробойни (СНИМКИ) (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/specialno-ekip-na-bnt-se-kachi-na-borda-na-koraba-chelsi-3-razsledvashtite-otkriha-ogromni-proboini-snimki-1426898news.html"
+  },
+  "bgGov0610": {
+    "s": "Bulgaaria valitsus, 06.10.2026",
+    "t": "Bulgaaria valitsus (government.bg), 06.10.2026: Румен Радев: Атаката срещу два търговски кораба в българската икономическа зона е абсолютно недопустима (bulgaaria keeles)",
+    "u": "https://www.government.bg/bg/prestsentar/novini/rumen-radev-atakata-sreshtu-dva-targovski-koraba-v-balgarskata-ikonomicheska-zona-e-absolyutno-nedopustima"
+  },
+  "bntAlfa": {
+    "s": "BNT, 07.10.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 07.10.2026: Прекратява се операцията по издирването на екипажа на потопения кораб \"Алфа Уатан\" (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/prekratyava-se-operaciyata-po-izdirvaneto-na-ekipazha-na-potopeniya-korab-alfa-uatan-1415762news.html"
+  },
+  "bntSyria": {
+    "s": "BNT, 08.10.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 08.10.2026: Сирия поиска независимо разследване на потъването на кораба \"Алфа Уатан\" (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/siriya-poiska-nezavisimo-razsledvane-na-potavaneto-na-koraba-alfa-uatan-1416001news.html"
+  },
+  "bntPetrova": {
+    "s": "BNT, 08.10.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 08.10.2026: Външният министър ще привика Митрофанова, ако се докаже, че атаката в Черно море е руска (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/vanshniyat-ministar-shte-privika-mitrofanova-ako-se-dokazhe-che-atakata-v-cherno-more-e-ruska-1415947news.html"
+  },
+  "bgGov0808": {
+    "s": "Bulgaaria valitsus, 08.08.2026",
+    "t": "Bulgaaria valitsus (government.bg), 08.08.2026: Премиерът Радев: Дрон е навлязъл в българското въздушно пространство от Румъния и се е взривил, при което няма пострадали хора и материални поражения (bulgaaria keeles)",
+    "u": "https://www.government.bg/bg/prestsentar/novini/premierat-radev-dron-e-navlyazal-v-balgarskoto-vazdushno-prostranstvo-ot-rumaniya-i-se-e-vzrivil-pri-koeto-nyama-postradali-hora-i-materialni-porazhenia"
+  },
+  "bntKardam": {
+    "s": "BNT, 10.08.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 10.08.2026: Какво установиха властите за падналия край Кардам дрон (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/kakvo-ustanoviha-vlastite-za-padnaliya-krai-kardam-dron-1407341news.html"
+  },
+  "bntKardam14": {
+    "s": "BNT, 14.08.2026",
+    "t": "Bulgaaria rahvusringhääling BNT, 14.08.2026: Димитър Стоянов за падналия дрон край Кардам: Отговор от Украйна все още не сме получили (bulgaaria keeles)",
+    "u": "https://bntnews.bg/news/dimitar-stoyanov-za-padnaliya-dron-krai-kardam-otgovor-ot-ukraina-vse-oshte-ne-sme-poluchili-1408033news.html"
+  },
+  "agerNasl": {
+    "s": "Agerpres, 31.10.2022",
+    "t": "Agerpres, 31.10.2022: Republica Moldova a declarat persona non grata un reprezentant al ambasadei ruse la Chişinău (rumeenia keeles)",
+    "u": "https://agerpres.ro/politic-extern/2022/10/31/republica-moldova-a-declarat-persona-non-grata-un-reprezentant-al-ambasadei-ruse-la-chisinau--1005462"
+  },
+  "nmNasl": {
+    "s": "NewsMaker, 09.11.2022",
+    "t": "NewsMaker, 09.11.2022: Lilian Carp: Racheta de la Naslavcea a fost lansată de pe o navă maritimă. Noi detalii despre incident (rumeenia keeles)",
+    "u": "https://newsmaker.md/ro/video-lilian-carp-racheta-de-la-naslavcea-a-fost-lansata-de-pe-o-nava-maritima-noi-detalii-despre-incident"
+  },
+  "mapnPlauru23": {
+    "s": "Rumeenia kaitseministeerium, 09.09.2023",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 09.09.2023: Comunicat de presă (nr 329, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/18094_comunicat-de-presa"
+  },
+  "mapnPlauru24": {
+    "s": "Rumeenia kaitseministeerium, 26.07.2024",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 26.07.2024: Cercetările în zonele din proximitatea porturilor ucrainene continuă, pentru identificarea posibilelor fragmente de drone căzute pe teritoriul național (rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/18527_cercetarile-in-zonele-din-proximitatea-porturilor-ucrainene-continua,-pentru-identificarea-posibilelor-fragmente-de-drone-cazute-pe-teritoriul-național"
+  },
+  "mapnPlauru26": {
+    "s": "Rumeenia kaitseministeerium, 02.10.2026",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 02.10.2026: Informație de presă (nr 318, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/19427_informație-de-presa"
+  },
+  "mdMod0809": {
+    "s": "Moldova kaitseministeerium, 08.09.2026",
+    "t": "Moldova kaitseministeerium (army.md), 08.09.2026: Informează! (rumeenia keeles)",
+    "u": "https://www.army.md/ro/comunicate-de-presa/informeaza-11"
+  },
+  "nmMihaileni": {
+    "s": "NewsMaker, 09.09.2026",
+    "t": "NewsMaker, 09.09.2026: Drona prăbușită în apropiere de Mihăilenii Vechi: poliția a depistat fragmente similare unui aparat de tip „Gheran” (rumeenia keeles)",
+    "u": "https://newsmaker.md/ro/drona-prabusita-in-apropiere-de-mihailenii-vechi-politia-a-depistat-fragmente-similare-unui-aparat-de-tip-gheran"
+  },
+  "mapnMihaileni": {
+    "s": "Rumeenia kaitseministeerium, 08.09.2026",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 08.09.2026: Precizări (nr 286, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/19394_precizari"
+  },
+  "rfePuiesti": {
+    "s": "Raadio Vaba Euroopa, 25.11.2025",
+    "t": "Europa Liberă România, 25.11.2025: O dronă care a zburat sute de kilometri deasupra României s-a prăbușit în județul Vaslui (rumeenia keeles)",
+    "u": "https://romania.europalibera.org/a/33603982.html"
+  },
+  "hotnewsPuiesti": {
+    "s": "HotNews, 25.11.2025",
+    "t": "HotNews, 25.11.2025: Drona căzută în județul Vaslui „nu avea încărcătură explozivă”, anunță ministrul Apărării (rumeenia keeles)",
+    "u": "https://hotnews.ro/?p=2115895"
+  },
+  "veridicaPuiesti": {
+    "s": "Veridica, 28.11.2025",
+    "t": "Veridica, 28.11.2025: Fake news: Drona prăbușită în județul Vaslui e ucraineană, nu rusească (rumeenia keeles)",
+    "u": "https://www.veridica.ro/fake-news-dezinformare-propaganda/fake-news-drona-prabusita-in-judetul-vaslui-e-ucraineana-nu-ruseasca"
+  },
+  "mapnGalati": {
+    "s": "Rumeenia kaitseministeerium, 31.05.2026",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 31.05.2026: Informație de presă (nr 167, tehnilise uurimise tulemus, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/19275_informație-de-presa"
+  },
+  "mapnGalati163": {
+    "s": "Rumeenia kaitseministeerium, 29.05.2026",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 29.05.2026: Informație de presă (nr 163, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/19271_informație-de-presa"
+  },
+  "mapnGalati29": {
+    "s": "Rumeenia kaitseministeerium, 29.05.2026",
+    "t": "Rumeenia kaitseministeerium (mapn.ro), 29.05.2026: Informație de presă (nr 164, rumeenia keeles)",
+    "u": "https://www.mapn.ro/cpresa/19272_informație-de-presa"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
