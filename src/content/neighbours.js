@@ -17,9 +17,10 @@ export const NEIGHBOURS = {
         + '<li>kollane pärast punast: jää varjumiskohta;</li>'
         + '<li>valge «Oro pavojaus nėra» (õhuohtu ei ole): võid varjumiskohast lahkuda.</li></ul>'
         + '<p>Punase taseme korral võidakse kasutada ka sireene, kuid see otsustatakse iga kord eraldi.</p>'
+        + '<p>13. juunil 2026 hoiatati Vilniuse piirkonna elanikke drooni eest, kuid riikliku kriisijuhtimiskeskuse teatel oli radaril nähtud objekt tõenäoliselt ilmaõhupall. 13. septembril hoiatati Vilniuse ja selle lähiümbruse elanikke taas ning hiljem teatas keskus, et tegu oli ilmaõhupalliga.</p>'
         + '<p>15. septembril 2026 umbes kell 0.10 said hoiatuse Vilniuse maakonna ja peagi ka Kaunase maakonna elanikud. Umbes kell 0.20 tulistasid Itaalia hävitajad drooni alla ja kell 0.30 hoiatus tühistati.</p>'
         + '<p>Leedu kaitseministri sõnul lendas droon 18. oktoobril 2026 Poola poolt Leetu, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
-      src: ['lrtLevels', 'lrt0520', 'lrtSirens', 'lrt0915', 'lrt1018'] },
+      src: ['lrtLevels', 'lrt0520', 'lrtSirens', 'lrtPall1306', 'bnsPall1306', 'eltaPall1309', 'lrt0915', 'lrt1018'] },
     { id: 'fi', name: 'Soome',
       html: '<p>Soomes annab drooniohu korral ohuteate (soome keeles vaaratiedote) siseministeeriumi päästeasutus. 15. mail 2026 öösel sai ohuteate Uusimaa ja inimestel paluti minna siseruumi. Kell 7.06 teatati, et oht on möödas.</p>'
         + '<p>Osa rakenduse 112 Suomi kasutajaid ei saanud teadet üldse ja teade ohu lõpust ilmus rakendusse alles kell 7.52. Välkteavituse FI-Alert võttis Soome kasutusele 2026. aasta novembris ja esimene üleriigiline katse oli 17. novembril.</p>',

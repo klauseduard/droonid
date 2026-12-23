@@ -235,7 +235,7 @@ export const COMPARE = {
     { id: 'hind', label: 'Hind' }
   ],
   hint: {
-    klassid: 'Kuus droonitüüpi ülesande järgi. Klõpsa tüübil, et lugeda, mida see teeb ja millised mudelid sellesse kuuluvad.',
+    klassid: 'Kuus droonitüüpi ülesande järgi ja võrdluseks õhupall. Klõpsa kaardil, et lugeda, mida see teeb ja millised mudelid sellesse kuuluvad.',
     mudelid: 'Droonid samas mõõtkavas. Klõpsa droonil, et näha selle andmeid.',
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks Ukraina lähimast punktist Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon tähistab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon tähistab linnulennulist kaugust Ukraina lähimast punktist Ust-Lugani. Tegelik teekond on sirgest pikem.',
@@ -257,7 +257,7 @@ export const COMPARE = {
   race: { play: 'Esita võidulend', label: '860 kilomeetri võidulend', start: 'Ukraina', end: 'Ust-Luga', clock: (t) => `lennuaeg ${t}` },
   note: 'Arvud on tootjate, valitsuste, analüütikute ja ajakirjanike avaldatud ligikaudsed väärtused. Drooni andmetes on iga arvu juures kirjas, kellelt see pärineb. Heledam tulp on hinnang, mitte tootja või valitsuse avaldatud arv.',
   panelHint: 'Klõpsa joonisel droonil, et näha selle andmeid. Joonise all saab valida, mida võrrelda.',
-  tasksTitle: 'Kuus tüüpi ülesande järgi',
+  tasksTitle: 'Kuus droonitüüpi ja õhupall',
   back: 'Kõik droonid',
   classModels: 'Mudelid selles võrdluses',
   classNoModels: 'Seda tüüpi mudeleid selles võrdluses ei ole.',

@@ -24,7 +24,6 @@ async () => {
     #sharecard h1{font:800 74px/.98 var(--font-display);letter-spacing:-.03em;margin:0 0 24px}
     #sharecard h1 em{font-style:normal;color:var(--violet)}
     #sharecard .s{font:600 28px/1.22 var(--font-display);margin:0}
-    #sharecard .d{position:absolute;left:64px;bottom:64px;font:600 17px var(--font-mono);color:var(--muted);margin:0}
     #sharefade{position:fixed;z-index:4;left:400px;top:0;width:170px;height:630px;background:linear-gradient(90deg,var(--paper),transparent);pointer-events:none}
     #blueprint{position:fixed;z-index:6;right:24px;top:22px;width:380px;padding:8px 10px 4px;background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
     #blueprint svg{display:block;width:100%;height:auto}`;
@@ -37,7 +36,7 @@ async () => {
   const em = document.createElement('em'); em.textContent = 'õhuruumis';
   const card = document.createElement('div'); card.id = 'sharecard';
   card.append(el('p', 'e', ['interaktiivne ülevaade']), el('h1', '', ['Droonid', 'Eesti', em]),
-    el('p', 's', ['kaardid, lennud ja', 'selgitused allikatega']), el('p', 'd', ['seisuga 6.12.2026']));
+    el('p', 's', ['kaardid, lennud ja', 'selgitused allikatega']));   // no date on the image: a shared link keeps its picture for months
   document.body.append(card);
   const fade = document.createElement('div'); fade.id = 'sharefade'; document.body.append(fade);
   const bp = document.createElement('div'); bp.id = 'blueprint'; bp.append(blueprint); document.body.append(bp);

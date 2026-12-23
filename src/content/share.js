@@ -5,7 +5,7 @@
 
 export const PUBLIC_URL = 'https://klauseduard.duckdns.org/droonid/';
 /** A changed image needs a new file name: Facebook and LinkedIn keep an image by its address. */
-export const SHARE_IMAGE = 'share-2026-12-06.jpg';
+export const SHARE_IMAGE = 'share-2026-12-23.jpg';
 export const AS_OF = '20.12.2026';
 
 export const SHARE_TITLE = 'Droonid Eesti õhuruumis: kaardid, lennud ja selgitused (interaktiivne ülevaade)';

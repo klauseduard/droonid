@@ -281,7 +281,8 @@ test('every source that the content cites is in the list of sources', async () =
   const types = await import('../src/content/dronetypes.js');
   add('types', types.TYPES_SRC); add('sizes', types.SIZES_SRC);
   for (const m of types.TYPES_MORE) add('types more', m.src);
-  assert.equal(types.TYPES.length, 6);
+  assert.equal(types.TYPES.length, 7, 'six classes of drones and the balloon');
+  for (const t of types.TYPES) if (t.src) add('type ' + t.name, t.src);
   const missing = [...used].filter(([k]) => !SOURCES[k]).map(([k, w]) => `${k} (${w})`);
   assert.deepEqual(missing, []);
   // every mark of the Gulf of Finland view has a text of its own or of its group
