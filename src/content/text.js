@@ -68,7 +68,8 @@ export const CONTENTS = {
   seen: 'avatud',
   close: 'Sulge',
   back: '‹ Tagasi',
-  backAria: 'Tagasi eelmisse vaatesse'
+  backAria: 'Tagasi eelmisse vaatesse',
+  home: 'Avalehele'
 };
 
 export const LANDING = {

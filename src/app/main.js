@@ -1075,6 +1075,16 @@ function start() {
   // the first step of this page in the history has depth 0; a link from outside opens at depth 0 as well
   try { if (!history.state) history.replaceState({ i: 0 }, '', location.href); } catch (e) { /* a sandboxed page */ }
   $('back').addEventListener('click', () => history.back());
+  // the title leads to the first view from everywhere (the author's idea, 23.12.2026); with a modifier key the browser
+  // opens the page anew
+  $('home').title = CONTENTS.home;
+  $('home').addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (state.incident) { state.incident = null; mapView.selectIncident(null); drawCalendar(); }
+    go('kaart', 'eesti');
+    scrollTo(0, 0);
+  });
   syncBack();
   markSeen();
 }
