@@ -164,14 +164,14 @@ export const SCENARIOS = [
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
 <p>Sinakasroheline romb on jälg Eesti õhupildis. Droon lendab 80 meetri kõrgusel, seetõttu on ta nähtav ainult lõiguti. Vahepeal liigub romb edasi ennustuse järgi.</p>`
-      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseminister, ERR 02.12.2026.',
+      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseminister Martin Herem, ERR 02.12.2026.',
         'Teekonnapunktid, lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
     src: ['kv0412', 'err1202'] },
   { id: 'seadistus', group: 'Näidislend', label: 'Vale teekonnapunkt', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Vale teekonnapunkt',
     html: `<p>Ühe teekonnapunkti asukoht on sisestatud valesti. Navigatsioon töötab laitmatult ja droon lendab täpselt sinna, kuhu kästi: Peipsi järve kohale Eesti õhuruumi. Sealt lendab ta edasi järgmise teekonnapunkti poole.</p>
 <p>Droon on Eesti õhuruumis vee kohal ega liigu maismaa poole. Sellises olukorras ohuteavitust üldjuhul ei anta.</p>`
-      + box('Inimlik või tehniline viga drooni seadistustes on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister, ERR 02.12.2026). Teavituse reegel vee kohal: kaitseväe artikkel.',
+      + box('Inimlik või tehniline viga drooni seadistustes on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister Martin Herem, ERR 02.12.2026). Teavituse reegel vee kohal: kaitseväe artikkel.',
         'Vale teekonnapunkti asukoht on valitud nii, et mehhanism oleks näha. Ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.'),
     src: ['kv0412', 'err1202'] },
   { id: 'segamine', group: 'Näidislend', label: 'Segamine', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1200,
@@ -180,7 +180,7 @@ export const SCENARIOS = [
 <p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
 <p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
       + NAV_MORE
-      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026.',
+      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseminister Martin Herem, ERR 12.11.2026 ja 02.12.2026.',
         'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
     src: ['kv0412', 'errHoiatus', 'err1202'] },
   { id: 'voltsimine', group: 'Näidislend', label: 'Võltsitud signaal', view: 'eesti', camera: { box: [26.7, 58.75, 29.5, 60.0], pitch: 20 }, speed: 300, start: 4200,
@@ -195,7 +195,7 @@ export const SCENARIOS = [
     title: 'Õhutõrje tabamus',
     html: `<p>Venemaa õhutõrje tabab drooni, kuid ei hävita seda. Kahjustatud droon kaldub kursilt kõrvale ja kaotab kõrgust. Selles näites lendab ta veel 28 minutit ja kukub alla Ida-Virumaa lõunaosas.</p>
 <p>Ennustuse järgi jõuab droon Eesti maismaa kohale, seetõttu saab Ida-Virumaa ohuteavituse juba enne, kui droon piiri ületab.</p>`
-      + box('Venemaa õhutõrje kineetiline mõju ehk tabamus on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister, ERR 02.12.2026).',
+      + box('Venemaa õhutõrje kineetiline mõju ehk tabamus on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister Martin Herem, ERR 02.12.2026).',
         'Tabamuse koht, drooni uus suund ja lennuaeg pärast tabamust on ette antud.'),
     src: ['err1202'] },
   { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [22.6, 53.4, 29.4, 59.3], pitch: 20 }, speed: 300, start: 0,
@@ -236,7 +236,7 @@ export const SCENARIOS = [
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, millest sõltub, kui sageli droonid teelt eksivad, on oletused ja simulatsiooni ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimängus on näha, kuidas mehhanismid koos toimivad.</p>`
-      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseväe artikkel ja kaitseminister, ERR 02.12.2026. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest. Simulatsioonis peatab Venemaa õhutõrje neist keskmiselt umbes 70 protsenti.',
+      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseväe artikkel ja kaitseminister Martin Herem, ERR 02.12.2026. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest. Simulatsioonis peatab Venemaa õhutõrje neist keskmiselt umbes 70 protsenti.',
         'Kõik tõenäosused ja suurused, mis on loetletud vahekaardil «Eeldused». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['kv0412', 'errHoiatus', 'err1202'] }
 ];
