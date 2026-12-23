@@ -137,7 +137,7 @@ export function createTopics(stage, track, panel, handlers) {
   function modelCard(m) {
     const row = (label, f, unit) => {
       if (!f) return '';
-      const val = f.v == null ? COMPARE.noData : `${f.text || String(f.v).replace('.', ',')}${unit ? ' ' + unit : ''}`;
+      const val = f.v == null ? f.text || COMPARE.noData : `${f.text || String(f.v).replace('.', ',')}${unit ? ' ' + unit : ''}`;
       return `<tr><th>${label}</th><td>${val}${f.who ? `<span class="who">${f.who}</span>` : ''}</td></tr>`;
     };
     const L = COMPARE.card;

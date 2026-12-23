@@ -17,7 +17,7 @@ export const RULES = [
   { id: 'segamine', group: 'droon', basis: 'allikas', src: ['kv0412', 'herem'], numbers: 'oletus',
     title: 'Segamine',
     text: 'Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Selgitus, kuidas segamine drooni mõjutab, on selle ülevaate oma: segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi, mille väike suunaviga kasvab iga kilomeetriga suuremaks asukohaveaks. Suunavea suurus on mudeli oletus.' },
-  { id: 'voltsimine', group: 'droon', basis: 'taust', src: [], numbers: 'oletus',
+  { id: 'voltsimine', group: 'droon', basis: 'taust', src: ['kv0412', 'herem'], numbers: 'oletus',
     title: 'Võltsitud signaal',
     text: 'Võltsitud signaal nihutab asukohta, mida droon enda omaks peab. Droon parandab kurssi ja lendab tegelikult mujale. Kaitsevägi ja kaitseminister räägivad elektroonilisest segamisest või mõjust üldiselt, selles ülevaates aga on segamine ja võltsimine lahus hoitud. Nihke suurus on mudeli oletus.' },
   { id: 'taasleid', group: 'droon', basis: 'allikas', src: ['kv0412'], numbers: 'oletus',

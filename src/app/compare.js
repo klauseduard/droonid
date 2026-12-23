@@ -123,7 +123,7 @@ export function createCompare(stage, bar, ui) {
         ? `<rect class="bar ${m.origin}${f.est ? ' est' : ''}" x="${x0}" y="${y + 3}" width="${Math.max(2, X(f.v) - x0)}" height="18"/>`
           + (f.lo != null ? `<path class="range" d="M${X(f.lo)} ${y + 12}H${X(f.v)}"/>` : '')
           + `<text class="val" x="${X(f.v) + 8}" y="${y + 16}">${f.text || fmt(f.v)} ${unit}${extra ? extra(m) : ''}</text>`
-        : `<text class="none" x="${x0 + 4}" y="${y + 16}">${COMPARE.noData}</text>`;
+        : `<text class="none" x="${x0 + 4}" y="${y + 16}">${(f && f.text) || COMPARE.noData}</text>`;
       h += pickable(m, label + bar, 0, 0);
     });
     if (log) for (let e = 3; e <= Math.floor(L1); e++) {
