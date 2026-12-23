@@ -1,8 +1,9 @@
-// «Droonitüübid»: the drone classes and the models side by side. Six modes, chosen in the bar:
+// «Droonitüübid»: the drone classes and the models side by side. Seven modes, chosen in the bar:
 //   klassid   the six classes of drones by task, as cards; a click opens the class and its models in the panel
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
 //   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
+//   juht      who steers a drone, and how far a command reaches (src/app/control.js); its rows are picked as «ctl-…»
 //   lohkepea  warhead mass
 //   hind      unit price, beside an interceptor drone and two air-to-air missiles, on a logarithmic scale
 //
@@ -12,6 +13,7 @@
 import { MODELS, COMPARE } from '../content/models.js';
 import { TYPES, TYPES_NOTE } from '../content/dronetypes.js';
 import { PARAMS } from '../sim/rules.js';
+import { createControl } from './control.js';
 import { setHtml } from './html.js';
 import { planParts } from './planform.js';
 
@@ -48,10 +50,10 @@ function silhouette(m, s) {
 
 /**
  * stage, bar: the elements; ui.model(id) when the reader clicks a model, ui.mode(mode) when the mode changes.
- * Returns { stop, select(id) }.
+ * start: the mode to open with. Returns { stop, select(id), mode }.
  */
-export function createCompare(stage, bar, ui) {
-  let mode = 'klassid', sel = null, raf = 0;
+export function createCompare(stage, bar, ui, start = 'klassid') {
+  let mode = start, sel = null, raf = 0, control = null;
   const models = MODELS;
   const shown = (key) => models.filter((m) => m[key] && m[key].v != null);
 
@@ -166,10 +168,19 @@ export function createCompare(stage, bar, ui) {
     raf = requestAnimationFrame(tick);
   }
 
+  /** The row of the mode «juht» that a selection names, if it names one. */
+  const rowOf = (id) => (id && id.startsWith('ctl-') ? id.slice(4) : null);
+
   function draw() {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (control) { control.stop(); control = null; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     bar.querySelector('#cmp-play').hidden = mode !== 'kiirus';
+    if (mode === 'juht') {
+      control = createControl(stage, (row) => ui.model(row && 'ctl-' + row));
+      control.select(rowOf(sel));
+      return;
+    }
     const body = mode === 'klassid' ? drawClasses()
       : mode === 'mudelid' ? drawModels()
       : mode === 'kiirus' ? drawSpeed()
@@ -188,9 +199,9 @@ export function createCompare(stage, bar, ui) {
 
   draw();
   return {
-    stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } },
+    stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (control) control.stop(); },
     start() {},
-    select(id) { sel = id; for (const g of stage.querySelectorAll('[data-model]')) g.classList.toggle('sel', g.dataset.model === id); },
+    select(id) { sel = id; if (control) { control.select(rowOf(id)); return; } for (const g of stage.querySelectorAll('[data-model]')) g.classList.toggle('sel', g.dataset.model === id); },
     get mode() { return mode; }
   };
 }

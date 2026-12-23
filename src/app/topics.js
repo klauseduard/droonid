@@ -12,6 +12,7 @@ import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
+import { CONTROL } from '../content/control.js';
 import { blueprintSvg } from './planform.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
 import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
@@ -34,7 +35,7 @@ export function createTopics(stage, track, panel, handlers) {
   // every text of a topic leaves unlinked the terms that lead back to the same topic
   const shown = panel;
   panel = Object.assign(Object.create(shown), { show: (c) => shown.show({ ...c, topic: current }) });
-  let current = null, sel = null, live = null, defMode = 'kihid', uaMode = 'rynnakud';
+  let current = null, sel = null, live = null, defMode = 'kihid', uaMode = 'rynnakud', startMode = 'klassid';
   const pane = () => document.getElementById('pane-selgitus');
   const topicLabel = (id) => (TOPICS.find((t) => t.id === id) || {}).label;
 
@@ -53,7 +54,7 @@ export function createTopics(stage, track, panel, handlers) {
     panel() {
       const c = CHAIN.find((x) => x.n === sel);
       if (c) {
-        panel.show({ eyebrow: `Lennu kulg · ${c.n}/6`, title: c.title, html: c.html + navButtons(c.n, CHAIN.length), src: c.src });
+        panel.show({ eyebrow: `Lennu kulg · ${c.n}/6`, title: c.title, html: c.html + (c.control ? toControl : '') + navButtons(c.n, CHAIN.length), src: c.src });
       } else {
         const list = '<ol class="step-list">' + CHAIN.map((x) => `<li><button type="button" data-step="${x.n}"><b>${x.n}</b> ${x.title}</button></li>`).join('') + '</ol>';
         // each cause with an example flight opens it on the map; the undisturbed flight before the causes, all at once after
@@ -61,7 +62,7 @@ export function createTopics(stage, track, panel, handlers) {
           + (m.flight ? `<p class="ui"><button type="button" class="btn" data-scenario="${m.flight}">${TOUR.open}</button></p>` : '') + '</div>').join('');
         panel.show({ eyebrow: 'Teema · Lennu kulg', title: MECH_TITLE, html: MECH_LEAD + list + `<h3>${MEANS_TITLE}</h3>${TOUR.plain}<div class="means">${means}</div>${TOUR.all}` + TOPIC_TEXT.toInside, src: mechanismSources() });
       }
-      bindPane({ step: (n) => pick(n === 'all' ? null : Number(n)) });
+      bindPane({ step: (n) => pick(n === 'all' ? null : Number(n)), control: openControl });
     },
     select() { if (live) live.select(sel); }
   };
@@ -80,8 +81,8 @@ export function createTopics(stage, track, panel, handlers) {
       const part = PARTS.find((x) => x.id === sel);
       if (part) {
         panel.show({ eyebrow: `Drooni sees · ${part.n}. osa`, title: part.title,
-          html: part.html + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
-        bindPane({ step: () => pick(null) });
+          html: part.html + (part.control ? toControl : '') + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
+        bindPane({ step: () => pick(null), control: openControl });
         return;
       }
       const st = sees.flight;
@@ -107,7 +108,12 @@ export function createTopics(stage, track, panel, handlers) {
 
   // ---------- «Droonitüübid» ----------
   const tyybid = {
-    stage() { live = createCompare(stage, track, { model: (id) => pick(id), mode: () => {} }); },
+    stage() {
+      // the panel follows the mode «juht», which has texts of its own; between the other modes a chosen model stays chosen
+      let last = startMode;
+      live = createCompare(stage, track, { model: (id) => pick(id), mode: (m) => { if ((m === 'juht') !== (last === 'juht')) pick(null); last = m; } }, startMode);
+      startMode = 'klassid';
+    },
     bar() {},   // the comparison writes its own bar
     panel() {
       if (sel && sel.startsWith('cls-')) {
@@ -118,6 +124,7 @@ export function createTopics(stage, track, panel, handlers) {
         bindPane({ step: (n) => pick(n === 'all' ? null : 'cls-' + (Number(n) - 1)), cmpmodel: (id) => pick(id) });
         return;
       }
+      if (live.mode === 'juht') { controlPanel(sel ? sel.slice(4) : 'all'); return; }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
@@ -132,6 +139,21 @@ export function createTopics(stage, track, panel, handlers) {
     },
     select() { if (live && live.select) live.select(sel); }
   };
+
+  /** The panel of the mode «juht»: a row's text, or the overview; the long-range drone also gets the table of jamming. */
+  function controlPanel(id) {
+    const p = CONTROL.panel[id], J = CONTROL.jam;
+    const jam = id !== 'kaug' ? '' : `<h3 id="ctl-jam">${J.title}</h3><p>${J.lead}</p><table class="jamtab"><thead><tr><td></td>${J.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>`
+      + `<tbody>${J.rows.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+      + `<p class="ui"><button type="button" class="btn" data-scenario="segamine">${J.cols[0]}</button> <button type="button" class="btn" data-scenario="voltsimine">${J.cols[1]}</button> <button type="button" class="btn" data-topic="sees">${CONTROL.toInside}</button></p>`;
+    panel.show({ eyebrow: `Droonitüübid · ${CONTROL.mode}`, title: p.title,
+      html: p.html + jam + (id === 'all' ? `<p class="ui"><button type="button" class="btn" data-row="kaug">${CONTROL.toJam}</button></p>` : `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${CONTROL.all}</button></p>`), src: p.src });
+    bindPane({ step: () => pick(null), row: (row) => { pick('ctl-' + row); const el = document.getElementById('ctl-jam'); if (el) el.scrollIntoView({ block: 'start' }); } });
+  }
+
+  /** The button that opens «Kes juhib» from the texts about the link, and what it does. */
+  const toControl = `<p class="ui"><button type="button" class="btn" data-control>${CONTROL.open}</button></p>`;
+  const openControl = () => { startMode = 'juht'; handlers.onTopic('tyybid'); };
 
   /** The card of one model: each figure with who states it. */
   function modelCard(m) {

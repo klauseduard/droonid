@@ -841,3 +841,68 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .prof-sw .bar.ru{fill:var(--amber)}
 .cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)}
 .cmp.types .bar.ru-all,.prof-sw .bar.ru-all{fill:var(--amber);opacity:.45}
+
+/* «Droonitüübid», the mode «Kes juhib» (src/app/control.js) */
+.ctl{max-width:1100px;margin:0 auto;width:100%}
+.ctl-axis,.ctl-row{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 14px;width:100%}
+.ctl-axis{align-items:end;padding-left:10px;border-left:4px solid transparent}
+.ctl-now{font:13px/1.35 var(--font-display);color:var(--muted);padding-bottom:4px}
+.ctl-now output{display:block;font:800 26px/1.1 var(--font-display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl-scale{position:relative;height:74px}
+.ctl-scale svg{position:absolute;inset:0;overflow:visible}
+.ctl .stage-hint{margin-left:14px}
+.ctl-scale input{position:absolute;top:13px;height:44px;touch-action:pan-y;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize}
+.ctl-scale input::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+.ctl-scale input::-moz-range-track{height:3px;background:var(--ink)}
+.ctl-scale input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;border:3px solid var(--plate);background:var(--pick);box-shadow:0 0 0 1.5px var(--pick)}
+.ctl-scale input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:3px solid var(--plate);background:var(--pick);box-shadow:0 0 0 1.5px var(--pick)}
+.ctl-row{align-items:stretch;text-align:left;font:inherit;color:inherit;background:none;border:0;border-left:4px solid transparent;border-top:1px solid var(--line);padding:0 0 0 10px;cursor:pointer}
+.ctl-row:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.ctl-row[aria-pressed="true"]{border-left-color:var(--pick);background:color-mix(in srgb,var(--pick) 9%,transparent)}
+.ctl-row:focus-visible{outline-offset:-2px}
+.ctl-t{padding:10px 0;align-self:center}
+.ctl-t b{display:block;font:700 15.5px/1.2 var(--font-display)}
+.ctl-t .task{display:block;font:12.5px/1.35 var(--font-display);color:var(--muted)}
+.ctl-t .st{display:block;margin-top:4px;font:600 13.5px/1.3 var(--font-display)}
+.ctl-t .st.off{color:var(--muted);font-weight:400}
+.ctl-lane{min-width:0}
+.ctl-lane svg{display:block}
+.ctl-h{font:600 12px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px;padding-left:14px}
+.ctl svg text{font:12.5px var(--font-display);fill:var(--ink)}
+.ctl svg text.dim{font:11.5px var(--font-mono);fill:var(--muted)}
+.ctl svg .refl{stroke:var(--alert);stroke-width:1.4;stroke-dasharray:5 4}
+.ctl svg text.reft{font-weight:600;fill:var(--alert)}
+.ctl svg .now{stroke:var(--pick);stroke-width:1.6}
+.ctl .cmd{stroke:currentColor;stroke-width:9;fill:none}
+.ctl .link{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linejoin:round}
+.ctl .link.maybe{stroke-dasharray:7 5}
+.ctl svg text.q{font:800 19px var(--font-display);fill:currentColor}
+.ctl .alone{stroke:currentColor;stroke-width:1.8;stroke-dasharray:2 5;stroke-linecap:round;fill:none}
+.ctl .stop{stroke:currentColor;stroke-width:2}
+.ctl .wpt{fill:var(--plate);stroke:currentColor;stroke-width:1.6}
+.ctl .plane{fill:currentColor;stroke:var(--plate);stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.ctl .plane.quad{fill:var(--plate);stroke:currentColor;stroke-width:1.6}
+.ctl .tk{stroke:var(--ink)}
+.ctl .man{fill:var(--ink)}
+.ctl .sat{fill:var(--plate);stroke:var(--ink);stroke-width:1.2}
+.ctl .on{paint-order:stroke;stroke:var(--plate);stroke-width:4px;stroke-linejoin:round}
+.ctl .ua{color:var(--violet)} .ctl .ru{color:var(--amber)} .ctl .any{color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jamtab{width:100%;border-collapse:collapse;margin:6px 0 12px;font:14.5px/1.4 var(--font-display)}
+.jamtab th,.jamtab td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid var(--line)}
+.jamtab td button{text-align:left}
+.jamtab thead td{border-top:0}
+.jamtab thead th{font-weight:700;border-top:0}
+.jamtab tbody th{font-weight:600;color:var(--muted);width:32%}
+.jamtab .bad{color:var(--amber);font-weight:600}
+@media (max-width:860px){
+  .ctl-axis,.ctl-row{grid-template-columns:minmax(0,1fr);padding-left:6px}
+  .ctl-t{padding:9px 0 0}
+  .ctl-t{line-height:1.25}
+  /* the slider stays in sight while the rows scroll under it */
+  .topic:has(.ctl){overflow:visible}
+  .ctl-axis{position:sticky;top:0;z-index:3;background:var(--plate);border-bottom:1px solid var(--line);padding-top:6px}
+  .ctl .stage-hint{margin-left:10px}
+  .ctl-now{padding-bottom:0}
+  .ctl-h{padding-left:10px;margin-top:14px}
+}
