@@ -346,7 +346,7 @@ export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass:
 export const NOTICE = {
   title: 'Enne kui alustad',
   html: '<p>Selle ülevaate koostas minu palvel tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on minu isiklik projekt ja eelkõige katse ennast harida, mitte ametlik väljaanne. Ma ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, kujutatud lendudes kui ka tekstides.</p>'
-    + '<p>Lennud kaardil on kahte liiki. Näidislennud ja vaba läbimäng on simulatsioonid: need on arvutatud reeglite järgi ega kujuta ühtegi tegelikku lendu. Rekonstruktsioonid järgivad tegelikke lende, kuid on ligikaudsed, sest droonide teekondi ei ole avaldatud. Need toetuvad üksikutele kohtadele ja kellaaegadele, mida allikad nimetavad. Iga väite juures on nimetatud selle allikas.</p>',
+    + '<p>Lennud kaardil on kahte liiki. Näidislennud ja vaba läbimäng on simulatsioonid: need on arvutatud reeglite järgi ega kujuta ühtegi tegelikku lendu. Rekonstruktsioonid järgivad tegelikke lende, kuid on ligikaudsed, sest droonide teekondi ei ole avaldatud. Teada on vaid üksikud kohad ja kellaajad. Iga väite juures on nimetatud selle allikas.</p>',
   ok: 'Sain aru'
 };
 

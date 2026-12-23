@@ -81,7 +81,7 @@ export function createPanel(handlers) {
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele ülevaade toetub</h2>'
       + '<p>Ülevaade toetub kahele ametlikule selgitusele. Üks on kaitseminister Martin Heremi postitus novembri ja detsembri vahetuselt. Suurema osa postitusest avaldas ka ERR. Teine on õhuväe ülema Riivo Valge ja kaitseväe strateegilise kommunikatsiooni osakonna ülema Uku Aroldi artikkel 4. detsembrist 2026. Ülejäänu pärineb avalikest allikatest, mis on nimetatud iga väite juures ja loetletud allpool.</p>'
       + '<p>Ülevaade on isiklik projekt, mitte ametlik väljaanne. Selle koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal ja ükski erialaasjatundja ei ole seda üle vaadanud.</p>'
-      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning simulatsioonis neid ei kujutata. Rekonstruktsioonide teekonnad on ligikaudsed ja toetuvad üksikutele kohtadele ja kellaaegadele, mida allikad nimetavad. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
+      + '<p>Droonide tegelikke teekondi, radarite asukohti ega õhutõrje paiknemist ei avaldata ning simulatsioonis neid ei kujutata. Rekonstruktsioonide teekonnad on ligikaudsed, sest teada on vaid üksikud kohad ja kellaajad. Läbimängu tulemus ei tõenda ühtegi väidet.</p><ul class="srclist">';
     for (const k of Object.keys(SOURCES)) {
       if (!used.has(k)) continue;
       const s = SOURCES[k];
