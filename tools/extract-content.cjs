@@ -399,7 +399,7 @@ abroad.push(
 );
 // Upkeep of 20.12.2026 (sixty-third language pass): incidents of 29.11.-19.12.2026
 abroad.push(
-  { id: 'b12', when: '18.12.2026', date: '2026-12-18', country: 'RO', place: 'Sulina lähedal', p: [29.72, 45.12], kind: 'ship', origin: 'ru', result: 'hit',
+  { id: 'b16', when: '18.12.2026', date: '2026-12-18', country: 'RO', place: 'Sulina lähedal', p: [29.72, 45.12], kind: 'ship', origin: 'ru', result: 'hit',
     text: 'Rumeenia hädaolukordade osakonna juhi Raed Arafati teatel tabasid droonid Sulina lähedal kolme laeva: Rumeenia vetes ankrus olnud laev Oris Sofi süttis ja selle kapten jäi kadunuks ning üks droon plahvatas päästelaeva kõrval. President Nicușor Dani sõnul olid need kahtlemata Krimmist saadetud Vene droonid ja seda tõendab nende lennutee. Venemaa seisukohta ei leitud.', src: ['agerpres1812', 'euronews1912'] },
   { id: 'a38', when: '29.11.2026', date: '2026-11-29', country: 'TR', place: 'Çayeli, Rize', p: [40.74, 41.09], origin: 'ua', result: 'crash',
     text: 'Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leitud.', src: ['sabah2911', 'defpost0212'] },

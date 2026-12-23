@@ -158,3 +158,16 @@ test('scripts avoid what Safari 15 cannot run: regular-expression lookbehind and
     assert.ok(!/color-mix\(/.test(text), `${f} uses color-mix(), which Safari before 16.2 ignores`);
   }
 });
+
+test('every record that a click looks up by id has an id of its own', async () => {
+  // The panel finds a record with find(x => x.id === …), so a repeated id opens the first record for both marks.
+  const lists = [['abroad', 'ABROAD'], ['incidents', 'INCIDENTS'], ['places', 'PLACES'], ['models', 'MODELS'], ['glossary', 'GLOSSARY'],
+    ['defence', 'SHOOTDOWNS'], ['defence', 'LAYERS'], ['ukraine', 'PORT_STRIKES'], ['ruattacks', 'ATTACKS'], ['uastrikes', 'UA_STRIKES']];
+  for (const [file, name] of lists) {
+    const list = (await import(`../src/content/${file}.js`))[name];
+    assert.ok(Array.isArray(list) && list.length, `${file}.js exports the list ${name}`);
+    const seen = new Set(), twice = [];
+    for (const { id } of list) { if (seen.has(id)) twice.push(id); seen.add(id); }
+    assert.deepEqual(twice, [], `${name}: repeated ids`);
+  }
+});

@@ -928,7 +928,7 @@ export const ABROAD = [
     ]
   },
   {
-    "id": "b12",
+    "id": "b16",
     "when": "18.12.2026",
     "date": "2026-12-18",
     "country": "RO",
