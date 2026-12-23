@@ -199,7 +199,7 @@ export function nov11Scenario() {
  * Assumptions: the place of the border crossing and the exact line; the speed, 160 km/h, the highest speed that
  * public data give for the Gerbera; the altitude.
  */
-const LT2507_PATH = [[26.25, 54.42], [25.74, 54.55], [25.28, 54.69], [24.33, 55.07]];
+const LT2507_PATH = [[26.25, 54.42], [25.74, 54.55], [25.28, 54.69], [24.39, 55.02]];
 
 export function lt2507Scenario() {
   const path = LT2507_PATH, kmh = 160;

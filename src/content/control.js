@@ -78,7 +78,7 @@ export const CONTROL = {
       html: '<p>Venemaa luuredroon Orlan-10 on siin võrdluseks, sest inimene saab seda juhtida ainult osa lennust. Ukraina kaitseministeeriumi väljaande ArmyInform andmetel on droonil maapealse jaamaga kahesuunaline side, mis ulatub 120 kilomeetrini. Droonile lähevad käsud, tagasi tulevad kaamerapilt ja lennuandmed.</p>'
         + '<p>Kaugemal lendab droon ette antud programmi järgi ja salvestab pildi. Venemaa uudisteagentuuri TASS andmetel ulatub lennukaugus siis 600 kilomeetrini. Kas selle sisse on arvestatud ka tagasitee, allikad ei ütle. Tootja kirjelduse järgi saab üks Orlan-10 vahendada teiste samasuguste droonide signaali. Kui palju kaugemale side siis ulatub, ei ole teada.</p>'
         + '<h3>Kui sidet segatakse</h3>'
-        + '<p>Briti mõttekoda RUSI kirjutas 2022. aastal, et Orlan-10 sidet on raske tõhusalt segada, sest sidesagedus vahetub. Droonil on mõttekoja sõnul ka täpne inertsiaalnavigatsioon. ArmyInform kirjutas samal aastal siiski ühest Orlan-10-st, mis toodi alla elektroonilise võitluse vahenditega.</p>',
+        + '<p>Briti mõttekoda RUSI kirjutas 2022. aastal, et Orlan-10 sidet on raske tõhusalt segada, sest sidesagedus vahetub. Droonil on mõttekoja sõnul ka täpne inertsiaalnavigatsioon. ArmyInform kirjutas samal aastal siiski ühest Orlan-10-st, mis toodi alla elektrooniliste vahenditega.</p>',
       src: ['armyOrlan', 'hurOrlan', 'tassOrlan', 'castOrlan', 'stcOrlan', 'rusiOrlan']
     },
     kaug: {

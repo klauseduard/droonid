@@ -8,8 +8,8 @@ export const NEIGHBOURS = {
     { id: 'lv', name: 'Läti',
       html: '<p>Läti relvajõud hoiatavad elanikke välkteavitusega nendes omavalitsustes, mida oht võib puudutada. Alates 23. maist 2026 on hoiatusel kaks taset. Kollane «Iespējams apdraudējums gaisa telpā» (võimalik oht õhuruumis) on teadmiseks: teate järgi ei ole praegu vaja midagi muud teha. Oranž «Apdraudējums gaisa telpā» (oht õhuruumis) kutsub minema siseruumi, vähemalt kahe seina taha. Ohu lõpust antakse eraldi teade.</p>'
         + '<p>19. mail 2026, enne kahetasemelist korda, sai hoiatuse üheksa omavalitsust Krāslavast Valmierani. Relvajõudude andmetel lõpetati hoiatus seitsmes neist kell 13.36 ning Krāslavas ja Ludzas kell 14.02.</p>'
-        + '<p>7. mail 2026 lendas mitu drooni Venemaa suunalt Läti õhuruumi ja vähemalt üks kukkus Rēzeknes kütusehoidlale. Läti uudisteportaali BNN andmetel saadeti hoiatus alles pärast seda. Läti peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
-      src: ['lvAlert', 'nbs0519', 'bnnRezekne'] },
+        + '<p>7. mail 2026 lendas Venemaa suunalt Läti õhuruumi vähemalt kolm drooni ja kaks neist kukkus Rēzekne naftahoidlasse. Elanikud said hoiatuse alles siis, kui droon oli juba hoidlasse kukkunud. Läti siseministri sõnul oleks saanud neid varem hoiatada. Läti peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
+      src: ['lvAlert', 'nbs0519', 'vpRezekne0805', 'lsmPudans0705', 'lsmKozlovskis1205', 'bnnRezekne'] },
     { id: 'lt', name: 'Leedu',
       html: '<p>Leedus otsustab hoiatuse saatmise kaitsevägi. Tuletõrje- ja päästeamet saadab selle telefonidesse nendes maakondades, mille kaitsevägi nimetab. Tasemeid on neli:</p>'
         + '<ul><li>kollane «Tikėtinas oro pavojus» (tõenäoline õhuoht): vali välja varjumiskoht, kuid sinna ei pea veel minema;</li>'

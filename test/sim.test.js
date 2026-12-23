@@ -197,7 +197,7 @@ test('28 July 2025: the script passes Vilnius at about 05:00 and ends at GaiÅ¾iÅ
   const note = r.events.find((e) => e.type === 'note' && e.key === 'lt2507-vilnius');
   assert.ok(Math.abs(spec.clock0S + note.t - 5 * 3600) <= 10);
   const crash = last(r, 'crash');
-  assert.ok(distKm(crash.p, [24.33, 55.07]) < 2);
+  assert.ok(distKm(crash.p, [24.39, 55.02]) < 2);   // the middle of the training ground in OpenStreetMap
   assert.equal(r.drones[0].origin, 'ru');
   assert.equal(r.stats.enteredEE, 0);
   assert.equal(types(r).filter((t) => ['scramble', 'alert', 'intercept', 'shot-down'].includes(t)).length, 0);

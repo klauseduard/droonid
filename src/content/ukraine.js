@@ -19,7 +19,7 @@ export const MONTHLY_SRC = ['isis2024', 'isis2025', 'isisSep26', 'isisOct26'];
 
 /** What else the sources say about a month; shown when the reader clicks its bar. */
 export const MONTH_NOTES = {
-  '2025-07': { html: '<p>Ööl vastu 9. juulit 2025 teatas Ukraina õhuvägi 728 Shahed-tüüpi droonist ja peibutisest. Õhuväe andmetel tulistati neist alla 296 ning 415 kadus radarilt või tõrjuti elektroonilise võitluse vahenditega.</p>', src: ['up0709'] },
+  '2025-07': { html: '<p>Ööl vastu 9. juulit 2025 teatas Ukraina õhuvägi 728 Shahed-tüüpi droonist ja peibutisest. Õhuväe andmetel tulistati neist alla 296 ning 415 kadus radarilt või tõrjuti elektrooniliselt.</p>', src: ['up0709'] },
   '2025-09': { html: '<p>Ööl vastu 7. septembrit 2025 teatas Ukraina õhuvägi 810 Shahed-tüüpi droonist ja peibutisest. See on suurim ühe öö arv, mis ülevaate koostamisel leiti. Õhuväe andmetel tulistati neist alla või tõrjuti elektrooniliselt 747.</p><p>AFP andmetel tulistas õhuvägi septembris alla või tõrjus elektrooniliselt 87 protsenti Venemaa droonidest.</p>', src: ['up0907', 'afpSep25'] },
   '2026-03': { html: '<p>23. märtsi õhtust 24. märtsi õhtuni 2026 teatas Ukraina õhuvägi 948 droonist, millest hävitati 906. Ukraina kaitseministeeriumi andmetel oli märtsis Shahed-tüüpi ja muid droone 6463 ning neist tõrjuti 90 protsenti.</p>', src: ['mil948', 'modMar26'] },
   '2026-04': { html: '<p>AFP andmetel tulistas Ukraina aprillis alla 88 protsenti kõigist droonidest ja rakettidest.</p>', src: ['afpApr26'] },
