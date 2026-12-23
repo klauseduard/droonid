@@ -53,7 +53,7 @@ export const CONTROL = {
       name: 'Shahed ja Gerbera',
       task: 'Venemaa ründedroon ja peibutusdroon',
       note: 'käsk droonilt droonile, kaugus teadmata',
-      say: 'Ukraina õhuväe kõneisiku sõnul annavad droonid signaali üksteisele edasi, aga kui kaugele see ulatub, ei ole teada.',
+      say: 'Ukraina õhuväe pressiesindaja sõnul annavad droonid signaali üksteisele edasi, aga kui kaugele see ulatub, ei ole teada.',
       st: 'teadete järgi on juhitud ka lennu ajal'
     }
   },
@@ -62,8 +62,8 @@ export const CONTROL = {
       title: 'Kaugmaa ründedrooni ei juhi lennu ajal üldjuhul keegi.',
       html: '<p>Kaugmaa ründedrooni teekond sisestatakse enne starti ja edasi lendab droon iseseisvalt. Tuhande kilomeetri kaugusele raadiosidet üldjuhul ei peeta. Seepärast ei jõua käsk ka eksinud droonini ja tagasi seda kutsuda ei saa. Ülevaate koostamisel ei leitud ühtegi juhtumit, kus Eestisse, Lätti, Leetu või Soome eksinud droon oleks lennu ajal ümber suunatud või tagasi kutsutud.</p>'
         + '<p>Joonisele on märgitud Ust-Luga sadam, mis on Ukraina lähimast punktist linnulennult umbes 860 kilomeetri ja Eesti piirist umbes 30 kilomeetri kaugusel. FPV-ründedroon ja Orlan-10 nii kaugele ei lenda.</p>'
-        + '<h3>Miks droonid erinevad</h3>'
-        + '<p>Allikad seda otse ei selgita. Selle ülevaate järeldus on järgmine: paikse sihtmärgi asukoha saab droonile sisestada enne starti, aga kui sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: teadete järgi saab mõnda kaugdrooni juhtida ka lennu ajal.</p>'
+        + '<h3>Miks mõnda drooni juhib inimene ja mõnda mitte</h3>'
+        + '<p>Allikad ei selgita otse, miks inimene juhib lennu ajal ainult osa droone. Selle ülevaate järeldus on, et see oleneb drooni ülesandest. Paikse sihtmärgi asukoha saab sisestada enne starti ja siis ei pea drooni lennu ajal keegi juhtima. Kui aga sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: teadete järgi saab mõnda kaugdrooni juhtida ka lennu ajal.</p>'
         + '<h3>Mida siis segatakse</h3>'
         + '<p>Kaugdroonile ei saadeta lennu ajal enamasti käske, seega ei saa neid ka segada. Segatakse satelliitnavigatsiooni signaali, mille järgi droon oma asukoha määrab. Droon lendab siis edasi, kuid kaldub teelt kõrvale.</p>',
       src: ['kpLiutyi', 'huttonFP1', 'rbcShahed']
@@ -101,14 +101,14 @@ export const CONTROL = {
     },
     mesh: {
       title: 'Shahed ja Gerbera: käsk droonilt droonile',
-      html: '<p>Ukraina õhuväe kõneisik Juri Ihnat ütles 2026. aasta aprillis, et Venemaa operaatorid on droone Shahed ja Gerbera korduvalt reaalajas juhtinud ning suunanud neid auto või mobiilse tulegrupi poole, mis droone tõrjub. Ta selgitas, et droonid moodustavad võrgu ja annavad signaali üksteisele edasi. Nii saab Venemaal asuv operaator juhtida üht kindlat drooni.</p>'
+      html: '<p>Ukraina õhuväe pressiesindaja Juri Ihnat ütles 2026. aasta aprillis, et Venemaa operaatorid on droone Shahed ja Gerbera korduvalt reaalajas juhtinud ning suunanud neid auto või mobiilse tulegrupi poole, mis droone tõrjub. Ta selgitas, et droonid moodustavad võrgu ja annavad signaali üksteisele edasi. Nii saab Venemaal asuv operaator juhtida üht kindlat drooni.</p>'
         + '<p>Kui kaugele selline võrk ulatub ja mitu drooni selles on, ei ole teada. Seepärast ei ole sellel real kaugust märgitud ja droonide arv joonisel on tinglik.</p>',
       src: ['rbcShahed']
     }
   },
   jam: {
     title: 'Kuidas segamine ja võltsimine droonile mõjuvad',
-    lead: 'Mõlemal juhul ei tea droon enam täpselt, kus ta on. Selgitus tabelis on selle ülevaate oma.',
+    lead: 'Droon ei tea kummalgi juhul enam täpselt, kus ta on. Selgitus tabelis on selle ülevaate oma.',
     cols: ['Segamine', 'Võltsimine'],
     rows: [
       ['Satelliitnavigatsioon', 'signaal kaob', 'signaal annab vale asukoha'],
