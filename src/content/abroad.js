@@ -18,7 +18,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "crash",
-    "text": "Nõukogude päritolu luuredroon Tu-141 kukkus Zagrebis Jaruni linnaossa. Rumeenia kaitseministeeriumi teatel tuli see Ukrainast. Zagrebisse lendas see üle Rumeenia ja Ungari. Horvaatia uurijate sõnul oli droonil lennukipomm, mis kukkumisel plahvatas, ja kahjustada sai 96 sõidukit. Nii Ukraina kui ka Venemaa eitasid seotust ja avalikult ei ole teada, kelle droon see oli.",
+    "text": "Nõukogude päritolu luuredroon Tu-141 kukkus Zagrebis Jaruni linnaossa. Rumeenia kaitseministeeriumi teatel tuli see Ukrainast. Zagrebisse lendas see üle Rumeenia ja Ungari. Horvaatia uurijate sõnul oli droonil lennukipomm, mis kukkumisel plahvatas, ja kahjustada sai 96 sõidukit. Nii Ukraina kui ka Venemaa eitasid seotust. Horvaatia on uurimise andmed salastanud ja avalikkus ei tea, kelle droon see oli.",
     "src": [
       "novilistJarun",
       "indexRumeenia",
@@ -356,7 +356,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks Venemaalt tulnud drooni kukkusid samasse naftahoidlasse, plahvatasid ja kahjustasid tühje mahuteid. Kolmas lendas Venemaale tagasi. Läti relvajõudude teatel olid need Ukraina droonid, mis sattusid Lätti Venemaa elektroonilise võitluse mõjul. 10. mail astus kaitseminister Andris Sprūds peaminister Evika Siliņa nõudel tagasi. Siliņa põhjendas seda droonijuhtumite ja kaitsevaldkonna üldise olukorraga. 14. mail astus tagasi ka Siliņa, sest Sprūdsi erakond teda enam ei toetanud.",
+    "text": "Kaks Venemaalt tulnud drooni kukkusid samasse naftahoidlasse, plahvatasid ja kahjustasid tühje mahuteid. Kolmas lendas Venemaale tagasi. Läti relvajõudude teatel olid need Ukraina droonid, mis sattusid Venemaa elektroonilise sõjategevuse mõjul Lätti. 10. mail astus kaitseminister Andris Sprūds peaminister Evika Siliņa nõudel tagasi. Siliņa põhjendas seda droonijuhtumite ja kaitsevaldkonna üldise olukorraga. 14. mail astus tagasi ka Siliņa, sest Sprūdsi erakond teda enam ei toetanud.",
     "src": [
       "modLV",
       "vpRezekne0805",
