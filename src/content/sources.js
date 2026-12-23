@@ -874,6 +874,46 @@ export const SOURCES = {
     "t": "ERR, 23.12.2026: Analüütikud: Ukraina hävitas oma uue raketiga Vene droonijuhtide baasi",
     "u": "https://www.err.ee/1610232721/analuutikud-ukraina-havitas-oma-uue-raketiga-vene-droonijuhtide-baasi"
   },
+  "nasaThrust": {
+    "s": "NASA: Thrust Equation",
+    "t": "NASA, Beginner’s Guide to Aeronautics: Thrust Equation",
+    "u": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/thrust-equation/"
+  },
+  "nasaPropeller": {
+    "s": "NASA: Propeller Propulsion",
+    "t": "NASA, Beginner’s Guide to Aeronautics: Propeller Propulsion",
+    "u": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/propeller-propulsion/"
+  },
+  "nasaPropulsion": {
+    "s": "NASA: Beginner’s Guide to Propulsion",
+    "t": "NASA: Beginner’s Guide to Propulsion",
+    "u": "https://www.grc.nasa.gov/www/K-12/airplane/bgp.html"
+  },
+  "nasaTurbojet": {
+    "s": "NASA: Turbojet Engine",
+    "t": "NASA, Beginner’s Guide to Aeronautics: Turbojet Engine",
+    "u": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbojet-engine/"
+  },
+  "nasaIce": {
+    "s": "NASA: Internal Combustion Engine",
+    "t": "NASA, Beginner’s Guide to Aeronautics: Internal Combustion Engine",
+    "u": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/internal-combustion-engine/"
+  },
+  "nasaOtto": {
+    "s": "NASA: Internal Combustion Engine – Otto Cycle",
+    "t": "NASA, Beginner’s Guide to Aeronautics: Internal Combustion Engine – Otto Cycle",
+    "u": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/"
+  },
+  "nasaChevrons": {
+    "s": "NASA: Noise – Chevrons",
+    "t": "NASA: Noise – Chevrons",
+    "u": "https://www.nasa.gov/stem-content/noise-chevrons-sg/"
+  },
+  "eduTwoStroke": {
+    "s": "Energy Education (Calgary ülikool): Two stroke engine",
+    "t": "Energy Education (Calgary ülikool): Two stroke engine",
+    "u": "https://energyeducation.ca/encyclopedia/Two_stroke_engine"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

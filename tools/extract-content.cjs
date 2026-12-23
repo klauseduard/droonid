@@ -660,6 +660,15 @@ SRC.kiberFP7 = { s: 'КіберБорошно, 22.12.2026', t: 'КіберБор
 SRC.dniproFP7 = { s: 'Dnipro Osint, 22.12.2026', t: 'Dnipro Osint Telegramis, 22.12.2026: kaks FP-7 tabamust samas kohas (ukraina keeles)', u: 'https://t.me/DniproOfficial/8529' };
 SRC.insFP7 = { s: 'The Insider, 22.12.2026', t: 'The Insider, 22.12.2026: Украина впервые показала попадание своей баллистической ракеты FP-7 — по базе российских военных в Херсонской области (vene keeles)', u: 'https://theins.ru/news/300965' };
 SRC.errFP7 = { s: 'ERR, 23.12.2026', t: 'ERR, 23.12.2026: Analüütikud: Ukraina hävitas oma uue raketiga Vene droonijuhtide baasi', u: 'https://www.err.ee/1610232721/analuutikud-ukraina-havitas-oma-uue-raketiga-vene-droonijuhtide-baasi' };
+// How the two kinds of engine work, for the mode «Mootor» (pages read on 23.12.2026).
+SRC.nasaThrust = { s: 'NASA: Thrust Equation', t: 'NASA, Beginner’s Guide to Aeronautics: Thrust Equation', u: 'https://www.nasa.gov/aeronautics/aeronautics-stem/bga/thrust-equation/' };
+SRC.nasaPropeller = { s: 'NASA: Propeller Propulsion', t: 'NASA, Beginner’s Guide to Aeronautics: Propeller Propulsion', u: 'https://www.nasa.gov/aeronautics/aeronautics-stem/bga/propeller-propulsion/' };
+SRC.nasaPropulsion = { s: 'NASA: Beginner’s Guide to Propulsion', t: 'NASA: Beginner’s Guide to Propulsion', u: 'https://www.grc.nasa.gov/www/K-12/airplane/bgp.html' };
+SRC.nasaTurbojet = { s: 'NASA: Turbojet Engine', t: 'NASA, Beginner’s Guide to Aeronautics: Turbojet Engine', u: 'https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbojet-engine/' };
+SRC.nasaIce = { s: 'NASA: Internal Combustion Engine', t: 'NASA, Beginner’s Guide to Aeronautics: Internal Combustion Engine', u: 'https://www.nasa.gov/aeronautics/aeronautics-stem/bga/internal-combustion-engine/' };
+SRC.nasaOtto = { s: 'NASA: Internal Combustion Engine – Otto Cycle', t: 'NASA, Beginner’s Guide to Aeronautics: Internal Combustion Engine – Otto Cycle', u: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/' };
+SRC.nasaChevrons = { s: 'NASA: Noise – Chevrons', t: 'NASA: Noise – Chevrons', u: 'https://www.nasa.gov/stem-content/noise-chevrons-sg/' };
+SRC.eduTwoStroke = { s: 'Energy Education (Calgary ülikool): Two stroke engine', t: 'Energy Education (Calgary ülikool): Two stroke engine', u: 'https://energyeducation.ca/encyclopedia/Two_stroke_engine' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };

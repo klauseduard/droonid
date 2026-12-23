@@ -1,13 +1,20 @@
 // Synthesised sound of what a listener on the ground would hear. Nothing here is a recording: a piston drone is a
 // stack of sawtooth and square oscillators, a jet or a fighter is filtered noise. Loudness falls with distance as
 // 1/r, the pitch follows the Doppler shift, and distant sound is duller. Off until the reader turns it on.
+//
+// The same two voices also play the short samples of the mode «Mootor». A sample shares the audio context with the
+// listener on the map but leaves `on` alone, which belongs to that listener.
 
 const C = 343;                      // speed of sound, m/s
 const MAX_VOICES = 5;
 const F0 = { piston: 100, small: 128 };   // firing frequency in Hz; assumptions, chosen by ear
+/** The samples: how long they play, in seconds, and for each engine the level and the cutoff of a drone close by. The
+ * levels give both the same A-weighted level after the compressor, measured on 23.12.2026. */
+const SAMPLE = { s: 4, piston: [0.3, 2500], jet: [0.67, 2800] };
 
 export function createSound() {
   let ctx = null, out = null, noise = null, meter = null, on = false;
+  let endSample = null, rest = 0;   // the sample that plays, and the timer that suspends the context after it
   const voices = new Map();
 
   function open() {
@@ -88,7 +95,31 @@ export function createSound() {
     },
     /** Must be called from a click: browsers start audio only on a user's action. Returns false if audio is unavailable. */
     start() { if (!ctx && !open()) return false; ctx.resume(); on = true; return true; },
-    stop() { on = false; silence(); if (ctx) ctx.suspend(); },
+    stop() { on = false; silence(); if (endSample) endSample(); if (ctx) ctx.suspend(); },
+    /**
+     * Play one engine, 'piston' or 'jet', for a few seconds; a sample that still plays ends first. Must be called from a
+     * click. done() is called once, however the sample ends. Returns the function that ends it, or null without audio.
+     */
+    sample(kind, done) {
+      if (endSample) endSample();
+      if (!ctx && !open()) return null;
+      clearTimeout(rest);
+      ctx.resume();
+      const [level, cutoff] = SAMPLE[kind], v = kind === 'jet' ? roar(900) : piston(F0.piston);
+      v.set(level, 1, cutoff);
+      const end = () => {
+        if (endSample !== end) return;
+        endSample = null;
+        clearTimeout(timer);
+        v.stop();
+        // the voice fades for 400 ms; then the context rests, unless the map's listener or the next sample needs it
+        rest = setTimeout(() => { if (!on && !endSample) ctx.suspend(); }, 500);
+        done();
+      };
+      const timer = setTimeout(end, SAMPLE.s * 1000);
+      endSample = end;
+      return end;
+    },
     /** sources: the result of heardAt(). playing: false while the run is paused, which is silence. P: the run's parameters. */
     update(sources, playing, P) {
       if (!on || !ctx) return;

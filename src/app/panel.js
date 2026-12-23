@@ -147,7 +147,7 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-map]')) b.addEventListener('click', () => handlers.onMap(b.dataset.map));
       for (const b of $('pane-selgitus').querySelectorAll('[data-pane]')) b.addEventListener('click', () => { select(b.dataset.pane); reveal(document.querySelector('.tabs')); });
       // on a narrow screen the panel lies below the stage, so a button that changes the stage brings the stage into view
-      for (const b of $('pane-selgitus').querySelectorAll('[data-map],[data-topic],[data-scenario],[data-origin-only]')) b.addEventListener('click', () => reveal(document.querySelector('.stage')));
+      for (const b of $('pane-selgitus').querySelectorAll('[data-map],[data-topic],[data-scenario],[data-origin-only],[data-engine]')) b.addEventListener('click', () => reveal(document.querySelector('.stage')));
     },
     /** clock: how a time in seconds is written, for runs that show the time of day. */
     setRun(run, clock) { logRun = run; logClock = clock || hm; renderLog(); },

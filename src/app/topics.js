@@ -13,6 +13,7 @@ import { setHtml } from './html.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { CONTROL } from '../content/control.js';
+import { ENGINES } from '../content/engines.js';
 import { blueprintSvg } from './planform.js';
 import { COMPARE, MODELS, modelSources } from '../content/models.js';
 import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
@@ -29,7 +30,7 @@ const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
 
 /**
  * stage: the element that replaces the map; track: the bar's track; panel: the panel of main.js.
- * handlers: { onScenario(id), onMap(id), onTopic(id), runDemo(id) -> { spec, run } }
+ * handlers: { onScenario(id), onMap(id), onTopic(id), runDemo(id) -> { spec, run }, sound() -> the page's one sound }
  */
 export function createTopics(stage, track, panel, handlers) {
   // every text of a topic leaves unlinked the terms that lead back to the same topic
@@ -81,8 +82,8 @@ export function createTopics(stage, track, panel, handlers) {
       const part = PARTS.find((x) => x.id === sel);
       if (part) {
         panel.show({ eyebrow: `Drooni sees · ${part.n}. osa`, title: part.title,
-          html: part.html + (part.control ? toControl : '') + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
-        bindPane({ step: () => pick(null), control: openControl });
+          html: part.html + (part.control ? toControl : '') + (part.engine ? toEngines : '') + `<p class="ui stepnav"><button type="button" class="btn" data-step="all">‹ ${TOPIC_TEXT.backToFlight}</button></p>`, src: part.src });
+        bindPane({ step: () => pick(null), control: openControl, engine: openEngines });
         return;
       }
       const st = sees.flight;
@@ -109,9 +110,11 @@ export function createTopics(stage, track, panel, handlers) {
   // ---------- «Droonitüübid» ----------
   const tyybid = {
     stage() {
-      // the panel follows the mode «juht», which has texts of its own; between the other modes a chosen model stays chosen
+      // the modes «juht» and «mootor» have panel texts of their own, so a choice ends when the reader enters or leaves
+      // one of them; between the other modes a chosen model stays chosen
+      const own = (m) => m === 'juht' || m === 'mootor';
       let last = startMode;
-      live = createCompare(stage, track, { model: (id) => pick(id), mode: (m) => { if ((m === 'juht') !== (last === 'juht')) pick(null); last = m; } }, startMode);
+      live = createCompare(stage, track, { model: (id) => pick(id), mode: (m) => { if (m !== last && (own(m) || own(last))) pick(null); last = m; }, sound: handlers.sound }, startMode);
       startMode = 'klassid';
     },
     bar() {},   // the comparison writes its own bar
@@ -125,6 +128,10 @@ export function createTopics(stage, track, panel, handlers) {
         return;
       }
       if (live.mode === 'juht') { controlPanel(sel ? sel.slice(4) : 'all'); return; }
+      if (live.mode === 'mootor') {
+        panel.show({ eyebrow: `Droonitüübid · ${ENGINES.mode}`, title: ENGINES.panel.title, html: ENGINES.panel.html, src: ENGINES.panel.src });
+        return;
+      }
       const m = MODELS.find((x) => x.id === sel);
       if (m) {
         panel.show({ eyebrow: `Droonitüübid · ${COMPARE.origin[m.origin]}`, title: m.name,
@@ -154,6 +161,9 @@ export function createTopics(stage, track, panel, handlers) {
   /** The button that opens «Kes juhib» from the texts about the link, and what it does. */
   const toControl = `<p class="ui"><button type="button" class="btn" data-control>${CONTROL.open}</button></p>`;
   const openControl = () => { startMode = 'juht'; handlers.onTopic('tyybid'); };
+  /** The same for «Mootor», from the engine's part in «Drooni sees». */
+  const toEngines = `<p class="ui"><button type="button" class="btn" data-engine>${ENGINES.open}</button></p>`;
+  const openEngines = () => { startMode = 'mootor'; handlers.onTopic('tyybid'); };
 
   /** The card of one model: each figure with who states it. */
   function modelCard(m) {
@@ -350,5 +360,5 @@ export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...defenceSources(), ...ukraineSources()]);
+  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...ENGINES.panel.src, ...defenceSources(), ...ukraineSources()]);
 }

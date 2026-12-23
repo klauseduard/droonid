@@ -64,7 +64,8 @@ five demo flights play, from the same simulation runs as the map),
 models, two Ukrainian and five Russian, at one
 scale and as bars of speed, range, warhead and price, with the Sting
 interceptor and, for price, two air-to-air missiles; every figure names who
-states it), **Tõrje** (Estonia's means by reach, the shoot-downs over Poland
+states it; the mode «Mootor» shows why a piston drone rattles and flies slowly
+and a jet drone hisses and flies fast, with a cutaway of each engine), **Tõrje** (Estonia's means by reach, the shoot-downs over Poland
 and the Baltic states with what was used as far as the sources say, and
 SIPRI's military expenditure of seven countries by one method), and **Süüdistused** (Russia's
 claim that Estonia opened its airspace, the answers, and the claims about
@@ -110,7 +111,9 @@ Estonia in a run is not an estimate and must not be quoted as one.
   the recording back.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
   draws the border scene with three.js, `topics.js`, `mechanism.js` and
-  `compare.js` draw the views of the menu «Teemad». New code writes HTML only
+  `compare.js` draw the views of the menu «Teemad»; `compare.js` hands its modes
+  «Kes juhib» and «Mootor» to `control.js` and to `engines.js` with
+  `cutaway.js`. New code writes HTML only
   through `html.js`; all HTML comes from the fixed text in `src/content/`. A
   second map renderer (CesiumJS, for example) would replace `mapview.js` and
   `border.js` and reuse everything else.
