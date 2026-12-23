@@ -18,7 +18,7 @@ export const NEIGHBOURS = {
         + '<li>valge «Oro pavojaus nėra» (õhuohtu ei ole): võid varjumiskohast lahkuda.</li></ul>'
         + '<p>Punase taseme korral võidakse kasutada ka sireene, kuid see otsustatakse iga kord eraldi.</p>'
         + '<p>15. septembril 2026 umbes kell 0.10 said hoiatuse Vilniuse maakonna ja peagi ka Kaunase maakonna elanikud. Umbes kell 0.20 tulistasid Itaalia hävitajad drooni alla ja kell 0.30 hoiatus tühistati.</p>'
-        + '<p>Leedu kaitseministri sõnul lendas droon 18. oktoobril 2026 Poola suunalt Leetu, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
+        + '<p>Leedu kaitseministri sõnul lendas droon 18. oktoobril 2026 Poola poolt Leetu, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
       src: ['lrtLevels', 'lrt0520', 'lrtSirens', 'lrt0915', 'lrt1018'] },
     { id: 'fi', name: 'Soome',
       html: '<p>Soomes annab drooniohu korral ohuteate (soome keeles vaaratiedote) siseministeeriumi päästeasutus. 15. mail 2026 öösel sai ohuteate Uusimaa ja inimestel paluti minna siseruumi. Kell 7.06 teatati, et oht on möödas.</p>'
@@ -27,7 +27,7 @@ export const NEIGHBOURS = {
     { id: 'pl', name: 'Poola',
       html: '<p>Poolas saadab valitsuse julgeolekukeskus RCB hoiatuse SMS-ina kõigile, kes on ohupiirkonnas, olenemata mobiilsideoperaatorist. Väikseim piirkond, kuhu hoiatust saab saata, on maakond (powiat). Lisaks kasutatakse sireene.</p>'
         + '<p>Alates 2026. aasta septembrist on SMS-hoiatusel kolm teksti: Venemaa õhurünnak Ukraina kohal, mille ajal Poola lennuvägi tegutseb; massiivne õhurünnak Lääne-Ukrainale; otsene oht Poolale, «Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce» (õhurünnaku oht, leia ohutu koht). Tekstid räägivad õhurünnakust, mitte droonidest. 16. oktoobril 2026 said esimese teksti näiteks paljud Lublini vojevoodkonna maakonnad.</p>'
-        + '<p>30. juulil 2026 kukkus Lublini vojevoodkonda Venemaa tiibrakett. Elanikke hoiatati ainult sireenidega ja SMS-i ei saadetud. Välkteavitus on kavas võtta kasutusele 2027. aasta teisel poolel.</p>',
+        + '<p>30. juulil 2026 kukkus Lublini vojevoodkonda Venemaa tiibrakett. Elanikke hoiatati ainult sireenidega ja SMS-i ei saadetud. Välkteavituse kasutuselevõtt on kavas 2027. aasta teisel poolel.</p>',
       src: ['plRcb', 'plPowiat', 'plTexts', 'rmf1016', 'kprm0730', 'plCb'] }
   ]
 };

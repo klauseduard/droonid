@@ -33,7 +33,7 @@ export const QUESTIONS = {
     { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide ja Poola kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
     { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus'] },
     { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väidetest, et Balti riigid avasid oma õhuruumi Venemaa ründamiseks. Väited ja vastused neile kronoloogilises järjekorras.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
-    { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ülevaate koostamisel ei leitud kinnitust, et mõni Vene droon oleks olnud Eesti õhuruumis. Lätti, Leetu, Soome ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
+    { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ülevaate koostamisel ei leitud kinnitust, et mõni Vene droon oleks olnud Eesti õhuruumis. Lätti, Leetu ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
     { q: 'Mis droonid need on?', t: 'Ülesanded, suurused, joonised ja võrdlus.', tag: 'joonis', go: ['data-topic', 'tyybid'] }
   ],
   bg: {
@@ -127,7 +127,7 @@ ${questionList()}
 <h3>Väljaspool kaarti</h3>
 <p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
 <p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis. Ukraina ametlikku kinnitust sellele ei leitud. Liibüa Tripoli valitsuse kaitseministeerium eitab, et Misrata baasi kohta on sõlmitud kokkulepe. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
-<p class="ui"><button type="button" class="btn" data-topic="ukraina">Teema «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
+<p class="ui"><button type="button" class="btn" data-topic="ukraina">Vaade «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
     src: ['viina', 'pbs1012', 'kiSpider', 'meduzaSpider', 'ifxBenghazi', 'apBenghazi', 'cnnAfrica', 'le360Libya', 'ifxMfaMali']
   },
   regioon: {
@@ -180,7 +180,7 @@ export const SCENARIOS = [
 <p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
 <p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
       + NAV_MORE
-      + box('Venemaa elektrooniline segamine on kaitseväe hinnangul eksimise peamine põhjus. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
+      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
         'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
     src: ['kv0412', 'herem'] },
   { id: 'voltsimine', group: 'Näidislend', label: 'Võltsitud signaal', view: 'eesti', camera: { box: [26.7, 58.75, 29.5, 60.0], pitch: 20 }, speed: 300, start: 4200,
@@ -189,7 +189,7 @@ export const SCENARIOS = [
 <p>Seal, kus droon enda arvates on sihtmärgi kohal, sukeldub ta merre. Katkendjoonega kujutis näitab kogu aeg kohta, kus droon enda arvates on.</p>`
       + NAV_MORE
       + box('Venemaa õhutõrje elektrooniline mõju on üks võimalikest põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
-        'Segamise ja võltsimise eristus on lisatud selgitus: allikad neid eraldi ei nimeta. Võltsimisala asukoht ja nihke suurus on ette antud.'),
+        'Kaitsevägi ja kaitseminister räägivad elektroonilisest segamisest või mõjust üldiselt, selles ülevaates aga on segamine ja võltsimine lahus hoitud. Koht, kus droon võltsitud signaali saab, ja nihke suurus on ette antud.'),
     src: ['herem', 'kv0412'] },
   { id: 'tabamus', group: 'Näidislend', label: 'Õhutõrje tabamus', view: 'eesti', camera: { box: [26.6, 58.6, 29.5, 59.95], pitch: 20 }, speed: 300, start: 4200,
     title: 'Õhutõrje tabamus',
@@ -236,7 +236,7 @@ export const SCENARIOS = [
   { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng: rünnak Soome lahe äärde', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
-<p>Ükski läbimäng ei ole hinnang. Arvud, mis määravad eksimise sageduse, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
+<p>Ükski läbimäng ei ole hinnang. Arvud, millest sõltub, kui sageli droonid teelt eksivad, on oletused, ja mudelit ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimäng näitab, kuidas mehhanismid koos töötavad.</p>`
       + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest; mudelis peatab Venemaa õhutõrje keskmiselt umbes 70 protsenti.',
         'Kõik tõenäosused ja suurused; need on loetletud vahekaardil «Eeldused». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
     src: ['herem', 'kv0412'] }

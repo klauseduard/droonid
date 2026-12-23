@@ -295,7 +295,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks drooni kukkus alla. Üks neist osutus An-196 Ljutõiks ja selle lõhkemata lõhkepea hävitati kohapeal. Ukraina vabandas.",
+    "text": "Kaks drooni kukkusid alla. Üks neist osutus An-196 Ljutõiks ja selle lõhkemata lõhkepea hävitati kohapeal. Ukraina vabandas.",
     "src": [
       "kiFI",
       "reutersFI"
@@ -313,7 +313,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks drooni kukkus alla: üks põllule Kastre vallas, teine Peipsi järve.",
+    "text": "Kaks drooni kukkusid alla: üks põllule Kastre vallas, teine Peipsi järve.",
     "src": [
       "herem",
       "pm3103"
@@ -331,7 +331,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks Venemaalt tulnud drooni kukkus alla. Üks neist plahvatas naftahoidlas ja kahjustas tühje mahuteid. Uudisteportaali BNN andmetel kaotas peaminister Siliņa usalduse kaitseminister Sprūdsi vastu selle pärast, kuidas droonijuhtumitega tegeldi, ja nõudis tema lahkumist. Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talt toetuse võttis. 28. mail kinnitas Läti Seim uue valitsuse.",
+    "text": "Kaks Venemaalt tulnud drooni kukkusid alla. Üks neist plahvatas naftahoidlas ja kahjustas tühje mahuteid. Uudisteportaali BNN andmetel kaotas peaminister Siliņa usalduse kaitseminister Sprūdsi vastu selle pärast, kuidas droonijuhtumitega tegeldi, ja nõudis tema lahkumist. Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talt toetuse võttis. 28. mail kinnitas Läti Seim uue valitsuse.",
     "src": [
       "meduzaLV",
       "wBalt",
@@ -508,9 +508,10 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "shot",
-    "text": "Itaalia Eurofighter tulistas alla Venemaalt tulnud drooni. Arvatavasti oli see Ukraina droon.",
+    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud drooni. Läti relvajõudude teatel oli see Ukraina droon.",
     "src": [
-      "wBalt"
+      "wBalt",
+      "lvNaf0820"
     ]
   },
   {
@@ -542,9 +543,10 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Porvoo lähedal Pellinki saarestikus leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve ei saanud kinnitada, kas drooni kasutas Venemaa. Soome kaitseministri sõnul oli Venemaa tsiviillennujuhtimine kadunud droonist ette teatanud.",
+    "text": "Porvoo lähedal Pellinki saarestikus leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve teatas 7. detsembril, et droon oli Venemaa poolel juhitavuse kaotanud, kütuse lõppedes rahvusvahelistesse vetesse kukkunud ja sealt Soome triivinud. Soome õhuruumis see ei lennanud. Kes drooni kasutas, piirivalve ei öelnud.",
     "src": [
-      "yleGeoscan"
+      "yleGeoscan",
+      "rajaGeoscan"
     ]
   },
   {
@@ -795,7 +797,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "hit",
-    "text": "Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.",
+    "text": "Kaks keemiatankerit süttisid Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.",
     "src": [
       "aj1015"
     ]
@@ -867,9 +869,10 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Peaminister Radevi sõnul ei olnud selgeid tõendeid selle kohta, kes ründas, kuid tulemus oli Venemaale kasulik.",
+    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Samal ööl tabasid droonid ka teist laeva. Peaminister Radevi sõnul ei ole selgeid tõendeid, kes on neis rünnakutes süüdi, kuid loogiliselt võttes on tulemus Venemaale kasulik.",
     "src": [
-      "aj1013"
+      "aj1013",
+      "apRadev"
     ]
   },
   {

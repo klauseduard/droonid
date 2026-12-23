@@ -45,7 +45,7 @@ export const MODELS = [
     engine: { text: 'tagumine propeller', who: 'H I Sutton (Covert Shores)' },
     speed: { v: 180, lo: 140, text: '140–180', who: 'tootja Fire Point (brošüür, 2025)' },
     range: { v: 3400, lo: 1400, text: '1400–3400', who: 'tootja Fire Point: 1400 (2025), uuemad versioonid 2700 ja kuni 3400 (2026)' },
-    warhead: { v: 120, lo: 60, text: '60–120', who: 'ingliskeelne Vikipeedia: moodullõhkepea 60–120; tootja Fire Point: kuni 60' },
+    warhead: { v: 60, text: 'kuni 60', who: 'tootja Fire Point; Janes (2026). Ingliskeelses Vikipeedias on 60–120' },
     price: { v: 75000, lo: 55000, text: '55 000–75 000', who: 'tootja juhi sõnul 55 000–75 000 (ingliskeelne Vikipeedia; LB.ua 2026 Guardianile viidates); AP 2025: 55 000; peakonstruktori sihthind 2022: umbes 60 000' },
     html: '<p>Leedus alla kukkunud droon osutus FP-1-ks. Sõltumatu analüütik H I Sutton kirjutas 2026. aasta juulis, et FP-1 edu põhineb suuresti satelliitsidel Starlink Mini, mille abil piloot saab drooni viimases lennuetapis juhtida. Fire Pointi juhi sõnul suudavad ettevõtte süsteemid ülesande täita ka ilma satelliitsideta. Tema sõnul tehakse FP-1 või FP-2-ga umbes 60 protsenti Ukraina süvalöökidest Venemaale.</p>',
     src: ['fpSite', 'aeronautFP1', 'plwikiFP1', 'nvFP1', 'kpFP1', 'upFP1', 'huttonFP1', 'apFP', 'znFP', 'upFP', 'janesFP', 'lbFP', 'fp1'] },
@@ -93,7 +93,7 @@ export const MODELS = [
     engine: { text: 'reaktiivmootor', who: 'Ukraina sõjaväeluure' },
     speed: { v: 370, lo: 300, text: '300–370', who: 'Ukraina sõjaväeluure, uuritud droon (2025)' },
     range: { v: 1000, text: 'kuni 1000', who: 'Ukraina sõjaväeluure' },
-    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h. Suurima kiiruse saavutavat see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Ukraina õhuväe kõneisiku Juri Ihnati sõnul ei jõua püüdurdroonid, mille kiirus on kuni 300 km/h, reaktiivdroonidele järele ja nende vastu tuleb kasutada rakette. Lõhkepea massi ega hinna kohta andmeid ei leitud.</p><p>Selle ülevaate jaoks tehtud loenduse järgi teatas Ukraina õhuvägi hommikustes kokkuvõtetes 2026. aasta novembris 5537 Venemaa droonist ja nimetas neist 2517 ehk 45 protsenti reaktiivdroonideks (oktoobris 40 protsenti). Kokkuvõtetest ei selgu, kui paljud reaktiivdroonid olid Geran-3.</p>',
+    html: '<p>Ukraina sõjaväeluure hindas 2025. aasta veebruaris, et reaktiivmootoriga Geran võib lennata 550–600 km/h. Sama aasta septembris uuritud droon lendas 300–370 km/h. Suurima kiiruse saavutavat see peamiselt õhutõrje ja segamise piirkonnas ning viimases sööstus. Ukraina õhuväe kõneisiku Juri Ihnati sõnul ei jõua püüdurdroonid, mille kiirus on kuni 300 km/h, reaktiivdroonidele järele ja nende vastu tuleb kasutada rakette. Lõhkepea massi ega hinna kohta andmeid ei leitud.</p><p>Selle ülevaate jaoks tehtud arvutuse järgi teatas Ukraina õhuvägi 2026. aasta novembri hommikustes kokkuvõtetes kokku 5537 Venemaa droonist ja nimetas neist 2517 ehk 45 protsenti reaktiivdroonideks (oktoobris 40 protsenti). Kokkuvõtetest ei selgu, kui paljud reaktiivdroonid olid Geran-3.</p>',
     src: ['milHUR', 'milGeran3', 'milShahed238', 'csis238', 'huttonGeran', 'kpszsuNight', 'euronewsJet0207'] },
   { id: 'geran5', name: 'Geran-5', origin: 'ru', kind: 'jet', role: 'Reaktiivmootoriga ründedroon',
     span: 3.2, length: 6.5, sizeWho: 'Ukraina sõjaväeluure',
@@ -119,7 +119,7 @@ export const MODELS = [
       { pts: [[0.42, 0], [0.45, 0.5], [0.52, 0.5], [0.55, 0]] },                            // the folding wing (position assumed)
       { pts: [[0.88, 0], [0.94, 0.16], [0.98, 0.16], [0.98, 0]] }                            // the tail fins
     ],
-    planWho: 'Kere pikkus ja läbimõõt on Ukraina sõjaväeluure järgi, tiivaulatus väljaande NV tõlgenduse järgi. Tiibade asukoht ja kuju ning sabastabilisaatorite suurus on tinglikud, sest allikates neid ei ole.',
+    planWho: 'Kere pikkus ja läbimõõt on Ukraina sõjaväeluure järgi, tiivaulatus väljaande NV tõlgenduse järgi. Tiibade asukoht ja kuju ning saba stabilisaatorite suurus on tinglikud, sest allikates neid ei ole.',
     engine: { text: 'reaktiivmootor Swiwin SW800Pro (mudellennukitele mõeldud Hiina mootor)', who: 'Ukraina sõjaväeluure' },
     speed: { v: 650, lo: 520, text: '520–650', who: 'Ukraina sõjaväeluure: reisikiirus 520–560, suurim 620–650' },
     range: { v: 500, text: 'kuni 500', who: 'Ukraina sõjaväeluure' },
@@ -135,11 +135,11 @@ export const MODELS = [
       { line: [[0.7, 0], [0.97, 0]], cls: 'fin' },                                      // one fin on the back
       { line: [[1, 0], [1, 0.09]], cls: 'prop' }
     ],
-    planWho: 'Kärbitud deltatiib ilma tiivaotste stabilisaatoriteta ja üks stabilisaator kere peal Ukraina sõjaväeluure ja piirivalve fotode järgi. Washingtonis asuva Teaduse ja rahvusvahelise julgeoleku instituudi sõnul jäljendab Gerbera Shahedi kuju. Osade asukohad on hinnangulised.',
-    engine: { text: 'kahetaktiline sisepõlemismootor', who: 'Teaduse ja rahvusvahelise julgeoleku instituut' },
+    planWho: 'Kärbitud deltatiib ilma tiivaotste stabilisaatoriteta ja üks stabilisaator kere peal Ukraina sõjaväeluure ja piirivalve fotode järgi. Washingtonis asuva uurimiskeskuse Institute for Science and International Security sõnul jäljendab Gerbera Shahedi kuju. Osade asukohad on hinnangulised.',
+    engine: { text: 'kahetaktiline sisepõlemismootor', who: 'Institute for Science and International Security' },
     speed: { v: 160, text: 'kuni 160', who: 'Ukraina sõjaväeluure' },
     range: { v: 600, text: '600', who: 'Ukraina sõjaväeluure' },
-    warhead: { v: 10, text: 'mõnel umbes 10', who: 'Teaduse ja rahvusvahelise julgeoleku instituut: lõhkepea on ainult osal Gerberatest', est: true },
+    warhead: { v: 10, text: 'mõnel umbes 10', who: 'Institute for Science and International Security: lõhkepea on ainult osal Gerberatest', est: true },
     price: { v: 10000, text: 'umbes 10 000', who: 'Ukraina ametnikud' },
     html: '<p>Vineerist ja vahtplastist peibutis, mis paistab radaril ründedroonina. Selle ülesanne on tõmmata endale tuld ja kulutada kaitsja laskemoona.</p>',
     src: ['hurGerbera', 'kpGerbera', 'isisDecoy', 'gerbera', 'dpsuGerbera'] },
@@ -158,9 +158,9 @@ export const MODELS = [
     html: '<p>Gerbera relvastatud versioon. Ukraina sõjaväeluure uuritud droonis oli 10-kilogrammine lõhkepea. Väidete järgi võib lõhkepea kaaluda kuni 25 kilogrammi.</p>',
     src: ['hurGerbera2', 'gerbera2'] },
   { id: 'parodija', name: 'Parodija', origin: 'ru', kind: 'wing', role: 'Peibutusdroon',
-    engine: { text: 'kolbmootor, propeller ninas', who: 'The War Zone; Teaduse ja rahvusvahelise julgeoleku instituut: kahetaktiline mootor DLE55RA' },
+    engine: { text: 'kolbmootor, propeller ninas', who: 'The War Zone; Institute for Science and International Security: kahetaktiline mootor DLE55RA' },
     price: { v: 10000, text: 'umbes 10 000', who: 'The War Zone’i autori hinnang (2025)', est: true },
-    html: '<p>Vineerist peibutusdroon. Ukraina sõjaväeluure teatel ei ole sellel lõhkepead. Droon on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil Shahedi radaripeegeldust. Washingtonis asuva Teaduse ja rahvusvahelise julgeoleku instituudi sõnul on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmete, kiiruse ega lennukauguse kohta andmeid ei leitud.</p>',
+    html: '<p>Vineerist peibutusdroon. Ukraina sõjaväeluure teatel ei ole sellel lõhkepead. Droon on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil Shahedi radaripeegeldust. Washingtonis asuva uurimiskeskuse Institute for Science and International Security sõnul on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmete, kiiruse ega lennukauguse kohta andmeid ei leitud.</p>',
     src: ['hurParodija', 'isisDecoy', 'twzParodija'] },
   { id: 'sting', name: 'Sting', origin: 'def', kind: 'quad', role: 'Püüdurdroon, kasutusel Ukrainas',
     span: 0.4, length: 0.4, sizeEst: ['span'], sizeText: '≈ 0,4 m × 0,3–0,45 m', dimText: { length: '0,3–0,45' },
@@ -173,10 +173,10 @@ export const MODELS = [
       { line: [[0.75, 0.38], [0.75, 0.5]], cls: 'prop' }
     ],
     planWho: 'Pealtvaade horisontaallennul: silindriline kere, väikesed tiivad ja tiibade taga neli mootorit aeronaut.media kirjelduse ning Al Jazeera ja Ukraina kindralstaabi piltide järgi. Laius on hinnang, seepärast on piirjoon katkendlik.',
-    speed: { v: 280, text: 'kuni 280', who: 'tootja Wild Hornets (koduleht); Business Insider nimetas tootjale viidates 315' },
+    speed: { v: 340, lo: 280, text: '280–340', who: 'suurim kiirus tootja Wild Hornetsi järgi: tootelehel 280, avalehel 340 (vaadatud 23.12.2026); 2025. aasta katselennul kuni 315 (Business Insider tootjale viidates)' },
     price: { v: 2500, lo: 2000, text: '2000–2500', who: 'tootja Wild Hornets: 2200 (koduleht, 2026) ja 2500 (Business Insider 2025); Yle 2025: veidi üle 2000 euro' },
     html: '<p>Kiire väike droon, mis jõuab õhus teisele droonile järele ja rammib seda või lõhkeb selle kõrval.</p>',
-    src: ['whSting', 'ajSting', 'aeronautSting', 'biSting', 'yleCost'] },
+    src: ['whSting', 'whHome', 'ajSting', 'aeronautSting', 'biSting', 'yleCost'] },
   { id: 'merops', name: 'Merops', origin: 'def', kind: 'wing', role: 'Püüdurdroon, kasutusel Poolas ja Rumeenias',
     speed: { v: 280, text: 'üle 280', who: 'USA sõjaväeametnikud Business Insideri vahendusel; Militarnyi' },
     price: { v: 15000, lo: 14500, text: '14 500–15 000', who: 'USA ametnikud NATO veebilehel 2025: umbes 14 500; Business Insider 2025 ja The War Zone 2026: umbes 15 000' },
@@ -189,12 +189,12 @@ export const MODELS = [
     src: ['lsmBlaze', 'milRutja26', 'lsmBlazeMelnis', 'edrBlaze'] },
   { id: 'aim9', name: 'Rakett AIM-9', origin: 'def', kind: 'none', only: ['hind'], role: 'Lühimaa õhk-õhk-rakett, NATO hävitajate relv',
     price: { v: 400000, text: 'umbes 400 000', who: 'Kyiv Independent 2025 (meediateadete põhjal)', est: true },
-    html: '<p>Kyiv Independenti andmetel tabati Poola kohal 2025. aasta septembris alla tulistatud droonidest kolm selliste rakettidega. Rumeenia väljaanne HotNews kirjutas anonüümsetele sõjaväeallikatele viidates, et 19. mail 2026 tulistas Rumeenia F-16 Eesti kohal drooni alla raketiga AIM-9X. Valitsuste avaldustest nende andmete kinnitust ei leitud.</p>',
-    src: ['kiAim', 'hotnewsAim'] },
+    html: '<p>Kyiv Independenti andmetel tabati Poola kohal 2025. aasta septembris alla tulistatud droonidest kolm selliste rakettidega. Rumeenia väljaanne HotNews kirjutas anonüümsetele sõjaväeallikatele viidates, et 19. mail 2026 tulistas Rumeenia F-16 Eesti kohal drooni alla raketiga AIM-9X. Valitsuste avaldustest nendele kahele teatele kinnitust ei leitud. Lublini prokuratuuri teatel lasti AIM-9X Poola kohal välja ka hävitajalt F-35 ja rakett tabas kogemata elumaja katust.</p>',
+    src: ['kiAim', 'hotnewsAim', 'prokLublin0910'] },
   { id: 'aim120', name: 'Rakett AIM-120', origin: 'def', kind: 'none', only: ['hind'], role: 'Keskmaa õhk-õhk-rakett, NATO hävitajate relv',
     price: { v: 2000000, lo: 1500000, text: '1,5–2 miljonit', who: 'Militarnyi 2025 (müügilepingute põhjal)', est: true },
-    html: '<p>Hind ei ole avalik. Militarnyi arvutas selle USA liitlastele tehtud müügilepingute põhjal. Poola ajaleht Rzeczpospolita kirjutas anonüümsele allikale viidates, et 2025. aasta septembris kaotas üks Poola F-16-lt lastud AIM-120 juhtimise ja kukkus elumajale.</p>',
-    src: ['milAim', 'meduzaAim'] }
+    html: '<p>Hind ei ole avalik. Militarnyi arvutas selle USA liitlastele tehtud müügilepingute põhjal.</p>',
+    src: ['milAim'] }
 ];
 
 /** Every source key that the models cite. */
@@ -216,7 +216,7 @@ export const COMPARE = {
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks Ukraina lähimast punktist Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon tähistab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon tähistab linnulennulist kaugust Ukraina lähimast punktist Ust-Lugani. Tegelik teekond on sirgest pikem.',
     lohkepea: 'Lõhkepea mass.',
-    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, Merops Poolas ja Rumeenias, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsesid Eestis 2026. aasta märtsis NATO Balti õhuturbe raames liitlaste hävitajad. Mida Eesti kohal kasutati ja millised vahendid on Eestil endal, sellest räägib teema «Tõrje».'
+    hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, Merops Poolas ja Rumeenias, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsesid Eestis 2026. aasta märtsis NATO Balti õhuturbe raames liitlaste hävitajad. Mida Eesti kohal kasutati ja millised vahendid on Eestil endal, on kirjas vaates «Tõrje».'
   },
   rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroonid' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },

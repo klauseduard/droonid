@@ -370,7 +370,7 @@ export const SOURCES = {
     "u": "https://www.kyivpost.com/post/25204"
   },
   "isisWarhead": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 2024",
+    "s": "Institute for Science and International Security, 2024",
     "t": "Institute for Science and International Security, 2024: Alabuga’s Shahed 136 (Geran 2) Warheads: A Dangerous Escalation",
     "u": "https://isis-online.org/isis-reports/detail/alabugas-shahed-136-geran-2-warheads-a-dangerous-escalation/"
   },
@@ -535,7 +535,7 @@ export const SOURCES = {
     "u": "https://www.edrmagazine.eu/?p=46802"
   },
   "isisDecoy": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 18.12.2024",
+    "s": "Institute for Science and International Security, 18.12.2024",
     "t": "Institute for Science and International Security, 18.12.2024: Russian Decoy Drones that Depend on Western Parts Pose a Great Challenge to Ukrainian Defenses",
     "u": "https://isis-online.org/isis-reports/detail/russian-decoy-drones-that-depend-on-western-parts-pose-a-great-challenge"
   },
@@ -634,6 +634,46 @@ export const SOURCES = {
     "t": "Kaitsevägi, 06.03.2026: Kaitsevägi harjutas Rutjal koos liitlastega mehitamata õhusõidukite tõrjumist",
     "u": "https://mil.ee/uudised/kaitsevagi-harjutas-rutjal-koos-liitlastega-mehitamata-ohusoidukite-torjumist/"
   },
+  "prokLublin0910": {
+    "s": "Lublini ringkonnaprokuratuur, 10.09.2026",
+    "t": "Prokuratura Okręgowa w Lublinie, 10.09.2026: Umorzenie śledztwa w sprawie uderzenia rakiety wojskowej w budynek w Wyrykach-Woli (poola keeles)",
+    "u": "https://www.gov.pl/web/po-lublin/umorzenie-sledztwa-w-sprawie-uderzenia-rakiety-wojskowej-w-budynek-w-wyrykach-woli"
+  },
+  "rpWyryki0910": {
+    "s": "Rzeczpospolita, 10.09.2026",
+    "t": "Rzeczpospolita, 10.09.2026: Rakieta w Wyrykach. Dlaczego śledztwo zostało utajnione? Nie dowiemy się, kto zawinił (poola keeles)",
+    "u": "https://www.rp.pl/rosyjskie-drony-nad-polska/art45124881-rakieta-w-wyrykach-dlaczego-sie-nie-dowiemy-z-jakiego-powodu-runela-na-dom"
+  },
+  "lvNaf0820": {
+    "s": "Läti relvajõud, 20.08.2026",
+    "t": "Läti relvajõud (Läti kaitseministeeriumi veebilehel), 20.08.2026: The drone shot down in Balvi Municipality was a Ukrainian unmanned aerial vehicle",
+    "u": "https://www.mod.gov.lv/en/news/drone-shot-down-balvi-municipality-was-ukrainian-unmanned-aerial-vehicle"
+  },
+  "rajaGeoscan": {
+    "s": "Soome piirivalve, 07.12.2026",
+    "t": "Soome piirivalve (Rajavartiolaitos), 07.12.2026: Rajavartiolaitos ei epäile enää rikosta Pellingistä syyskuussa löytynyttä miehittämätöntä ilma-alusta koskien (soome keeles)",
+    "u": "https://raja.fi/-/rajavartiolaitos-ei-epaile-enaa-rikosta-pellingista-syyskuussa-loytynytta-miehittamatonta-ilma-alusta-koskien"
+  },
+  "whHome": {
+    "s": "Wild Hornets, avaleht, 23.12.2026",
+    "t": "Wild Hornets (tootja), avaleht, vaadatud 23.12.2026: Ukrainian combat and interceptor drones",
+    "u": "https://wildhornets.com/en"
+  },
+  "apRadev": {
+    "s": "AP, 13.10.2026",
+    "t": "AP (The Irish Newsi vahendusel), 13.10.2026: Drones hit ships in Black Sea sinking one and prompting rescue operations",
+    "u": "https://www.irishnews.com/news/world/drones-hit-ships-in-black-sea-sinking-one-and-prompting-rescue-operations-24F7ASQL2JLQ3LW7HBNXVR5GHU/"
+  },
+  "upSimRu": {
+    "s": "Ukrajinska Pravda, 12.07.2026",
+    "t": "Ukrajinska Pravda, 12.07.2026: Russia restricts use of foreign SIM cards, blocking censorship circumvention and Ukrainian drone navigation",
+    "u": "https://www.pravda.com.ua/eng/news/2026/07/12/8043664/"
+  },
+  "meduzaSim": {
+    "s": "Meduza, 14.11.2025",
+    "t": "Meduza, 14.11.2025: Meduza’s analysts break down how Russia’s temporary SIM card blocks are supposed to stop drones — and why they won’t",
+    "u": "https://meduza.io/en/feature/2025/11/14/meduza-s-analysts-break-down-how-russia-s-temporary-sim-card-blocks-are-supposed-to-stop-drones-and-why-they-won-t"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
@@ -697,7 +737,7 @@ export const SOURCES = {
   "mtSpb": {
     "s": "The Moscow Times, 09.03.2026",
     "t": "The Moscow Times, 09.03.2026: Mobile Internet Outages Hit St. Petersburg After Days of Disruptions in Moscow",
-    "u": "https://www.themoscowtimes.com/2026/03/10/mobile-internet-outages-hit-st-petersburg-after-days-of-disruptions-in-moscow"
+    "u": "https://www.themoscowtimes.com/2026/03/09/mobile-internet-outages-hit-st-petersburg-after-days-of-disruptions-in-moscow-a92161"
   },
   "milAmari": {
     "s": "Kaitsevägi: Ämari lennubaas",
@@ -1016,7 +1056,7 @@ export const SOURCES = {
   },
   "kpszsuNight": {
     "s": "Ukraina õhuvägi, hommikused kokkuvõtted 01.10.–30.11.2026",
-    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (reaktiivdroonide loendus on tehtud selle ülevaate jaoks)",
+    "t": "Ukraina õhuväe hommikused kokkuvõtted öiste rünnakute kohta 01.10.–30.11.2026, Telegrami kanal kpszsu (öised arvud on selle ülevaate jaoks kokku liidetud ja reaktiivdroonide osakaal arvutatud)",
     "u": "https://t.me/s/kpszsu"
   },
   "kpszsuMonthly": {
@@ -1795,22 +1835,22 @@ export const SOURCES = {
     "u": "https://news.un.org/en/story/2022/03/1113152"
   },
   "isis2024": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 09.2024",
+    "s": "Institute for Science and International Security, 09.2024",
     "t": "Institute for Science and International Security, 26.09.2024: Update: Alabuga’s Production Rate of Shahed 136 Drones",
     "u": "https://isis-online.org/isis-reports/update-alabugas-production-rate-of-shahed-136-drones"
   },
   "isis2025": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 03.2025",
+    "s": "Institute for Science and International Security, 03.2025",
     "t": "Institute for Science and International Security, 05.03.2025: Updated Analysis of Russian Shahed 136 Deployment Against Ukraine",
     "u": "https://isis-online.org/isis-reports/detail/updated-analysis-of-russian-shahed-136-deployment-against-ukraine"
   },
   "isisSep26": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 10.2026",
+    "s": "Institute for Science and International Security, 10.2026",
     "t": "Institute for Science and International Security, 13.10.2026: September 2026 Updated Analysis of Russian Shahed-type UAV Deployment Against Ukraine (PDF)",
     "u": "https://isis-online.org/uploads/isis-reports/documents/September_2026-Updated-Analysis-of-Russian-Shahed-type-UAVs-Deployment-Against-Ukraine.pdf"
   },
   "isisOct26": {
-    "s": "Teaduse ja rahvusvahelise julgeoleku instituut, 11.2026",
+    "s": "Institute for Science and International Security, 11.2026",
     "t": "Institute for Science and International Security, 10.11.2026: Monthly Analysis of Russian Shahed 136 Deployment Against Ukraine – Updated",
     "u": "https://isis-online.org/isis-reports/monthly-analysis-of-russian-shahed-136-deployment-against-ukraine-updated"
   },
