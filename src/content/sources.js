@@ -809,6 +809,51 @@ export const SOURCES = {
     "t": "Lõuna Postimees, 19.05.2026: Rumeenia hävitaja lasi Võrtsjärve ja Põltsamaa vahel alla drooni",
     "u": "https://lounapostimees.postimees.ee/8473804/rumeenia-havitaja-lasi-vortsjarve-ja-poltsamaa-vahel-alla-drooni"
   },
+  "steno2511": {
+    "s": "Riigikogu stenogramm, 25.11.2026",
+    "t": "Riigikogu stenogramm, 25.11.2026: infotund, «Ukraina droonid Eesti õhuruumis» (kaitseminister Martin Heremi vastused)",
+    "u": "https://stenogrammid.riigikogu.ee/et/202611251200"
+  },
+  "kk569": {
+    "s": "Kaitseminister, 10.07.2026",
+    "t": "Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026",
+    "u": "https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download"
+  },
+  "mil2503": {
+    "s": "Kaitsevägi, 25.03.2026",
+    "t": "Kaitsevägi, 25.03.2026: Täpsustused ohuteavitussüsteemi rakendamisest",
+    "u": "https://mil.ee/uudised/tapsustused-ohuteavitussusteemi-rakendamisest/"
+  },
+  "errTeavitus1111": {
+    "s": "ERR, 11.11.2026 (ohuteavitused)",
+    "t": "ERR, 11.11.2026: Riik ja sidefirmad eitavad mobiilside katkestamist öise õhuohuteate ajal",
+    "u": "https://www.err.ee/1610192710/riik-ja-sidefirmad-eitavad-mobiilside-katkestamist-oise-ohuohuteate-ajal"
+  },
+  "lpm1111": {
+    "s": "Lõuna-Eesti Postimees, 11.11.2026",
+    "t": "Lõuna-Eesti Postimees, 11.11.2026: Kaheksa maakonda said droonihoiatuse",
+    "u": "https://lounapostimees.postimees.ee/8581115/kaheksa-maakonda-said-droonihoiatuse"
+  },
+  "lvMod1111": {
+    "s": "Läti kaitseministeerium, 11.11.2026",
+    "t": "Läti kaitseministeerium, 11.11.2026: Naktī uz 11. novembri Latvijas gaisa telpā ielidojuši trīs bezpilota lidaparāti (läti keeles)",
+    "u": "https://www.mod.gov.lv/lv/zinas/nakti-uz-11-novembri-latvijas-gaisa-telpa-ielidojusi-tris-bezpilota-lidaparati"
+  },
+  "sargs1111": {
+    "s": "Sargs.lv, 11.11.2026",
+    "t": "Sargs.lv, 11.11.2026: Naktī Latvijas gaisa telpā ielidojuši trīs gaisa mērķi, viens šķērsojis valsti no Lietuvas līdz Igaunijai (läti keeles)",
+    "u": "https://www.sargs.lv/lv/latvija/2026-11-11/nakti-latvijas-gaisa-telpa-ielidojusi-tris-gaisa-merki-viens-skersojis-valsti-no"
+  },
+  "lsm1111": {
+    "s": "LSM, 11.11.2026",
+    "t": "LSM, 11.11.2026: Atcelti brīdinājumi saistībā ar gaisa telpas apdraudējumu – trīs droni pametuši Latvijas gaisa telpu (läti keeles)",
+    "u": "https://www.lsm.lv/raksts/zinas/latvija/10.11.2026-atcelti-bridinajumi-saistiba-ar-gaisa-telpas-apdraudejumu-tris-droni-pametusi-latvijas-gaisa-telpu-precizets.a671411/"
+  },
+  "d24Poola1211": {
+    "s": "Defence24, 12.11.2026",
+    "t": "Defence24, 12.11.2026: Dron naruszył polską przestrzeń powietrzną? Sprzeczne głosy z Polski i Litwy (poola keeles)",
+    "u": "https://defence24.pl/polityka-obronna/dron-naruszyl-polska-przestrzen-powietrzna-sprzeczne-glosy-z-polski-i-litwy"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

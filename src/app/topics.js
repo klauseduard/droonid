@@ -92,7 +92,7 @@ export function createTopics(stage, track, panel, handlers) {
       panel.show({ eyebrow: MENU_BG + ' · Drooni sees', title: st.label,
         html: bridge('sees') + st.html + `<p class="basis"><b>Allikas ja oletus</b> ${st.basis}</p>`
           + `<p class="ui"><button type="button" class="btn pri" data-scenario="${st.id}">${INSIDE.open}</button> ${INSIDE.openNote}</p>` + drift + TOPIC_TEXT.toTypes,
-        src: ['kv0412', 'herem', 'mtvKRP'] });
+        src: ['kv0412', 'err1202', 'mtvKRP'] });
       bindPane({ part: (id) => pick(id) });
       const deg = document.getElementById('mx-deg');
       const out = () => { const v = Number(deg.value); document.getElementById('mx-deg-out').textContent = v + '°'; document.getElementById('mx-drift').textContent = DRIFT.result(v, driftKm(v, 100), driftKm(v, 300)); };

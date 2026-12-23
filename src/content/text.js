@@ -117,9 +117,9 @@ ${questionList()}
 <p>Kaitseminister kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
 <p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
-      + box('Kohad ja kuupäevad: kaitseministri postitus. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
+      + box('Kohad ja kuupäevad: kaitseminister, ERR 02.12.2026. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
         'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
-    src: ['herem', 'kv0412', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
+    src: ['kv0412', 'err1202', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
   },
   ukraina: {
     title: 'Ukraina ja Venemaa',
@@ -147,9 +147,9 @@ ${questionList()}
 <p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõikel on maapind radarist drooni suunas. Kõrgus on joonisel meetrites ja kaugus kilomeetrites, seega on kõrgused välja venitatud. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale.</p>
 <p><b>Kahur</b> ei tulista Venemaa poole. Peale selle kukub kõik õhku lastu lõpuks alla: mürsk, mis drooni ei taba, lendab edasi laskeulatuse piirini. Kui see koht on küla lähedal, on selles suunas tulistamine simulatsioonis keelatud. Plaanil on keelatud suunad viirutatud, külgvaade näitab mürsu teekonda.</p>
 <p>Ruumilises vaates on kõrgused ja maakera kumerus 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha.</p>` + SENSORS_MORE,
-    after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseministri postitus. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
+    after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseminister, ERR 02.12.2026. Raadiolainete paindumist arvestatakse radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.',
       'Maastik, radari ja kahuri asukoht, laskeulatus, Venemaa-suunalise sektori piirid ja mürsu langemisala suurus (1 km). Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
-    src: ['herem', ...SENSORS.src, ...ROUGE_TRACK.src]
+    src: ['err1202', ...SENSORS.src, ...ROUGE_TRACK.src]
   }
 };
 
@@ -164,48 +164,48 @@ export const SCENARIOS = [
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
 <p>Sinakasroheline romb on jälg Eesti õhupildis. Droon lendab 80 meetri kõrgusel, seetõttu on ta nähtav ainult lõiguti. Vahepeal liigub romb edasi ennustuse järgi.</p>`
-      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseministri postitus.',
+      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseminister, ERR 02.12.2026.',
         'Teekonnapunktid, lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
-    src: ['kv0412', 'herem'] },
+    src: ['kv0412', 'err1202'] },
   { id: 'seadistus', group: 'Näidislend', label: 'Vale teekonnapunkt', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Vale teekonnapunkt',
     html: `<p>Ühe teekonnapunkti asukoht on sisestatud valesti. Navigatsioon töötab laitmatult ja droon lendab täpselt sinna, kuhu kästi: Peipsi järve kohale Eesti õhuruumi. Sealt lendab ta edasi järgmise teekonnapunkti poole.</p>
 <p>Droon on Eesti õhuruumis vee kohal ega liigu maismaa poole. Sellises olukorras ohuteavitust üldjuhul ei anta.</p>`
-      + box('Inimlik või tehniline viga drooni seadistustes on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseministri postitus). Teavituse reegel vee kohal: kaitseväe artikkel.',
+      + box('Inimlik või tehniline viga drooni seadistustes on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister, ERR 02.12.2026). Teavituse reegel vee kohal: kaitseväe artikkel.',
         'Vale teekonnapunkti asukoht on valitud nii, et mehhanism oleks näha. Ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.'),
-    src: ['herem', 'kv0412'] },
+    src: ['kv0412', 'err1202'] },
   { id: 'segamine', group: 'Näidislend', label: 'Segamine', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1200,
     title: 'Segamine',
     html: `<p>Segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi. Anduri suunaviga viib ta kursilt kõrvale. Katkendjoonega kujutis tähistab kohta, kus droon enda arvates on.</p>
 <p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
 <p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
       + NAV_MORE
-      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus.',
+      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise segamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026.',
         'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
-    src: ['kv0412', 'herem'] },
+    src: ['kv0412', 'errHoiatus', 'err1202'] },
   { id: 'voltsimine', group: 'Näidislend', label: 'Võltsitud signaal', view: 'eesti', camera: { box: [26.7, 58.75, 29.5, 60.0], pitch: 20 }, speed: 300, start: 4200,
     title: 'Võltsitud signaal',
     html: `<p>Selles näites on drooni sihtmärk Ust-Luga sadam. Sadama lähedal antakse droonile ette võltsitud asukoht: ta usub, et on tegelikust asukohast 41 kilomeetrit kirde pool. Kurssi parandades lendab ta tegelikult läände, Narva lahe kohale.</p>
 <p>Kui droon arvab, et on sadama kohal, sööstab ta alla, nagu ründaks sihtmärki. Tegelikult on tema all meri. Katkendjoonega kujutis tähistab kohta, kus droon enda arvates on.</p>`
       + NAV_MORE
-      + box('Venemaa õhutõrje elektrooniline mõju on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseministri postitus ja kaitseväe artikkel).',
+      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise mõjutamise tõttu (kaitseväe artikkel).',
         'Elektrooniline mõju on selles ülevaates jagatud segamiseks ja võltsimiseks. Koht, kus droon võltsitud signaali saab, ja nihke suurus on ette antud.'),
-    src: ['herem', 'kv0412'] },
+    src: ['kv0412'] },
   { id: 'tabamus', group: 'Näidislend', label: 'Õhutõrje tabamus', view: 'eesti', camera: { box: [26.6, 58.6, 29.5, 59.95], pitch: 20 }, speed: 300, start: 4200,
     title: 'Õhutõrje tabamus',
     html: `<p>Venemaa õhutõrje tabab drooni, kuid ei hävita seda. Kahjustatud droon kaldub kursilt kõrvale ja kaotab kõrgust. Selles näites lendab ta veel 28 minutit ja kukub alla Ida-Virumaa lõunaosas.</p>
 <p>Ennustuse järgi jõuab droon Eesti maismaa kohale, seetõttu saab Ida-Virumaa ohuteavituse juba enne, kui droon piiri ületab.</p>`
-      + box('Venemaa õhutõrje kineetiline mõju ehk tabamus on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseministri postitus).',
+      + box('Venemaa õhutõrje kineetiline mõju ehk tabamus on üks võimalikke põhjusi, miks droonid teelt eksivad (kaitseminister, ERR 02.12.2026).',
         'Tabamuse koht, drooni uus suund ja lennuaeg pärast tabamust on ette antud.'),
-    src: ['herem'] },
+    src: ['err1202'] },
   { id: 'nov11', group: 'Rekonstruktsioon', label: '11. november, Krabi', view: 'eesti', camera: { box: [22.6, 53.4, 29.4, 59.3], pitch: 20 }, speed: 300, start: 0,
     title: '11. november, Krabi',
-    html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnast Eesti õhuruumi. Kaitseministri sõnul oli droon seal väga lühikest aega ja liikus Venemaa suunas. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust.</p>
-<p>Leedu kohal püüdsid liitlaste hävitajad drooni kaks korda alla tulistada, kuid ei tabanud. Eesti kohal olid Türgi hävitajad õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ühtegi drooni alla ei tulistatud. Kaitseministri sõnul ei olnud tulistamine piisavalt ohutu: näiteks Vene piiri lähedal oleks tulnud lasta Venemaa territooriumile.</p>
-<p>Rekonstruktsioon järgib allikaid, mitte simulatsiooni reegleid, ja lüngad on täidetud oletustega. Allikad ei ütle, kas hävitajad lähenesid sellele droonile Eesti kohal, seetõttu lendavad nad kaardil ootealal. Ingliskeelses Vikipeedias avaldatud õhuruumi rikkumiste loendi järgi jõudis droon Venemaa õhuruumi. Teateid drooni allakukkumise kohta ülevaate koostamisel ei leitud.</p>`
-      + box('Sisenemine Krabi piirkonnast pärast lendu üle Leedu ja Läti: kaitseministri postitus. Kellaaeg, lühike lend Eesti kohal, Türgi hävitajad ja põhjus, miks droone alla ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus, põige Poolasse ja kaks tulistamiskatset: Leedu kaitseväe staabiülem ja kriisijuhtimiskeskuse juht (LRT, Šiaurės Rytai). Ohuteavitus kaheksas Eesti maakonnas: ERR ingliskeelse Vikipeedia vahendusel (artikkel 2026. aasta droonijuhtumitest Balti riikides ja Soomes).',
-        'Teekonna täpne kulg. Eesti kohal on valitud peaaegu kõige lühem tee, umbes 10 minutit, sest kaitseministri sõnul oli droon seal väga lühikest aega. Kiirus 180 km/h on selle ülevaate jaoks arvutatud keskmine: Kaunases anti häire kell 1.29 ja umbes 360 km kaugemal Eesti piiril oli droon umbes kell 3.30. Kriisijuhtimiskeskuse juhi sõnul jõudis droon Lätti alles pärast kella 3. See ei sobi arvutusega kokku: kaardil on droon Lätis juba umbes kell 2.30. Hävitajate ooteala asukoht. Eestis anti esimesed ohuteated Alkas.lt andmetel umbes kell 3.15, kaardil kehtib teavitus kogu rekonstruktsiooni ajal.'),
-    src: ['herem', 'err1111', 'lrtNov11', 'siaureNov11', 'alkasNov11', 'wBalt', 'wList'] },
+    html: `<p>Ööl vastu 11. novembrit rünnati Ust-Luga sadamat. Üks droon lendas Valgevene suunalt üle Leedu ja Läti ning sisenes umbes kell 3.30 Krabi piirkonnas Eesti õhuruumi. Kaitseministri sõnul oli droon siin väga lühikest aega ja liikus Venemaa suunas. Leedu kaitseväe staabiülem ütles, et lõpuks jõudis see Venemaale. Tõendatud selgitust, miks droon kursilt kõrvale kaldus, ei ole kellelgi.</p>
+<p>Leedu kohal püüdsid liitlaste hävitajad drooni kaks korda alla tulistada, kuid ei tabanud. Eesti kohal olid õhus Türgi hävitajad. Tulistamine ei olnud kaitseministri sõnul piisavalt ohutu: näiteks Vene piiri lähedal oleks tulnud lasta Venemaa territooriumile.</p>
+<p>Rekonstruktsioon järgib allikaid, mitte simulatsiooni reegleid. Teada on vaid üksikud kohad ja kellaajad. Nende vahel lendab droon kaardil sirgjooneliselt ja ühtlase kiirusega. See on lihtsustus. Allikatest ei selgu, kas hävitajad sellele droonile Eesti kohal lähenesid. Seetõttu lendavad hävitajad kaardil ootealal.</p>`
+      + box('Sisenemine Krabi piirkonnas pärast lendu üle Leedu ja Läti: kaitseminister, ERR 02.12.2026. Kellaaeg, lühike lend Eesti kohal, Türgi hävitajad ja põhjus, miks ei tulistatud: kaitseminister, ERR 11.11.2026. Teekond Leedus ja kaks tulistamiskatset: Leedu kaitseväe staabiülem ja kriisijuhtimiskeskuse juht (LRT, Šiaurės Rytai). Häired Leedus: Alkas.lt. Teekond ja häired Lätis: Läti relvajõud (Läti kaitseministeerium, Sargs.lv, LSM). Ohuteavitused Eestis: kaitsevägi (ERR, Lõuna-Eesti Postimees).',
+        'Teekonna täpne kulg, ka põige Poolasse, ja hävitajate ooteala asukoht. Eesti kohal on droonile valitud peaaegu kõige lühem tee, mille läbimiseks kulub umbes 10 minutit. Kiirus, umbes 180 km/h, on arvutuslik keskmine: Kaunases anti häire kell 1.29 ja Eesti piiril oli droon umbes kell 3.30. See klapib umbes kümne minuti täpsusega häirete aegadega Leedus ja Lätis ning sellega, et Läti teatel lahkus droon riigist umbes kell 3.20.'),
+    src: ['lvMod1111', 'sargs1111', 'lsm1111', 'err1202', 'err1111', 'errTeavitus1111', 'lpm1111', 'lrtNov11', 'siaureNov11', 'alkasNov11', 'd24Poola1211'] },
   { id: 'mai19', group: 'Rekonstruktsioon', label: '19. mai, Põltsamaa: droon tulistati alla', view: 'eesti', camera: { box: [24.6, 56.6, 28.6, 59.1], pitch: 20 }, speed: 60, start: 0,
     title: '19. mai, Põltsamaa',
     html: `<p>19. mail tulistas liitlaste hävitaja esimest korda Eesti kohal drooni alla. Kaitseväe teatel sisenes keskpäeva paiku Venemaa suunalt Kagu-Eestisse droon, tõenäoliselt Ukraina oma, ja liikus Kesk-Eesti poole. Kell 12.14 tabas seda Põltsamaast lõuna pool Rumeenia hävitaja F-16 rakett. Rusud kukkusid Põltsamaa valda Kablakülla ja keegi viga ei saanud. Selle kohta, kui kaugele elumajast need kukkusid, on allikates eri andmed: 30 meetrist sadade meetriteni.</p>
@@ -236,9 +236,9 @@ export const SCENARIOS = [
     title: 'Vaba läbimäng',
     html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, millest sõltub, kui sageli droonid teelt eksivad, on oletused ja simulatsiooni ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimängus on näha, kuidas mehhanismid koos toimivad.</p>`
-      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseministri postitus ja kaitseväe artikkel. Tulistamise piirangud: kaitseministri postitus. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest. Simulatsioonis peatab Venemaa õhutõrje neist keskmiselt umbes 70 protsenti.',
+      + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseväe artikkel ja kaitseminister, ERR 02.12.2026. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest. Simulatsioonis peatab Venemaa õhutõrje neist keskmiselt umbes 70 protsenti.',
         'Kõik tõenäosused ja suurused, mis on loetletud vahekaardil «Eeldused». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
-    src: ['herem', 'kv0412'] }
+    src: ['kv0412', 'errHoiatus', 'err1202'] }
 ];
 
 /** Statements of sources that a reconstruction shows at a fixed moment. */
@@ -255,13 +255,15 @@ const NOTES = {
   'lt2609-havitajad': 'Šiauliai lennubaasist tõusis häire peale õhku kaks Itaalia hävitajat Eurofighter. Nende teekond kaardil on oletus.',
   'lt2609-teavitus': 'Umbes kell 0.10 said Vilniuse maakonna ja veidi hiljem ka Kaunase maakonna elanikud teate tõenäolise õhuohu kohta. Teade tühistati kell 0.30.',
   'lt2609-rusud': 'Umbes kell 0.20 tabas drooni Pratkūnai küla juures hävitajalt lastud rakett. Rusudest leiti lõhkeaine, mis tehti kahjutuks.',
-  'nov11-havitajad': 'Türgi hävitajad olid Eesti kohal õhus enne, kui ükski droon Eesti õhuruumi sisenes. Ooteala asukoht kaardil on tinglik.',
-  'nov11-teavitus': 'Sel ööl anti ohuteavitus kaheksas maakonnas: Lääne-Virumaal, Ida-Virumaal, Jõgevamaal, Viljandimaal, Tartumaal, Valgamaal, Põlvamaal ja Võrumaal.',
-  'nov11-leedu': 'Druskininkai juures lendas droon Valgevenest Leetu. Alkas.lt andmetel anti seal häire kell 0.38.',
+  'nov11-havitajad': 'Türgi hävitajad olid Eesti kohal õhus juba enne, kui esimene droon Eesti õhuruumi sisenes.',
+  'nov11-teavitus': 'Kell 3.12 saatis kaitsevägi ohuteavituse: võimalik õhuoht Tartu-, Jõgeva-, Viljandi-, Valga-, Võru- ja Põlvamaal.',
+  'nov11-teavitus2': 'Kell 3.45 laiendas kaitsevägi ohuteavitust Lääne- ja Ida-Virumaale.',
+  'nov11-leedu': 'Druskininkai juures lendas droon Valgevenest Leetu. Seal anti häire kell 0.38.',
   'lt2507-piir': 'Droon ületas Valgevene ja Leedu piiri. Piiriületuse koht kaardil on oletus.',
   'lt2507-vilnius': 'Umbes kell 5 kuulsid Vilniuse elanikud madalalt lendava drooni heli.',
   'lt2507-leid': 'Droon kukkus Gaižiūnai harjutusväljale. Rusud leiti 1. augustil. Droonis oli umbes kaks kilo lõhkeainet, mis ei plahvatanud.',
-  'nov11-poola': 'Droon põikas korraks Poolasse, muutis järsult suunda ja lendas Leetu tagasi.', 'nov11-birzai': 'Liitlaste hävitaja lasi drooni pihta raketi, mis ei tabanud. Raketi rusud leiti Biržai rajoonist.'
+  'nov11-poola': 'Leedu kaitseväe staabiülema sõnul põikas droon korraks Poolasse, muutis järsult suunda ja lendas Leetu tagasi. Poola sõjavägi seda ei kinnitanud.', 'nov11-birzai': 'Liitlaste hävitaja lasi drooni pihta raketi, mis ei tabanud. Raketi rusud leiti Biržai rajoonist. Laskmise kellaaega allikates ei ole.',
+  'nov11-lati': 'Droon jõudis Leedust Lätti. Selle drooni tõttu anti seal esimene häire kell 2.24. Läti relvajõudude teatel jälgisid NATO hävitajad drooni ka seal, kuid tulistamiseks ei olnud sobivaid tingimusi.'
 };
 
 const REASON = {

@@ -280,7 +280,7 @@ export const ABROAD = [
     "result": "crash",
     "text": "Droon tabas elektrijaama korstnat.",
     "src": [
-      "herem",
+      "mil2503",
       "wBalt"
     ]
   },
@@ -316,7 +316,8 @@ export const ABROAD = [
     "result": "crash",
     "text": "Kaks drooni kukkusid alla: üks põllule Kastre vallas, teine Peipsi järve.",
     "src": [
-      "herem",
+      "errArold",
+      "err1202",
       "pm3103"
     ]
   },
@@ -389,7 +390,7 @@ export const ABROAD = [
     "result": "shot",
     "text": "Balti õhuturbes osalev Rumeenia F-16 tulistas drooni alla. See juhtus Eesti kohal esimest korda.",
     "src": [
-      "herem",
+      "mil1905",
       "err1905"
     ]
   },
@@ -439,9 +440,9 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kohalik elanik leidis 10. juunil heinamaalt peibutusdrooni, milles oli viis kilo lõhkeainet. Radarilt oli droon kadunud 3. juunil.",
+    "text": "Kohalik elanik leidis 10. juunil heinamaalt peibutusdrooni, milles oli viis kilo lõhkeainet. See võib olla sama droon, mille kaitseväe radarid tuvastasid 3. juunil.",
     "src": [
-      "herem",
+      "kk569",
       "tv3"
     ]
   },
@@ -632,11 +633,12 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda.",
     "src": [
-      "herem",
+      "lvMod1111",
+      "err1202",
       "err1111",
-      "wList"
+      "lrtNov11"
     ]
   },
   {
@@ -1069,7 +1071,8 @@ export const ABROAD = [
     "result": "pass",
     "text": "Droonid rikkusid õhupiiri lühikest aega Peipsi järve piirkonnas. Samal päeval rünnati Ust-Luga sadamat.",
     "src": [
-      "herem"
+      "err1202",
+      "upUL"
     ]
   },
   {
@@ -1086,7 +1089,7 @@ export const ABROAD = [
     "result": "pass",
     "text": "Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas.",
     "src": [
-      "herem"
+      "err1202"
     ]
   },
   {

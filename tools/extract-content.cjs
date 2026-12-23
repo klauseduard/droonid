@@ -11,8 +11,8 @@ let a = html.indexOf('var EV = ['), b = html.indexOf('];', a);
 const EV = eval(html.slice(a + 9, b + 1));
 // Sources per incident. The page cites sources per section; this table assigns them to incidents.
 const srcOf = {
-  '25.03': ['herem', 'lsm'], '27.03': ['herem'], '31.03': ['herem', 'err3103', 'errArold', 'pm3103'], '19.05': ['herem', 'err1905'],
-  '03.06': ['herem', 'tv3', 'vt'], '18.07': ['herem'], '24.08': ['herem', 'errAakre', 'errAakre2'], '11.11': ['herem', 'err1111']
+  '25.03': ['mil2503', 'valitsus2503', 'lsm'], '27.03': ['err1202', 'upUL'], '31.03': ['errArold', 'err1202', 'err3103', 'pm3103'], '19.05': ['mil1905', 'err1202', 'err1905'],
+  '03.06': ['kk569', 'err1202', 'tv3', 'vt'], '18.07': ['err1202'], '24.08': ['herem', 'errAakre', 'errAakre2'], '11.11': ['lvMod1111', 'err1202', 'err1111']
 };
 // The page puts the Narva Bay pin at 27.80° E 59.56° N, which lies outside the boundary of Estonia in OpenStreetMap.
 // The place is symbolic in both cases; the pin moves 7 km to the south-east so that it sits inside the airspace.
@@ -106,6 +106,10 @@ const STYLE = [
   ["kuid kuuleb mõne kilomeetri kaugusele", "kuid kuuleb ainult mõne kilomeetri kaugusele"],
   ["seega vajab ta teiselt sensorilt suunda", "seega peab mõni teine sensor näitama kaamerale suunda"],
   ["<p>Kaitseministri sõnul parandab olukorda lähiajal täiendavate sensorite kasutuselevõtt: täiendavate radarite ja akustiliste sensorite hankimine ning rakendamine parandab seda märkimisväärselt. Ta lisab, et samal põhjusel on näiteks Lätil juba praegu veidi parem olukorrateadlikkus.</p>", "<p>Kaitseministri sõnul paraneb olukord lähiajal märkimisväärselt, kui hangitakse ja võetakse kasutusele lisaradareid ja akustilisi sensoreid. Samal põhjusel olevat näiteks Lätil juba praegu veidi parem olukorrateadlikkus ehk pilt sellest, mis õhus toimub.</p>"],
+  ["Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt. Plaani küla elanik leidis drooni heina niites 10. juunil.", "Plaani küla elanik leidis 10. juunil heina niites drooni. Toonase kaitseministri sõnul võib see olla sama droon, mille kaitseväe radarid tuvastasid 3. juuni varahommikul."],
+  ["<p>3. juunil 2026 märkas õhuväe radar Eesti õhuruumi sisenenud drooni, mis seejärel radarilt kadus. Droon oli kukkunud Rõuge valda Plaani külla heinamaale, kuid seda ei teatud. Kohalik elanik leidis selle nädal hiljem heina niites. Kaitsepolitsei sõnul", "<p>2026. aasta 3. juuni varahommikul märkasid kaitseväe radarid Eesti õhuruumis võimalikku drooni, kuid siis jälg kadus. Politseipatrullid ei leidnud kohapealt midagi. Nädal hiljem leidis kohalik elanik Rõuge vallas Plaani külas heina niites alla kukkunud drooni. Toonase kaitseministri sõnul võib see olla sama droon. Kaitsepolitsei sõnul"],
+  ["Avalike allikate järgi kukkus see droon 24. augustil 2025.</p>", "Avalike allikate järgi kukkus see droon 24. augustil 2025.</p>\\n<p>Kaitseväe teatel ei antud teavitust ka ööl vastu 25. märtsi 2026. Ministri nimetatud kolme korra hulgas seda ööd ei ole. Kella 2 ja 3 paiku läbis mitu tundmatut drooni Soome lahe kohal Eesti õhuruumi kirdenurga. Inimesi need ei ohustanud ja teavitus otsustati andmata jätta. Kell 3.43 tabas Auvere elektrijaama korstnat droon, mis oli üle Narva jõe Eestisse jõudnud vaid mõni minut varem, ja teavitust ei jõutud anda.</p>"],
+  ["Kaitseministri sõnul on avalikkust alati teavitatud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest.", "Kaitseministri sõnul on avalikkusele alati teada antud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest."]
 ];
 const styleUsed = new Set();
 // The same for the incidents abroad and for the drone types (style pass, section 6, 22.12.2026). Each has a table of its
@@ -132,6 +136,8 @@ const STYLE_ABROAD = [
   ["\"Kaks drooni kukkus alla. ", "\"Kaks drooni kukkusid alla. "],
   ["Kaks drooni kukkus alla: üks põllule", "Kaks drooni kukkusid alla: üks põllule"],
   ["Itaalia Eurofighter tulistas alla Venemaalt tulnud drooni. Arvatavasti oli see Ukraina droon.", "Itaalia Eurofighter tulistas alla Valgevenest tulnud drooni. Läti relvajõudude teatel oli see Ukraina droon."],
+  ["Radarilt oli droon kadunud 3. juunil.", "See võib olla sama droon, mille kaitseväe radarid tuvastasid 3. juunil."],
+  ["Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.", "Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda."]
 ];
 const STYLE_TYPES = [
   ["Sõna «droon» katab väga erinevaid lennuvahendeid.", "Droonideks nimetatakse väga erinevaid lennuvahendeid."],
@@ -157,7 +163,7 @@ export const ALERT_GUIDE = ${restyle(js(guide))};
 
 export const ALERT_RECORD = ${restyle(js(record))};
 
-export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 'errCB1105'];
+export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus', 'errCB1105', 'mil2503'];
 `);
 
 // --- Russia's accusation and the answers to it ---
@@ -203,7 +209,7 @@ export const ALERT_SRC = ['kv0412', 'herem', 'pm3103', 'err3103', 'errHoiatus', 
     v07.when = '08.04'; v07.date = '2026-04-08';
     v07.text = 'Läti välisministeerium ütleb uurivale väljaandele Re:Baltica, et ei ole Venemaalt midagi saanud.';
   }
-  const CLAIM_OWN = { v01: ['wBalt', 'herem'], v02: ['reb'], v03: ['reb'], v04: ['reb', 'meduzaProp'], v05: ['vm2703', 'vmBalt'], v06: ['rtviZakharova', 'reb'], v07: ['reb'], v08: ['vmBalt'], v09: ['errAbi'],
+  const CLAIM_OWN = { v01: ['mil2503', 'wBalt'], v02: ['reb'], v03: ['reb'], v04: ['reb', 'meduzaProp'], v05: ['vm2703', 'vmBalt'], v06: ['rtviZakharova', 'reb'], v07: ['reb'], v08: ['vmBalt'], v09: ['errAbi'],
     v10: ['errUA'], v11: ['errNoot', 'errNoot2'], v12: ['errVene'], v13: ['errRK'], v14: ['kv0412'] };
   for (const c of claims) if (CLAIM_OWN[c.id]) c.src = CLAIM_OWN[c.id];
   if (!/Ust-Luga ja Primorski/.test(claims[0].text) || !/ühisavalduses/.test(claims[7].text) || !/vabandust/.test(claims[9].text)) throw new Error('the accusation timeline changed; check CLAIM_OWN');
@@ -247,7 +253,7 @@ export const CLAIM_CHECK = ${restyle(js(check))};
 
 export const CLAIM_CAUTION = ${restyle(js(caution))};
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'herem', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt'];
 `);
 }
 
@@ -288,7 +294,7 @@ export const TYPES = ${restyle(js(cards), STYLE_TYPES)};
 
 export const TYPES_NOTE = ${restyle(js(caption(figs[0])), STYLE_TYPES)};
 
-export const TYPES_SRC = ${js([...srcOf(figs[0]), 'whSting', 'whHome', 'fpSite', 'hurGeran1', 'milHUR', 'dikenOrlan', 'tgOrlan', 'hotnewsOrlan2'])};
+export const TYPES_SRC = ${js([...srcOf(figs[0]), 'whSting', 'whHome', 'fpSite', 'hurGeran1', 'milHUR', 'dikenOrlan', 'tgOrlan', 'hotnewsOrlan2', 'err1202', 'herem'])};
 
 /** Top views at one scale: 1 m = 44 px of the drawing. */
 export const SIZES_SVG = ${js(sizes)};
@@ -312,6 +318,7 @@ export const TYPES_MORE = ${restyle(js(more), STYLE_TYPES)};
     return { html: body.replace(/<p class="x-src"[\s\S]*?<\/p>/, '').replace(/<\/div>\s*$/, '').replace(/\n\s+/g, '\n').trim(), src };
   };
   const sensors = grab('millega veel droone avastatakse'), rouge = grab('Rõuge droon kui näide katkevast radarijäljest');
+  rouge.src = ['kk569', 'tv3', 'vt'];
   const m = html.slice(sec0).match(/<p>(Kaitseministri sõnul parandab olukorda[\s\S]*?)<\/p>/);
   if (!m) throw new Error('the paragraph on additional sensors was not found');
   fs.writeFileSync(path.join(ROOT, 'src/content/sensors.js'),
@@ -620,6 +627,16 @@ Object.assign(SRC.wBalt, { s: "Ingliskeelne Vikipeedia: droonijuhtumid Balti rii
 Object.assign(SRC.wList, { s: "Ingliskeelne Vikipeedia: õhuruumi rikkumiste loend", t: "Vikipeedia (inglise keeles): Violations of non-combatant airspace during the Russo-Ukrainian war (loend õhuruumi rikkumistest riikides, mis ise ei sõdi, vaadatud 01.12.2026)" });
 Object.assign(SRC.fp1, { s: "Ingliskeelne Vikipeedia: FP-1", t: "Vikipeedia (inglise keeles): Fire Point FP-1" });
 Object.assign(SRC.gerbera, { s: "Ingliskeelne Vikipeedia: Gerbera", t: "Vikipeedia (inglise keeles): Gerbera (drone)" });
+// Official sources for what rested on the minister's post, and the night of 11 November (23.12.2026).
+SRC.steno2511 = { s: 'Riigikogu stenogramm, 25.11.2026', t: 'Riigikogu stenogramm, 25.11.2026: infotund, «Ukraina droonid Eesti õhuruumis» (kaitseminister Martin Heremi vastused)', u: 'https://stenogrammid.riigikogu.ee/et/202611251200' };
+SRC.kk569 = { s: 'Kaitseminister, 10.07.2026', t: 'Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026', u: 'https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download' };
+SRC.mil2503 = { s: 'Kaitsevägi, 25.03.2026', t: 'Kaitsevägi, 25.03.2026: Täpsustused ohuteavitussüsteemi rakendamisest', u: 'https://mil.ee/uudised/tapsustused-ohuteavitussusteemi-rakendamisest/' };
+SRC.errTeavitus1111 = { s: 'ERR, 11.11.2026 (ohuteavitused)', t: 'ERR, 11.11.2026: Riik ja sidefirmad eitavad mobiilside katkestamist öise õhuohuteate ajal', u: 'https://www.err.ee/1610192710/riik-ja-sidefirmad-eitavad-mobiilside-katkestamist-oise-ohuohuteate-ajal' };
+SRC.lpm1111 = { s: 'Lõuna-Eesti Postimees, 11.11.2026', t: 'Lõuna-Eesti Postimees, 11.11.2026: Kaheksa maakonda said droonihoiatuse', u: 'https://lounapostimees.postimees.ee/8581115/kaheksa-maakonda-said-droonihoiatuse' };
+SRC.lvMod1111 = { s: 'Läti kaitseministeerium, 11.11.2026', t: 'Läti kaitseministeerium, 11.11.2026: Naktī uz 11. novembri Latvijas gaisa telpā ielidojuši trīs bezpilota lidaparāti (läti keeles)', u: 'https://www.mod.gov.lv/lv/zinas/nakti-uz-11-novembri-latvijas-gaisa-telpa-ielidojusi-tris-bezpilota-lidaparati' };
+SRC.sargs1111 = { s: 'Sargs.lv, 11.11.2026', t: 'Sargs.lv, 11.11.2026: Naktī Latvijas gaisa telpā ielidojuši trīs gaisa mērķi, viens šķērsojis valsti no Lietuvas līdz Igaunijai (läti keeles)', u: 'https://www.sargs.lv/lv/latvija/2026-11-11/nakti-latvijas-gaisa-telpa-ielidojusi-tris-gaisa-merki-viens-skersojis-valsti-no' };
+SRC.lsm1111 = { s: 'LSM, 11.11.2026', t: 'LSM, 11.11.2026: Atcelti brīdinājumi saistībā ar gaisa telpas apdraudējumu – trīs droni pametuši Latvijas gaisa telpu (läti keeles)', u: 'https://www.lsm.lv/raksts/zinas/latvija/10.11.2026-atcelti-bridinajumi-saistiba-ar-gaisa-telpas-apdraudejumu-tris-droni-pametusi-latvijas-gaisa-telpu-precizets.a671411/' };
+SRC.d24Poola1211 = { s: 'Defence24, 12.11.2026', t: 'Defence24, 12.11.2026: Dron naruszył polską przestrzeń powietrzną? Sprzeczne głosy z Polski i Litwy (poola keeles)', u: 'https://defence24.pl/polityka-obronna/dron-naruszyl-polska-przestrzen-powietrzna-sprzeczne-glosy-z-polski-i-litwy' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
@@ -989,6 +1006,12 @@ export function sourceShort(key) {
 }
 `);
 for (const m of abroad) for (const k of m.src) if (!SRC[k]) throw new Error('unknown source ' + k + ' in ' + m.id);
+// State sources first, and ERR of 02.12.2026 instead of the minister's post that it quotes (23.12.2026).
+for (const [id, src] of Object.entries({ a16: ['mil2503', 'wBalt'], a18: ['errArold', 'err1202', 'pm3103'], a22: ['mil1905', 'err1905'], a25: ['kk569', 'tv3'], a36: ['lvMod1111', 'err1202', 'err1111', 'lrtNov11'], c01: ['err1202', 'upUL'], c02: ['err1202'] })) {
+  const e = abroad.find((x) => x.id === id);
+  if (!e) throw new Error('no incident ' + id);
+  e.src = src;
+}
 fs.writeFileSync(path.join(ROOT, 'src/content/abroad.js'),
 `// Drone incidents in countries that are not at war, 2022–2026: a selection from public sources, not a complete list.
 // Copied from reference/page.html (the list INC) by tools/extract-content.cjs.

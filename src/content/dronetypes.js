@@ -70,7 +70,9 @@ export const TYPES_SRC = [
   "milHUR",
   "dikenOrlan",
   "tgOrlan",
-  "hotnewsOrlan2"
+  "hotnewsOrlan2",
+  "err1202",
+  "herem"
 ];
 
 /** Top views at one scale: 1 m = 44 px of the drawing. */

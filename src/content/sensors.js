@@ -11,8 +11,9 @@ export const SENSORS = {
 };
 
 export const ROUGE_TRACK = {
-  "html": "<p>3. juunil 2026 märkas õhuväe radar Eesti õhuruumi sisenenud drooni, mis seejärel radarilt kadus. Droon oli kukkunud Rõuge valda Plaani külla heinamaale, kuid seda ei teatud. Kohalik elanik leidis selle nädal hiljem heina niites. Kaitsepolitsei sõnul oli tegu Ukraina peibutusdrooniga, mille küljest leidsid demineerijad viis kilo lõhkeainet.</p>",
+  "html": "<p>2026. aasta 3. juuni varahommikul märkasid kaitseväe radarid Eesti õhuruumis võimalikku drooni, kuid siis jälg kadus. Politseipatrullid ei leidnud kohapealt midagi. Nädal hiljem leidis kohalik elanik Rõuge vallas Plaani külas heina niites alla kukkunud drooni. Toonase kaitseministri sõnul võib see olla sama droon. Kaitsepolitsei sõnul oli tegu Ukraina peibutusdrooniga, mille küljest leidsid demineerijad viis kilo lõhkeainet.</p>",
   "src": [
+    "kk569",
     "tv3",
     "vt"
   ]

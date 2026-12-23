@@ -141,8 +141,8 @@ export const DEMOS = {
  *   Wikipedia, citing ERR 11.11.2026  threat alerts in eight Estonian counties that night
  * No source read for this model reports that the drone crashed, and none says that fighters approached it over Estonia.
  *
- * The speed is computed: about 360 km of this path lie between Kaunas (about 01:30) and the Estonian border (about
- * 03:30), so 180 km/h on average. With that the drone passes the towns of Lithuania and the municipalities of Latvia
+ * The speed is computed: about 375 km of this path lie between Kaunas (about 01:30) and the Estonian border (about
+ * 03:30), so about 185 km/h on average; 180 is used. With that the drone passes the towns of Lithuania and the municipalities of Latvia
  * within about ten minutes of the alert there, and crosses into Latvia at about 02:28. Until 23.12.2026 the speed was
  * 400 km/h, chosen to make the stay in Estonia short; it put the drone over Kaunas after the end of the alert.
  * Šiaurės Rytai writes that the drone reached Latvia after 03:00; that is the time of the alerts in Cēsis, Smiltene
@@ -155,12 +155,14 @@ export const DEMOS = {
  */
 export const NOV11_PATH = [[24.15, 53.5], [23.97, 54.02], [23.4, 54.14], [23.35, 54.56], [23.9, 54.9], [24.36, 55.73], [24.4, 56.06], [24.75, 56.2],
   [25.6, 56.5], [25.95, 56.88], [26.05, 57.12], [26.45, 57.36], [26.82, 57.52], [26.9, 57.64], [27.39, 57.62], [27.65, 57.62]];
+const NOV11_LV = [25.17, 56.348];   // where the path crosses from Lithuania into Latvia
 const NOV11_KMH = 180;
 const NOV11_COUNTIES = ['Lääne-Virumaa', 'Ida-Virumaa', 'Jõgevamaa', 'Viljandimaa', 'Tartumaa', 'Valgamaa', 'Põlvamaa', 'Võrumaa'];
 
 export function nov11Scenario() {
   const path = NOV11_PATH;
   const at = (vertex) => Math.round(lineLengthKm(path.slice(0, vertex + 1)) / NOV11_KMH * 3600 / 10) * 10;
+  const intoLatvia = at(7) + Math.round(lineLengthKm([path[7], NOV11_LV]) / NOV11_KMH * 3600 / 10) * 10;
   const inEstonia = at(13);   // 03:30, the vertex just inside the border at Krabi; the alerts are counted from it
   return {
     id: 'nov11', kind: 'reconstruction', seed: 11, zones: [], bounds: [20, 52.5, 33, 61],
@@ -175,6 +177,7 @@ export function nov11Scenario() {
         { t: at(1), key: 'nov11-leedu', p: path[1] },
         { t: at(2), key: 'nov11-poola', p: path[2] },
         { t: at(7), key: 'nov11-birzai', p: path[7], icon: 'miss' },
+        { t: intoLatvia, key: 'nov11-lati', p: NOV11_LV },
         { t: inEstonia - 18 * 60, key: 'nov11-teavitus' },
         { t: inEstonia + 15 * 60, key: 'nov11-teavitus2' }
       ]

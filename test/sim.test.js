@@ -73,7 +73,7 @@ test('11 November: a script of sourced facts, with nothing computed by the rules
   for (const type of ['detected', 'track-lost', 'alert', 'scramble', 'airborne', 'intercept', 'no-fire', 'fire-missed', 'shot-down', 'crash']) {
     assert.ok(!types(r).includes(type), 'no computed event: ' + type);
   }
-  assert.deepEqual(r.events.filter((e) => e.type === 'note').map((e) => e.key), ['nov11-havitajad', 'nov11-leedu', 'nov11-poola', 'nov11-birzai', 'nov11-teavitus', 'nov11-teavitus2']);
+  assert.deepEqual(r.events.filter((e) => e.type === 'note').map((e) => e.key), ['nov11-havitajad', 'nov11-leedu', 'nov11-poola', 'nov11-birzai', 'nov11-lati', 'nov11-teavitus', 'nov11-teavitus2']);
   // the Defence Forces sent the alerts in two steps, 18 minutes before and 15 minutes after the entry (03:12 and 03:45)
   const alertsAt = (min) => r.frames.findLast((f) => f.t <= enter.t + min * 60).alerts.length;
   assert.deepEqual([alertsAt(-60), alertsAt(-10), alertsAt(10), r.frames.at(-1).alerts.length], [0, 6, 6, 8], 'six counties, then all eight');

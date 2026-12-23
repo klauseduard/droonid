@@ -81,4 +81,4 @@ export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Ven
 export const GULF_COUNT = `<h3>Kui palju droone</h3>
 <p>Kaitseminister kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu kohta andmeid ei leitud. Yle andmetel väitis Leningradi oblasti kuberner Drozdenko, et 2026. aasta algusest on oblasti kohal alla tulistatud 1761 drooni. Ta nimetas ka üksikute ööde arve, näiteks 150 drooni ööl vastu 11. novembrit. Mitu drooni sihtmärki tabas, seda ta ei öelnud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
-export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'herem', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512'];
+export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'err1202', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512'];
