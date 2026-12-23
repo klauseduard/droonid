@@ -121,7 +121,9 @@ const STYLE = [
   ["Kaitseminister ütleb riigikogus", "Kaitseminister Martin Herem ütleb riigikogus"],
   ["Kaitseministri andmetel on tuhandetest droonidest", "Kaitseminister Martin Heremi andmetel on tuhandetest droonidest"],
   ["Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega", "Kaitseminister Martin Heremi sõnul oli droon Eesti õhuruumis väga lühikest aega"],
-  ["Kaitseministri sõnul paraneb olukord lähiajal", "Kaitseminister Martin Heremi sõnul paraneb olukord lähiajal"]
+  ["Kaitseministri sõnul paraneb olukord lähiajal", "Kaitseminister Martin Heremi sõnul paraneb olukord lähiajal"],
+  ["Venemaa elektroonilist segamist, kuid segatud droon ei ole sama mis juhitud droon.", "Venemaa elektroonilist sõjapidamist, kuid eksitatud droon ei ole sama mis juhitud droon."],
+  ["mille Venemaa segamine kursilt kõrvale viis.", "mille viis kursilt kõrvale Venemaa GPS-segamine ja muu elektrooniline võitlus."]
 ];
 const styleUsed = new Set();
 // The same for the incidents abroad and for the drone types (style pass, section 6, 22.12.2026). Each has a table of its
@@ -175,7 +177,8 @@ const STYLE_ABROAD = [
   ["Vene droon lendas läbi Moldova ja Rumeenia õhuruumi ning kukkus Moldovas põllule.", "Droon tuli Ukraina poolt Moldovasse, lendas Rumeeniasse ja sealt tagasi ning kukkus Mihăileni küla lähedal alla ja plahvatas. Viga ei saanud keegi. Moldova politsei teatel oli droonil lõhkelaeng ja reaktiivmootor ning selle osad sarnanesid Geran-tüüpi drooni omadega. Politsei ega kaitseministeerium ei öelnud otse, kelle droon see oli."],
   ["Droon lendas mitu tundi Rumeenia sisemaa kohal ja kukkus elumaja õuele.", "Droon kukkus elumaja õuele Puiești külas, üle 50 km kaugusel riigipiirist. Viga ei saanud keegi. Rumeenia kaitseminister nimetas seda Vene drooniks ja ütles, et esialgse hinnangu järgi lõhkeainet selles ei olnud. Tema sõnul oli see tõenäoliselt sama droon, mida hävitajad olid hommikul jälitanud, kuid mitte alla tulistanud."],
   ["Nii Ukraina kui ka Venemaa eitasid seotust ja avalikult ei ole teada, kelle droon see oli.", "Nii Ukraina kui ka Venemaa eitasid seotust. Horvaatia on uurimise andmed salastanud ja avalikkus ei tea, kelle droon see oli."],
-  ["mis sattusid Lätti Venemaa elektroonilise võitluse mõjul.", "mis sattusid Venemaa elektroonilise sõjategevuse mõjul Lätti."]
+  ["mis sattusid Lätti Venemaa elektroonilise võitluse mõjul.", "mis sattusid Venemaa elektroonilise sõjategevuse mõjul Lätti."],
+  ["mille Venemaa segamine kursilt kõrvale viis.", "mille viis kursilt kõrvale Venemaa GPS-segamine ja muu elektrooniline võitlus."]
 ];
 const STYLE_TYPES = [
   ["Sõna «droon» katab väga erinevaid lennuvahendeid.", "Droonideks nimetatakse väga erinevaid lennuvahendeid."],
