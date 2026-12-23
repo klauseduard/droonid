@@ -278,7 +278,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Droon tabas elektrijaama korstnat.",
+    "text": "Droon tabas elektrijaama korstent.",
     "src": [
       "mil2503",
       "wBalt"
@@ -633,7 +633,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseminister Martin Heremi sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda.",
     "src": [
       "lvMod1111",
       "err1202",

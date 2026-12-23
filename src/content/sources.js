@@ -3,7 +3,7 @@
 
 export const SOURCES = {
   "herem": {
-    "s": "Kaitseministri postitus",
+    "s": "Kaitseminister Martin Heremi postitus",
     "t": "Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026",
     "u": "https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539"
   },
@@ -815,8 +815,8 @@ export const SOURCES = {
     "u": "https://stenogrammid.riigikogu.ee/et/202611251200"
   },
   "kk569": {
-    "s": "Kaitseminister, 10.07.2026",
-    "t": "Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026",
+    "s": "Kaitseminister Hanno Pevkur, 10.07.2026",
+    "t": "Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026",
     "u": "https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download"
   },
   "mil2503": {
@@ -1025,8 +1025,8 @@ export const SOURCES = {
     "u": "https://api.riigikogu.ee/api/files/82d0f035-7dfd-4d2b-b5ee-14103677cd98/download"
   },
   "kk538": {
-    "s": "Kaitseminister, 19.05.2026",
-    "t": "Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026",
+    "s": "Kaitseminister Hanno Pevkur, 19.05.2026",
+    "t": "Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026",
     "u": "https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download"
   },
   "errPevkur1905": {

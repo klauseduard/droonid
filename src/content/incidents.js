@@ -41,7 +41,7 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>25.03 Auvere.</b> Droon tabas Auvere elektrijaama korstnat. <span class=\"x-tag\">Taust</span> Jaam asub umbes kahe kilomeetri kaugusel Venemaa piirist. Vigastatuid ei olnud ja jaama töö ei katkenud. Samal ööl kukkus Ukraina droon alla ka Lätis.",
+    "note": "<b>25.03 Auvere.</b> Droon tabas Auvere elektrijaama korstent. <span class=\"x-tag\">Taust</span> Jaam asub umbes kahe kilomeetri kaugusel Venemaa piirist. Vigastatuid ei olnud ja jaama töö ei katkenud. Samal ööl kukkus Ukraina droon alla ka Lätis.",
     "src": [
       "mil2503",
       "valitsus2503",
@@ -159,7 +159,7 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>03.06 Rõuge piirkond.</b> Üks droon kukkus Rõuge piirkonda. <span class=\"x-tag\">Taust</span> Kaitsepolitsei sõnul oli see Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet. Plaani küla elanik leidis 10. juunil heina niites drooni. Toonase kaitseministri sõnul võib see olla sama droon, mille kaitseväe radarid tuvastasid 3. juuni varahommikul.",
+    "note": "<b>03.06 Rõuge piirkond.</b> Üks droon kukkus Rõuge piirkonda. <span class=\"x-tag\">Taust</span> Kaitsepolitsei sõnul oli see Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet. Plaani küla elanik leidis 10. juunil heina niites drooni. Toonase kaitseministri Hanno Pevkuri sõnul võib see olla sama droon, mille kaitseväe radarid tuvastasid 3. juuni varahommikul.",
     "src": [
       "kk569",
       "err1202",
@@ -223,7 +223,7 @@ export const INCIDENTS = [
         "land": true
       }
     ],
-    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
+    "note": "<b>11.11 Krabi.</b> Droon sisenes Eesti õhuruumi Krabi piirkonnast, olles enne lennanud üle Leedu ja Läti. Selle kohta, miks droon kursilt kõrvale kaldus, ei ole kellelgi tõendatud selgitust. <span class=\"x-tag\">Taust</span> Kaitseminister Martin Heremi sõnul oli droon Eesti õhuruumis väga lühikest aega ja liikus Venemaa suunas. Samal ööl rünnati Ust-Luga sadamat.",
     "src": [
       "lvMod1111",
       "err1202",

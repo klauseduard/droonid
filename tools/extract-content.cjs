@@ -109,7 +109,19 @@ const STYLE = [
   ["Õhuväe radar nägi drooni 3. juunil, seejärel kadus see radarilt. Plaani küla elanik leidis drooni heina niites 10. juunil.", "Plaani küla elanik leidis 10. juunil heina niites drooni. Toonase kaitseministri sõnul võib see olla sama droon, mille kaitseväe radarid tuvastasid 3. juuni varahommikul."],
   ["<p>3. juunil 2026 märkas õhuväe radar Eesti õhuruumi sisenenud drooni, mis seejärel radarilt kadus. Droon oli kukkunud Rõuge valda Plaani külla heinamaale, kuid seda ei teatud. Kohalik elanik leidis selle nädal hiljem heina niites. Kaitsepolitsei sõnul", "<p>2026. aasta 3. juuni varahommikul märkasid kaitseväe radarid Eesti õhuruumis võimalikku drooni, kuid siis jälg kadus. Politseipatrullid ei leidnud kohapealt midagi. Nädal hiljem leidis kohalik elanik Rõuge vallas Plaani külas heina niites alla kukkunud drooni. Toonase kaitseministri sõnul võib see olla sama droon. Kaitsepolitsei sõnul"],
   ["Avalike allikate järgi kukkus see droon 24. augustil 2025.</p>", "Avalike allikate järgi kukkus see droon 24. augustil 2025.</p>\\n<p>Kaitseväe teatel ei antud teavitust ka ööl vastu 25. märtsi 2026. Ministri nimetatud kolme korra hulgas seda ööd ei ole. Kella 2 ja 3 paiku läbis mitu tundmatut drooni Soome lahe kohal Eesti õhuruumi kirdenurga. Inimesi need ei ohustanud ja teavitus otsustati andmata jätta. Kell 3.43 tabas Auvere elektrijaama korstnat droon, mis oli üle Narva jõe Eestisse jõudnud vaid mõni minut varem, ja teavitust ei jõutud anda.</p>"],
-  ["Kaitseministri sõnul on avalikkust alati teavitatud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest.", "Kaitseministri sõnul on avalikkusele alati teada antud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest."]
+  ["Kaitseministri sõnul on avalikkust alati teavitatud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest.", "Kaitseministri sõnul on avalikkusele alati teada antud kõigist teadaolevatest Eesti õhuruumi sattunud Ukraina droonidest."],
+  ["2026. Ministri nimetatud kolme korra hulgas seda ööd ei ole. Kella 2 ja 3 paiku", "2026. Kella 2 ja 3 paiku"],
+  ["Kaitseministri sõnul jäi teavitus andmata kolmel korral.", "Kaitseminister Martin Heremi sõnul jäi teavitus andmata kolmel korral."],
+  ["Novembris ütles kaitseminister, et hoiatused", "Novembris ütles kaitseminister Martin Herem, et hoiatused"],
+  ["Auvere elektrijaama korstnat droon, mis", "Auvere elektrijaama korstent droon, mis"],
+  ["Droon tabas Auvere elektrijaama korstnat.", "Droon tabas Auvere elektrijaama korstent."],
+  ["tabab üks neist Auvere elektrijaama korstnat.", "tabab üks neist Auvere elektrijaama korstent."],
+  ["Toonase kaitseministri sõnul võib see olla sama droon, mille", "Toonase kaitseministri Hanno Pevkuri sõnul võib see olla sama droon, mille"],
+  ["Toonase kaitseministri sõnul võib see olla sama droon. Kaitsepolitsei", "Toonase kaitseministri Hanno Pevkuri sõnul võib see olla sama droon. Kaitsepolitsei"],
+  ["Kaitseminister ütleb riigikogus", "Kaitseminister Martin Herem ütleb riigikogus"],
+  ["Kaitseministri andmetel on tuhandetest droonidest", "Kaitseminister Martin Heremi andmetel on tuhandetest droonidest"],
+  ["Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega", "Kaitseminister Martin Heremi sõnul oli droon Eesti õhuruumis väga lühikest aega"],
+  ["Kaitseministri sõnul paraneb olukord lähiajal", "Kaitseminister Martin Heremi sõnul paraneb olukord lähiajal"]
 ];
 const styleUsed = new Set();
 // The same for the incidents abroad and for the drone types (style pass, section 6, 22.12.2026). Each has a table of its
@@ -137,7 +149,9 @@ const STYLE_ABROAD = [
   ["Kaks drooni kukkus alla: üks põllule", "Kaks drooni kukkusid alla: üks põllule"],
   ["Itaalia Eurofighter tulistas alla Venemaalt tulnud drooni. Arvatavasti oli see Ukraina droon.", "Itaalia Eurofighter tulistas alla Valgevenest tulnud drooni. Läti relvajõudude teatel oli see Ukraina droon."],
   ["Radarilt oli droon kadunud 3. juunil.", "See võib olla sama droon, mille kaitseväe radarid tuvastasid 3. juunil."],
-  ["Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.", "Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda."]
+  ["Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.", "Leedu kohal lasi liitlaste hävitaja drooni pihta raketi, kuid see läks mööda."],
+  ["Droon tabas elektrijaama korstnat.", "Droon tabas elektrijaama korstent."],
+  ["Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid", "Kaitseminister Martin Heremi sõnul kuulusid Eesti õhuruumi sisenenud droonid"]
 ];
 const STYLE_TYPES = [
   ["Sõna «droon» katab väga erinevaid lennuvahendeid.", "Droonideks nimetatakse väga erinevaid lennuvahendeid."],
@@ -153,6 +167,9 @@ const STYLE_TYPES = [
   ["Ukraina Sting: kuni 315 km/h, umbes 2000 kuni 2500 dollarit.", "Ukraina Sting: tootja nimetab suurimaks kiiruseks ühel veebilehel 280, teisel 340 km/h; hind on umbes 2000 kuni 2500 dollarit."],
   ["Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.", "Lennukaugus on mudeliti umbes 900 kuni 3400 km ja lõhkepea kaalub 15 kuni 90 kg. Aeglasemad lendavad umbes 140, kiiremad üle 185 km/h."],
   ["Venemaa Geran-2 ehk Shahed-136. Üks Soomes", "Venemaa Geran-1 ehk Shahed-131 ja Geran-2 ehk Shahed-136. Üks Soomes"],
+  ["Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu", "Kaitseminister Martin Heremi sõnul on õhutõrje reaktiivdroonide vastu"],
+  ["Kaitseministri sõnul on püüdurdroonid Eestis olemas", "Kaitseminister Martin Heremi sõnul on püüdurdroonid Eestis olemas"],
+  ["Seepärast pidas kaitseminister püüdurdroone", "Seepärast pidas kaitseminister Martin Herem püüdurdroone"]
 ];
 const restyle = (x, table = STYLE) => { for (const [o, n] of table) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, () => n); styleUsed.add(o); } return x; };
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
@@ -502,6 +519,7 @@ abroad.push(
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);
 const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
 // the minister's post is public on Facebook (link from the author, 6.12.2026)
+SRC.herem.s = 'Kaitseminister Martin Heremi postitus';
 SRC.herem.t = 'Kaitseminister Martin Heremi postitus Facebookis Ukraina droonidest Eesti õhuruumis, november–detsember 2026';
 SRC.herem.u = 'https://www.facebook.com/permalink.php?story_fbid=pfbid0xVyfuN85xEnAf9AviTjUyT9dkmTD9MpkknmJ6Hnn6HPYnbvv1jeFaQgpRASpevael&id=100076264063539';
 // Ukrainian outlets in the Estonian transcription (the author's choice, 21.12.2026): «Ukrajinska Pravda»; the entries
@@ -629,7 +647,7 @@ Object.assign(SRC.fp1, { s: "Ingliskeelne Vikipeedia: FP-1", t: "Vikipeedia (ing
 Object.assign(SRC.gerbera, { s: "Ingliskeelne Vikipeedia: Gerbera", t: "Vikipeedia (inglise keeles): Gerbera (drone)" });
 // Official sources for what rested on the minister's post, and the night of 11 November (23.12.2026).
 SRC.steno2511 = { s: 'Riigikogu stenogramm, 25.11.2026', t: 'Riigikogu stenogramm, 25.11.2026: infotund, «Ukraina droonid Eesti õhuruumis» (kaitseminister Martin Heremi vastused)', u: 'https://stenogrammid.riigikogu.ee/et/202611251200' };
-SRC.kk569 = { s: 'Kaitseminister, 10.07.2026', t: 'Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026', u: 'https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download' };
+SRC.kk569 = { s: 'Kaitseminister Hanno Pevkur, 10.07.2026', t: 'Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 569, 10.07.2026', u: 'https://api.riigikogu.ee/api/files/153a26af-26bd-4884-84f2-1011a983f1d7/download' };
 SRC.mil2503 = { s: 'Kaitsevägi, 25.03.2026', t: 'Kaitsevägi, 25.03.2026: Täpsustused ohuteavitussüsteemi rakendamisest', u: 'https://mil.ee/uudised/tapsustused-ohuteavitussusteemi-rakendamisest/' };
 SRC.errTeavitus1111 = { s: 'ERR, 11.11.2026 (ohuteavitused)', t: 'ERR, 11.11.2026: Riik ja sidefirmad eitavad mobiilside katkestamist öise õhuohuteate ajal', u: 'https://www.err.ee/1610192710/riik-ja-sidefirmad-eitavad-mobiilside-katkestamist-oise-ohuohuteate-ajal' };
 SRC.lpm1111 = { s: 'Lõuna-Eesti Postimees, 11.11.2026', t: 'Lõuna-Eesti Postimees, 11.11.2026: Kaheksa maakonda said droonihoiatuse', u: 'https://lounapostimees.postimees.ee/8581115/kaheksa-maakonda-said-droonihoiatuse' };
@@ -673,7 +691,7 @@ SRC.natoArt5 = { s: 'NATO: artikkel 5', t: 'NATO: Collective defence and Article
 SRC.rtKks = { s: 'Kaitseväe korralduse seadus', t: 'Riigi Teataja: Kaitseväe korralduse seadus, § 3^1, § 45, § 46 (redaktsioon 01.10.2026–31.12.2026)', u: 'https://www.riigiteataja.ee/akt/109072026062' };
 SRC.rtMaarus162 = { s: 'Valitsuse määrus nr 162', t: 'Riigi Teataja: Pädeva ülema poolt riigi sõjaliseks kaitsmiseks jõu kasutamise otsustamine rahuajal, Vabariigi Valitsuse määrus nr 162', u: 'https://www.riigiteataja.ee/akt/128032013005' };
 SRC.memo902 = { s: 'Seletuskiri 902 SE, 04.05.2026', t: 'Riigikogu: korrakaitseseaduse muutmise seaduse eelnõu 902 SE seletuskiri, 04.05.2026', u: 'https://api.riigikogu.ee/api/files/82d0f035-7dfd-4d2b-b5ee-14103677cd98/download' };
-SRC.kk538 = { s: 'Kaitseminister, 19.05.2026', t: 'Kaitseminister: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026', u: 'https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download' };
+SRC.kk538 = { s: 'Kaitseminister Hanno Pevkur, 19.05.2026', t: 'Kaitseminister Hanno Pevkur: vastus Riigikogu liikme kirjalikule küsimusele nr 538, 19.05.2026', u: 'https://api.riigikogu.ee/api/files/343b06e0-425e-4143-ad97-5ae2d78e7faf/download' };
 SRC.errPevkur1905 = { s: 'ERR, 19.05.2026', t: 'ERR, 19.05.2026: Pevkur: drooni alla laskmisel riskid alati jäävad', u: 'https://www.err.ee/1610028472/pevkur-drooni-alla-laskmisel-riskid-alati-jaavad' };
 SRC.kpszsu = { s: 'Ukraina õhuvägi, 1.10.–30.11.2026', t: 'Ukraina õhuväe hommikused kokkuvõtted ööde kohta 1.10.–30.11.2026, Telegrami kanal kpszsu (suundade loendus on tehtud selle ülevaate jaoks)', u: 'https://t.me/s/kpszsu' };
 // the Air Force's real-time posts, which place each Russian drone or missile in an oblast: the source of the marks on the

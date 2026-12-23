@@ -8,7 +8,7 @@ export const CLAIMS = [
     "when": "23.–25.03",
     "date": "2026-03-23",
     "actor": "ua",
-    "text": "Ukraina ründab Ust-Luga ja Primorski sadamat. Droone kukub Leedus, Lätis ja Eestis. 25. märtsil tabab üks neist Auvere elektrijaama korstnat.",
+    "text": "Ukraina ründab Ust-Luga ja Primorski sadamat. Droone kukub Leedus, Lätis ja Eestis. 25. märtsil tabab üks neist Auvere elektrijaama korstent.",
     "src": [
       "mil2503",
       "wBalt"
@@ -145,7 +145,7 @@ export const CLAIMS = [
     "when": "25.11",
     "date": "2026-11-25",
     "actor": "ee",
-    "text": "Kaitseminister ütleb riigikogus, et Eesti ei ole Ukrainale luba andnud ja Ukraina ei ole seda ka küsinud.",
+    "text": "Kaitseminister Martin Herem ütleb riigikogus, et Eesti ei ole Ukrainale luba andnud ja Ukraina ei ole seda ka küsinud.",
     "src": [
       "errRK"
     ]
@@ -166,7 +166,7 @@ export const CLAIM_OPENING = "<p>2026. aasta märtsis kukkus mõne päeva jooksu
 
 export const CLAIM_AFTER = "<p>Väide on aja jooksul muutunud. Märtsis räägiti ametlikult avatud õhuruumist, aprillis kaasosalusest ja läbitavate riikide nõusolekust, novembris varjatud loast. Detsembris pidi kaitsevägi tagasi lükkama juba väite, et droonid startivad Balti riikidest või Soomest.</p>\n<p>Eestis hinnatakse väidet erinevalt. Riigikantselei tellitud Emori küsitluses pidas 2026. aasta juunis 44 protsenti elanikest Venemaa mõjutustegevuseks väidet, nagu lubaks Eesti kasutada oma õhuruumi Venemaa ründamiseks. Sellega ei nõustunud 31 protsenti ja 25 protsenti ei osanud seisukohta väljendada.</p>";
 
-export const CLAIM_CHECK = "<p>Osa väitest saab võrrelda kaardi ja arvudega.</p>\n<ol class=\"checks\">\n<li>Kaugus. Venemaa presidendi abi sõnul on Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri. Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel. Droonide tegelik teekond on sirgest pikem ja seda ei avaldata, kuid lühim tee kulgeb üle Valgevene idaosa ja Venemaa ega läbi ühegi NATO riigi õhuruumi. Kui lennata ainult üle Ukraina ja Venemaa, on lühim sirge tee umbes 880 kilomeetrit.</li>\n<li>Arvud. Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks. Tema hinnangul näitab see, et droonid satuvad siia tahtmatult.</li>\n<li>Kohad. Sisenemised on koondunud idapiiri äärde: Narva lahe, Peipsi järve ja Kagu-Eesti kohale. 31. märtsi öö kohta ütles kaitsevägi, et droonid tulid lõunast ja idast ning ükski ei tulnud läänest ega põhjast.</li>\n<li>Tegutsemine. Eesti jälgib droone, hoiatab elanikke ja 19. mail tulistas liitlaste hävitaja ühe drooni Eesti kohal alla. Venemaa presidendi abi tõi esile, et Eesti elanikud saavad droonide kohta SMS-teavitusi. Need saadetakse siis, kui õhuvägi hindab drooni asukoha ja lennusuuna põhjal, et inimesed võivad ohus olla.</li>\n</ol>";
+export const CLAIM_CHECK = "<p>Osa väitest saab võrrelda kaardi ja arvudega.</p>\n<ol class=\"checks\">\n<li>Kaugus. Venemaa presidendi abi sõnul on Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri. Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel. Droonide tegelik teekond on sirgest pikem ja seda ei avaldata, kuid lühim tee kulgeb üle Valgevene idaosa ja Venemaa ega läbi ühegi NATO riigi õhuruumi. Kui lennata ainult üle Ukraina ja Venemaa, on lühim sirge tee umbes 880 kilomeetrit.</li>\n<li>Arvud. Kaitseminister Martin Heremi andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks. Tema hinnangul näitab see, et droonid satuvad siia tahtmatult.</li>\n<li>Kohad. Sisenemised on koondunud idapiiri äärde: Narva lahe, Peipsi järve ja Kagu-Eesti kohale. 31. märtsi öö kohta ütles kaitsevägi, et droonid tulid lõunast ja idast ning ükski ei tulnud läänest ega põhjast.</li>\n<li>Tegutsemine. Eesti jälgib droone, hoiatab elanikke ja 19. mail tulistas liitlaste hävitaja ühe drooni Eesti kohal alla. Venemaa presidendi abi tõi esile, et Eesti elanikud saavad droonide kohta SMS-teavitusi. Need saadetakse siis, kui õhuvägi hindab drooni asukoha ja lennusuuna põhjal, et inimesed võivad ohus olla.</li>\n</ol>";
 
 export const CLAIM_CAUTION = "Ettevaatust vajab ka vastupidine väide, et Venemaa suunab droone Balti riikidesse sihilikult. Nii on öelnud Ukraina välisministeerium. Kaitsevägi peab peamiseks põhjuseks Venemaa elektroonilist segamist, kuid segatud droon ei ole sama mis juhitud droon. Endine õhuväe ülem Jaak Tarien ütles mais, et tema hinnangul droone üle ei võeta: need segatakse ära ja ekslevad seejärel omapäi. Konrad Adenaueri Fondi väljaandes ilmunud analüüs peab väiteid droonide süstemaatilisest ülevõtmisest tõenäoliselt liialdatuks.";
 
