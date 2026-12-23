@@ -1143,6 +1143,25 @@ export const ABROAD = [
       "svtOresund",
       "tv4Oresund"
     ]
+  },
+  {
+    "id": "c06",
+    "when": "23.12.2026",
+    "date": "2026-12-23",
+    "country": "FI",
+    "place": "Havukkamäki, Pyhäjärvi",
+    "p": [
+      25.94,
+      63.49
+    ],
+    "origin": "unk",
+    "result": "shot",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 23. detsembri pärastlõunal ei teadnud õhuvägi veel, kas tegu oli drooni või raketiga, kellele see kuulus ja kuhu see teel oli.",
+    "src": [
+      "fiIlmav",
+      "yleHornet",
+      "sttHornet"
+    ]
   }
 ];
 

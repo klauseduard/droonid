@@ -30,7 +30,7 @@ export const QUESTIONS = {
     { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
     { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
     { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mail Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
-    { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide ja Poola kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
+    { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide, Poola ja Soome kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
     { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus'] },
     { q: 'Mida Venemaa väidab ja mis on tõendatud?', t: 'Venemaa väidetest, et Balti riigid avasid oma õhuruumi Venemaa ründamiseks. Väited ja vastused neile kronoloogilises järjekorras.', tag: 'ajajoon', go: ['data-topic', 'suudistused'] },
     { q: 'Kas Eestisse on sattunud ka Vene droone?', t: 'Ülevaate koostamisel ei leitud kinnitust, et mõni Vene droon oleks olnud Eesti õhuruumis. Lätti, Leetu ja Poola on nende riikide andmetel Vene droone jõudnud.', tag: 'kaart', go: ['data-origin-only', 'ru'] },
@@ -105,7 +105,7 @@ export const VIEWS = {
 <p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas: uudisteagentuuride ja rahvusringhäälingute teated ning kaks Wikipedia koondartiklit. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
-      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 19. detsembrist 2026. Wikipedia koondartiklid on läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
+      'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Wikipedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 23. detsembrist 2026. Wikipedia koondartiklid on läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
     src: ['wList', 'wBalt', 'ne']
   },
   eesti: {
