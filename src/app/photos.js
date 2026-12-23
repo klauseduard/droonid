@@ -23,9 +23,10 @@ import giraffe from '../content/img/giraffe-eesti.jpg';
 import f35 from '../content/img/f35-amari.jpg';
 import zu23 from '../content/img/zu23-ngu.jpg';
 import irist from '../content/img/irist-kills.jpg';
+import orlan from '../content/img/orlan-mvs.jpg';
 import merops from '../content/img/merops-start.jpg';
 
-const SRC = { shahed, puma, fpv, f16, hornet, piorun, mistral, an196, fp1, geran5, gerbera, sting, shahedFoto, giraffe, f35, zu23, irist, merops };
+const SRC = { shahed, puma, fpv, f16, hornet, piorun, mistral, an196, fp1, geran5, gerbera, sting, shahedFoto, giraffe, f35, zu23, irist, merops, orlan };
 const LARGE = 'img/large/';
 
 /** The licence as text, linked to the licence's own page where it has one (CC BY asks for that link). */

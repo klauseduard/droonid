@@ -3,10 +3,10 @@
 // A figure is { v, text?, lo?, who, est? }: v the value that bars and times use (the stated maximum where a source
 // gives a range, lo its lower end), text how the value is written, who the kind of source, est true for an estimate
 // by someone other than the maker or a government. A figure that no source gives is left out; the view then writes
-// «andmed puuduvad» instead of guessing.
+// «andmed puuduvad» instead of guessing. A figure with text and no v is shown as that phrase, without a bar.
 
 /**
- * origin: ua Ukrainian strike drone, ru Russian strike or decoy drone, def a means of defence (shown for comparison).
+ * origin: ua Ukrainian strike drone, ru Russian strike, reconnaissance or decoy drone, def a means of defence (shown for comparison).
  * kind: the silhouette (wing, delta, jet, quad). only: the modes in which an entry appears, when not in all of them.
  * Ukrainian figures come mostly from the maker or from reporters, Russian figures mostly from Ukraine's military
  * intelligence (HUR) and from analysts; each figure names its source in `who`. Checked against the page text on
@@ -159,9 +159,28 @@ export const MODELS = [
     src: ['hurGerbera2', 'gerbera2'] },
   { id: 'parodija', name: 'Parodija', origin: 'ru', kind: 'wing', role: 'Peibutusdroon',
     engine: { text: 'kolbmootor, propeller ninas', who: 'The War Zone; Institute for Science and International Security: kahetaktiline mootor DLE55RA' },
+    warhead: { text: 'lõhkepead ei ole', who: 'Ukraina sõjaväeluure' },
     price: { v: 10000, text: 'umbes 10 000', who: 'The War Zone’i autori hinnang (2025)', est: true },
-    html: '<p>Vineerist peibutusdroon. Ukraina sõjaväeluure teatel ei ole sellel lõhkepead. Droon on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil Shahedi radaripeegeldust. Washingtonis asuva uurimiskeskuse Institute for Science and International Security sõnul on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmete, kiiruse ega lennukauguse kohta andmeid ei leitud.</p>',
+    html: '<p>Vineerist peibutusdroon. See on väiksem ja odavam kui Shahed-136, kuid jäljendab Luneburgi läätse abil Shahedi radaripeegeldust. Washingtonis asuva uurimiskeskuse Institute for Science and International Security sõnul on see vineerist kõrgtiibne lennuk, palju väiksem kui Shahed. Ukraina sõjaväeluure teatel kukkus 2024. aasta novembris kaks Parodijat Moldovas alla. Mõõtmete, kiiruse ega lennukauguse kohta andmeid ei leitud.</p>',
     src: ['hurParodija', 'isisDecoy', 'twzParodija'] },
+  { id: 'orlan10', name: 'Orlan-10', origin: 'ru', kind: 'wing', role: 'Luuredroon',
+    span: 3.1, length: 1.8, sizeWho: 'Ukraina sõjaväeluure («deklareeritud andmed»); väljaande Airforce Technology andmetel on pikkus 2 m',
+    // read by eye from three photos on Commons (SlavicBrotherhood2018-16 and -18; the one shot down over Donetsk oblast)
+    plan: [
+      { pts: [[0.24, 0], [0.24, 0.125], [0.315, 0.485], [0.335, 0.5], [0.4, 0.5], [0.417, 0.485], [0.42, 0.125], [0.42, 0]] },
+      { pts: [[0.865, 0], [0.89, 0.14], [0.967, 0.14], [0.967, 0]] },                   // the tailplane
+      { pts: [[0, 0], [0.03, 0.012], [0.14, 0.025], [0.6, 0.025], [0.97, 0.008], [1, 0]] },
+      { line: [[0.85, 0], [1, 0]], cls: 'fin' },                                    // one tall fin
+      { line: [[0, 0], [0, 0.07]], cls: 'prop' }
+    ],
+    planWho: 'Sirge tiivaga lennuk, propeller ninas ja üks kõrge vertikaalstabilisaator sabas. Piirjoon on mõõdetud Venemaa kaitseministeeriumi ja Ukraina ametiasutuste fotode järgi, osade asukohad on ligikaudsed.',
+    engine: { text: 'bensiinimootor, propeller ninas', who: 'Ukraina kaitseministeeriumi väljaanne ArmyInform (mootor); propeller fotode järgi' },
+    speed: { v: 150, lo: 90, text: '90–150', who: 'Ukraina sõjaväeluure («deklareeritud andmed»)' },
+    range: { v: 600, text: '600', who: 'Ukraina sõjaväeluure («deklareeritud andmed»); drooni ja operaatori raadioside ulatub 120 kilomeetrini' },
+    warhead: { text: 'lõhkepead tavaliselt ei ole', who: 'Ukraina sõjaväeluure liigitab Orlan-10 luuredrooniks; relvastatud versiooni lõhkekehade massi kohta andmeid ei leitud' },
+    price: { text: 'ühe drooni hind ei ole selge', who: 'RUSI 2022: 87 000–120 000 dollarit süsteemi kohta; Army Recognition 2018: sama summa ühe drooni kohta' },
+    html: '<p>Orlan-10 otsib rinde kohal sihtmärke ja edastab nende asukoha Vene suurtükiväele. Briti mõttekoja RUSI 2022. aasta raporti järgi võis suurtükivägi avastatud sihtmärgile reageerida juba kolme minutiga, kui droon oli kohal. Muidu kulus selleks tavaliselt umbes 20 minutit. Venemaa kaitseministeerium avaldas 2022. aasta mais video ka relvastatud versioonist, mis kannab nelja lõhkekeha. Orlan-10 on jõudnud ka riikidesse, mis ei sõdi. Türgist on sellist drooni leitud kahel korral, ent ühel neist põhineb drooni tüüp võimude esialgsel hinnangul. Rumeenias tundsid ajakirjanikud Orlan-10 ära fotode järgi. Eestist ega teistest Balti riikidest ülevaate koostamisel selliseid juhtumeid ei leitud.</p><p>Droonil on operaatoriga raadioside kuni 120 kilomeetri kaugusel. Siis saab operaator drooni juhtida ja näeb kaamerapilti lennu ajal. Kaugemal lendab droon ette antud programmi järgi ning salvestab pildi. Sel viisil ulatub lennukaugus Venemaa uudisteagentuuri TASS andmetel 600 kilomeetrini. Tootja kirjelduse järgi saab üks Orlan-10 vahendada teiste samasuguste droonide signaali. Moskva analüüsikeskuse CAST andmetel jõuab videopilt siis operaatorini ka kaugemalt.</p>',
+    src: ['hurOrlan', 'aftechOrlan', 'armyOrlan', 'rusiOrlan', 'armyrecOrlan', 'tassOrlan', 'tassOrlanVideo', 'castOrlan', 'stcOrlan', 'dikenOrlan', 'tgOrlan', 'hotnewsOrlan2'] },
   { id: 'sting', name: 'Sting', origin: 'def', kind: 'quad', role: 'Püüdurdroon, kasutusel Ukrainas',
     span: 0.4, length: 0.4, sizeEst: ['span'], sizeText: '≈ 0,4 m × 0,3–0,45 m', dimText: { length: '0,3–0,45' },
     sizeWho: 'pikkus 30–45 cm: Al Jazeera (infograafik, 2026); aeronaut.media hindab joonistel 30–35 cm. Laiuse kohta andmeid ei leitud; umbes 0,4 m on selle ülevaate jaoks fotode põhjal tehtud hinnang',
@@ -215,10 +234,10 @@ export const COMPARE = {
     mudelid: 'Droonid samas mõõtkavas. Klõpsa droonil, et näha selle andmeid.',
     kiirus: 'Kiirus ja aeg, mis kulub droonil 860 kilomeetri läbimiseks Ukraina lähimast punktist Ust-Lugani ning 30 kilomeetri läbimiseks Ust-Lugast Eesti piirini. Punane joon tähistab hävitaja väikseimat kiirust. Tegelik teekond on sirgest pikem.',
     kaugus: 'Lennukaugus. Punane joon tähistab linnulennulist kaugust Ukraina lähimast punktist Ust-Lugani. Tegelik teekond on sirgest pikem.',
-    lohkepea: 'Lõhkepea mass.',
+    lohkepea: 'Lõhkepea mass. Kui droonil lõhkepead ei ole, on arvu asemel vastav märkus.',
     hind: 'Ühe drooni või raketi hind USA dollarites. Skaala on logaritmiline: iga järgmine jaotisjoon tähistab kümme korda suuremat summat. Tõrjevahendid on siin hinna võrdluseks: püüdurdroon Sting on kasutusel Ukrainas, Merops Poolas ja Rumeenias, raketid on NATO hävitajate relvad. Peaministri sõnul tegutsesid Eestis 2026. aasta märtsis NATO Balti õhuturbe raames liitlaste hävitajad. Mida Eesti kohal kasutati ja millised vahendid on Eestil endal, on kirjas vaates «Tõrje».'
   },
-  rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroonid' },
+  rows: { ua: 'Ukraina ründedroonid', ru: 'Venemaa ründe-, luure- ja peibutusdroonid', def: 'Võrdluseks: püüdurdroonid' },
   origin: { ua: 'Ukraina', ru: 'Venemaa', def: 'tõrjevahend' },
   hangarLabel: 'Droonid samas mõõtkavas',
   scaleLabel: 'Mõõtkava',

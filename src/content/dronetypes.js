@@ -30,7 +30,7 @@ export const TYPES = [
     "task": "Vaatleb ja juhib tuld",
     "name": "Luuredroon",
     "text": "Lendab tundide kaupa rinde kohal või selle taga, otsib sihtmärke, juhib suurtükituld ja hindab tabamusi. Osa neist otsib õhutõrje radareid.",
-    "examples": "Venemaa Orlan-10 on alla kukkunud Rumeenias ja Türgis."
+    "examples": "Venemaa Orlan-10, mida on leitud Türgist ja fotode järgi otsustades ka Rumeeniast."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Nelja rootoriga väikese drooni pealtvaade.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M72 20l56 56M128 20l-56 56\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"20\" r=\"14\"/><circle cx=\"128\" cy=\"20\" r=\"14\"/><circle cx=\"72\" cy=\"76\" r=\"14\"/><circle cx=\"128\" cy=\"76\" r=\"14\"/><rect x=\"88\" y=\"40\" width=\"24\" height=\"16\" rx=\"3\"/></g></svg>",
@@ -67,7 +67,10 @@ export const TYPES_SRC = [
   "whHome",
   "fpSite",
   "hurGeran1",
-  "milHUR"
+  "milHUR",
+  "dikenOrlan",
+  "tgOrlan",
+  "hotnewsOrlan2"
 ];
 
 /** Top views at one scale: 1 m = 44 px of the drawing. */

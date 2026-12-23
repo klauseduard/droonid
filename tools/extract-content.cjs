@@ -143,7 +143,7 @@ const STYLE_TYPES = [
   ["on Kaitseministeeriumi ülevaate järgi tarnitud", "on Kaitseministeeriumi andmetel tarnitud"],
   ["Maksab tuhandeid, õhutõrjerakett sadu tuhandeid.", "Maksab tuhandeid dollareid, õhutõrjerakett sadu tuhandeid."],
   ["Seepärast peab kaitseminister püüdurdroone", "Seepärast pidas kaitseminister püüdurdroone"],
-  ["Venemaa Orlan-10 on kukkunud Rumeenias ja Türgis. Soomes leiti 2026. aasta septembris Porvoo lähedal rannalt Vene päritolu kaardistusdroon Geoscan 701.", "Venemaa Orlan-10 on alla kukkunud Rumeenias ja Türgis."],
+  ["Venemaa Orlan-10 on kukkunud Rumeenias ja Türgis. Soomes leiti 2026. aasta septembris Porvoo lähedal rannalt Vene päritolu kaardistusdroon Geoscan 701.", "Venemaa Orlan-10, mida on leitud Türgist ja fotode järgi otsustades ka Rumeeniast."],
   ["Ukraina Sting: kuni 315 km/h, umbes 2000 kuni 2500 dollarit.", "Ukraina Sting: tootja nimetab suurimaks kiiruseks ühel veebilehel 280, teisel 340 km/h; hind on umbes 2000 kuni 2500 dollarit."],
   ["Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.", "Lennukaugus on mudeliti umbes 900 kuni 3400 km ja lõhkepea kaalub 15 kuni 90 kg. Aeglasemad lendavad umbes 140, kiiremad üle 185 km/h."],
   ["Venemaa Geran-2 ehk Shahed-136. Üks Soomes", "Venemaa Geran-1 ehk Shahed-131 ja Geran-2 ehk Shahed-136. Üks Soomes"],
@@ -288,7 +288,7 @@ export const TYPES = ${restyle(js(cards), STYLE_TYPES)};
 
 export const TYPES_NOTE = ${restyle(js(caption(figs[0])), STYLE_TYPES)};
 
-export const TYPES_SRC = ${js([...srcOf(figs[0]), 'whSting', 'whHome', 'fpSite', 'hurGeran1', 'milHUR'])};
+export const TYPES_SRC = ${js([...srcOf(figs[0]), 'whSting', 'whHome', 'fpSite', 'hurGeran1', 'milHUR', 'dikenOrlan', 'tgOrlan', 'hotnewsOrlan2'])};
 
 /** Top views at one scale: 1 m = 44 px of the drawing. */
 export const SIZES_SVG = ${js(sizes)};
@@ -473,6 +473,21 @@ abroad.push(
   { id: 'c02', when: '18.07.2026', date: '2026-07-18', country: 'EE', place: 'Narva laht', p: [27.85, 59.5], origin: 'ua', result: 'pass',
     text: 'Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas.', src: ['herem'] }
 );
+abroad.push(
+  // three cases that the list lacked, found while checking the Orlan-10 (23.12.2026)
+  { id: 'c03', when: '13.03.2022', date: '2022-03-13', country: 'RO', place: 'Dumitra, Bistrița-Năsăudi maakond', p: [24.47, 47.22], origin: 'unk', result: 'crash',
+    text: 'Rumeenias alla kukkunud droon tuli kaitseminister Vasile Dîncu sõnul Ukraina territooriumilt. Ta ütles, et see oli Nõukogude päritolu luuredroon ja lõhkeainet selles ei olnud. Tüüpi ta ei nimetanud. Ukraina õhuvägi teatas, et tal on andmeid Rumeenias alla kukkunud Vene drooni Orlan-10 kohta. Ka Rumeenia väljaanne HotNews tundis fotodel ära Orlan-10.', src: ['g4Dincu', 'kmuOrlan', 'hotnewsOrlan', 'hotnewsOrlan2'] },
+  { id: 'c04', when: '06.2022', date: '2022-06-22', country: 'TR', place: 'Kürtün, Gümüşhane', p: [39.09, 40.7], origin: 'ru', result: 'found',
+    text: 'Seenelised leidsid mägedest kahjustatud drooni. Ajalehe Türkiye Gazetesi andmetel tegid julgeolekujõud kindlaks, et see on Venemaal valmistatud relvastamata luuredroon Orlan-10. Millal droon alla kukkus, ei ole teada.', src: ['tgOrlan'] },
+  { id: 'c05', when: '25.02.2026', date: '2026-02-25', country: 'SE', place: 'Öresundi väin Malmö lähedal', p: [12.88, 55.63], origin: 'ru', result: 'seen',
+    text: 'Rootsi relvajõudude teatel tõusis Vene droon õhku Vene luurelaevalt, mis oli Rootsi vetes. Samal ajal oli Malmö sadamas Prantsuse lennukikandja Charles de Gaulle. Rootsi mereväelaev segas drooni elektrooniliselt. Mis droonist edasi sai, relvajõud ei teadnud. Kaitseminister Pål Jonson nimetas juhtunut Rootsi õhuruumi rikkumiseks.', src: ['svtOresund', 'tv4Oresund'] }
+);
+{
+  // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)
+  const e = abroad.find((x) => x.id === 'a13');
+  if (!e || e.when !== '19.12.2025') throw new Error('the Kocaeli entry has changed; check its source');
+  e.place = 'İzmit, Kocaeli'; e.text = 'Türgi siseministeeriumi teatel oli İzmitist leitud droon esialgsel hinnangul Vene luuredroon Orlan-10. Lõplikku hinnangut ülevaate koostamisel ei leitud.'; e.src = ['dikenOrlan', 'mtOrlan'];
+}
 
 a = html.indexOf('var SRC = {'); b = html.indexOf('\n};', a);
 const SRC = eval('(' + html.slice(a + 10, b + 2) + ')');
@@ -570,6 +585,24 @@ SRC.whHome = { s: 'Wild Hornets, avaleht, 23.12.2026', t: 'Wild Hornets (tootja)
 SRC.apRadev = { s: 'AP, 13.10.2026', t: 'AP (The Irish Newsi vahendusel), 13.10.2026: Drones hit ships in Black Sea sinking one and prompting rescue operations', u: 'https://www.irishnews.com/news/world/drones-hit-ships-in-black-sea-sinking-one-and-prompting-rescue-operations-24F7ASQL2JLQ3LW7HBNXVR5GHU/' };
 SRC.upSimRu = { s: 'Ukrajinska Pravda, 12.07.2026', t: 'Ukrajinska Pravda, 12.07.2026: Russia restricts use of foreign SIM cards, blocking censorship circumvention and Ukrainian drone navigation', u: 'https://www.pravda.com.ua/eng/news/2026/07/12/8043664/' };
 SRC.meduzaSim = { s: 'Meduza, 14.11.2025', t: 'Meduza, 14.11.2025: Meduza’s analysts break down how Russia’s temporary SIM card blocks are supposed to stop drones — and why they won’t', u: 'https://meduza.io/en/feature/2025/11/14/meduza-s-analysts-break-down-how-russia-s-temporary-sim-card-blocks-are-supposed-to-stop-drones-and-why-they-won-t' };
+SRC.hurOrlan = { s: 'Ukraina sõjaväeluure: Orlan-10', t: 'Ukraina sõjaväeluure HUR, portaal War&Sanctions: Орлан-10 (ukraina keeles)', u: 'https://war-sanctions.gur.gov.ua/uav/207' };
+SRC.aftechOrlan = { s: 'Airforce Technology: Orlan-10', t: 'Airforce Technology: Orlan-10 unmanned aerial vehicle (UAV) profile (inglise keeles)', u: 'https://www.airforce-technology.com/projects/orlan-10-unmanned-aerial-vehicle-uav/' };
+SRC.armyOrlan = { s: 'ArmyInform, 08.04.2022', t: 'ArmyInform, 08.04.2022: «Орлан-10» захищають від РЕБ… скотчем, або Що відомо про ворожий безпілотний авіаційний комплекс (ukraina keeles)', u: 'https://armyinform.com.ua/2022/04/08/orlan-10-zahyshhayut-vid-reb-skotchem-abo-shho-vidomo-pro-vorozhyj-bezpilotnyj-aviaczijnyj-kompleks/' };
+SRC.rusiOrlan = { s: 'RUSI, 12.2022', t: 'RUSI, 12.2022: The Orlan Complex: Tracking the Supply Chains of Russia’s Most Successful UAV (PDF, inglise keeles)', u: 'https://static.rusi.org/SR-Orlan-complex-web-final.pdf' };
+SRC.armyrecOrlan = { s: 'Army Recognition, 05.05.2018', t: 'Army Recognition, 05.05.2018: More Orlan-10 drones for Russian army in May (inglise keeles)', u: 'https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2018/more-orlan-10-drones-for-russian-army-in-may' };
+SRC.tassOrlan = { s: 'TASS, 15.02.2024', t: 'TASS, 15.02.2024: Russia increases output of Orlan drones several times (inglise keeles)', u: 'https://tass.com/defense/1746679' };
+SRC.tassOrlanVideo = { s: 'TASS, 17.05.2022', t: 'TASS, 17.05.2022: МО РФ впервые показало кадры работы ударной версии БЛА "Орлан-10" в ходе спецоперации (vene keeles)', u: 'https://tass.ru/armiya-i-opk/14643827' };
+SRC.castOrlan = { s: 'CAST, u 2017', t: 'CAST (Anton Lavrov), umbes 2017: Russian UAVs in Syria (inglise keeles)', u: 'http://cast.ru/products/articles/russian-uavs-in-syria.html' };
+SRC.stcOrlan = { s: 'STC (Orlan-10 tootja), 06.06.2023', t: 'STC (Специальный Технологический Центр), arhiivikoopia 06.06.2023: Наша продукция (vene keeles)', u: 'https://web.archive.org/web/20230606060907/https://www.stc-spb.ru/production/' };
+SRC.dikenOrlan = { s: 'Diken, 19.12.2025', t: 'Diken, 19.12.2025: İçişleri: Rus menşeili olduğu değerlendirilen İHA bulundu (türgi keeles)', u: 'https://www.diken.com.tr/icisleri-rus-menseili-oldugu-degerlendirilen-iha-bulundu/' };
+SRC.mtOrlan = { s: 'The Moscow Times (AFP), 19.12.2025', t: 'The Moscow Times (AFP), 19.12.2025: Turkey Says Crashed Drone Believed to Be Russian-Made (inglise keeles)', u: 'https://www.themoscowtimes.com/2025/12/19/turkey-says-crashed-drone-believed-to-be-russian-made-a91495' };
+SRC.g4Dincu = { s: 'G4Media, 14.03.2022', t: 'G4Media, 14.03.2022: Dîncu: Drona căzută în judeţul Bistriţa era de cercetare-informaţii, nu avea explozibil (rumeenia keeles)', u: 'https://www.g4media.ro/dincu-drona-cazuta-in-judetul-bistrita-era-de-cercetare-informatii-nu-avea-explozibil.html' };
+SRC.hotnewsOrlan = { s: 'HotNews, 14.03.2022', t: 'HotNews, 14.03.2022: Dronă căzută într-un sat din Bistrița Năsăud. Aeronava ar fi un model rusesc Orlan-10 (rumeenia keeles)', u: 'https://hotnews.ro/drona-cazuta-ntr-un-sat-din-bistrita-nasaud-aeronava-ar-fi-un-model-rusesc-orlan-10-politia-spune-ca-nu-avea-nsemne-care-s-o-lege-n-vreun-fel-de-conflictul-ucrainean-140018' };
+SRC.hotnewsOrlan2 = { s: 'HotNews, 30.03.2022', t: 'HotNews, 30.03.2022: Rusia se laudă cum folosește în război modelul de dronă care a picat și în România (rumeenia keeles)', u: 'https://hotnews.ro/rusia-se-lauda-cum-foloseste-n-razboi-modelul-de-drona-care-a-picat-si-n-romnia-ministrul-romn-al-apararii-zicea-ca-e-o-jucarie-de-drona-136880' };
+SRC.kmuOrlan = { s: 'Ukraina õhuvägi, 14.03.2022', t: 'Ukraina õhuvägi valitsuse veebilehel, 14.03.2022: Безпілотники окупантів уже на території країн НАТО (ukraina keeles)', u: 'https://www.kmu.gov.ua/news/bezpilotniki-okupantiv-uzhe-na-teritoriyi-krayin-nato-komanduvannya-povitryanih-sil-zsu' };
+SRC.tgOrlan = { s: 'Türkiye Gazetesi, 22.06.2022', t: 'Türkiye Gazetesi, 22.06.2022: Mantar toplamaya gittiler, Rus İHA’sı buldular (türgi keeles)', u: 'https://www.turkiyegazetesi.com.tr/gundem/mantar-toplamaya-gittiler-rus-ihasi-buldular-876189' };
+SRC.svtOresund = { s: 'SVT, 27.02.2026', t: 'SVT, 27.02.2026: Försvaret bekräftar: Drönaren i Öresund var rysk (rootsi keeles)', u: 'https://www.svt.se/nyheter/inrikes/forsvaret-dronaren-var-rysk' };
+SRC.tv4Oresund = { s: 'TV4, 27.02.2026', t: 'TV4, 27.02.2026: Försvarsmakten bekräftar: Drönaren i Malmö var rysk (rootsi keeles)', u: 'https://www.tv4.se/artikel/6B1WPuh1DC3NvzPLU9Bb4p/droenaren-i-malmoe-var-rysk' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
@@ -949,7 +982,7 @@ fs.writeFileSync(path.join(ROOT, 'src/content/abroad.js'),
 
 export const ABROAD = ${restyle(js(abroad), STYLE_ABROAD)};
 
-export const COUNTRY_NAME = ${js(Object.assign({}, CNAME, CNAME.DE ? {} : { DE: 'Saksamaa' }, CNAME.IE ? {} : { IE: 'Iirimaa' }))};
+export const COUNTRY_NAME = ${js(Object.assign({}, CNAME, CNAME.DE ? {} : { DE: 'Saksamaa' }, CNAME.IE ? {} : { IE: 'Iirimaa' }, CNAME.SE ? {} : { SE: 'Rootsi' }))};
 `);
 console.log(inc.length + ' incidents, ' + abroad.length + ' incidents abroad, ' + Object.keys(SRC).length + ' sources');
 for (const [o] of [...STYLE, ...STYLE_ABROAD, ...STYLE_TYPES]) if (!styleUsed.has(o)) throw new Error('style pair not applied: ' + o);

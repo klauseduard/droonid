@@ -218,16 +218,17 @@ export const ABROAD = [
     "when": "19.12.2025",
     "date": "2025-12-19",
     "country": "TR",
-    "place": "Kocaeli",
+    "place": "İzmit, Kocaeli",
     "p": [
       29.93,
       40.77
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Alla kukkunud droon oli Türgi siseministri sõnul Vene luuredroon Orlan-10.",
+    "text": "Türgi siseministeeriumi teatel oli İzmitist leitud droon esialgsel hinnangul Vene luuredroon Orlan-10. Lõplikku hinnangut ülevaate koostamisel ei leitud.",
     "src": [
-      "wList"
+      "dikenOrlan",
+      "mtOrlan"
     ]
   },
   {
@@ -1087,6 +1088,61 @@ export const ABROAD = [
     "src": [
       "herem"
     ]
+  },
+  {
+    "id": "c03",
+    "when": "13.03.2022",
+    "date": "2022-03-13",
+    "country": "RO",
+    "place": "Dumitra, Bistrița-Năsăudi maakond",
+    "p": [
+      24.47,
+      47.22
+    ],
+    "origin": "unk",
+    "result": "crash",
+    "text": "Rumeenias alla kukkunud droon tuli kaitseminister Vasile Dîncu sõnul Ukraina territooriumilt. Ta ütles, et see oli Nõukogude päritolu luuredroon ja lõhkeainet selles ei olnud. Tüüpi ta ei nimetanud. Ukraina õhuvägi teatas, et tal on andmeid Rumeenias alla kukkunud Vene drooni Orlan-10 kohta. Ka Rumeenia väljaanne HotNews tundis fotodel ära Orlan-10.",
+    "src": [
+      "g4Dincu",
+      "kmuOrlan",
+      "hotnewsOrlan",
+      "hotnewsOrlan2"
+    ]
+  },
+  {
+    "id": "c04",
+    "when": "06.2022",
+    "date": "2022-06-22",
+    "country": "TR",
+    "place": "Kürtün, Gümüşhane",
+    "p": [
+      39.09,
+      40.7
+    ],
+    "origin": "ru",
+    "result": "found",
+    "text": "Seenelised leidsid mägedest kahjustatud drooni. Ajalehe Türkiye Gazetesi andmetel tegid julgeolekujõud kindlaks, et see on Venemaal valmistatud relvastamata luuredroon Orlan-10. Millal droon alla kukkus, ei ole teada.",
+    "src": [
+      "tgOrlan"
+    ]
+  },
+  {
+    "id": "c05",
+    "when": "25.02.2026",
+    "date": "2026-02-25",
+    "country": "SE",
+    "place": "Öresundi väin Malmö lähedal",
+    "p": [
+      12.88,
+      55.63
+    ],
+    "origin": "ru",
+    "result": "seen",
+    "text": "Rootsi relvajõudude teatel tõusis Vene droon õhku Vene luurelaevalt, mis oli Rootsi vetes. Samal ajal oli Malmö sadamas Prantsuse lennukikandja Charles de Gaulle. Rootsi mereväelaev segas drooni elektrooniliselt. Mis droonist edasi sai, relvajõud ei teadnud. Kaitseminister Pål Jonson nimetas juhtunut Rootsi õhuruumi rikkumiseks.",
+    "src": [
+      "svtOresund",
+      "tv4Oresund"
+    ]
   }
 ];
 
@@ -1105,5 +1161,6 @@ export const COUNTRY_NAME = {
   "BE": "Belgia",
   "NL": "Holland",
   "DE": "Saksamaa",
-  "IE": "Iirimaa"
+  "IE": "Iirimaa",
+  "SE": "Rootsi"
 };
