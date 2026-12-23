@@ -69,7 +69,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Valgevenest tulnud Gerbera-tüüpi droon kahe kilo lõhkeainega lendas üle Vilniuse ja kukkus sõjaväe harjutusväljale.",
+    "text": "Valgevenest tulnud Gerbera-tüüpi droon, milles oli kaks kilo lõhkeainet, lendas üle Vilniuse ja kukkus sõjaväe harjutusväljale.",
     "src": [
       "wList"
     ]
@@ -140,7 +140,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Tundmatud droonid sulgesid lennujaama mitmeks tunniks. Samal ajal nähti droone Oslo lennujaama juures.",
+    "text": "Tundmatute droonide tõttu suleti lennujaam mitmeks tunniks. Samal ajal nähti droone Oslo lennujaama juures.",
     "src": [
       "wList"
     ]
@@ -174,7 +174,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Sõdurid tulistasid baasi kohal lennanud droone, rususid ei leitud. Eindhoveni lennujaam oli mitu tundi suletud.",
+    "text": "Sõdurid tulistasid baasi kohal lennanud droone, kuid rususid ei leitud. Eindhoveni lennujaam oli mitu tundi suletud.",
     "src": [
       "wList"
     ]
@@ -191,7 +191,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Droon lendas mitu tundi sügaval Rumeenia kohal ja kukkus elumaja õuele.",
+    "text": "Droon lendas mitu tundi Rumeenia sisemaa kohal ja kukkus elumaja õuele.",
     "src": [
       "wList"
     ]
@@ -260,7 +260,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Venemaalt sisenenud droon kukkus alla ja plahvatas. Läti kinnitas rusude põhjal Ukraina päritolu.",
+    "text": "Venemaalt sisenenud droon kukkus alla ja plahvatas. Läti kinnitas rusude põhjal, et droon oli Ukraina oma.",
     "src": [
       "lsm"
     ]
@@ -295,7 +295,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks drooni kukkus alla. Üks tuvastati kui An-196 Ljutõi; selle lõhkemata lõhkepea hävitati kohapeal. Ukraina vabandas.",
+    "text": "Kaks drooni kukkusid alla. Üks neist osutus An-196 Ljutõiks ja selle lõhkemata lõhkepea hävitati kohapeal. Ukraina vabandas.",
     "src": [
       "kiFI",
       "reutersFI"
@@ -313,7 +313,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks drooni kukkus alla: üks põllule Kastre vallas, teine Peipsi järve.",
+    "text": "Kaks drooni kukkusid alla: üks põllule Kastre vallas, teine Peipsi järve.",
     "src": [
       "herem",
       "pm3103"
@@ -331,7 +331,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Kaks Venemaalt sisenenud drooni kukkus alla; üks plahvatas naftahoidlas ja kahjustas tühje mahuteid. Peaminister Siliņa kaotas BNN-i andmetel usalduse kaitseminister Sprūdsi vastu droonijuhtumite käsitlemise pärast ja nõudis tema lahkumist; Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, võttis talt toetuse. 28. mail kinnitas Saeima uue valitsuse.",
+    "text": "Kaks Venemaalt tulnud drooni kukkusid alla. Üks neist plahvatas naftahoidlas ja kahjustas tühje mahuteid. Uudisteportaali BNN andmetel kaotas peaminister Siliņa usalduse kaitseminister Sprūdsi vastu selle pärast, kuidas droonijuhtumitega tegeldi, ja nõudis tema lahkumist. Sprūds astus tagasi 10. mail. Al Jazeera andmetel astus peaminister mai keskel tagasi, kui üks koalitsioonipartner, Sprūdsi erakond, talt toetuse võttis. 28. mail kinnitas Läti Seim uue valitsuse.",
     "src": [
       "meduzaLV",
       "wBalt",
@@ -352,7 +352,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Droon kukkus linna ja kahjustas kahte hoonet; teadete järgi Ukraina peibutusdroon.",
+    "text": "Droon kukkus linna ja kahjustas kahte hoonet. Teadete järgi oli see Ukraina peibutusdroon.",
     "src": [
       "wList"
     ]
@@ -386,7 +386,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "shot",
-    "text": "Balti õhuturbe Rumeenia F-16 tulistas drooni alla. Esimene allatulistamine Eesti kohal.",
+    "text": "Balti õhuturbes osalev Rumeenia F-16 tulistas drooni alla. See juhtus Eesti kohal esimest korda.",
     "src": [
       "herem",
       "err1905"
@@ -438,7 +438,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Peibutusdroon viie kilo lõhkeainega. Radarijälg kadus 3. juunil; elanik leidis drooni heinamaalt 10. juunil.",
+    "text": "Kohalik elanik leidis 10. juunil heinamaalt peibutusdrooni, milles oli viis kilo lõhkeainet. Radarilt oli droon kadunud 3. juunil.",
     "src": [
       "herem",
       "tv3"
@@ -456,7 +456,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "shot",
-    "text": "Balti õhuturbe Prantsuse Rafale tulistas alla Venemaalt sisenenud drooni; teadete järgi Ukraina peibutusdroon.",
+    "text": "Balti õhuturbes osalev Prantsuse Rafale tulistas alla Venemaalt tulnud drooni. Teadete järgi oli see Ukraina peibutusdroon.",
     "src": [
       "wBalt",
       "wList"
@@ -474,7 +474,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "shot",
-    "text": "Rumeenia F-16 tulistas drooni alla. Esimene allatulistamine Rumeenia kohal pärast kümneid sissetunge.",
+    "text": "Rumeenia F-16 tulistas drooni alla. See juhtus Rumeenia kohal esimest korda, kuigi õhuruumi oli enne rikutud kümneid kordi.",
     "src": [
       "reutersRO"
     ]
@@ -491,7 +491,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Rumeenia poolt sisenenud droon plahvatas põllul gaasijuhtme kompressorjaama lähedal. Kaitseministeeriumi hinnangul tõenäoliselt Ukraina peibutusdroon Maya.",
+    "text": "Rumeenia suunalt tulnud droon plahvatas põllul gaasijuhtme kompressorjaama lähedal. Kaitseministeeriumi hinnangul oli see tõenäoliselt Ukraina peibutusdroon Maya.",
     "src": [
       "bbBG"
     ]
@@ -508,9 +508,10 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "shot",
-    "text": "Itaalia Eurofighter tulistas alla Venemaalt sisenenud drooni; arvatavasti Ukraina oma.",
+    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud drooni. Läti relvajõudude teatel oli see Ukraina droon.",
     "src": [
-      "wBalt"
+      "wBalt",
+      "lvNaf0820"
     ]
   },
   {
@@ -525,7 +526,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "shot",
-    "text": "NATO õhuturbe Hispaania F-18 tulistas alla Moldova poolt sisenenud drooni; aasta neljas allatulistamine Rumeenias.",
+    "text": "NATO õhuturbes osalev Hispaania F-18 tulistas alla Moldova suunalt tulnud drooni. See juhtus Rumeenia kohal sel aastal neljandat korda.",
     "src": [
       "cnnRO"
     ]
@@ -542,9 +543,10 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Porvoo lähedalt Pellinki saarestikust leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve ei saanud kinnitada, kas drooni kasutas Venemaa. Soome kaitseministri sõnul oli Venemaa tsiviillennujuhtimine kadunud droonist ette teatanud.",
+    "text": "Porvoo lähedal Pellinki saarestikus leiti rannalt Vene päritolu kaardistusdroon Geoscan 701. Lõhkeainet selles ei olnud. Soome piirivalve teatas 7. detsembril, et droon oli Venemaa poolel juhitavuse kaotanud, kütuse lõppedes rahvusvahelistesse vetesse kukkunud ja sealt Soome triivinud. Soome õhuruumis see ei lennanud. Kes drooni kasutas, piirivalve ei öelnud.",
     "src": [
-      "yleGeoscan"
+      "yleGeoscan",
+      "rajaGeoscan"
     ]
   },
   {
@@ -576,7 +578,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "shot",
-    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera-tüüpi drooni, milles oli lõhkeaine. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.",
+    "text": "Itaalia Eurofighter tulistas alla Valgevenest tulnud Gerbera-tüüpi drooni, milles oli lõhkeainet. Presidendi sõnul oli see tõenäoliselt Vene droon, mis oli suunatud Ukraina vastu.",
     "src": [
       "lrtArmy26",
       "lrtPres26",
@@ -595,7 +597,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Venemaa rünnaku ajal Ukrainale plahvatasid droonid Moldova neljas rajoonis; põlesid põllud ja kahju said põllumajandushooned.",
+    "text": "Venemaa rünnaku ajal Ukrainale plahvatasid droonid Moldova neljas rajoonis. Põlesid põllud ja kahjustada said põllumajandushooned.",
     "src": [
       "kpMD"
     ]
@@ -612,7 +614,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ukraina droon FP-1 plahvatas umbes 10 km kaugusel Läti piirist. Leedu kaitseministri sõnul kuulus see Peterburi piirkonna rünnakusse.",
+    "text": "Ukraina droon FP-1 plahvatas umbes 10 km kaugusel Läti piirist. Leedu kaitseministri sõnul oli see osa rünnakust Peterburi piirkonna vastu.",
     "src": [
       "lrt"
     ]
@@ -629,7 +631,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Itaalia hävitaja rakett Leedus ei tabanud.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.",
     "src": [
       "herem",
       "err1111",
@@ -666,7 +668,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ua",
     "result": "crash",
-    "text": "Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust: rakett oli Nõukogude päritolu, kuid kuulus Ukraina sõjaväele; see oli Ukraina õhutõrjerakett.",
+    "text": "Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust, et Nõukogude päritolu rakett kuulus Ukraina õhutõrjele.",
     "src": [
       "kiPrz"
     ]
@@ -684,7 +686,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid; viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.",
+    "text": "Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid. Viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.",
     "src": [
       "mt2022md"
     ]
@@ -702,7 +704,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "pass",
-    "text": "Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola relvajõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Keegi viga ei saanud.",
+    "text": "Poola kindralstaabi ülema sõnul viitas kõik sellele, et Venemaa rakett lendas Poola õhuruumi. Poola relvajõudude andmetel lendas see umbes 40 km sügavusele ja lahkus vähem kui kolme minuti pärast. Viga ei saanud keegi.",
     "src": [
       "pbs1229"
     ]
@@ -720,7 +722,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "pass",
-    "text": "Poola relvajõudude teatel oli Venemaa tiibrakett Venemaa suure Ukraina-vastase rünnaku ajal 39 sekundit Poola õhuruumis.",
+    "text": "Poola relvajõudude teatel oli Venemaa tiibrakett suure Ukraina-vastase rünnaku ajal 39 sekundit Poola õhuruumis.",
     "src": [
       "pbs0324"
     ]
@@ -738,7 +740,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Venemaa tiibrakett Kh-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla; ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.",
+    "text": "Venemaa tiibrakett Kh-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla. Ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.",
     "src": [
       "aj0731",
       "kprm0730"
@@ -757,7 +759,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti; ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases, ja need tabasid Poola territooriumi Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused kategooriliselt tagasi.",
+    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti. Ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases ja tabasid Poola territooriumi Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused kategooriliselt tagasi.",
     "src": [
       "star1120",
       "nfp2311",
@@ -795,7 +797,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "hit",
-    "text": "Kaks keemiatankerit süttis Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.",
+    "text": "Kaks keemiatankerit süttisid Sulina lähedal, Rumeenia territoriaalvetes ja veidi nendest väljaspool. Rumeenia presidendi sõnul tabasid neid kaks drooni. Tankeri Wine Trader seitse meremeest jäi kadunuks.",
     "src": [
       "aj1015"
     ]
@@ -813,7 +815,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "ru",
     "result": "sunk",
-    "text": "Kaubalaev Khoryv uppus pärast droonirünnakut 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett; üks meremees hukkus ja kolm jäi kadunuks. Rumeenia ja Euroopa ametnikud süüdistasid rünnakus Venemaad; Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.",
+    "text": "Kaubalaev Khoryv uppus pärast droonirünnakut 13 meremiili kaugusel Constanțast, veidi väljaspool Rumeenia territoriaalvett. Üks meremees hukkus ja kolm jäi kadunuks. Rumeenia ja Euroopa ametnikud süüdistasid rünnakus Venemaad. Rumeenia president nimetas seda uueks näiteks Venemaa Ukraina-vastase agressiooni traagilistest tagajärgedest.",
     "src": [
       "aj1023"
     ]
@@ -831,7 +833,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "hit",
-    "text": "Rumeenia kaitseministri teatel tabasid droonid kolme laeva; kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagu pool. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg; droonide päritolu nad ei nimetanud.",
+    "text": "Rumeenia kaitseministri teatel tabasid droonid kolme laeva. Kaks neist olid Rumeenia territoriaalvetes Sulina kanalist 4 ja 5 meremiili kagu pool. Ohvreid ei olnud. Ametnike sõnul oli see Venemaa sõja otsene tagajärg. Droonide päritolu nad ei nimetanud.",
     "src": [
       "gcap1114"
     ]
@@ -849,7 +851,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Alfa Watan uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.",
+    "text": "Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Üks neist, Alfa Watan, uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.",
     "src": [
       "aj1006"
     ]
@@ -867,9 +869,10 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal; viis meeskonnaliiget päästeti, 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.",
+    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Samal ööl tabasid droonid ka teist laeva. Peaminister Radevi sõnul ei ole selgeid tõendeid, kes on neis rünnakutes süüdi, kuid loogiliselt võttes on tulemus Venemaale kasulik.",
     "src": [
-      "aj1013"
+      "aj1013",
+      "apRadev"
     ]
   },
   {
@@ -884,7 +887,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Lennujaama juures ja territooriumil nähti droone; lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.",
+    "text": "Lennujaama juures ja territooriumil nähti droone. Lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.",
     "src": [
       "munichAp"
     ]
@@ -901,7 +904,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "Iirimaa peaministri Micheál Martini sõnul nähti pärast president Zelenskõi lennuki maandumist Dublini ranniku lähedal patrullinud mereväelaeva juures mõnda tundmatut drooni. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli juba mõni aeg varem maandunud; asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. 2026. aasta märtsis ütles Iirimaa justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.",
+    "text": "Iirimaa peaministri Micheál Martini sõnul nähti pärast president Zelenskõi lennuki maandumist tundmatuid droone mereväelaeva juures, mis patrullis Dublini ranniku lähedal. The Journal kirjutas julgeolekuallikatele viidates, et droonid olid suured ja sõjaväelist tüüpi. Peaministri sõnul ei ohustanud droonid presidendi lennukit, sest see oli juba mõni aeg varem maandunud. Asjaolud viitasid tema sõnul Venemaa inspireeritud hübriidkampaaniale. Venemaa saatkonna sõnul on oletused Venemaa osalusest alusetud. 2026. aasta märtsis ütles Iirimaa justiitsminister, et ta ei tea kindlalt, kes droonide taga oli.",
     "src": [
       "journalIE",
       "it1210",
@@ -958,7 +961,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Droon plahvatas teeistanduses ja purustas aknaid; viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leitud.",
+    "text": "Droon plahvatas teeistanduses ja purustas aknaid. Viga ei saanud keegi. Rize kuberneri büroo teatel oli see Fire Pointi toodetud Ukraina ründedroon FP-1. Ukraina seisukohta ei leitud.",
     "src": [
       "sabah2911",
       "defpost0212"
@@ -976,7 +979,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "crash",
-    "text": "Moldova kaitseministeeriumi teatel plahvatas droon Târnova küla lähedal maapinnal ajal, mil Venemaa ründas Ukrainat; drooni päritolu ministeerium ei nimetanud. Politsei teatel, mida vahendas Ukraina väljaanne Jevropeiska Pravda, oli see tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.",
+    "text": "Moldova kaitseministeeriumi teatel plahvatas droon Târnova küla lähedal maapinnal ajal, mil Venemaa ründas Ukrainat. Drooni päritolu ministeerium ei nimetanud. Ukraina väljaande Jevropeiska Pravda vahendusel teatas politsei, et droon oli tõenäoliselt seni tundmatu Geran-tüüpi drooni modifikatsioon.",
     "src": [
       "mdMod1112",
       "epMD0912"
@@ -994,7 +997,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "shot",
-    "text": "Rumeenia hävitajad F-16 tulistasid Musta mere kohal alla Rumeenia õhuruumi sisenenud drooni. Kaitseministeerium drooni päritolu ega tüüpi ei nimetanud; ministeeriumi andmetel oli see 2026. aastal seitsmes Rumeenia kohal alla tulistatud droon.",
+    "text": "Rumeenia hävitajad F-16 tulistasid Musta mere kohal alla Rumeenia õhuruumi sisenenud drooni. Kaitseministeerium drooni päritolu ega tüüpi ei nimetanud. Ministeeriumi andmetel oli see 2026. aastal seitsmes Rumeenia kohal alla tulistatud droon.",
     "src": [
       "observator1912",
       "newsweekRo1912"
@@ -1012,7 +1015,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "pass",
-    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi; drooni allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon; teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja tegu oli arvatavasti tahtliku teoga.",
+    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi. Selle allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon. Teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja see oli arvatavasti tahtlik.",
     "src": [
       "cp24PL2411"
     ]
@@ -1029,7 +1032,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "pass",
-    "text": "Läti relvajõudude teatel liikus droon riigipiiri vahetus läheduses ja oli lühikest aega Läti territooriumil; kell 2.30 anti Ludza piirkonnas oranž õhuohu hoiatus, mis lõppes kell 2.55. Aktiveeriti NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. Drooni päritolu relvajõud ei nimetanud.",
+    "text": "Läti relvajõudude teatel liikus droon riigipiiri vahetus läheduses ja oli lühikest aega Läti territooriumil. Kell 2.30 anti Ludza piirkonnas oranž õhuohu hoiatus, mis lõppes kell 2.55. Aktiveeriti NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. Drooni päritolu relvajõud ei nimetanud.",
     "src": [
       "milLV2711"
     ]
@@ -1046,7 +1049,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "seen",
-    "text": "dpa ja lennujaama andmetel nähti veidi enne kella 22 lennujaama kohal drooni ning kõik stardid ja maandumised peatati; lennujaama hilisema teate järgi oli tegu kahtlusega, et nähti drooni. Lennuliiklus taastus umbes kell 0.30, kui lennujuhtimisteenistus DFS ohu lõppenuks kuulutas, ja aeroTELEGRAPHi enda analüüsi järgi suunati 32 saabuvat lendu ümber. Drooni päritolu ei ole teada.",
+    "text": "Uudisteagentuuri dpa ja lennujaama andmetel nähti veidi enne kella 22 lennujaama kohal drooni ning kõik stardid ja maandumised peatati. Lennujaama hilisema teate järgi oli tegu droonikahtlusega. Lennuliiklus taastus umbes kell 0.30, kui lennujuhtimisteenistus DFS ohu lõppenuks kuulutas. Väljaande aeroTELEGRAPH analüüsi järgi suunati 32 saabuvat lendu ümber. Drooni päritolu ei ole teada.",
     "src": [
       "aerotelCGN2811"
     ]

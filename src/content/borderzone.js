@@ -52,11 +52,11 @@ export const BZ = {
     debris: 'rusud',
     gun: 'kahur',
     arcX: 'kaugus kahurist, km',
-    note: 'Joonistel on kõrgus meetrites ja kaugus kilomeetrites, nii et kõrgused paistavad venitatuna; nii on madal lend näha.'
+    note: 'Joonistel on kõrgus meetrites ja kaugus kilomeetrites. Kõrgused on välja venitatud, et madal lend oleks näha.'
   },
   show3d: 'Ruumiline vaade',
   resetView: 'Algvaade',
   zoomHint: 'Suurendamiseks hoia all Ctrl-klahvi (Macis Cmd) ja keera hiireratast.',
   show2d: 'Joonis',
-  noWebgl: 'Ruumilist vaadet ei saa selles brauseris näidata; joonised töötavad.'
+  noWebgl: 'Selles brauseris ei saa ruumilist vaadet näidata, kuid joonised töötavad.'
 };

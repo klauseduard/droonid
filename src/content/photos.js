@@ -73,19 +73,19 @@ export const PHOTOS = {
     file: 'f35-amari.jpg', w: 640, h: 426, licence: 'CC BY-SA 4.0', credit: 'Hollandi kaitseministeerium', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Dutch_F-35_fighter_at_%C3%84mari_Air_Base_(20250401gtf1001).jpg',
     alt: 'Hall hävitaja seisab lennuvälja platsil.',
-    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Hollandi kaitseministeeriumi teatel lendasid F-35-d NATO idatiival patrullides nelja kuu jooksul 23 Vene lennukile vastu.'
+    caption: 'Hollandi hävitaja F-35 Ämari lennubaasis 1. aprillil 2025. Hollandi kaitseministeeriumi teatel tuvastasid F-35-d nelja kuu jooksul NATO idatiival patrullides 23 Vene lennukit.'
   },
   zu23: {
     file: 'zu23-ngu.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina rahvuskaart', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Mobile_groups_of_National_Guard_of_Ukraine_hunt_for_Russian_drones_(2023-12-21)_01.jpg',
     alt: 'Kaheraudse õhutõrjekahuri juures istub kaks sõdurit, seljaga vaataja poole.',
-    caption: 'Ukraina rahvuskaardi brigaadi «Rubiž» õhutõrjujad õppusel. Brigaad kirjutas 2023. aasta detsembris, et tema mobiilsed tulegrupid kaitsevad iga päev Ukraina taevast kamikaze-droonide eest. Foto on siin õhutõrjekahuri näitena.'
+    caption: 'Ukraina rahvuskaardi brigaadi «Rubiž» sõdurid õppusel. Brigaad teatas 2023. aasta detsembris, et tema mobiilsed tulegrupid kaitsevad iga päev Ukraina taevast kamikaze-droonide eest. Foto on siin õhutõrjekahuri näitena.'
   },
   irist: {
     file: 'irist-kills.jpg', w: 640, h: 360, licence: 'CC BY 4.0', credit: 'Ukraina õhuväe väejuhatus «Lääs»', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Ukr_af_iris-t_slm_kills.jpg',
     alt: 'Rohelise sõiduki küljel on read valgeid rakettide, tiibrakettide ja droonide siluette.',
-    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Sõiduki küljel on rida rakettide ja droonide siluette. Kaader pärineb väejuhatuse videost, mis räägib õhutõrjujate ja lendurite alla tulistatud sihtmärkidest. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
+    caption: 'Ukraina õhuväe väejuhatuse «Lääs» IRIS-T SLM 30. jaanuaril 2026. Sõiduki küljel on rida rakettide ja droonide siluette. Kaader pärineb väejuhatuse videost, mis räägib õhutõrjeüksuste ja lendurite alla tulistatud sihtmärkidest. Foto on siin IRIS-T SLM-i näitena; Eesti süsteem see ei ole.'
   },
   merops: {
     file: 'merops-start.jpg', w: 640, h: 457, licence: 'Public domain', credit: 'U.S. Army, Jacob Kohrs',
