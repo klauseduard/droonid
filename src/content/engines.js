@@ -64,7 +64,7 @@ export const ENGINES = {
     title: 'Propeller säästab kütust, reaktiivmootor lisab kiirust',
     html: '<h3>Miks on üks droon aeglane ja teine kiire?</h3>'
       + '<p>Mootor lükkab drooni edasi ainult seni, kuni õhujuga drooni taga on kiirem kui droon ise. Siin võrreldud droonidel annab propeller õhule kiirust juurde vähe, reaktiivmootor aga palju. Seepärast jätkub reaktiivmootoril jõudu ka suurel kiirusel. Propeller on seevastu säästlikum: kui lükata palju õhku aeglaselt, kulub kütust vähem.</p>'
-      + '<p>Vene droonidel Geran-2 ja Geran-3 on analüütik H I Suttoni sõnul sama kere, kuid kiirem Geran-3 ei lenda nii kaugele. Kolbmootoriga Geran-2 lendab üle 185 km/h, reaktiivmootoriga Geran-3 lendas Ukraina sõjaväeluure andmetel 300–370 km/h.</p>'
+      + '<p>Vene droonidel Geran-2 ja Geran-3 on analüütik H\u00a0I\u00a0Suttoni sõnul sama kere, kuid kiirem Geran-3 ei lenda nii kaugele. Kolbmootoriga Geran-2 lendab üle 185 km/h, reaktiivmootoriga Geran-3 lendas Ukraina sõjaväeluure andmetel 300–370 km/h.</p>'
       + '<h3>Miks üks põriseb ja teine kohiseb?</h3>'
       + '<p>Sähvatused järgnevad silindris üksteisele nii kiiresti ja ühtlaselt, et nende heli sulab kõrvas üheks madalaks põrinaks. Sellele lisandub propelleri heli. Reaktiivmootoris sellist rütmi ei ole. Kohin tekib mootori taga, kus kuum juga keereldes välisõhuga seguneb.</p>'
       + '<p class="ui note">Helinäited kõlavad sama valjult, sest ülevaate koostamisel ei leitud andmeid selle kohta, kumb droon on valjem.</p>'
