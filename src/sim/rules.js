@@ -38,7 +38,7 @@ export const RULES = [
     text: 'Alla 100 meetri kõrgusel lendavat objekti näevad olemasolevad radarid vaid katkendlikult. Mudelis on selline droon vaheldumisi nähtav ja nähtamatu. Nähtavate ja nähtamatute lõikude pikkus on oletus. Radarite asukohti mudel ei kujuta.' },
   { id: 'ohupilt', group: 'eesti', basis: 'allikas', src: ['kv0412'], numbers: 'oletus',
     title: 'Õhupilt',
-    text: 'Kaitseväe kirjelduse järgi tuleb õhupilt kokku panna eri seirevahendite andmetest ja see ei ole nii selge kui arvutimängus. Kui droon kaob vaateväljast, liigub selle jälg mudeli oletuse järgi ekraanil viimase teadaoleva kursi ja kiirusega edasi, kuni droon leitakse uuesti või jälg kustub. Droon ise võib samal ajal olla mujal.' },
+    text: 'Kaitseväe kirjelduse järgi tuleb õhupilt kokku panna eri seirevahendite andmetest ja see ei ole nii selge nagu arvutimängus. Mudelis on oletatud, et vaateväljast kadunud drooni jälg liigub ekraanil viimase teadaoleva kursi ja kiirusega edasi, kuni droon leitakse uuesti või jälg kustub. Droon ise võib samal ajal olla mujal.' },
   { id: 'teavitus', group: 'eesti', basis: 'allikas', src: ['kv0412', 'herem'], numbers: 'oletus',
     title: 'Ohuteavitus',
     text: 'Ohuteavitus antakse piirkonnale, mida droon võib ohustada. Kui droon on Eesti õhuruumis territoriaalmere või Peipsi järve kohal ega liigu maismaa poole, siis teavitust üldjuhul ei anta. Mudel annab teavituse maakonnale, kuhu jälg ennustuse järgi lähema kümne minuti jooksul jõuab; kümme minutit on oletus.' },
