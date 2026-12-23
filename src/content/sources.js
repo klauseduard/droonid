@@ -764,6 +764,31 @@ export const SOURCES = {
     "t": "TV4, 27.02.2026: Försvarsmakten bekräftar: Drönaren i Malmö var rysk (rootsi keeles)",
     "u": "https://www.tv4.se/artikel/6B1WPuh1DC3NvzPLU9Bb4p/droenaren-i-malmoe-var-rysk"
   },
+  "fiIlmav": {
+    "s": "Soome õhuvägi, 23.12.2026",
+    "t": "Soome õhuvägi (Ilmavoimat), 23.12.2026: Ilmavoimat torjui kohteen Suomen ilmatilassa (soome keeles)",
+    "u": "https://ilmavoimat.fi/-/ilmavoimat-torjui-kohteen-suomen-ilmatilassa"
+  },
+  "fiDefmin": {
+    "s": "Soome kaitseministeerium, 23.12.2026",
+    "t": "Soome kaitseministeerium, 23.12.2026: Epäilty alueloukkaus, jonka Puolustusvoimat on torjunut Suomen ilmatilassa (soome keeles)",
+    "u": "https://defmin.fi/-/epailty-alueloukkaus-jonka-puolustusvoimat-on-torjunut-suomen-ilmatilassa"
+  },
+  "yleHornet": {
+    "s": "Yle, 23.12.2026",
+    "t": "Yle, 23.12.2026: Ilmavoimien komentaja alas ammutusta droonista tai ohjuksesta: tuli Suomen itärajan yli (soome keeles)",
+    "u": "https://yle.fi/a/74-20263911"
+  },
+  "sttHornet": {
+    "s": "STT (Demokraatti), 23.12.2026",
+    "t": "STT ajalehes Demokraatti, 23.12.2026: Ilmavoimat: Alasammuttu lentolaite tuli Venäjän puolelta (soome keeles)",
+    "u": "https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta"
+  },
+  "kalevaHornet": {
+    "s": "Kaleva, 23.12.2026",
+    "t": "Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)",
+    "u": "https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

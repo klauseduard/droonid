@@ -67,11 +67,11 @@ export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
 <li><b>«Soome nõudis, et Ukraina lõpetaks rünnakud Soome lähedal.»</b> Ülevaate koostamisel sellist nõuet ei leitud. Välisminister ütles märtsis, et Soome ei esita Ukrainale nõudmisi selle kohta, milliseid sihtmärke Ukraina Venemaal ründab. President Stubbi detsembrikuine sõnum oli soov, mitte nõue, ja puudutas Vene laevu merel, mitte sihtmärke Venemaal.</li>
 <li><b>«Soome avas õhuruumi» või «droonid stardivad Soomest».</b> Soome kaitsepolitsei nimetas aprillis valeks väidet, et Soome on andnud loa oma territooriumilt droone teele saata.</li>
 <li><b>«Venemaa suunab droone Soome sihilikult.»</b> President ütles 26. mail, et ei pea seda usutavaks. Uurijad nimetasid eksimise põhjustena segamist ja ilma; tahtlikkust nad ei tuvastanud.</li>
-<li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi.</li>
+<li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi. 23. detsembril 2026 tulistas Soome hävitaja sisemaa kohal alla lennuvahendi, mis oli tulnud üle piiri Venemaa poolt.</li>
 <li><b>«15. mail lendas Uusimaa kohal Ukraina droon.»</b> Sel ööl anti Uusimaal ohuteade, kuid ametkondade teatel ühtegi eksinud drooni Soome ei jõudnud.</li>
 </ol>`;
 
-export const GULF_FINLAND_SRC = ['yleFDF1112', 'yleRaja1612', 'mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505', 'mtvStubb0712', 'yleOrpo0812', 'yleOrpo1312'];
+export const GULF_FINLAND_SRC = ['fiIlmav', 'yleHornet', 'yleFDF1112', 'yleRaja1612', 'mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505', 'mtvStubb0712', 'yleOrpo0812', 'yleOrpo1312'];
 
 /** What the drones aim at. The list of targets itself is built from the marks. */
 export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Venemaa loodeosa sihtmärkideni. Enamik sihtmärke kuulub nafta väljaveo ahelasse: sadamad, kus nafta ja naftasaadused laevadele laaditakse, ja tehas, kus naftat töödeldakse. Kaitseväe luurekeskuse ülema sõnul ekspordib Venemaa Ust-Luga ja Primorski sadama kaudu «40 kuni 50 protsenti toornaftasaadusi».</p>

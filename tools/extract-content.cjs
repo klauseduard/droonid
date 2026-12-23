@@ -480,7 +480,10 @@ abroad.push(
   { id: 'c04', when: '06.2022', date: '2022-06-22', country: 'TR', place: 'Kürtün, Gümüşhane', p: [39.09, 40.7], origin: 'ru', result: 'found',
     text: 'Seenelised leidsid mägedest kahjustatud drooni. Ajalehe Türkiye Gazetesi andmetel tegid julgeolekujõud kindlaks, et see on Venemaal valmistatud relvastamata luuredroon Orlan-10. Millal droon alla kukkus, ei ole teada.', src: ['tgOrlan'] },
   { id: 'c05', when: '25.02.2026', date: '2026-02-25', country: 'SE', place: 'Öresundi väin Malmö lähedal', p: [12.88, 55.63], origin: 'ru', result: 'seen',
-    text: 'Rootsi relvajõudude teatel tõusis Vene droon õhku Vene luurelaevalt, mis oli Rootsi vetes. Samal ajal oli Malmö sadamas Prantsuse lennukikandja Charles de Gaulle. Rootsi mereväelaev segas drooni elektrooniliselt. Mis droonist edasi sai, relvajõud ei teadnud. Kaitseminister Pål Jonson nimetas juhtunut Rootsi õhuruumi rikkumiseks.', src: ['svtOresund', 'tv4Oresund'] }
+    text: 'Rootsi relvajõudude teatel tõusis Vene droon õhku Vene luurelaevalt, mis oli Rootsi vetes. Samal ajal oli Malmö sadamas Prantsuse lennukikandja Charles de Gaulle. Rootsi mereväelaev segas drooni elektrooniliselt. Mis droonist edasi sai, relvajõud ei teadnud. Kaitseminister Pål Jonson nimetas juhtunut Rootsi õhuruumi rikkumiseks.', src: ['svtOresund', 'tv4Oresund'] },
+  // a developing case: the type, the origin and the sender were not known on the day
+  { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], origin: 'unk', result: 'shot',
+    text: 'Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 23. detsembri pärastlõunal ei teadnud õhuvägi veel, kas tegu oli drooni või raketiga, kellele see kuulus ja kuhu see teel oli.', src: ['fiIlmav', 'yleHornet', 'sttHornet'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)
@@ -603,6 +606,11 @@ SRC.kmuOrlan = { s: 'Ukraina õhuvägi, 14.03.2022', t: 'Ukraina õhuvägi valit
 SRC.tgOrlan = { s: 'Türkiye Gazetesi, 22.06.2022', t: 'Türkiye Gazetesi, 22.06.2022: Mantar toplamaya gittiler, Rus İHA’sı buldular (türgi keeles)', u: 'https://www.turkiyegazetesi.com.tr/gundem/mantar-toplamaya-gittiler-rus-ihasi-buldular-876189' };
 SRC.svtOresund = { s: 'SVT, 27.02.2026', t: 'SVT, 27.02.2026: Försvaret bekräftar: Drönaren i Öresund var rysk (rootsi keeles)', u: 'https://www.svt.se/nyheter/inrikes/forsvaret-dronaren-var-rysk' };
 SRC.tv4Oresund = { s: 'TV4, 27.02.2026', t: 'TV4, 27.02.2026: Försvarsmakten bekräftar: Drönaren i Malmö var rysk (rootsi keeles)', u: 'https://www.tv4.se/artikel/6B1WPuh1DC3NvzPLU9Bb4p/droenaren-i-malmoe-var-rysk' };
+SRC.fiIlmav = { s: 'Soome õhuvägi, 23.12.2026', t: 'Soome õhuvägi (Ilmavoimat), 23.12.2026: Ilmavoimat torjui kohteen Suomen ilmatilassa (soome keeles)', u: 'https://ilmavoimat.fi/-/ilmavoimat-torjui-kohteen-suomen-ilmatilassa' };
+SRC.fiDefmin = { s: 'Soome kaitseministeerium, 23.12.2026', t: 'Soome kaitseministeerium, 23.12.2026: Epäilty alueloukkaus, jonka Puolustusvoimat on torjunut Suomen ilmatilassa (soome keeles)', u: 'https://defmin.fi/-/epailty-alueloukkaus-jonka-puolustusvoimat-on-torjunut-suomen-ilmatilassa' };
+SRC.yleHornet = { s: 'Yle, 23.12.2026', t: 'Yle, 23.12.2026: Ilmavoimien komentaja alas ammutusta droonista tai ohjuksesta: tuli Suomen itärajan yli (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
+SRC.sttHornet = { s: 'STT (Demokraatti), 23.12.2026', t: 'STT ajalehes Demokraatti, 23.12.2026: Ilmavoimat: Alasammuttu lentolaite tuli Venäjän puolelta (soome keeles)', u: 'https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta' };
+SRC.kalevaHornet = { s: 'Kaleva, 23.12.2026', t: 'Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)', u: 'https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };

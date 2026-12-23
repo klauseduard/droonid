@@ -657,6 +657,8 @@ function showView(view, keepCamera) {
     border.show(true);
   } else {
     const wide = view === 'euroopa';
+    // the bar first: its timeline takes height from the map, and the camera must fit the frame that is left
+    drawBar();
     mapView.resize();
     mapView.setAbroad({ visible: wide, show: state.abroad.show, selected: state.abroad.selected });
     mapView.setRuNear(view === 'regioon');
@@ -673,7 +675,7 @@ function showView(view, keepCamera) {
     else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !state.run || state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();
-  drawBar();
+  if (scene) drawBar();
   showCommentary();
 }
 
@@ -1054,6 +1056,13 @@ function start() {
   });
   onThemeChange(() => { mapView.retheme(); buildLegend(); if (border) border.retheme(); if (state.run) render(); });
   window.addEventListener('resize', () => mapView.resize());
+  // The map's frame also changes without a change of the window: when the bar under it grows, or a font arrives late.
+  // MapLibre's own observer skips its first notice, so a change just after the start would leave the canvas too tall and
+  // the country names, which follow the frame, over the wrong countries.
+  if (typeof ResizeObserver !== 'undefined') {
+    const frame = mapView.map.getContainer();
+    new ResizeObserver(() => { const c = mapView.map.getCanvas(); if (frame.clientHeight && (c.clientHeight !== frame.clientHeight || c.clientWidth !== frame.clientWidth)) mapView.resize(); }).observe(frame);
+  }
   panel.setRun(null);
   drawBar();
   showCommentary();

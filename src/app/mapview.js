@@ -26,7 +26,7 @@ const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m d
 
 /** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
 export const CAMERAS = {
-  euroopa: { box: [-9, 39.6, 39.2, 62], pitch: 0 },
+  euroopa: { box: [-9, 39.6, 39.2, 64.2], pitch: 0 },
   laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
@@ -44,7 +44,7 @@ const PADDING = { top: 34, bottom: 20, left: 24, right: 24 };
  */
 const EXTENTS = {
   regioon: { centre: [17, 49, 41, 62.5], widest: 'regioon' },
-  euroopa: { centre: [-4, 40.5, 40, 62.5], widest: 'euroopa' },
+  euroopa: { centre: [-4, 40.5, 40, 64], widest: 'euroopa' },
   ukraina: { centre: [20, 42.5, 76, 61], widest: 'ukraina' }
 };
 const ZOOM_OUT_MARGIN = 0.35;
