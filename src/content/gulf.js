@@ -51,7 +51,7 @@ export const GULF_GROUPS = {
 };
 
 /** The shootdown of 23 December 2026 lies north of this map; a button opens the map of Europe, where it is marked. */
-export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata, kuid mille tüüp ja päritolu ei olnud samal päeval veel teada. Pyhäjärvi jääb siinsest kaardist põhja poole ja seepärast on juhtum märgitud Euroopa kaardil.</p>'
+export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Õhuväe teatel oli see väga tõenäoliselt mehitamata, kuid tüüp ja päritolu ei olnud samal päeval veel teada. Pyhäjärvi jääb siinsest kaardist põhja poole, seepärast on juhtum märgitud Euroopa kaardile.</p>'
   + '<p class="ui"><button type="button" class="btn" data-map="euroopa">Ava Euroopa kaart</button></p>';
 
 /** Finland's position, and the claims about it that the sources do not support. */
