@@ -1,7 +1,7 @@
 // Drone types by task. The author's text and drawings, copied from reference/page.html by tools/extract-content.cjs.
 // The drawings are general symbols, not drawings of particular models.
 
-export const TYPES_INTRO = "<p>Droonideks nimetatakse väga erinevaid lennuvahendeid. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised tüübid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse.</p>";
+export const TYPES_INTRO = "<p>Droonideks nimetatakse väga erinevaid lennuvahendeid. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised tüübid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse. Võrdluseks on lisatud õhupall.</p>";
 
 export const TYPES = [
   {
@@ -45,6 +45,25 @@ export const TYPES = [
     "name": "Püüdurdroon",
     "text": "Kiire väike droon, mis jõuab õhus teisele droonile järele ja rammib seda või lõhkeb selle kõrval. Maksab tuhandeid dollareid, õhutõrjerakett sadu tuhandeid.",
     "examples": "Ukraina Sting: tootja nimetab suurimaks kiiruseks ühel veebilehel 280, teisel 340 km/h; hind on umbes 2000 kuni 2500 dollarit. Eesti ettevõtte Alatyr Group toode P4P on mõeldud kuni 500 km/h lendavate sihtmärkide jaoks. Kaitseminister Martin Heremi sõnul on püüdurdroonid Eestis olemas."
+  },
+  {
+    "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Õhupall küljelt vaadatuna: palli all ripub nööri otsas peegeldi, tuul puhub vasakult paremale.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M108 66q-26 -14 -26 -36a26 24 0 0 1 52 0q0 22 -26 36z\"/><path d=\"M108 80l8 7l-8 7l-8 -7z\"/></g><path class=\"o-ink f-none\" d=\"M108 66v14M100 87h16M108 80v14\"/><path class=\"o-ink f-none\" d=\"M22 24h36M52 19l6 5l-6 5M14 44h44M52 39l6 5l-6 5\"/></svg>",
+    "task": "Ei ole droon",
+    "name": "Õhupall",
+    "text": "Õhupallil ei ole mootorit: see liigub sinna, kuhu tuul viib. Radaril võib see ometi paista droonina, küljes rippuva peegeldiga aga isegi lennukina. Sõjas on õhupalle kasutanud nii Ukraina kui ka Venemaa.",
+    "examples": "Ukraina õhupallid, mis on Euromaidan Pressi andmetel kandnud ründedroone ja vahendanud raadiosidet. Venemaa sideõhupall Barraž-1, mille esimesest katselennust teatas arendaja 2026. aasta veebruaris.",
+    "title": "Õhupallid sõjas ja Eesti kohal",
+    "html": "<p>2023. aasta veebruaris lendasid Kiievi oblasti kohal peegelditega õhupallid. Ukraina õhuväe pressiesindaja Juri Ihnati sõnul tahtis Venemaa nendega õhutõrjet kurnata. Venemaa poole lennanud õhupalli allatulistamisest teatas sealne kaitseministeerium esimest korda 2024. aasta aprillis. Ukraina erukoloneli Viktor Kevljuki sõnul kasutavad Ukraina väed õhupalle aktiivselt, muu hulgas kesk- ja kaugmaarünnakuteks. Ametlikku kinnitust sellele ülevaate koostamisel ei leitud.</p>\n<p>Tuul soosib enamasti Ukrainat: ülevaate enda arvutuse järgi puhus see aastatel 2022–2025 Kiievi kohal kõrgemates õhukihtides umbes kolmveerandi ajast pigem ida kui lääne poole. Ülevaate järeldus on, et Ukrainast või Valgevenest jõuab õhupall Eestisse ainult lõunakaare tuulega ja võib siia sattuda ka kogemata. Nii on siia jõudnud ka mõni salasigarettidega õhupall. Droonil on seevastu siht ja teelt eksib see Eesti kaitseväe hinnangul peamiselt Venemaa elektroonilise sõjapidamise tõttu.</p>",
+    "src": [
+      "suspPall23",
+      "tgModPall",
+      "errPallUkr",
+      "twzBarraz",
+      "openMeteoTuul",
+      "errPallPeipsi",
+      "bnsPall1306",
+      "kv0412"
+    ]
   }
 ];
 

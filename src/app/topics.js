@@ -123,7 +123,7 @@ export function createTopics(stage, track, panel, handlers) {
         const i = Number(sel.slice(4)), t = TYPES[i];
         const models = MODELS.filter((m) => m.role.toLowerCase().includes(t.name.toLowerCase()));
         const list = models.length ? `<h3>${COMPARE.classModels}</h3><p class="ui">${models.map((m) => `<button type="button" class="btn" data-cmpmodel="${m.id}">${m.name}</button>`).join(' ')}</p>` : `<p class="ui note">${COMPARE.classNoModels}</p>`;
-        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + photoFigure(CLASS_PHOTO[t.name]) + list + navButtons(i + 1, TYPES.length), src: TYPES_SRC });
+        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + (t.html ? `<h3>${t.title}</h3>${t.html}` : photoFigure(CLASS_PHOTO[t.name]) + list) + navButtons(i + 1, TYPES.length), src: t.src || TYPES_SRC });
         bindPane({ step: (n) => pick(n === 'all' ? null : 'cls-' + (Number(n) - 1)), cmpmodel: (id) => pick(id) });
         return;
       }
@@ -142,7 +142,7 @@ export function createTopics(stage, track, panel, handlers) {
       const more = TYPES_MORE.map((x) => `<h3>${x.title[0].toUpperCase() + x.title.slice(1)}</h3>${x.html}`).join('');
       panel.show({ eyebrow: 'Teema · Droonitüübid', title: 'Droonidel on sõjas eri ülesanded',
         html: TYPES_INTRO + `<p class="ui">${COMPARE.panelHint}</p>` + more,
-        src: uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((x) => x.src), ...modelSources()]) });
+        src: uniq([...TYPES_SRC, ...TYPES.flatMap((t) => t.src || []), ...SIZES_SRC, ...TYPES_MORE.flatMap((x) => x.src), ...modelSources()]) });
     },
     select() { if (live && live.select) live.select(sel); }
   };
@@ -360,5 +360,5 @@ export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...ENGINES.panel.src, ...defenceSources(), ...ukraineSources()]);
+  return uniq([...TYPES_SRC, ...TYPES.flatMap((t) => t.src || []), ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...ENGINES.panel.src, ...defenceSources(), ...ukraineSources()]);
 }

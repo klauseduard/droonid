@@ -5,9 +5,9 @@
 
 export const PUBLIC_URL = 'https://klauseduard.duckdns.org/droonid/';
 /** A changed image needs a new file name: Facebook and LinkedIn keep an image by its address. */
-export const SHARE_IMAGE = 'share-2026-12-06.jpg';
+export const SHARE_IMAGE = 'share-2026-12-23.jpg';
 export const AS_OF = '20.12.2026';
 
-export const SHARE_TITLE = 'Droonid Eesti õhuruumis: kaardid, lennud ja selgitused (interaktiivne ülevaade)';
+export const SHARE_TITLE = 'Droonid Eesti õhuruumis: kaardid, lennud ja selgitused';
 export const SHARE_DESCRIPTION = `Tehisintellekti koostatud interaktiivne ülevaade Ukraina droonidest, mis on eksinud Eesti õhuruumi. Isiklik hobiprojekt; sisu ei ole erialaselt üle vaadatud. Kaitseväe hinnangul eksitab droone peamiselt Venemaa elektrooniline sõjapidamine. Andmed pärinevad avalikest allikatest (seisuga ${AS_OF}).`;
-export const SHARE_IMAGE_ALT = 'Eesti kaart droonijuhtumite paikadega ja pealkiri «Droonid Eesti õhuruumis»';
+export const SHARE_IMAGE_ALT = 'Eesti kaart droonijuhtumite paikadega, Ust-Luga poole lendav droon ja pealkiri «Droonid Eesti õhuruumis»';

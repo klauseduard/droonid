@@ -26,7 +26,7 @@ const box = (yes, no, noLabel = 'Oletus') =>
 export const QUESTIONS = {
   heading: 'Mida tahad teada?',
   items: [
-    { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
+    { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Lõuna-Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
     { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
     { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
     { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mail Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
@@ -39,7 +39,7 @@ export const QUESTIONS = {
   bg: {
     heading: 'Taust',
     items: [
-      { q: 'Mis suunast Ukraina droonid Soome lahe sihtmärkidele lähenevad?', t: 'Lähenemissuunad kaitseväe avaldatud joonise järgi ning Venemaa õhutõrje ja segamine.', tag: 'kaart', go: ['data-map', 'regioon'] },
+      { q: 'Mis suunast Ukraina droonid Soome lahe sihtmärkidele lähenevad?', t: 'Üldine suund kaitseväe avaldatud joonise järgi ning Venemaa õhutõrje ja segamine.', tag: 'kaart', go: ['data-map', 'regioon'] },
       { q: 'Kas droone satub ka teistesse riikidesse?', t: 'Juhtumid teistes riikides 2022–2026: Ukraina ja Vene droonid ning need, mille päritolu ei ole teada.', tag: 'kaart', go: ['data-map', 'euroopa'] },
       { q: 'Mis toimub Venemaa sõjas Ukraina vastu?', t: 'Okupeeritud ala ning Venemaa ja Ukraina droonirünnakud kaardil.', tag: 'kaart', go: ['data-map', 'ukraina'] }
     ]
@@ -68,7 +68,8 @@ export const CONTENTS = {
   seen: 'avatud',
   close: 'Sulge',
   back: '‹ Tagasi',
-  backAria: 'Tagasi eelmisse vaatesse'
+  backAria: 'Tagasi eelmisse vaatesse',
+  home: 'Avalehele'
 };
 
 export const LANDING = {
@@ -133,10 +134,10 @@ ${questionList()}
   regioon: {
     title: 'Sihtmärgid on Eesti külje all',
     html: `<p>Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel ja Primorski sadam umbes 100 kilomeetri kaugusel. Ukraina lähimast punktist on Ust-Lugani umbes 860 kilomeetrit. Kui droon lendab 150 km/h, kulub tal selleks ligi kuus tundi.</p>
-<p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja näitavad, mis suunast Ukraina droonid Venemaa sihtmärkidele lähenevad. Kaitsevägi on need suunad järeldanud sellest, kus on Venemaa õhutõrjepositsioonid ja millises järjekorras antakse õhuhäireid. Nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Droonide tegelike teekondade kohta muud kinnitust ülevaate koostamisel ei leitud. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
-<p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Joonise idapoolne nool möödub sellest lääne poolt.</p>
-<p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel. Hall katkendjoon on 11. novembri drooni ligikaudne teekond üle Leedu ja Läti.</p>`
-      + box('Ukraina droonide lähenemissuunad ja kolm suurt katkendringi on ligikaudselt üle kantud kaitseväe avaldatud jooniselt «Drooniintsidendid 2026». Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
+<p>Laiad violetsed nooled on kantud üle kaitseväe jooniselt ja tähistavad Ukraina droonide üldist suunda Venemaa sihtmärkide poole, mitte kindlaid lennuteid. Suuna on kaitsevägi järeldanud sellest, kus on Venemaa õhutõrjepositsioonid ja millises järjekorras antakse õhuhäireid. Nende järgi ootab Venemaa ohtu otse Ukrainast ja üle Valgevene. Ülevaate koostamisel ei leitud kinnitust droonide tegelike teekondade kohta. Kaitseväe sõnul on Lõuna-Eestit ohustanud eksinud droonid, mis tulid Venemaalt või Valgevenest üle Läti.</p>
+<p>Katkendringid tähistavad Venemaa õhutõrjet ja segamist. Nooled ja ringid on tinglikud, sest täpseid teekondi ega seadmete asukohti ei avaldata. Väike ring Valdai juures tähistab Venemaa presidendi residentsi ümbrust: Raadio Vaba Euroopa luges seal 50 kilomeetri raadiuses kokku umbes 50 õhutõrjetorni. Üks nooltest möödub selle lähedalt.</p>
+<p>Peen violetne joon on mõõtmiseks: lühim tee mööda maapinda, märk iga 200 kilomeetri järel.</p>`
+      + box('Laiad violetsed nooled ja kolm suurt katkendringi on ligikaudselt üle kantud kaitseväe avaldatud jooniselt «Drooniintsidendid 2026». Õhutõrjetornid Valdai ümbruses: Raadio Vaba Euroopa satelliidipiltide analüüs. Kaugused on mõõdetud mööda kera pinda.',
         'Läbimängudes on katkendjoonega ring ka Ust-Luga ja Primorski ümber. See tähistab sihtmärkide lähikaitset, mis on selle ülevaate oletus. Oletus on ka tabamise tõenäosus igas ringis, sealhulgas Valdai ringis. Joonise läänepoolseim ring asub Valgevenes. Seal droonide navigatsiooni simulatsioonis ainult segatakse, kuid ei tabata.'),
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
@@ -159,13 +160,13 @@ ${questionList()}
  */
 export const SCENARIOS = [
   { id: 'juhtumid', group: null, label: 'Juhtumid 2026' },
-  { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja juhtumid Soomes' },
+  { id: 'laht', group: null, label: 'Soome laht: sihtmärgid ja Lõuna-Soome juhtumid' },
   { id: 'plaan', group: 'Näidislend', label: 'Plaanitud lend', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Plaanitud lend',
     html: `<p>Droon lendab ette antud teekonnapunktid läbi ja jõuab Ust-Luga sadamani. Eesti õhuruumi ta ei sisene, kuid möödub Narvast paarikümne kilomeetri kauguselt.</p>
 <p>Sinakasroheline romb on jälg Eesti õhupildis. Droon lendab 80 meetri kõrgusel, seetõttu on ta nähtav ainult lõiguti. Vahepeal liigub romb edasi ennustuse järgi.</p>`
-      + box('Drooni lähenemissuund: kaitseväe avaldatud joonis. Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseminister Martin Herem, ERR 02.12.2026.',
-        'Teekonnapunktid, lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
+      + box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult: kaitseminister Martin Herem, ERR 02.12.2026.',
+        'Teekonnapunktid (üldine suund on kaitseväe avaldatud jooniselt), lennukõrgus 80 m, nähtavate ja nähtamatute lõikude pikkus.'),
     src: ['kv0412', 'err1202'] },
   { id: 'seadistus', group: 'Näidislend', label: 'Vale teekonnapunkt', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1800,
     title: 'Vale teekonnapunkt',
@@ -234,10 +235,10 @@ export const SCENARIOS = [
     src: ['aerotimeLT', 'lrtLT'] },
   { id: 'wave', group: 'Läbimäng', label: 'Vaba läbimäng (rünnak Soome lahe sihtmärkidele)', view: 'regioon', camera: { box: [19.5, 50.2, 38, 61.6], pitch: 30 }, speed: 900, start: 0,
     title: 'Vaba läbimäng',
-    html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Osa lendab üle Valgevene idaosa, osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
+    html: `<p>Nelikümmend drooni stardib pooleteise tunni jooksul Ust-Luga, Primorski ja Peterburi suunas. Simulatsioonis lendab osa neist üle Valgevene idaosa ja osa otse läbi Venemaa. Juhus otsustab, keda segatakse, keda tabab õhutõrje ja kes eksib. Iga läbimäng kulgeb isemoodi.</p>
 <p>Ükski läbimäng ei ole hinnang. Arvud, millest sõltub, kui sageli droonid teelt eksivad, on oletused ja simulatsiooni ei saa tegelike andmetega võrrelda, sest neid ei avaldata. Läbimängus on näha, kuidas mehhanismid koos toimivad.</p>`
       + box('Põhjused, miks droon eksib, ja Eesti ohuteavituse reegel: kaitseväe artikkel ja kaitseminister Martin Herem, ERR 02.12.2026. Tulistamise piirangud: kaitseminister, ERR 12.11.2026 ja 02.12.2026. Kaitseministri sõnul peatab nii Venemaa kui ka Ukraina õhutõrje kuni 80 protsenti bensiinimootoriga droonidest. Simulatsioonis peatab Venemaa õhutõrje neist keskmiselt umbes 70 protsenti.',
-        'Kõik tõenäosused ja suurused, mis on loetletud vahekaardil «Eeldused». Samuti see, kui suur osa droonidest kumbagi lähenemissuunda kasutab ja millise sihtmärgi poole lendab.'),
+        'Kõik tõenäosused ja suurused, mis on loetletud vahekaardil «Eeldused». Samuti see, et droonid lendavad piki laiu nooli, ja see, kuidas nad noolte ja sihtmärkide vahel jagunevad.'),
     src: ['kv0412', 'errHoiatus', 'err1202'] }
 ];
 
@@ -346,7 +347,7 @@ export const RESULT_NAME = { crash: 'kukkus alla', shot: 'tulistati alla', pass:
 export const NOTICE = {
   title: 'Enne kui alustad',
   html: '<p>Selle ülevaate koostas minu palvel tehisintellekt (Claude, Anthropic) avalike allikate põhjal. See on minu isiklik projekt ja eelkõige katse ennast harida, mitte ametlik väljaanne. Ma ei ole riigikaitse asjatundja ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii kaartidel, kujutatud lendudes kui ka tekstides.</p>'
-    + '<p>Lennud kaardil on kahte liiki. Näidislennud ja vaba läbimäng on simulatsioonid: need on arvutatud reeglite järgi ega kujuta ühtegi tegelikku lendu. Rekonstruktsioonid järgivad tegelikke lende, kuid on ligikaudsed, sest droonide teekondi ei ole avaldatud. Need toetuvad üksikutele kohtadele ja kellaaegadele, mida allikad nimetavad. Iga väite juures on nimetatud selle allikas.</p>',
+    + '<p>Lennud kaardil on kahte liiki. Näidislennud ja vaba läbimäng on simulatsioonid: need on arvutatud reeglite järgi ega kujuta ühtegi tegelikku lendu. Rekonstruktsioonid järgivad tegelikke lende, kuid on ligikaudsed, sest droonide teekondi ei ole avaldatud. Teada on vaid üksikud kohad ja kellaajad. Iga väite juures on nimetatud selle allikas.</p>',
   ok: 'Sain aru'
 };
 
@@ -397,7 +398,7 @@ export const LEGEND = [
   ['fighter', 'liitlaste hävitajapaar', 'lend'],
   ['target', 'sihtmärk', 'kaart lend regioon laht'],
   ['zone', 'Venemaa õhutõrje ja segamine, tinglik asukoht', 'kaart lend regioon laht'],
-  ['band', 'Ukraina droonide lähenemissuund Venemaa sihtmärkidele', 'kaart lend regioon'],
+  ['band', 'Ukraina droonide üldine suund Venemaa sihtmärkide poole, tinglik', 'kaart lend regioon'],
   ['ruDrone', 'Venemaa droonide suund Ukraina pihta, Ukraina õhuväe teatel, 1.10.–30.11.2026', 'regioon'],
   ['ruMissile', 'Venemaa rakettide suund Ukraina pihta, Ukraina õhuväe teatel, 1.10.–30.11.2026', 'regioon'],
   ['limit', 'territoriaalmere piir', 'kaart lend regioon laht'],

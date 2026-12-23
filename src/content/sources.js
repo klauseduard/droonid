@@ -1314,6 +1314,51 @@ export const SOURCES = {
     "t": "Rumeenia kaitseministeerium (mapn.ro), 29.05.2026: Informație de presă (nr 164, rumeenia keeles)",
     "u": "https://www.mapn.ro/cpresa/19272_informație-de-presa"
   },
+  "bnsPall1306": {
+    "s": "BNS, 13.06.2026",
+    "t": "BNS, 13.06.2026: Dėl meteorologinio baliono Vilniaus apskrityje trumpam buvo paskelbtas oro pavojus (leedu keeles)",
+    "u": "https://bns.lt/naujiena/del-meteorologinio-baliono-vilniaus-apskrityje-trumpam-buvo-paskelbtas-oro-pavojus-dar-papildytas-tmce4mbf"
+  },
+  "suspPall23": {
+    "s": "Suspilne, 2023",
+    "t": "Suspilne, veebruar 2023: Російські повітряні кулі над Україною. Чим вони загрожують та як їх збивати (ukraina keeles)",
+    "u": "https://suspilne.media/387911-rosijski-povitrani-kuli-nad-ukrainou-cim-voni-zagrozuut-ta-ak-ih-zbivati/"
+  },
+  "errPallUkr": {
+    "s": "ERR, 16.05.2026",
+    "t": "ERR, 16.05.2026: Ukraina kasutab Venemaa kohal kaose külvamiseks üha enam õhupalle (Euromaidan Pressi järgi)",
+    "u": "https://www.err.ee/1610025370/ukraina-kasutab-venemaa-kohal-kaose-kulvamiseks-uha-enam-ohupalle"
+  },
+  "twzBarraz": {
+    "s": "The War Zone, 18.02.2026",
+    "t": "The War Zone, 18.02.2026: Russia Eyes Balloon Communications System To Fill Massive Gap Left After Losing Starlink (inglise keeles)",
+    "u": "https://www.twz.com/news-features/russia-eyes-balloon-communications-system-to-fill-massive-gap-left-after-losing-starlink"
+  },
+  "tgModPall": {
+    "s": "Venemaa kaitseministeerium, 16.04.2024",
+    "t": "Venemaa kaitseministeerium, 16.04.2024: Telegrami postitus esimesest alla tulistatud õhupallist (vene keeles)",
+    "u": "https://t.me/mod_russia/37662"
+  },
+  "openMeteoTuul": {
+    "s": "Open-Meteo, 2022–2025",
+    "t": "Open-Meteo: ilmamudeli GFS tuuleandmete arhiiv, 2022–2025 (oma arvutuse alus)",
+    "u": "https://open-meteo.com/en/docs/historical-forecast-api"
+  },
+  "errPallPeipsi": {
+    "s": "ERR, 17.02.2026",
+    "t": "ERR, 17.02.2026: PPA: kalur avastas Peipsi järve jäält õhupalli salasigarettidega",
+    "u": "https://www.err.ee/1609944236/ppa-kalur-avastas-peipsi-jarve-jaalt-ohupalli-salasigarettidega"
+  },
+  "lrtPall1306": {
+    "s": "LRT, 13.06.2026",
+    "t": "LRT, 13.06.2026: Galimas oro pavojus atšauktas: į Lietuvą įskrido ne dronas, o meteorologinis balionas (leedu keeles)",
+    "u": "https://www.lrt.lt/naujienos/lietuvoje/2/2959033/lietuvos-kariuomene-vilniaus-apskrityje-tiketinas-oro-pavojus"
+  },
+  "eltaPall1309": {
+    "s": "Elta, 13.09.2026",
+    "t": "Elta (Respublika), 13.09.2026: Atšaukus oro pavojų, atnaujinti skrydžiai Vilniaus oro uoste (leedu keeles)",
+    "u": "https://www.respublika.lt/lt/naujienos/lietuva/kitos-lietuvos-zinios/atsaukus-oro-pavoju-atnaujinti-skrydziai-vilniaus-oro-uoste"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
