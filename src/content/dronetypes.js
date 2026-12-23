@@ -16,7 +16,7 @@ export const TYPES = [
     "task": "Sama ülesanne, mitu korda kiiremini",
     "name": "Reaktiivmootoriga ründedroon",
     "text": "Lendab kiirusega kuni umbes 600 km/h. Propellerdroonide tõrjeks mõeldud püüdurdroon ei jõua sellele järele. Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu vähem tõhus.",
-    "examples": "Venemaa Geran-3 ja Geran-5. 2026. aasta sügisel lendasid sellised droonid koondloendi järgi Rumeenia ja Moldova kohal."
+    "examples": "Venemaa Geran-3 ja Geran-5. 2026. aasta sügisel lendasid sellised droonid ingliskeelses Vikipeedias loetletud juhtumite järgi Rumeenia ja Moldova kohal."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Kolmnurkse tiivaga peibutusdrooni pealtvaade, joonistatud katkendjoonega.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"><path d=\"M160 48L46 10v76z\"/><path d=\"M40 6h14v8h-14zM40 82h14v8h-14z\"/></g><path class=\"o-ink f-none\" d=\"M160 48h14M64 48h96\" stroke-dasharray=\"2 4\"/></svg>",
@@ -30,20 +30,20 @@ export const TYPES = [
     "task": "Vaatleb ja juhib tuld",
     "name": "Luuredroon",
     "text": "Lendab tundide kaupa rinde kohal või selle taga, otsib sihtmärke, juhib suurtükituld ja hindab tabamusi. Osa neist otsib õhutõrje radareid.",
-    "examples": "Venemaa Orlan-10 on kukkunud Rumeenias ja Türgis. Soomest Porvoo rannast leiti 2026. aasta septembris Vene luuredroon Geoscan 701."
+    "examples": "Venemaa Orlan-10 on kukkunud Rumeenias ja Türgis. Soomes leiti 2026. aasta septembris Porvoo lähedal rannalt Vene päritolu kaardistusdroon Geoscan 701."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Nelja rootoriga väikese drooni pealtvaade.\"><g class=\"f-plate o-ink\" stroke-linejoin=\"round\"><path d=\"M72 20l56 56M128 20l-56 56\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"20\" r=\"14\"/><circle cx=\"128\" cy=\"20\" r=\"14\"/><circle cx=\"72\" cy=\"76\" r=\"14\"/><circle cx=\"128\" cy=\"76\" r=\"14\"/><rect x=\"88\" y=\"40\" width=\"24\" height=\"16\" rx=\"3\"/></g></svg>",
     "task": "Tabab rindel liikuvaid sihtmärke",
     "name": "FPV-ründedroon",
     "text": "Väike multikopter, mida piloot juhib kaamerapildi järgi. Lendab mõne kuni paarikümne kilomeetri kaugusele ja kannab mõne kilo lõhkeainet. Odav ja massiline.",
-    "examples": "Eesti kaitseväele on Kaitseministeeriumi ülevaate järgi tarnitud suures koguses FPV-droone."
+    "examples": "Eesti kaitseväele on Kaitseministeeriumi andmetel tarnitud suures koguses FPV-droone."
   },
   {
     "svg": "<svg class=\"x\" viewBox=\"0 0 200 96\" role=\"img\" aria-label=\"Kuulikujulise kerega püüdurdrooni külgvaade, nelja väikese rootoriga.\"><g class=\"tint1 o-ink\" stroke-linejoin=\"round\"><path d=\"M72 48v-24M72 48v24M104 48v-24M104 48v24\" fill=\"none\" stroke-width=\"2.4\"/><ellipse cx=\"72\" cy=\"22\" rx=\"14\" ry=\"4.5\"/><ellipse cx=\"72\" cy=\"74\" rx=\"14\" ry=\"4.5\"/><ellipse cx=\"104\" cy=\"22\" rx=\"14\" ry=\"4.5\"/><ellipse cx=\"104\" cy=\"74\" rx=\"14\" ry=\"4.5\"/><path d=\"M52 40h76q22 0 30 8q-8 8 -30 8h-76z\"/></g></svg>",
     "task": "Tõrjub teisi droone",
     "name": "Püüdurdroon",
-    "text": "Kiire väike droon, mis jõuab õhus teisele droonile järele ja rammib seda või lõhkeb selle kõrval. Maksab tuhandeid, õhutõrjerakett sadu tuhandeid.",
+    "text": "Kiire väike droon, mis jõuab õhus teisele droonile järele ja rammib seda või lõhkeb selle kõrval. Maksab tuhandeid dollareid, õhutõrjerakett sadu tuhandeid.",
     "examples": "Ukraina Sting: kuni 315 km/h, umbes 2000 kuni 2500 dollarit. Eesti ettevõtte Alatyr Group toode P4P on mõeldud kuni 500 km/h lendavate sihtmärkide jaoks. Kaitseministri sõnul on püüdurdroonid Eestis olemas."
   }
 ];
@@ -88,7 +88,7 @@ export const TYPES_MORE = [
   },
   {
     "title": "hinnavahe ründaja ja kaitsja vahel",
-    "html": "<p>Kaugmaa ründedroon maksab kümneid kuni paarsada tuhat dollarit: Ukraina FP-1 tootja sõnul 55 000 kuni 75 000 dollarit, Vene Geran-2 hinnangute järgi 20 000 kuni 80 000 dollarit ja Ukraina An-196 Ljutõi olenevalt sihtmärgist ja lennukaugusest 40 000 kuni 200 000 dollarit. Hävitajalt lastav õhk-õhk-rakett maksab suurusjärgus sadu tuhandeid dollareid. Püüdurdroon Sting maksab umbes 2000 kuni 2500 dollarit. Seepärast peab kaitseminister püüdurdroone ja teisi odavamaid vahendeid õhutõrje täienduseks.</p>",
+    "html": "<p>Kaugmaa ründedroon maksab kümneid kuni paarsada tuhat dollarit: Ukraina FP-1 tootja sõnul 55 000 kuni 75 000 dollarit, Vene Geran-2 hinnangute järgi 20 000 kuni 80 000 dollarit ja Ukraina An-196 Ljutõi olenevalt sihtmärgist ja lennukaugusest 40 000 kuni 200 000 dollarit. Hävitajalt lastav õhk-õhk-rakett maksab suurusjärgus sadu tuhandeid dollareid. Püüdurdroon Sting maksab umbes 2000 kuni 2500 dollarit. Seepärast pidas kaitseminister püüdurdroone ja teisi odavamaid vahendeid õhutõrje täienduseks.</p>",
     "src": [
       "fp1",
       "csis",

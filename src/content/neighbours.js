@@ -8,7 +8,7 @@ export const NEIGHBOURS = {
     { id: 'lv', name: 'Läti',
       html: '<p>Läti relvajõud hoiatavad elanikke välkteavitusega nendes omavalitsustes, mida oht võib puudutada. Alates 23. maist 2026 on hoiatusel kaks taset. Kollane «Iespējams apdraudējums gaisa telpā» (võimalik oht õhuruumis) on teadmiseks: teate järgi ei ole praegu vaja midagi muud teha. Oranž «Apdraudējums gaisa telpā» (oht õhuruumis) kutsub minema siseruumi, vähemalt kahe seina taha. Ohu lõpust antakse eraldi teade.</p>'
         + '<p>19. mail 2026, enne kahetasemelist korda, sai hoiatuse üheksa omavalitsust Krāslavast Valmierani. Relvajõudude andmetel lõpetati hoiatus seitsmes neist kell 13.36 ning Krāslavas ja Ludzas kell 14.02.</p>'
-        + '<p>7. mail 2026 lendas mitu drooni Venemaa suunalt Läti õhuruumi ja vähemalt üks kukkus Rēzeknes kütusehoidlale. BNN-i andmetel saadeti hoiatus alles pärast seda. Läti peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
+        + '<p>7. mail 2026 lendas mitu drooni Venemaa suunalt Läti õhuruumi ja vähemalt üks kukkus Rēzeknes kütusehoidlale. Läti uudisteportaali BNN andmetel saadeti hoiatus alles pärast seda. Läti peaminister nimetas juhtumi lahendamist mitterahuldavaks.</p>',
       src: ['lvAlert', 'nbs0519', 'bnnRezekne'] },
     { id: 'lt', name: 'Leedu',
       html: '<p>Leedus otsustab hoiatuse saatmise kaitsevägi. Tuletõrje- ja päästeamet saadab selle telefonidesse nendes maakondades, mille kaitsevägi nimetab. Tasemeid on neli:</p>'
@@ -18,7 +18,7 @@ export const NEIGHBOURS = {
         + '<li>valge «Oro pavojaus nėra» (õhuohtu ei ole): võid varjumiskohast lahkuda.</li></ul>'
         + '<p>Punase taseme korral võidakse kasutada ka sireene, kuid see otsustatakse iga kord eraldi.</p>'
         + '<p>15. septembril 2026 umbes kell 0.10 said hoiatuse Vilniuse maakonna ja peagi ka Kaunase maakonna elanikud. Umbes kell 0.20 tulistasid Itaalia hävitajad drooni alla ja kell 0.30 hoiatus tühistati.</p>'
-        + '<p>18. oktoobril 2026 lendas droon Leedu kaitseministri sõnul Leetu Poola suunalt, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
+        + '<p>Leedu kaitseministri sõnul lendas droon 18. oktoobril 2026 Poola suunalt Leetu, kuid hoiatuse said ainult Põhja-Leedu elanikud. Minister nimetas seda vastuvõetamatuks.</p>',
       src: ['lrtLevels', 'lrt0520', 'lrtSirens', 'lrt0915', 'lrt1018'] },
     { id: 'fi', name: 'Soome',
       html: '<p>Soomes annab drooniohu korral ohuteate (soome keeles vaaratiedote) siseministeeriumi päästeasutus. 15. mail 2026 öösel sai ohuteate Uusimaa ja inimestel paluti minna siseruumi. Kell 7.06 teatati, et oht on möödas.</p>'

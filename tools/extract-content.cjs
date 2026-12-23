@@ -105,6 +105,7 @@ const STYLE = [
   // Style pass, section 5 (22.12.2026): sensors.
   ["kuid kuuleb mõne kilomeetri kaugusele", "kuid kuuleb ainult mõne kilomeetri kaugusele"],
   ["seega vajab ta teiselt sensorilt suunda", "seega peab mõni teine sensor näitama kaamerale suunda"],
+  ["<p>Kaitseministri sõnul parandab olukorda lähiajal täiendavate sensorite kasutuselevõtt: täiendavate radarite ja akustiliste sensorite hankimine ning rakendamine parandab seda märkimisväärselt. Ta lisab, et samal põhjusel on näiteks Lätil juba praegu veidi parem olukorrateadlikkus.</p>", "<p>Kaitseministri sõnul paraneb olukord lähiajal märkimisväärselt, kui hangitakse ja võetakse kasutusele lisaradareid ja akustilisi sensoreid. Samal põhjusel olevat näiteks Lätil juba praegu veidi parem olukorrateadlikkus ehk pilt sellest, mis õhus toimub.</p>"],
 ];
 const styleUsed = new Set();
 // The same for the incidents abroad and for the drone types (style pass, section 6, 22.12.2026). Each has a table of its
@@ -127,12 +128,18 @@ const STYLE_ABROAD = [
   ["neljas rajoonis; põlesid põllud ja kahju said põllumajandushooned.", "neljas rajoonis. Põlesid põllud ja kahjustada said põllumajandushooned."],
   ["kuulus see Peterburi piirkonna rünnakusse.", "oli see osa rünnakust Peterburi piirkonna vastu."],
   ["Peibutusdroon viie kilo lõhkeainega. Radarijälg kadus 3. juunil; elanik leidis drooni heinamaalt 10. juunil.", "Kohalik elanik leidis 10. juunil heinamaalt peibutusdrooni, milles oli viis kilo lõhkeainet. Radarilt oli droon kadunud 3. juunil."],
+  ["Itaalia hävitaja rakett Leedus ei tabanud.", "Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda."],
 ];
 const STYLE_TYPES = [
   ["Sõna «droon» katab väga erinevaid lennuvahendeid.", "Droonideks nimetatakse väga erinevaid lennuvahendeid."],
   ["Soomes tuvastati üks alla kukkunud droonidest kui An-196, Leedus kui FP-1.", "Üks Soomes alla kukkunud droonidest osutus An-196-ks ja Leedus alla kukkunud droon FP-1-ks."],
   ["Propellerdrooni jaoks mõeldud püüdurdroon jääb sellele alla. Kaitseministri sõnul on õhutõrje tõhusus nende vastu väiksem.", "Propellerdroonide tõrjeks mõeldud püüdurdroon ei jõua sellele järele. Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu vähem tõhus."],
   ["Eesti ettevõtte Alatyr Group P4P on", "Eesti ettevõtte Alatyr Group toode P4P on"],
+  ["lendasid sellised droonid koondloendi järgi Rumeenia ja Moldova kohal.", "lendasid sellised droonid ingliskeelses Vikipeedias loetletud juhtumite järgi Rumeenia ja Moldova kohal."],
+  ["Soomest Porvoo rannast leiti 2026. aasta septembris Vene luuredroon Geoscan 701.", "Soomes leiti 2026. aasta septembris Porvoo lähedal rannalt Vene päritolu kaardistusdroon Geoscan 701."],
+  ["on Kaitseministeeriumi ülevaate järgi tarnitud", "on Kaitseministeeriumi andmetel tarnitud"],
+  ["Maksab tuhandeid, õhutõrjerakett sadu tuhandeid.", "Maksab tuhandeid dollareid, õhutõrjerakett sadu tuhandeid."],
+  ["Seepärast peab kaitseminister püüdurdroone", "Seepärast pidas kaitseminister püüdurdroone"],
 ];
 const restyle = (x, table = STYLE) => { for (const [o, n] of table) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, () => n); styleUsed.add(o); } return x; };
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
@@ -397,7 +404,7 @@ const abroad = INC.map((m, k) => {
 // (5 December 2026). kind: missile or ship; an entry without kind is a drone, as in the reference page.
 abroad.push(
   { id: 'b01', when: '15.11.2022', date: '2022-11-15', country: 'PL', place: 'Przewodów', p: [23.93, 50.47], kind: 'missile', origin: 'ua', result: 'crash',
-    text: 'Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust: rakett oli Nõukogude päritolu, kuid kuulus Ukraina sõjaväele; see oli Ukraina õhutõrjerakett.', src: ['kiPrz'] },
+    text: 'Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust, et Nõukogude päritolu rakett kuulus Ukraina õhutõrjele.', src: ['kiPrz'] },
   { id: 'b02', when: '31.10.2022', date: '2022-10-31', country: 'MD', place: 'Naslavcea', p: [27.58, 48.47], kind: 'missile', origin: 'ru', result: 'crash',
     text: 'Ukraina õhutõrje tulistas alla Venemaa raketi, mille rusud kukkusid Naslavcea külla ja purustasid majade aknaid. Viga ei saanud keegi. Moldova saatis välja Venemaa diplomaadi.', src: ['mt2022md'] },
   { id: 'b03', when: '29.12.2023', date: '2023-12-29', country: 'PL', place: 'Hrubieszówi lähedal', p: [23.89, 50.81], kind: 'missile', origin: 'ru', result: 'pass',
@@ -419,7 +426,7 @@ abroad.push(
   { id: 'b11', when: '06.10.2026', date: '2026-10-06', country: 'BG', place: 'Must meri, Bulgaaria majandusvöönd', p: [29.5, 43.2], kind: 'ship', origin: 'unk', result: 'sunk',
     text: 'Bulgaaria peaministri teatel ründasid mere- ja õhudroonid kaht laeva umbes 70 meremiili kaugusel rannikust, Bulgaaria majandusvööndis. Üks neist, Alfa Watan, uppus. Peaminister nimetas seda täiesti vastuvõetamatuks rünnakuks.', src: ['aj1006'] },
   { id: 'b12', when: '13.10.2026', date: '2026-10-13', country: 'BG', place: 'Krapetsi lähedal', p: [28.75, 43.63], kind: 'ship', origin: 'unk', result: 'sunk',
-    text: 'Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.', src: ['aj1013'] },
+    text: 'Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Peaminister Radevi sõnul ei olnud selgeid tõendeid selle kohta, kes ründas, kuid tulemus oli Venemaale kasulik.', src: ['aj1013'] },
   { id: 'b13', when: '02.10.2025', date: '2025-10-02', country: 'DE', place: 'Müncheni lennujaam', p: [11.79, 48.35], origin: 'unk', result: 'seen',
     text: 'Lennujaama juures ja territooriumil nähti droone. Lennuliiklus peatati, 17 lendu jäeti ära ja 15 suunati ümber. Politsei ja lennujaama teatel ei olnud toimepanijat tuvastatud.', src: ['munichAp'] },
   { id: 'b15', when: '01.12.2025', date: '2025-12-01', country: 'IE', place: 'Dublini lähedal merel', p: [-6.05, 53.38], origin: 'unk', result: 'seen',
@@ -439,7 +446,7 @@ abroad.push(
     text: 'Rumeenia hävitajad F-16 tulistasid Musta mere kohal alla Rumeenia õhuruumi sisenenud drooni. Kaitseministeerium drooni päritolu ega tüüpi ei nimetanud. Ministeeriumi andmetel oli see 2026. aastal seitsmes Rumeenia kohal alla tulistatud droon.', src: ['observator1912', 'newsweekRo1912'] },
   // three incidents of 23.-27.11.2026 that the author chose to add (sixty-fourth language pass)
   { id: 'a41', when: '23.11.2026', date: '2026-11-23', country: 'PL', place: 'Dorohuski lähedal', p: [23.8, 51.17], origin: 'ru', result: 'pass',
-    text: 'Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi. Selle allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon; teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja tegu oli arvatavasti tahtliku teoga.', src: ['cp24PL2411'] },
+    text: 'Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi. Selle allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon. Teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja see oli arvatavasti tahtlik.', src: ['cp24PL2411'] },
   { id: 'a42', when: '27.11.2026', date: '2026-11-27', country: 'LV', place: 'Ludza', p: [27.72, 56.55], origin: 'unk', result: 'pass',
     text: 'Läti relvajõudude teatel liikus droon riigipiiri vahetus läheduses ja oli lühikest aega Läti territooriumil. Kell 2.30 anti Ludza piirkonnas oranž õhuohu hoiatus, mis lõppes kell 2.55. Aktiveeriti NATO Balti õhuturbe hävitajad ja relvajõud kasutasid püüdurdrooni, mis naasis pärast lendu stardipaika. Drooni päritolu relvajõud ei nimetanud.', src: ['milLV2711'] },
   { id: 'a43', when: '27.11.2026', date: '2026-11-27', country: 'DE', place: 'Kölni-Bonni lennujaam', p: [7.14, 50.87], origin: 'unk', result: 'seen',

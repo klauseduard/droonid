@@ -629,7 +629,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "pass",
-    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Itaalia hävitaja rakett Leedus ei tabanud.",
+    "text": "Droon lendas Valgevene suunalt üle Leedu ja Läti, sisenes Krabi juures Eestisse ja jätkas Venemaa poole. Kaitseministri sõnul kuulusid Eesti õhuruumi sisenenud droonid Ukraina rünnakusse Ust-Luga vastu. Leedu kohal lasi Itaalia hävitaja drooni pihta raketi, kuid see läks mööda.",
     "src": [
       "herem",
       "err1111",
@@ -666,7 +666,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ua",
     "result": "crash",
-    "text": "Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust: rakett oli Nõukogude päritolu, kuid kuulus Ukraina sõjaväele; see oli Ukraina õhutõrjerakett.",
+    "text": "Rakett tabas viljakuivatit ja tappis kaks inimest. Poola justiitsminister kinnitas 2023. aastal prokuratuuri järeldust, et Nõukogude päritolu rakett kuulus Ukraina õhutõrjele.",
     "src": [
       "kiPrz"
     ]
@@ -867,7 +867,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "unk",
     "result": "sunk",
-    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Peaminister Radevi sõnul ei ole selget tõendit, kes rünnaku tegi, kuid tulemus on Venemaale kasulik.",
+    "text": "Kaubalaev HS Dignity uppus pärast droonirünnakut Krapetsi küla lähedal. Viis meeskonnaliiget päästeti ja 11 jäi kadunuks. Peaminister Radevi sõnul ei olnud selgeid tõendeid selle kohta, kes ründas, kuid tulemus oli Venemaale kasulik.",
     "src": [
       "aj1013"
     ]
@@ -1012,7 +1012,7 @@ export const ABROAD = [
     ],
     "origin": "ru",
     "result": "pass",
-    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi. Selle allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon; teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja tegu oli arvatavasti tahtliku teoga.",
+    "text": "Poola relvajõudude teatel rikkus droon lühikest aega Poola õhuruumi. Selle allatulistamiseks anti luba, kuid pärast seda, kui droon pööras ida poole, otsustati võimalikku ohtu tsiviilisikutele arvestades tuld mitte avada. Kaitseministri asetäitja Stanisław Wziąteki sõnul oli see Vene seiredroon. Teine asetäitja Paweł Zalewski ütles, et juhtunut on raske juhuseks pidada ja see oli arvatavasti tahtlik.",
     "src": [
       "cp24PL2411"
     ]
