@@ -854,6 +854,26 @@ export const SOURCES = {
     "t": "Defence24, 12.11.2026: Dron naruszył polską przestrzeń powietrzną? Sprzeczne głosy z Polski i Litwy (poola keeles)",
     "u": "https://defence24.pl/polityka-obronna/dron-naruszyl-polska-przestrzen-powietrzna-sprzeczne-glosy-z-polski-i-litwy"
   },
+  "kiberFP7": {
+    "s": "КіберБорошно, 22.12.2026",
+    "t": "КіберБорошно Telegramis, 22.12.2026: FP-7 tabamuse koht (ukraina keeles)",
+    "u": "https://t.me/kiber_boroshno/13880"
+  },
+  "dniproFP7": {
+    "s": "Dnipro Osint, 22.12.2026",
+    "t": "Dnipro Osint Telegramis, 22.12.2026: kaks FP-7 tabamust samas kohas (ukraina keeles)",
+    "u": "https://t.me/DniproOfficial/8529"
+  },
+  "insFP7": {
+    "s": "The Insider, 22.12.2026",
+    "t": "The Insider, 22.12.2026: Украина впервые показала попадание своей баллистической ракеты FP-7 — по базе российских военных в Херсонской области (vene keeles)",
+    "u": "https://theins.ru/news/300965"
+  },
+  "errFP7": {
+    "s": "ERR, 23.12.2026",
+    "t": "ERR, 23.12.2026: Analüütikud: Ukraina hävitas oma uue raketiga Vene droonijuhtide baasi",
+    "u": "https://www.err.ee/1610232721/analuutikud-ukraina-havitas-oma-uue-raketiga-vene-droonijuhtide-baasi"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
