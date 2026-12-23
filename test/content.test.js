@@ -43,7 +43,9 @@ test('every figure of the drone comparison names who states it, and every source
     for (const key of ['speed', 'range', 'warhead', 'price']) {
       const f = m[key];
       if (!f) continue;
-      assert.equal(typeof f.v, 'number', `${m.id}.${key}: no value`);
+      // a phrase may stand in place of a number («lõhkepead ei ole»), but then it is a phrase and carries no range
+      if (f.v == null) assert.ok(/[a-zõäöü]{4}/.test(f.text || '') && f.lo == null, `${m.id}.${key}: no value and no phrase`);
+      else assert.equal(typeof f.v, 'number', `${m.id}.${key}: the value is not a number`);
       assert.ok(f.who && f.who.length > 3, `${m.id}.${key}: no source named`);
       if (f.lo != null) assert.ok(f.lo < f.v, `${m.id}.${key}: the lower end is not below the value`);
     }

@@ -31,6 +31,12 @@ export const PHOTOS = {
     alt: 'Rohul lebavad drooni rusud: kaks noolekujulist tiivapoolt ja kere, millel on üks vertikaalne stabilisaator.',
     caption: 'Ukraina piirivalve foto 2. augustist 2025. Piirivalve teatel tulistati Sumõ oblastis alla üks Gerbera.'
   },
+  orlan: {
+    file: 'orlan-mvs.jpg', w: 640, h: 343, licence: 'CC BY 4.0', credit: 'Ukraina siseministeerium', changed: 'cropped',
+    page: 'https://commons.wikimedia.org/wiki/File:Russian_drone_shot_down_by_National_Guard_of_Ukraine,_23_April_2022.jpg',
+    alt: 'Rohul lebab valge droon, mille ninas on must propeller. Üks tiib on kere küljest lahti ja lebab selle kõrval. Taga on näha sõduri jalad.',
+    caption: 'Ukraina siseministeeriumi foto, avaldatud 23. aprillil 2022. Ministeeriumi teatel tulistasid rahvuskaardi sõdurid Vene drooni Orlan Luhanski oblastis käsitulirelvadest alla.'
+  },
   sting: {
     file: 'sting-114.jpg', w: 640, h: 426, licence: 'CC BY 4.0', credit: 'Ukraina relvajõudude kindralstaap', changed: 'resized',
     page: 'https://commons.wikimedia.org/wiki/File:Sting_launch_114th_tobr.jpg',
@@ -122,7 +128,7 @@ export const PHOTOS = {
 /** The photo of each drone class (by its name in TYPES), model (by id in MODELS) and means of defence (by id in LAYERS). */
 export const CLASS_PHOTO = { 'Kaugmaa ründedroon': 'shahed', 'Luuredroon': 'puma', 'FPV-ründedroon': 'fpv', 'Püüdurdroon': 'merops' };
 /** A model's photos: the first in the panel, the others as small pictures under it. */
-export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: ['shahedFoto', 'shahed'], geran5: 'geran5', gerbera: 'gerbera', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
+export const MODEL_PHOTO = { an196: 'an196', fp1: 'fp1', geran2: ['shahedFoto', 'shahed'], geran5: 'geran5', gerbera: 'gerbera', orlan10: 'orlan', sting: 'sting', aim9: 'hornet', aim120: 'hornet' };
 export const LAYER_PHOTO = { iris: 'irist', kahur: 'zu23', puudur: 'merops', seire: 'giraffe', havitaja: ['f35', 'f16'], piorun: 'piorun', mistral: 'mistral' };
 
 export const PHOTO_LICENCE = { 'Public domain': 'avalik omand', CC0: 'CC0', 'CC BY 4.0': 'CC BY 4.0', 'CC BY-SA 4.0': 'CC BY-SA 4.0' };

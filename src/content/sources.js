@@ -674,6 +674,96 @@ export const SOURCES = {
     "t": "Meduza, 14.11.2025: Meduza’s analysts break down how Russia’s temporary SIM card blocks are supposed to stop drones — and why they won’t",
     "u": "https://meduza.io/en/feature/2025/11/14/meduza-s-analysts-break-down-how-russia-s-temporary-sim-card-blocks-are-supposed-to-stop-drones-and-why-they-won-t"
   },
+  "hurOrlan": {
+    "s": "Ukraina sõjaväeluure: Orlan-10",
+    "t": "Ukraina sõjaväeluure HUR, portaal War&Sanctions: Орлан-10 (ukraina keeles)",
+    "u": "https://war-sanctions.gur.gov.ua/uav/207"
+  },
+  "aftechOrlan": {
+    "s": "Airforce Technology: Orlan-10",
+    "t": "Airforce Technology: Orlan-10 unmanned aerial vehicle (UAV) profile (inglise keeles)",
+    "u": "https://www.airforce-technology.com/projects/orlan-10-unmanned-aerial-vehicle-uav/"
+  },
+  "armyOrlan": {
+    "s": "ArmyInform, 08.04.2022",
+    "t": "ArmyInform, 08.04.2022: «Орлан-10» захищають від РЕБ… скотчем, або Що відомо про ворожий безпілотний авіаційний комплекс (ukraina keeles)",
+    "u": "https://armyinform.com.ua/2022/04/08/orlan-10-zahyshhayut-vid-reb-skotchem-abo-shho-vidomo-pro-vorozhyj-bezpilotnyj-aviaczijnyj-kompleks/"
+  },
+  "rusiOrlan": {
+    "s": "RUSI, 12.2022",
+    "t": "RUSI, 12.2022: The Orlan Complex: Tracking the Supply Chains of Russia’s Most Successful UAV (PDF, inglise keeles)",
+    "u": "https://static.rusi.org/SR-Orlan-complex-web-final.pdf"
+  },
+  "armyrecOrlan": {
+    "s": "Army Recognition, 05.05.2018",
+    "t": "Army Recognition, 05.05.2018: More Orlan-10 drones for Russian army in May (inglise keeles)",
+    "u": "https://www.armyrecognition.com/archives/archives-land-defense/land-defense-2018/more-orlan-10-drones-for-russian-army-in-may"
+  },
+  "tassOrlan": {
+    "s": "TASS, 15.02.2024",
+    "t": "TASS, 15.02.2024: Russia increases output of Orlan drones several times (inglise keeles)",
+    "u": "https://tass.com/defense/1746679"
+  },
+  "tassOrlanVideo": {
+    "s": "TASS, 17.05.2022",
+    "t": "TASS, 17.05.2022: МО РФ впервые показало кадры работы ударной версии БЛА \"Орлан-10\" в ходе спецоперации (vene keeles)",
+    "u": "https://tass.ru/armiya-i-opk/14643827"
+  },
+  "castOrlan": {
+    "s": "CAST, u 2017",
+    "t": "CAST (Anton Lavrov), umbes 2017: Russian UAVs in Syria (inglise keeles)",
+    "u": "http://cast.ru/products/articles/russian-uavs-in-syria.html"
+  },
+  "stcOrlan": {
+    "s": "STC (Orlan-10 tootja), 06.06.2023",
+    "t": "STC (Специальный Технологический Центр), arhiivikoopia 06.06.2023: Наша продукция (vene keeles)",
+    "u": "https://web.archive.org/web/20230606060907/https://www.stc-spb.ru/production/"
+  },
+  "dikenOrlan": {
+    "s": "Diken, 19.12.2025",
+    "t": "Diken, 19.12.2025: İçişleri: Rus menşeili olduğu değerlendirilen İHA bulundu (türgi keeles)",
+    "u": "https://www.diken.com.tr/icisleri-rus-menseili-oldugu-degerlendirilen-iha-bulundu/"
+  },
+  "mtOrlan": {
+    "s": "The Moscow Times (AFP), 19.12.2025",
+    "t": "The Moscow Times (AFP), 19.12.2025: Turkey Says Crashed Drone Believed to Be Russian-Made (inglise keeles)",
+    "u": "https://www.themoscowtimes.com/2025/12/19/turkey-says-crashed-drone-believed-to-be-russian-made-a91495"
+  },
+  "g4Dincu": {
+    "s": "G4Media, 14.03.2022",
+    "t": "G4Media, 14.03.2022: Dîncu: Drona căzută în judeţul Bistriţa era de cercetare-informaţii, nu avea explozibil (rumeenia keeles)",
+    "u": "https://www.g4media.ro/dincu-drona-cazuta-in-judetul-bistrita-era-de-cercetare-informatii-nu-avea-explozibil.html"
+  },
+  "hotnewsOrlan": {
+    "s": "HotNews, 14.03.2022",
+    "t": "HotNews, 14.03.2022: Dronă căzută într-un sat din Bistrița Năsăud. Aeronava ar fi un model rusesc Orlan-10 (rumeenia keeles)",
+    "u": "https://hotnews.ro/drona-cazuta-ntr-un-sat-din-bistrita-nasaud-aeronava-ar-fi-un-model-rusesc-orlan-10-politia-spune-ca-nu-avea-nsemne-care-s-o-lege-n-vreun-fel-de-conflictul-ucrainean-140018"
+  },
+  "hotnewsOrlan2": {
+    "s": "HotNews, 30.03.2022",
+    "t": "HotNews, 30.03.2022: Rusia se laudă cum folosește în război modelul de dronă care a picat și în România (rumeenia keeles)",
+    "u": "https://hotnews.ro/rusia-se-lauda-cum-foloseste-n-razboi-modelul-de-drona-care-a-picat-si-n-romnia-ministrul-romn-al-apararii-zicea-ca-e-o-jucarie-de-drona-136880"
+  },
+  "kmuOrlan": {
+    "s": "Ukraina õhuvägi, 14.03.2022",
+    "t": "Ukraina õhuvägi valitsuse veebilehel, 14.03.2022: Безпілотники окупантів уже на території країн НАТО (ukraina keeles)",
+    "u": "https://www.kmu.gov.ua/news/bezpilotniki-okupantiv-uzhe-na-teritoriyi-krayin-nato-komanduvannya-povitryanih-sil-zsu"
+  },
+  "tgOrlan": {
+    "s": "Türkiye Gazetesi, 22.06.2022",
+    "t": "Türkiye Gazetesi, 22.06.2022: Mantar toplamaya gittiler, Rus İHA’sı buldular (türgi keeles)",
+    "u": "https://www.turkiyegazetesi.com.tr/gundem/mantar-toplamaya-gittiler-rus-ihasi-buldular-876189"
+  },
+  "svtOresund": {
+    "s": "SVT, 27.02.2026",
+    "t": "SVT, 27.02.2026: Försvaret bekräftar: Drönaren i Öresund var rysk (rootsi keeles)",
+    "u": "https://www.svt.se/nyheter/inrikes/forsvaret-dronaren-var-rysk"
+  },
+  "tv4Oresund": {
+    "s": "TV4, 27.02.2026",
+    "t": "TV4, 27.02.2026: Försvarsmakten bekräftar: Drönaren i Malmö var rysk (rootsi keeles)",
+    "u": "https://www.tv4.se/artikel/6B1WPuh1DC3NvzPLU9Bb4p/droenaren-i-malmoe-var-rysk"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

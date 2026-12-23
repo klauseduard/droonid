@@ -189,7 +189,7 @@ export const SCENARIOS = [
 <p>Seal, kus droon enda arvates on sihtmärgi kohal, sukeldub ta merre. Katkendjoonega kujutis näitab kogu aeg kohta, kus droon enda arvates on.</p>`
       + NAV_MORE
       + box('Venemaa õhutõrje elektrooniline mõju on üks võimalikest põhjustest: kaitseministri postitus ja kaitseväe artikkel.',
-        'Kaitsevägi ja kaitseminister räägivad elektroonilisest segamisest või mõjust üldiselt, selles ülevaates aga on segamine ja võltsimine lahus hoitud. Koht, kus droon võltsitud signaali saab, ja nihke suurus on ette antud.'),
+        'Elektrooniline mõju on selles ülevaates jagatud segamiseks ja võltsimiseks. Koht, kus droon võltsitud signaali saab, ja nihke suurus on ette antud.'),
     src: ['herem', 'kv0412'] },
   { id: 'tabamus', group: 'Näidislend', label: 'Õhutõrje tabamus', view: 'eesti', camera: { box: [26.6, 58.6, 29.5, 59.95], pitch: 20 }, speed: 300, start: 4200,
     title: 'Õhutõrje tabamus',

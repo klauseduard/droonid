@@ -40,6 +40,7 @@ that photo; the single-file version has no such copies and shows the 640 px imag
 | `zu23-ngu.jpg` | Mobile_groups_of_National_Guard_of_Ukraine_hunt_for_Russian_drones_(2023-12-21)_01.jpg | National Guard of Ukraine | CC BY 4.0. Resized. Read on 14 December 2026. |
 | `irist-kills.jpg` | Ukr_af_iris-t_slm_kills.jpg | Air Command West of the Ukrainian Air Force | CC BY 4.0. Resized. The silhouettes are the unit's own claimed kills. Read on 14 December 2026. |
 | `merops-start.jpg` | C-UAS_T3_course_(9394919).jpg | Sgt. 1st Class Jacob Kohrs, U.S. Army | Public domain: work of the US federal government. The system's name comes from C-UAS_T3_course_(9395258).jpg of the same course. Read on 14 December 2026. |
+| `orlan-mvs.jpg` | Russian_drone_shot_down_by_National_Guard_of_Ukraine,_23_April_2022.jpg | Ministry of Internal Affairs of Ukraine | CC BY 4.0. Cropped to the aircraft; the soldier's face is left out. The ministry wrote «Орлан»; the number 10 is the uploader's. Read on 23 December 2026. |
 
 Photos from the Estonian Defence Forces' gallery (pildid.mil.ee) are not used: its terms allow only non-commercial use
 without changes. Two Commons files that claim CC0 for mil.ee photos (`IRIST_okd.jpg`, `ZU-23-2 "Sergei" Estonian
