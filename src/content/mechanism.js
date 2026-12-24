@@ -21,7 +21,7 @@ export const TOPIC_TEXT = {
 };
 
 /** One text for two places: step 3 of the chain and the modem in the drawing of the inside. A button after it opens
- *  «Kes juhib» (src/content/control.js), where the reports about each kind of drone stand. */
+ *  «Juhtimine» (src/content/control.js), where the reports about each kind of drone stand. */
 const SIDE = `<p>${NAV_LINK} Mõne kaugdrooni kohta on siiski teateid, et käsk jõuab temani satelliidi või teiste droonide kaudu.</p>`
   + `<p>Mobiilsidet kasutavad Meduza 2025. aasta analüüsi järgi mõlemad pooled ainult lisavahendina ja enamik kaugdroone lendab ilma selleta. Ukraina õhuväe pressiesindaja Juri Ihnati sõnul on Venemaa korduvalt proovinud droone mobiilsidevõrgu kaudu juhtida ja leitud on SIM-kaardiga modemeid. The War Zone kirjutas 2024. aastal, et Shahedidest leitud SIM-kaardid olid Ukraina mobiilioperaatorite omad. Uurimisrühma Molfar andmetel katsetas Venemaa ka mitme teise riigi, sealhulgas Leedu operaatorite SIM-kaarte. Venemaa ametnikud on Ukrajinska Pravda andmetel omakorda korduvalt väitnud, et Ukraina muudab mobiilsidevõrgu kaudu kaugdroonide teekonda lennu ajal.</p>`;
 const SIDE_SRC = ['kpLiutyi', 'huttonFP1', 'rbcShahed', 'meduzaSim', 'twzSim', 'molfarSim', 'upSimRu'];

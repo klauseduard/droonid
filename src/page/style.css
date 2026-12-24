@@ -845,7 +845,7 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)}
 .cmp.types .bar.ru-all,.prof-sw .bar.ru-all{fill:var(--amber);opacity:.45}
 
-/* «Droonitüübid», the mode «Kes juhib» (src/app/control.js) */
+/* «Droonitüübid», the mode «Juhtimine» (src/app/control.js) */
 .ctl{max-width:1100px;margin:0 auto;width:100%}
 .ctl-axis,.ctl-row{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 14px;width:100%}
 .ctl-axis{align-items:end;padding-left:10px;border-left:4px solid transparent}

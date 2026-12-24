@@ -1,4 +1,4 @@
-// The mode «Kes juhib» of «Droonitüübid»: who steers a drone, and how far a command reaches. Text of this overview,
+// The mode «Juhtimine» of «Droonitüübid»: who steers a drone, and how far a command reaches. Text of this overview,
 // written by a language editor from checked facts; drawn by src/app/control.js.
 
 /**
@@ -10,12 +10,12 @@
 export const REACH = { ref: 860, axis: 1000, fpv: { led: 20, alone: 0 }, orlan: { led: 120, alone: 600 }, kaug: { led: 0, alone: 3400 }, sat: { led: 0, alone: 3400 }, mesh: {} };
 
 export const CONTROL = {
-  mode: 'Kes juhib',
+  mode: 'Juhtimine',
   hint: 'Muuda liuguriga drooni kaugust ja vaata, millist drooni saab inimene nii kaugel veel juhtida. Klõpsa real ja loe selle drooni kohta lähemalt.',
   axis: 'Kaugus operaatorist või stardikohast',
   refLabel: 'Ukrainast Ust-Lugani 860 km',
   usual: 'Üldjuhul',
-  except: 'Erandid teadete järgi',
+  except: 'Erandid, mille kohta on teateid',
   led: 'juhib inimene',
   alone: 'lendab iseseisvalt',
   none: 'nii kaugele ei lenda',
@@ -47,14 +47,14 @@ export const CONTROL = {
       task: 'Ukraina kaugdroonid satelliitsidega',
       note: 'käsk satelliidi kaudu',
       say: 'Kyiv Posti ja analüütik H I Suttoni järgi jõuab operaatori käsk droonini satelliidi kaudu.',
-      st: 'teadete järgi juhitav, Venemaa kohal ebaselge'
+      st: 'juhitav, Venemaa kohal teadmata'
     },
     mesh: {
       name: 'Shahed ja Gerbera',
       task: 'Venemaa ründedroon ja peibutusdroon',
       note: 'käsk droonilt droonile, kaugus teadmata',
       say: 'Ukraina õhuväe pressiesindaja sõnul annavad droonid signaali üksteisele edasi, aga kui kaugele see ulatub, ei ole teada.',
-      st: 'teadete järgi on juhitud ka lennu ajal'
+      st: 'on juhitud ka lennu ajal'
     }
   },
   panel: {
@@ -63,7 +63,7 @@ export const CONTROL = {
       html: '<p>Kaugmaa ründedrooni teekond sisestatakse enne starti ja edasi lendab droon iseseisvalt. Tuhande kilomeetri kaugusele raadiosidet üldjuhul ei peeta. Seepärast ei jõua käsk ka eksinud droonini ja tagasi seda kutsuda ei saa. Ülevaate koostamisel ei leitud ühtegi juhtumit, kus Eestisse, Lätti, Leetu või Soome eksinud droon oleks lennu ajal ümber suunatud või tagasi kutsutud.</p>'
         + '<p>Joonisele on märgitud Ust-Luga sadam, mis on Ukraina lähimast punktist linnulennult umbes 860 kilomeetri ja Eesti piirist umbes 30 kilomeetri kaugusel. FPV-ründedroon ja Orlan-10 nii kaugele ei lenda.</p>'
         + '<h3>Miks mõnda drooni juhib inimene ja mõnda mitte</h3>'
-        + '<p>Selle ülevaate järeldus on, et see oleneb drooni ülesandest. Paikse sihtmärgi asukoha saab sisestada enne starti. Kui aga sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: teadete järgi saab mõnda kaugdrooni juhtida ka lennu ajal.</p>'
+        + '<p>Selle ülevaate järeldus on, et see oleneb drooni ülesandest. Paikse sihtmärgi asukoha saab sisestada enne starti. Kui aga sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: mõne kaugdrooni kohta on teateid, et inimene saab seda juhtida ka lennu ajal.</p>'
         + '<h3>Mida siis segatakse</h3>'
         + '<p>Kaugdroonile ei saadeta lennu ajal enamasti käske, seega ei saa neid ka segada. Segatakse satelliitnavigatsiooni signaali, mille järgi droon oma asukoha määrab. Droon lendab siis edasi, kuid kaldub teelt kõrvale.</p>',
       src: ['kpLiutyi', 'huttonFP1', 'rbcShahed']
@@ -93,11 +93,11 @@ export const CONTROL = {
         + '<p>FP-1 kohta kirjutas sõltumatu analüütik H I Sutton 2026. aasta juulis, et piloot saab drooni juhtida viimases lennuetapis. Side käib tema sõnul USA ettevõtte SpaceX süsteemi Starlink Mini kaudu.</p>'
         + '<h3>Miks joonisel on küsimärk</h3>'
         + '<p>Satelliitside ei toimi alati. An-196 puhul takistab seda Kyiv Posti andmetel mõnikord Venemaa elektrooniline segamine ja operaator saab drooni juhtida ainult siis, kui ühendus on olemas.</p>'
-        + '<p>Starlinki kohta kirjutas Meduza 2026. aasta veebruaris, et SpaceX ametlikult Venemaal ei tegutse ja Ukraina kaugdroonid kaotavad seetõttu Venemaa kohal ühenduse. Ka FP-1 tootja Fire Pointi juht andis oktoobris Reutersile mõista, et Starlink Venemaa kohal ei tööta. Tema sõnul on ettevõtte süsteemid ehitatud nii, et need suudavad ülesande täita ka ilma satelliitsideta. Leitud lahendusega saab tema hinnangul aga ilmselt teha vaid 15–20 protsenti sellest, mida võimaldaks töötav Starlink. Kas Suttoni kirjeldatud juhtimine toimis ka Venemaa kohal, allikatest ei selgu.</p>'
+        + '<p>Venemaa kohal Starlink ei tööta. Seda teatas SpaceX 2024. aastal ja sama kirjutas 2026. aasta oktoobris Ukraina presidendi nõunik Serhi Beskrestnov. FP-1 tootja Fire Pointi juht ütles samal kuul Reutersile, et ettevõtte süsteemid suudavad ülesande täita ka ilma satelliitsideta. Tema hinnangul saavutab nii aga ilmselt vaid 15–20 protsenti sellest, mida töötav Starlink võimaldaks. Kas drooni saab Venemaa kohal juhtida mõnel muul viisil, allikatest ei selgu.</p><p>Venemaa okupeeritud alal Ukrainas töötab Starlink SpaceXi 23. detsembri teate järgi ainult siis, kui sideseade ehk terminal liigub kuni 129 km/h, sest ettevõte ei luba Starlinki kaudu ründedroone juhtida. Oktoobri keskpaigast kehtis sama piir ka Ukraina kontrollitaval alal, kuid ettevõtte sõnul see seal USA õhuväe kaudu tellitud terminalidele enam ei kehti. FP-1 lendab tootja andmetel kiiremini, 140–180 km/h. Selle ülevaate järeldus: ilmselt ei saa piloot seda okupeeritud ala kohal Starlinki kaudu juhtida.</p>'
         + '<h3>Side eksinud drooniga</h3>'
         + '<p>Ülevaate koostamisel leiti üks juhtum, kus side eksinud drooniga lennu ajal taastati. Kyiv Posti andmetel tekkis An-196-l esimesel katselennul 2023. aasta aprillis rike, side operaatoriga katkes ja droon pöördus ise tagasi Odessa poole, kust see oli startinud. Operaatorid said ühenduse tagasi, kui droon oli linnast 30 kilomeetri kaugusel.</p>'
         + '<p>Üks Soomes alla kukkunud droonidest osutus An-196-ks ja üks Leedus alla kukkunud droon FP-1-ks. Kas neil oli lennu ajal satelliitside, ülevaate allikad ei ütle.</p>',
-      src: ['kpLiutyi', 'huttonFP1', 'upFP', 'meduzaSL', 'kiFI', 'reutersFI', 'lrt']
+      src: ['kpLiutyi', 'huttonFP1', 'nwStar24', 'upStar2510', 'upFP', 'sxUkr', 'fpSite', 'kiFI', 'reutersFI', 'lrt']
     },
     mesh: {
       title: 'Shahed ja Gerbera: käsk droonilt droonile',
@@ -120,5 +120,5 @@ export const CONTROL = {
   toJam: 'Segamine ja võltsimine',
   toInside: 'Drooni sees',
   all: 'Kõik droonid',
-  open: 'Kes drooni juhib'
+  open: 'Drooni juhtimine'
 };

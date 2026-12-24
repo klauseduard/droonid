@@ -158,7 +158,7 @@ export function createTopics(stage, track, panel, handlers) {
     bindPane({ step: () => pick(null), row: (row) => { pick('ctl-' + row); const el = document.getElementById('ctl-jam'); if (el) el.scrollIntoView({ block: 'start' }); } });
   }
 
-  /** The button that opens «Kes juhib» from the texts about the link, and what it does. */
+  /** The button that opens «Juhtimine» from the texts about the link, and what it does. */
   const toControl = `<p class="ui"><button type="button" class="btn" data-control>${CONTROL.open}</button></p>`;
   const openControl = () => { startMode = 'juht'; handlers.onTopic('tyybid'); };
   /** The same for «Mootor», from the engine's part in «Drooni sees». */

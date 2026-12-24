@@ -112,7 +112,7 @@ Estonia in a run is not an estimate and must not be quoted as one.
 - `src/app/`: the page. `mapview.js` draws with MapLibre GL JS, `border.js`
   draws the border scene with three.js, `topics.js`, `mechanism.js` and
   `compare.js` draw the views of the menu «Teemad»; `compare.js` hands its modes
-  «Kes juhib» and «Mootor» to `control.js` and to `engines.js` with
+  «Juhtimine» and «Mootor» to `control.js` and to `engines.js` with
   `cutaway.js`. New code writes HTML only
   through `html.js`; all HTML comes from the fixed text in `src/content/`. A
   second map renderer (CesiumJS, for example) would replace `mapview.js` and
