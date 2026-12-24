@@ -50,8 +50,8 @@ export const MODELS = [
     range: { v: 3400, lo: 1400, text: '1400–3400', who: 'tootja Fire Point: 1400 (2025), uuemad versioonid 2700 ja kuni 3400 (2026)' },
     warhead: { v: 60, text: 'kuni 60', who: 'tootja Fire Point; Janes (2026). Ingliskeelses Vikipeedias on 60–120' },
     price: { v: 75000, lo: 55000, text: '55 000–75 000', who: 'tootja juhi sõnul 55 000–75 000 (ingliskeelne Vikipeedia; LB.ua 2026 Guardianile viidates); AP 2025: 55 000; peakonstruktori sihthind 2022: umbes 60 000' },
-    html: '<p>Leedus alla kukkunud droon osutus FP-1-ks. Sõltumatu analüütik H I Sutton kirjutas 2026. aasta juulis, et FP-1 edu põhineb suuresti satelliitsidel Starlink Mini, mille abil piloot saab drooni viimases lennuetapis juhtida. Kas side toimib ka Venemaa kohal, on ebaselge (vt «Kes juhib»). Fire Pointi juhi sõnul tehakse FP-1 või FP-2-ga umbes 60 protsenti Ukraina süvalöökidest Venemaale.</p>',
-    src: ['fpSite', 'aeronautFP1', 'plwikiFP1', 'nvFP1', 'kpFP1', 'upFP1', 'huttonFP1', 'apFP', 'znFP', 'upFP', 'janesFP', 'lbFP', 'fp1'] },
+    html: '<p>Leedus alla kukkunud droon osutus FP-1-ks. Sõltumatu analüütik H I Sutton kirjutas 2026. aasta juulis, et FP-1 edu põhineb suuresti satelliitsidel Starlink Mini, mille abil piloot saab drooni viimases lennuetapis juhtida. Venemaa kohal see side ei tööta (vt «Kes juhib»). Fire Pointi juhi sõnul tehakse FP-1 või FP-2-ga umbes 60 protsenti Ukraina süvalöökidest Venemaale.</p>',
+    src: ['fpSite', 'aeronautFP1', 'plwikiFP1', 'nvFP1', 'kpFP1', 'upFP1', 'huttonFP1', 'nwStar24', 'upStar2510', 'apFP', 'znFP', 'upFP', 'janesFP', 'lbFP', 'fp1'] },
   { id: 'geran2', name: 'Geran-2 (Shahed-136)', origin: 'ru', kind: 'delta', role: 'Kaugmaa ründedroon',
     span: 2.5, length: 3.5, sizeWho: 'Kyiv Post; CSIS: 2,5–3 m × 3,3–3,5 m',
     plan: [

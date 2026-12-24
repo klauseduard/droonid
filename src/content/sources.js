@@ -1359,6 +1359,21 @@ export const SOURCES = {
     "t": "Elta (Respublika), 13.09.2026: Atšaukus oro pavojų, atnaujinti skrydžiai Vilniaus oro uoste (leedu keeles)",
     "u": "https://www.respublika.lt/lt/naujienos/lietuva/kitos-lietuvos-zinios/atsaukus-oro-pavoju-atnaujinti-skrydziai-vilniaus-oro-uoste"
   },
+  "sxUkr": {
+    "s": "SpaceX, 23.12.2026",
+    "t": "SpaceX, 23.12.2026: Starshield and Starlink in Ukraine (inglise keeles)",
+    "u": "https://www.spacex.com/updates#ukraine"
+  },
+  "upStar2510": {
+    "s": "Ukrajinska Pravda, 25.10.2026",
+    "t": "Ukrajinska Pravda, 25.10.2026: Starlink не позволяет Украине наносить удары вглубь РФ – Бескрестнов (vene keeles)",
+    "u": "https://www.pravda.com.ua/rus/news/2026/10/25/8059587/"
+  },
+  "nwStar24": {
+    "s": "Newsweek, 26.09.2024",
+    "t": "Newsweek, 26.09.2024: Ukraine Discovers Starlink on Downed Russian Shahed Drone: Report (inglise keeles; SpaceXi avaldus, et Starlink Venemaal ei tööta)",
+    "u": "https://www.newsweek.com/ukraine-starlink-russia-shahed-135-drone-elon-musk-spacex-1959563"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
