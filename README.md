@@ -196,7 +196,7 @@ npm run upkeep
 A push to `main` runs the tests, builds `site/` and publishes it on GitHub
 Pages at https://klauseduard.github.io/droonid/
 (`.github/workflows/pages.yml`). The public release is
-https://klauseduard.duckdns.org/droonid/ on the author's server, deployed by
+https://klauseduard.ee/droonid/ on the author's server, deployed by
 hand from the same build; the procedure is kept outside the repository.
 
 ## Map data
