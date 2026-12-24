@@ -1,4 +1,4 @@
-// The mode «Kes juhib» of «Droonitüübid»: who steers a drone, and how far a command reaches.
+// The mode «Juhtimine» of «Droonitüübid»: who steers a drone, and how far a command reaches.
 //
 // Every row shares one linear distance axis. A solid bar is the stretch over which a person's command reaches the
 // drone, a dotted line the stretch that it flies on its own; the slider puts a drone at one distance in every row. Two

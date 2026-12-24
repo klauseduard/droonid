@@ -1,4 +1,4 @@
-// The mode «Kes juhib» of «Droonitüübid»: who steers a drone, and how far a command reaches. Text of this overview,
+// The mode «Juhtimine» of «Droonitüübid»: who steers a drone, and how far a command reaches. Text of this overview,
 // written by a language editor from checked facts; drawn by src/app/control.js.
 
 /**
@@ -10,12 +10,12 @@
 export const REACH = { ref: 860, axis: 1000, fpv: { led: 20, alone: 0 }, orlan: { led: 120, alone: 600 }, kaug: { led: 0, alone: 3400 }, sat: { led: 0, alone: 3400 }, mesh: {} };
 
 export const CONTROL = {
-  mode: 'Kes juhib',
+  mode: 'Juhtimine',
   hint: 'Muuda liuguriga drooni kaugust ja vaata, millist drooni saab inimene nii kaugel veel juhtida. Klõpsa real ja loe selle drooni kohta lähemalt.',
   axis: 'Kaugus operaatorist või stardikohast',
   refLabel: 'Ukrainast Ust-Lugani 860 km',
   usual: 'Üldjuhul',
-  except: 'Erandid teadete järgi',
+  except: 'Erandid, mille kohta on teateid',
   led: 'juhib inimene',
   alone: 'lendab iseseisvalt',
   none: 'nii kaugele ei lenda',
@@ -47,14 +47,14 @@ export const CONTROL = {
       task: 'Ukraina kaugdroonid satelliitsidega',
       note: 'käsk satelliidi kaudu',
       say: 'Kyiv Posti ja analüütik H I Suttoni järgi jõuab operaatori käsk droonini satelliidi kaudu.',
-      st: 'teadete järgi juhitav, Venemaa kohal ebaselge'
+      st: 'juhitav, Venemaa kohal teadmata'
     },
     mesh: {
       name: 'Shahed ja Gerbera',
       task: 'Venemaa ründedroon ja peibutusdroon',
       note: 'käsk droonilt droonile, kaugus teadmata',
       say: 'Ukraina õhuväe pressiesindaja sõnul annavad droonid signaali üksteisele edasi, aga kui kaugele see ulatub, ei ole teada.',
-      st: 'teadete järgi on juhitud ka lennu ajal'
+      st: 'on juhitud ka lennu ajal'
     }
   },
   panel: {
@@ -63,7 +63,7 @@ export const CONTROL = {
       html: '<p>Kaugmaa ründedrooni teekond sisestatakse enne starti ja edasi lendab droon iseseisvalt. Tuhande kilomeetri kaugusele raadiosidet üldjuhul ei peeta. Seepärast ei jõua käsk ka eksinud droonini ja tagasi seda kutsuda ei saa. Ülevaate koostamisel ei leitud ühtegi juhtumit, kus Eestisse, Lätti, Leetu või Soome eksinud droon oleks lennu ajal ümber suunatud või tagasi kutsutud.</p>'
         + '<p>Joonisele on märgitud Ust-Luga sadam, mis on Ukraina lähimast punktist linnulennult umbes 860 kilomeetri ja Eesti piirist umbes 30 kilomeetri kaugusel. FPV-ründedroon ja Orlan-10 nii kaugele ei lenda.</p>'
         + '<h3>Miks mõnda drooni juhib inimene ja mõnda mitte</h3>'
-        + '<p>Selle ülevaate järeldus on, et see oleneb drooni ülesandest. Paikse sihtmärgi asukoha saab sisestada enne starti. Kui aga sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: teadete järgi saab mõnda kaugdrooni juhtida ka lennu ajal.</p>'
+        + '<p>Selle ülevaate järeldus on, et see oleneb drooni ülesandest. Paikse sihtmärgi asukoha saab sisestada enne starti. Kui aga sihtmärk liigub või droonilt on vaja otsepilti, peab droonil olema side inimesega. Joonise allosas on erandid: mõne kaugdrooni kohta on teateid, et inimene saab seda juhtida ka lennu ajal.</p>'
         + '<h3>Mida siis segatakse</h3>'
         + '<p>Kaugdroonile ei saadeta lennu ajal enamasti käske, seega ei saa neid ka segada. Segatakse satelliitnavigatsiooni signaali, mille järgi droon oma asukoha määrab. Droon lendab siis edasi, kuid kaldub teelt kõrvale.</p>',
       src: ['kpLiutyi', 'huttonFP1', 'rbcShahed']
@@ -120,5 +120,5 @@ export const CONTROL = {
   toJam: 'Segamine ja võltsimine',
   toInside: 'Drooni sees',
   all: 'Kõik droonid',
-  open: 'Kes drooni juhib'
+  open: 'Drooni juhtimine'
 };
