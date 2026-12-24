@@ -3,7 +3,8 @@
 // public address, and the preview image exists only on the public servers. The author approves this wording before
 // it is published.
 
-export const PUBLIC_URL = 'https://klauseduard.duckdns.org/droonid/';
+/** The main address since 24.12.2026. The page also answers at klauseduard.duckdns.org/droonid/, which was shared first. */
+export const PUBLIC_URL = 'https://klauseduard.ee/droonid/';
 /** A changed image needs a new file name: Facebook and LinkedIn keep an image by its address. */
 export const SHARE_IMAGE = 'share-2026-12-23.jpg';
 export const AS_OF = '20.12.2026';

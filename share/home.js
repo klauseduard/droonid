@@ -1,4 +1,4 @@
-// The picture of the overview's entry on the landing page https://klauseduard.duckdns.org/: the map of Estonia filling
+// The picture of the overview's entry on the landing page https://klauseduard.ee/: the map of Estonia filling
 // the frame and the drone of «Drooni sees» on its way to Ust-Luga, as in the link preview (share/card.js). Run in the page
 // at 1120 × 700 CSS pixels with a device pixel ratio of 2, then scale 2240 × 1400 down to 1120 × 700 and save as
 // droonid.webp (see DEPLOYMENT-server.md).
