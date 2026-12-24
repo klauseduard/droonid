@@ -1213,11 +1213,12 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "shot",
-    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 23. detsembri pärastlõunal ei teadnud õhuvägi veel, kas tegu oli drooni või raketiga, kellele see kuulus ja kuhu see teel oli.",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 24. detsembri lõunaks olid rusud leitud, kuid ei olnud veel teada, kas tegu oli drooni või raketiga ja kellele see kuulus.",
     "src": [
       "fiIlmav",
       "yleHornet",
-      "sttHornet"
+      "sttHornet",
+      "yleLeid2412"
     ]
   }
 ];

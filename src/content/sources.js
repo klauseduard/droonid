@@ -1374,6 +1374,16 @@ export const SOURCES = {
     "t": "Newsweek, 26.09.2024: Ukraine Discovers Starlink on Downed Russian Shahed Drone: Report (inglise keeles; SpaceXi avaldus, et Starlink Venemaal ei tööta)",
     "u": "https://www.newsweek.com/ukraine-starlink-russia-shahed-135-drone-elon-musk-spacex-1959563"
   },
+  "yleLeid2412": {
+    "s": "Yle, 24.12.2026",
+    "t": "Yle, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde on löytynyt (soome keeles)",
+    "u": "https://yle.fi/a/74-20263956"
+  },
+  "ilkka2412": {
+    "s": "Ilkka-Pohjalainen, 24.12.2026",
+    "t": "Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)",
+    "u": "https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

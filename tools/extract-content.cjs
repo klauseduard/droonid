@@ -538,7 +538,7 @@ abroad.push(
     text: 'Rootsi relvajõudude teatel tõusis Vene droon õhku Vene luurelaevalt, mis oli Rootsi vetes. Samal ajal oli Malmö sadamas Prantsuse lennukikandja Charles de Gaulle. Rootsi mereväelaev segas drooni elektrooniliselt. Mis droonist edasi sai, relvajõud ei teadnud. Kaitseminister Pål Jonson nimetas juhtunut Rootsi õhuruumi rikkumiseks.', src: ['svtOresund', 'tv4Oresund'] },
   // a developing case: the type, the origin and the sender were not known on the day
   { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], origin: 'unk', result: 'shot',
-    text: 'Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 23. detsembri pärastlõunal ei teadnud õhuvägi veel, kas tegu oli drooni või raketiga, kellele see kuulus ja kuhu see teel oli.', src: ['fiIlmav', 'yleHornet', 'sttHornet'] }
+    text: 'Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 24. detsembri lõunaks olid rusud leitud, kuid ei olnud veel teada, kas tegu oli drooni või raketiga ja kellele see kuulus.', src: ['fiIlmav', 'yleHornet', 'sttHornet', 'yleLeid2412'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)
@@ -796,6 +796,9 @@ SRC.eltaPall1309 = { s: 'Elta, 13.09.2026', t: 'Elta (Respublika), 13.09.2026: A
 SRC.sxUkr = { s: 'SpaceX, 23.12.2026', t: 'SpaceX, 23.12.2026: Starshield and Starlink in Ukraine (inglise keeles)', u: 'https://www.spacex.com/updates#ukraine' };
 SRC.upStar2510 = { s: 'Ukrajinska Pravda, 25.10.2026', t: 'Ukrajinska Pravda, 25.10.2026: Starlink не позволяет Украине наносить удары вглубь РФ – Бескрестнов (vene keeles)', u: 'https://www.pravda.com.ua/rus/news/2026/10/25/8059587/' };
 SRC.nwStar24 = { s: 'Newsweek, 26.09.2024', t: 'Newsweek, 26.09.2024: Ukraine Discovers Starlink on Downed Russian Shahed Drone: Report (inglise keeles; SpaceXi avaldus, et Starlink Venemaal ei tööta)', u: 'https://www.newsweek.com/ukraine-starlink-russia-shahed-135-drone-elon-musk-spacex-1959563' };
+// The object of 23.12.2026 was found (24.12.2026).
+SRC.yleLeid2412 = { s: 'Yle, 24.12.2026', t: 'Yle, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde on löytynyt (soome keeles)', u: 'https://yle.fi/a/74-20263956' };
+SRC.ilkka2412 = { s: 'Ilkka-Pohjalainen, 24.12.2026', t: 'Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)', u: 'https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
