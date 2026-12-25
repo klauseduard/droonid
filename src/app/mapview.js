@@ -7,7 +7,7 @@ import { makeIcons, hatch, imageData, nameImage, ICON_PIXEL_RATIO } from './icon
 import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { ATTACKS } from '../content/ruattacks.js';
 import { UA_STRIKES } from '../content/uastrikes.js';
-import { AIRWAR, CRIMEA } from '../content/airwar.js';
+import { AIRWAR, CRIMEA, FRONT, OCCUPIED } from '../content/airwar.js';
 import { along, angDiff, bearingDeg, densify, destination, distKm, interpolate, lineLengthKm } from '../sim/geo.js';
 import { FRAME_STRIDE, MODE, NAV, STATUS } from '../sim/sim.js';
 import { INCIDENTS } from '../content/incidents.js';
@@ -146,6 +146,7 @@ function staticData(geo) {
     'ua-strikes': fc(UA_STRIKES.map((a) => feat({ type: 'Polygon', coordinates: [attackRibbon(a)] }, { id: a.id }))),
     'ua-strikes-hit': fc(UA_STRIKES.map((a) => line(smooth(a.path), { id: a.id }))),
     // the air war on the map «Ukraina ja Venemaa»: one mark per region of the defending country (src/content/airwar.js)
+    'front': fc([...AIRWAR.filter((r) => FRONT.includes(r.iso)).map((r) => point(r.p, { icon: 'front-' + r.cls })), ...OCCUPIED.map((o) => point(o.p, { icon: 'front-occ' }))]),
     'country-names': fc(labelList().filter((l) => l.cls.startsWith('country') && l.z0 === 0).map((l) => point(l.p, { icon: 'name:' + l.text }))),
     'airwar': fc([...AIRWAR, CRIMEA].map((r) => point(r.p, { iso: r.iso, side: r.side, cls: r.cls })))
   };
@@ -213,6 +214,8 @@ function buildStyle(c, data) {
           'circle-stroke-color': ['match', ['get', 'cls'], -1, c.muted, c.paper],
           'circle-stroke-width': ['match', ['get', 'cls'], -1, 1.2, 1]
         } },
+      // the dashed rings grow with the marks: their size at zoom 3, 4 and 6 follows «circle-radius» above
+      sym('front', 'front', {}, { visibility: 'none', 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.76, 4, 1, 6, 1.5] }),
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
@@ -260,7 +263,7 @@ function labelList() {
   // the Ukraine view: a few cities and the seas, for orientation
   for (const [text, lon, lat, cls, anchor] of [['Kiiev', 30.52, 50.45, 'town big no-dot', 'left'], ['Lviv', 24.03, 49.84, 'town big', 'left'], ['Harkiv', 36.23, 49.99, 'town big no-dot', 'left'],
     ['Dnipro', 35.05, 48.46, 'town big', 'left'], ['Odessa', 30.73, 46.48, 'town big', 'left'], ['Zaporižžja', 35.14, 47.84, 'town big', 'right'], ['Donetsk', 37.80, 48.00, 'town big', 'left'],
-    ['teadmata, mitmel\npäeval droone oli', 39.75, 48.85, 'callout', 'left'], ['Krimm', 34.25, 44.55, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
+    ['? – teadmata, mitmel\npäeval droone oli', 39.75, 48.85, 'callout', 'left'], ['Krimm', 34.25, 44.55, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
     // the callout beside the occupied oblasts needs room; on a phone the line under the map says the same
     L.push({ text, p: [lon, lat], cls, z0: cls === 'callout' ? 3.3 : 0, z1: 20, anchor, only: 'ukraina' });
   }
@@ -414,7 +417,7 @@ export function createMapView(container, geo, handlers = {}) {
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     for (const id of ['ru-attacks-fill', 'ru-attacks-hit']) vis(id, showAttacks);
     for (const id of ['ua-strikes-fill', 'ua-strikes-hit']) vis(id, showUaStrikes);
-    vis('airwar', showAirwar); vis('country-names', abroadState.visible || showUkraine);
+    vis('airwar', showAirwar); vis('front', showAirwar); vis('country-names', abroadState.visible || showUkraine);
     // with the marks of the air war, Ukraine and Russia share one neutral land colour, so that a mark's colour alone
     // names the attacker and no country is painted in the other side's colour
     if (map.getLayer('region-land')) {

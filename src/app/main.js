@@ -42,7 +42,7 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
-import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, HITS } from '../content/airwar.js';
+import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, FRONT, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
 import { AS_OF } from '../content/share.js';
 
@@ -222,7 +222,7 @@ function openAirwar(iso) {
   if (!r) return;
   float.show({ eyebrow: AIRWAR_TEXT.cardEyebrow[r.side], title: AIRWAR_TEXT.names[r.iso] || r.name,
     // a few regions carry a note that a reader would otherwise miss (St Petersburg inside the Leningrad oblast, Kaliningrad)
-    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${AIRWAR_TEXT.cardNote[r.iso] ? `<p>${AIRWAR_TEXT.cardNote[r.iso]}</p>` : ''}`
+    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${FRONT.includes(r.iso) ? `<p>${AIRWAR_TEXT.frontNote}</p>` : ''}${AIRWAR_TEXT.cardNote[r.iso] ? `<p>${AIRWAR_TEXT.cardNote[r.iso]}</p>` : ''}`
       + `${stripSvg(r.strip, r.side)}<p class="src">${AIRWAR_TEXT.cardSrc[r.side]}</p>`
       + ((AIRWAR_TEXT.cardNoteSrc[r.iso] || []).length ? `<p class="src">${AIRWAR_TEXT.cardNoteSrc[r.iso].map((k) => `<a href="${SOURCES[k].u}" rel="noopener">${sourceShort(k)}</a>`).join(' · ')}</p>` : '') });
 }
@@ -1044,6 +1044,8 @@ function buildLegend() {
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     awUa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--amber)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
     awRu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--violet)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
+    awFront: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="var(--amber)" fill-opacity=".82"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/></svg>',
+    awOcc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">?</text></svg>',
     awZero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="var(--muted)" stroke-width="1.4"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--muted)" stroke-width="1.3"/></svg>'
   };
