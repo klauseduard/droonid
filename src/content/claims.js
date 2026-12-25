@@ -159,6 +159,17 @@ export const CLAIMS = [
     "src": [
       "kv0412"
     ]
+  },
+  {
+    "id": "v15",
+    "when": "23.12",
+    "date": "2026-12-23",
+    "actor": "ru",
+    "text": "Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.",
+    "src": [
+      "mkLadoga",
+      "drozdenko2312"
+    ]
   }
 ];
 
@@ -170,4 +181,4 @@ export const CLAIM_CHECK = "<p>Osa väitest saab võrrelda kaardi ja arvudega.</
 
 export const CLAIM_CAUTION = "Ettevaatust vajab ka vastupidine väide, et Venemaa suunab droone Balti riikidesse sihilikult. Nii on öelnud Ukraina välisministeerium. Kaitsevägi peab peamiseks põhjuseks Venemaa elektroonilist sõjapidamist, kuid eksitatud droon ei ole sama mis juhitud droon. Endine õhuväe ülem Jaak Tarien ütles mais, et tema hinnangul droone üle ei võeta: need segatakse ära ja ekslevad seejärel omapäi. Konrad Adenaueri Fondi väljaandes ilmunud analüüs peab väiteid droonide süstemaatilisest ülevõtmisest tõenäoliselt liialdatuks.";
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'emorJuuni26', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'emorJuuni26', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt', 'mkLadoga', 'drozdenko2312'];
