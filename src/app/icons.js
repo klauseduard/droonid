@@ -88,8 +88,9 @@ function abroad(origin, shot, selected, c) {
   });
 }
 
-/** A missile (triangle) or a ship hit by drones (boat), in the colour of its origin, as on the timeline. */
-function abroadKind(kind, origin, selected, c) {
+/** A missile (triangle) or a ship hit by drones (boat), in the colour of its origin, as on the timeline; shot: with the
+ *  ring of an incident that was shot down. */
+function abroadKind(kind, origin, selected, c, shot = false) {
   return canvas((g) => {
     const r = selected ? 6.4 : 5.4;
     const path = () => {
@@ -103,7 +104,8 @@ function abroadKind(kind, origin, selected, c) {
     if (origin === 'ua') { g.fillStyle = c.violet; g.fill(); }
     else if (origin === 'ru') { g.fillStyle = c.amber; g.fill(); }
     else { g.fillStyle = c.plate; g.fill(); g.setLineDash([3, 2.4]); g.strokeStyle = c.muted; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
-    if (selected) { g.beginPath(); g.arc(0, 0, r + 5, 0, 7); g.strokeStyle = c.ink; g.lineWidth = 2.2; g.stroke(); }
+    if (shot) { g.beginPath(); g.arc(0, 0, r + 4.6, 0, 7); g.strokeStyle = c.teal; g.lineWidth = 2.2; g.stroke(); }
+    if (selected) { g.beginPath(); g.arc(0, 0, r + (shot ? 7.2 : 5), 0, 7); g.strokeStyle = c.ink; g.lineWidth = 2.2; g.stroke(); }
   });
 }
 
@@ -176,6 +178,7 @@ export function makeIcons(c) {
     icons['ab-' + o + (shot ? '-shot' : '') + (sel ? '-sel' : '')] = abroad(o, shot, sel, c);
   }
   for (const k of ['missile', 'ship']) for (const o of ['ua', 'ru', 'unk']) for (const sel of [false, true]) icons[`abk-${k}-${o}${sel ? '-sel' : ''}`] = abroadKind(k, o, sel, c);
+  for (const o of ['ua', 'ru', 'unk']) for (const sel of [false, true]) icons[`abk-missile-${o}-shot${sel ? '-sel' : ''}`] = abroadKind('missile', o, sel, c, true);
   return icons;
 }
 

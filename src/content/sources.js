@@ -1384,6 +1384,11 @@ export const SOURCES = {
     "t": "Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)",
     "u": "https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437"
   },
+  "fiTpUtva2512": {
+    "s": "Soome valitsus, 25.12.2026",
+    "t": "Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)",
+    "u": "https://valtioneuvosto.fi/-/tp-utva-ssa-esilla-23.12.2026-tapahtunut-alueloukkaus"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

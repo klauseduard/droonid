@@ -108,7 +108,7 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis teatatud droonidest lennujaamade ja sõjaväebaaside kohal. Nende päritolu ei ole kindlaks tehtud. Kopenhaageni ja Oslo puhul ei suutnud politsei tuvastada sedagi, kas droone üldse oli. Teadmata päritolu juhtumid on kaardil eraldi märgiga.</p>
-<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
+<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile. Raketina on märgitud ka lennuvahend, mille Soome hävitaja 23. detsembril 2026 alla tulistas: Soome valitsuse teatel oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Samuti on loendis laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas, enamasti ametiasutuse teade või uudis. Lisaks on läbi vaadatud kaks ingliskeelse Vikipeedia artiklit. Üks neist on loend õhuruumi rikkumistest riikides, mis ise ei sõdi, teine käsitleb 2026. aasta droonijuhtumeid Balti riikides ja Soomes. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
       'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Vikipeedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 23. detsembrist 2026. Vikipeedia artiklid on viimati läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
@@ -374,13 +374,13 @@ export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
   ship: { ua: 'Ukraina droonid', ru: 'Vene droon', unk: 'kinnitamata päritoluga droonid' }
 };
-export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
+export const originName = (m) => (m.label ? m.label : m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
 
 /** Legend entries: [symbol, text, where it applies]. kaart: the map at rest; lend: while a flight is shown; euroopa: the widest view. */
 export const LEGEND = [
   ['ab-ua', 'Ukraina droon', 'euroopa'],
   ['ab-ru', 'Vene droon', 'euroopa'],
-  ['ab-ru', 'Vene droon lähiriigis, kuni 20.11.2026', 'regioon laht'],
+  ['ab-ru', 'Vene droon lähiriigis, kuni 23.11.2026', 'regioon laht'],
   ['ab-ru-shot', 'Vene droon tulistati alla', 'regioon laht'],
   ['ab-unk', 'päritolu teadmata', 'euroopa'],
   ['ab-ua-shot', 'tulistati alla', 'euroopa'],

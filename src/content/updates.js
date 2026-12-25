@@ -17,8 +17,9 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
+    { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett Kh-101', go: 'abroad:c06', first: true },
     { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:tyybid/juht', first: true },
-    { date: '23.12.2026', t: 'Soome hävitaja tulistas alla lennuvahendi, mis tuli üle idapiiri', go: 'abroad:c06', first: true },
+    { date: '23.12.2026', t: 'Soome hävitaja tulistas alla lennuvahendi, mis tuli üle idapiiri', go: 'abroad:c06' },
     { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:tyybid/mootor', first: true },
     { date: '23.12.2026', t: 'Õhupall: mille poolest see droonist erineb ja kuidas seda sõjas kasutatakse', go: 'mode:tyybid/klassid/cls-6' },
     { date: '23.12.2026', t: 'Parandus: Euroopa kaardil mitme juhtumi koht, kulg ja droonide päritolu', go: 'kaart:euroopa' },
