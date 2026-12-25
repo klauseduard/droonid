@@ -69,7 +69,7 @@ export const ATTACKS = [
   arrow({
     id: 'vologda', kind: 'rakett', days: 3, label: null, path: [[39.89, 59.22], [36.8, 56.2], [33.8, 53.0], [31.7, 50.7]],
     title: 'Vologda oblasti õhuruum: tiibraketid',
-    html: '<p>Õhust lastavad tiibraketid Kh-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist. Seda suunda nimetas õhuvägi kolmel päeval. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Mustalt merelt.</p>',
+    html: '<p>Õhust lastavad tiibraketid H-101 tulevad Ukraina õhuväe teatel Vologda oblasti õhuruumist. Seda suunda nimetas õhuvägi kolmel päeval. 20. novembri öö kohta teatas õhuvägi 84 tiibraketist, mis lasti Vologda oblastist ja Mustalt merelt.</p>',
     src: ['kpszsu', 'kpszsu97713']
   }),
   arrow({
@@ -90,6 +90,6 @@ export const ATTACKS = [
 export const ATTACKS_TEXT = {
   ukraina: '<p>Oranžid nooled näitavad suundi, kust Venemaa Ukraina õhuväe teatel droone ja rakette Ukraina pihta saadab. Hommikustes kokkuvõtetes nimetab õhuvägi suunad. Selle ülevaate jaoks tehtud loenduse järgi nimetati 2026. aasta oktoobris ja novembris kõige laiemate noolte suundi peaaegu iga päev. Noole laius ei näita droonide arvu, sest õhuvägi suundade kaupa arve ei anna. Noole kuju ja ots on tinglikud: need näitavad suunda Ukraina poole, mitte teekonda ega sihtmärki. Kitsad nooled on raketid. Klõpsa noolel, et lugeda, mida õhuvägi selle suuna kohta teatas.</p>'
     + '<p>Washingtonis asuva uurimiskeskuse Institute for Science and International Security arvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Venemaa kaitseministeerium teatas samadel öödel täppisrelvadega antud löökidest ja nimetas sihtmärke, näiteks 17. novembril ettevõtteid Kiievis ja Zaporižžjas, kuid mitte stardipaiku.</p>',
-  regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa saatis 1. oktoobrist 30. novembrini 2026 Ukraina õhuväe teatel droone ja rakette Ukraina pihta. Neid näeb lähemalt kaardil «Ukraina ja Venemaa». Washingtonis asuva uurimiskeskuse Institute for Science and International Security arvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes tähistavad Vene droone ja rakette, mis on nendesse riikidesse jõudnud. Viimane juhtum oli 23. detsembril 2026: Soome hävitaja tulistas alla lennuvahendi, mis oli Soome valitsuse teatel väga tõenäoliselt Venemaa tiibrakett Kh-101.</p>',
+  regioon: '<p>Oranžid nooled lõunas näitavad suundi, kust Venemaa saatis 1. oktoobrist 30. novembrini 2026 Ukraina õhuväe teatel droone ja rakette Ukraina pihta. Neid näeb lähemalt kaardil «Ukraina ja Venemaa». Washingtonis asuva uurimiskeskuse Institute for Science and International Security arvutuse järgi oli Ukraina õhuväe aruannetes 2026. aasta oktoobris 6148 Venemaa saadetud Shahed-tüüpi drooni ja peibutist. Oranžid märgid Lätis, Leedus, Poolas ja Soomes tähistavad Vene droone ja rakette, mis on nendesse riikidesse jõudnud. Viimane juhtum oli 23. detsembril 2026: Soome hävitaja tulistas alla lennuvahendi, mis oli Soome valitsuse teatel väga tõenäoliselt Venemaa tiibrakett H-101.</p>',
   src: ['kpszsu', 'isisOct26', 'modRu1711', 'fiTpUtva2512']
 };

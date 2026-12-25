@@ -789,7 +789,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Venemaa tiibrakett Kh-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla. Ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.",
+    "text": "Venemaa tiibrakett H-101 kukkus Lublini vojevoodkonnas Tarnawa-Kolonia külla. Ohvreid ei olnud. Poola kutsus välja Venemaa suursaadiku. Elanikke hoiatati ainult sireenidega.",
     "src": [
       "aj0731",
       "kprm0730"
@@ -808,7 +808,7 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "crash",
-    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti. Ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid Kh-101, mis olid hiljuti valmistatud Dubna tehases ja tabasid Poola territooriumi Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused kategooriliselt tagasi.",
+    "text": "Poola kaitseministri sõnul rikkusid Poola õhuruumi kolm Venemaa objekti. Ta nimetas seda Moskva provokatsiooniks. Lublini prokuratuuri teatel olid kõik kolm eelandmete järgi Venemaa tiibraketid H-101, mis olid hiljuti valmistatud Dubna tehases ja tabasid Poola territooriumi Nowy Lipowieci, Rudniku ja Mołodyczi lähedal. Venemaa suursaadik Mihno ütles, et Venemaa lükkab süüdistused kategooriliselt tagasi.",
     "src": [
       "star1120",
       "nfp2311",
@@ -1304,9 +1304,11 @@ export const ABROAD = [
     "origin": "ru",
     "result": "shot",
     "label": "väga tõenäoliselt Vene rakett",
-    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult.",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa milleski kindel olla.",
     "src": [
       "fiTpUtva2512",
+      "errStubb2512",
+      "lapinKansa2512",
       "yleHornet",
       "fiIlmav",
       "sttHornet"
