@@ -1469,6 +1469,26 @@ export const SOURCES = {
     "t": "ERR, 25.12.2026: Põhja- ja Baltimaad: julgeolekuriskide suurenemise eest vastutab Venemaa",
     "u": "https://www.err.ee/1610233675/pohja-ja-baltimaad-julgeolekuriskide-suurenemise-eest-vastutab-venemaa"
   },
+  "drozdenko2312": {
+    "s": "Drozdenko, 23.12.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 23.12.2026: raketihäire lõppemisest (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/13863"
+  },
+  "spb2312": {
+    "s": "spbnews78.ru, 23.12.2026",
+    "t": "spbnews78.ru, 23.12.2026: Над Ладожским озером под Санкт-Петербургом впервые сбили ракету (vene keeles)",
+    "u": "https://spbnews78.ru/society/2026/12/23/413149.html"
+  },
+  "meduzaLadoga": {
+    "s": "Meduza, 25.12.2026",
+    "t": "Meduza, 25.12.2026: В ВВС Финляндии заявили, что впервые со времен Второй мировой войны сбили вражеский объект (vene keeles)",
+    "u": "https://meduza.io/news/2026/12/25/v-vvs-finlyandii-zayavili-chto-vpervye-so-vremen-vtoroy-mirovoy-voyny-sbili-vrazheskiy-ob-ekt-eto-okazalas-rossiyskaya-raketa"
+  },
+  "mkLadoga": {
+    "s": "Moskovski Komsomolets, 23.12.2026",
+    "t": "Moskovski Komsomolets, 23.12.2026: В России предположили, откуда запущена сбитая над Ладогой ракета (vene keeles)",
+    "u": "https://www.mk.ru/politics/2026/12/23/v-rossii-predpolozhili-otkuda-zapushhena-sbitaya-nad-ladogoy-raketa.html"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
