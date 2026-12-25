@@ -1404,6 +1404,11 @@ export const SOURCES = {
     "t": "Päästeamet, olevalmis.ee: Varjumine (vaadatud 25.12.2026)",
     "u": "https://www.olevalmis.ee/varjumine"
   },
+  "emorJuuni26": {
+    "s": "Emor riigikantseleile, juuni 2026",
+    "t": "Riigikantselei, Emor: Avaliku arvamuse seireuuring (9.–15. juuni 2026), lk 8 ja 55",
+    "u": "https://www.riigikantselei.ee/sites/default/files/documents/2026-07/Avaliku%20arvamuse%20seireuuring%20%289.-15.%20juuni%202026%29_0.pdf"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

@@ -97,7 +97,7 @@ const STYLE = [
   ["Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks.", "Samal päeval edastab kanal väite, et NATO riigid osalesid rünnakus, ja avaldab arvamust, et see annaks põhjuse sõjaks."],
   ["Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada.", "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud: kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada."],
   ["Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist.", "Eesti välisministeerium annab Venemaa asjurile üle noodi ja nõuab, et Venemaa lõpetaks valeväidete levitamise ja ähvardamise."],
-  // ERR's «väitega ei nõustunud 31 protsenti» can be read in two ways, so the two smaller figures are left out (25.12.2026)
+  // ERR's «väitega ei nõustunud 31 protsenti» can be read in two ways; the last pair of this table gives the survey's own words
   [" 31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.", ""],
   ["Linnulennult on lähimast Ukraina alast Leningradi oblastis asuva Ust-Luga sadamani umbes 860 kilomeetrit.", "Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel."],
   ["Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 drooni tuhandetest, enamik vaid minutiteks.", "Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks."],
@@ -124,7 +124,9 @@ const STYLE = [
   ["Kaitseministri sõnul oli droon Eesti õhuruumis väga lühikest aega", "Kaitseminister Martin Heremi sõnul oli droon Eesti õhuruumis väga lühikest aega"],
   ["Kaitseministri sõnul paraneb olukord lähiajal", "Kaitseminister Martin Heremi sõnul paraneb olukord lähiajal"],
   ["Venemaa elektroonilist segamist, kuid segatud droon ei ole sama mis juhitud droon.", "Venemaa elektroonilist sõjapidamist, kuid eksitatud droon ei ole sama mis juhitud droon."],
-  ["mille Venemaa segamine kursilt kõrvale viis.", "mille viis kursilt kõrvale Venemaa GPS-segamine ja muu elektrooniline võitlus."]
+  ["mille Venemaa segamine kursilt kõrvale viis.", "mille viis kursilt kõrvale Venemaa GPS-segamine ja muu elektrooniline võitlus."],
+  // the question and the figures from the survey report itself, p. 55 (the author's wish, 25.12.2026)
+  ["Riigikantselei tellitud Emori küsitluses pidas 2026. aasta juunis 44 protsenti elanikest Venemaa mõjutustegevuseks väidet, nagu lubaks Eesti kasutada oma õhuruumi Venemaa ründamiseks.", "Riigikantselei tellitud Emori uuringus küsiti 2026. aasta juunis 1319 Eesti elanikult, kuivõrd nad nõustuvad lausega «Väited, et Eesti lubab Ukrainal kasutada oma õhuruumi droonirünnakuteks, on osa Venemaa mõjutustegevusest». Nõus oli 44 protsenti (28 täiesti ja 16 pigem nõus) ja nõus ei olnud 31 protsenti. 25 protsenti ei osanud öelda."]
 ];
 const styleUsed = new Set();
 // The same for the incidents abroad and for the drone types (style pass, section 6, 22.12.2026). Each has a table of its
@@ -299,7 +301,7 @@ export const CLAIM_CHECK = ${restyle(js(check))};
 
 export const CLAIM_CAUTION = ${restyle(js(caution))};
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'emorJuuni26', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt'];
 `);
 }
 
@@ -816,6 +818,7 @@ SRC.fiTpUtva2512 = { s: 'Soome valitsus, 25.12.2026', t: 'Soome valitsus, 25.12.
 SRC.yleStubb2512 = { s: 'Yle, 25.12.2026', t: 'Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
 SRC.kriisOhuteavitus = { s: 'kriis.ee: ohuteavitus', t: 'Riigikantselei, kriis.ee: Ohuteavitus ehk EE-ALARM (vaadatud 25.12.2026)', u: 'https://www.kriis.ee/ohuteavitus' };
 SRC.olevalmisVarjumine = { s: 'olevalmis.ee: varjumine', t: 'Päästeamet, olevalmis.ee: Varjumine (vaadatud 25.12.2026)', u: 'https://www.olevalmis.ee/varjumine' };
+SRC.emorJuuni26 = { s: 'Emor riigikantseleile, juuni 2026', t: 'Riigikantselei, Emor: Avaliku arvamuse seireuuring (9.–15. juuni 2026), lk 8 ja 55', u: 'https://www.riigikantselei.ee/sites/default/files/documents/2026-07/Avaliku%20arvamuse%20seireuuring%20%289.-15.%20juuni%202026%29_0.pdf' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
