@@ -931,6 +931,15 @@ function openUpdate(target) {
     if (id === 'euroopa') { Object.assign(state.abroad, { selected: null, area: 'euroopa', range: null, show: { ua: true, ru: true, unk: true } }); syncAbroadButtons(); }
     go(kind, id);
   }
+  // the paragraph that the entry speaks of, when it does not stand at the top; after the panel and the stage have settled
+  const entry = UPDATES.items.find((x) => x.go === target);
+  if (entry && entry.see) setTimeout(() => {
+    const p = [...$('pane-selgitus').querySelectorAll('p, li')].find((x) => x.textContent.includes(entry.see));
+    if (!p) return;
+    // on a phone the link first brings the stage into view by a smooth scroll, which this one has to outlast
+    p.style.scrollMarginTop = '56px';
+    p.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }, matchMedia('(max-width: 860px)').matches ? 700 : 120);
 }
 
 /** The whole list of additions in a window like the table of contents, by date, newest first. */
