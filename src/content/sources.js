@@ -1409,6 +1409,26 @@ export const SOURCES = {
     "t": "Riigikantselei, Emor: Avaliku arvamuse seireuuring (9.–15. juuni 2026), lk 8 ja 55",
     "u": "https://www.riigikantselei.ee/sites/default/files/documents/2026-07/Avaliku%20arvamuse%20seireuuring%20%289.-15.%20juuni%202026%29_0.pdf"
   },
+  "errStubb2512": {
+    "s": "ERR, 25.12.2026",
+    "t": "ERR, 25.12.2026: Stubb: Soome õhuruumi tunginud objekt oli tõenäoliselt Vene tiibrakett",
+    "u": "https://www.err.ee/1610233654/stubb-soome-ohuruumi-tunginud-objekt-oli-toenaoliselt-vene-tiibrakett"
+  },
+  "lapinKansa2512": {
+    "s": "Lapin Kansa, 25.12.2026",
+    "t": "Lapin Kansa, 25.12.2026: Presidentti Stubb venäläisohjuksesta: «Meillä on perusolettama, että ohjus oli tahaton» (soome keeles)",
+    "u": "https://www.lapinkansa.fi/presidentti-stubb-venalaisohjuksesta-meilla-on-per/13825937"
+  },
+  "demokraatti2512": {
+    "s": "Demokraatti, 25.12.2026",
+    "t": "Demokraatti, 25.12.2026: Stubb: Pihtiputaalle pudotettiin venäläinen risteilyohjus (soome keeles)",
+    "u": "https://demokraatti.fi/stubb-pihtiputaalle-pudotettiin-venalainen-risteilyohjus"
+  },
+  "sss2512": {
+    "s": "SSS.fi, 25.12.2026",
+    "t": "SSS.fi, 25.12.2026: Ilmavoimien komentaja kuvailee alas ammuttua ohjusta hyökkäysaseeksi (soome keeles)",
+    "u": "https://www.sss.fi/2026/12/ilmavoimien-komentaja-ohjus-matkasi-kohti-haapajarven-rajahdevarikkoa/"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
