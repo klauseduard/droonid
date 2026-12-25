@@ -27,9 +27,10 @@ const box = (yes, no, noLabel = 'Oletus') =>
 export const QUESTIONS = {
   heading: 'Mida tahad teada?',
   items: [
+    { q: 'Kas keegi sihtis Eestit?', t: 'Kaitseminister Martin Heremi hinnangul mitte: Ukraina droonid satuvad siia tahtmatult. Ukraina välisministeerium väidab, et Venemaa suunab droone Balti riikidesse sihilikult, kuid seni ei ole seda tõendatud.', tag: 'vastus', go: ['data-recent', 'teema:suudistused|droonid satuvad siia tahtmatult'] },
     { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Lõuna-Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
     { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
-    { q: 'Miks droone alati alla ei tulistata?', t: 'Väljamõeldud piirilõik: mida radar näeb ja kuhu kahur tohib tulistada.', tag: '3D', go: ['data-map', 'piiriala'] },
+    { q: 'Miks droone alati alla ei tulistata?', t: 'Kaitseminister Martin Heremi sõnul on droonid siin enamasti vaid minuteid ja madalal näeb radar neid katkendlikult. Kaitseväe sõnul jääb lask tegemata, kui rakett või rusud võivad tabada inimesi.', tag: '3D', go: ['data-map', 'piiriala'] },
     { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mail Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
     { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide, Poola ja Soome kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
     { q: 'Mida teha, kui näed drooni või selle rususid?', t: 'Mida ohuteavitus tähendab ja kuidas käituda.', tag: 'juhis', go: ['data-pane', 'ohuteavitus#safety-seen'] },
@@ -149,14 +150,15 @@ ${recentList()}
   },
   piiriala: {
     title: 'Miks radar drooni ei näe ja miks seda alla ei tulistata',
-    html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti ja paremal Venemaa. Droon põikab mõneks minutiks üle piiri.</p>
-<p>Vaade vastab kahele küsimusele: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool «Radar» või «Kahur». Ülal on maastiku ruumiline vaade ja all joonis, mis küsimust selgitab. Sammud näitavad peamisi olukordi; seejärel saab liugureid ise liigutada.</p>
+    html: `<p>Alati ei jõuta drooni õigel ajal leida. Samuti ei ole tulistamine alati ohutu. Kaitseminister Martin Heremi sõnul on droonid siin enamasti vaid minuteid ja alla 100 meetri kõrgusel näevad radarid neid katkendlikult. Venemaa suunas hoidub Eesti tema sõnul tulistamast. Kaitseväe kolonel Uku Arold on öelnud, et lask jääb tegemata ka siis, kui rakett või rusud võivad tabada inimesi.</p><p>Õhuväe ülema sõnul peab hävitaja piloot rahuajal sihtmärki enne lasku oma silmaga nägema. Auvere elektrijaama korstnat 25. märtsil tabanud drooni alla ei tulistatud: tema sõnul liikus see Venemaa piirile liiga lähedal ja jõudis korstnani liiga kiiresti. 19. mail nägi liitlaste piloot drooni ja tulistas selle Põltsamaa lähedal alla.</p>
+<p>Siin saad väljamõeldud maastikul ise proovida, miks radar madalat drooni alati ei näe ja miks igas suunas tulistada ei tohi. Ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni seal ei ole. Vasakul on Eesti ja paremal Venemaa. Droon põikab mõneks minutiks üle piiri.</p>
+<p>Vali allpool «Radar» või «Kahur». Üleval on maastik ruumiliselt, all joonisena. Vaata peamised olukorrad kõigepealt samm-sammult läbi, siis liiguta liugureid ise.</p>
 <p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõikel on maapind radarist drooni suunas. Kõrgus on joonisel meetrites ja kaugus kilomeetrites, seega on kõrgused välja venitatud. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale. Raadiolainete paindumist on arvestatud radaritehnikas tavalise mudeliga, kus Maa raadiuseks võetakse 4/3 tegelikust.</p>
 <p><b>Kahur</b> ei tulista Venemaa poole. Peale selle kukub kõik õhku lastu lõpuks alla: mürsk, mis drooni ei taba, lendab edasi laskeulatuse piirini. Kui see koht on küla lähedal, on selles suunas tulistamine simulatsioonis keelatud. Plaanil on keelatud suunad viirutatud, külgvaade näitab mürsu teekonda.</p>
 <p>Ruumilises vaates on kõrgused ja maakera kumerus 40 korda suurendatud, muidu ei oleks 80 meetri kõrgusel lendavat drooni näha.</p>` + SENSORS_MORE,
     after: box('Alla 100 meetri kõrgusel lendavat objekti näevad radarid katkendlikult; teatud suundades on laskmine keelatud; Eesti hoidub laskmast Venemaa suunas: kaitseminister, ERR 02.12.2026.',
       'Maastik, radari ja kahuri asukoht, laskeulatus, Venemaa-suunalise sektori piirid ja mürsu langemisala suurus (1 km). Mürsu lennukaar ja rusude langemisala on tingmärgid.', 'Välja mõeldud'),
-    src: ['err1202', ...SENSORS.src, ...ROUGE_TRACK.src]
+    src: ['err1202', 'errArold', 'errKukkus', 'errValge', 'mil1905', 'digiPiloot', ...SENSORS.src, ...ROUGE_TRACK.src]
   }
 };
 
