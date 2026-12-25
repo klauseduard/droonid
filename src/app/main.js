@@ -42,6 +42,7 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
+import { FRONT_SRC, FRONT_TEXT, SECTORS } from '../content/front.js';
 import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, FRONT, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
 import { AS_OF } from '../content/share.js';
@@ -128,7 +129,7 @@ function showCommentary() {
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
   // the map of the war: the air war's marks first (the reason to open this map), then the occupied area
-  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + airwarPanel() + v.html, src: [...v.src, ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])] }); return; }
+  if (state.view === 'ukraina') { const v = VIEWS.ukraina; panel.show({ eyebrow: MENU_BG + ' · Ukraina ja Venemaa', title: v.title, html: bridge('ukrainaMap') + airwarPanel() + v.html, src: [...v.src, ...FRONT_SRC, ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])] }); return; }
   if (state.scenario === 'laht') { showGulf(); return; }
   const sc = SCENARIOS.find((s) => s.id === state.scenario);
   if (state.run && sc) {
@@ -209,6 +210,15 @@ function showAbroad(keepScroll) {
     list += '</ul></details>';
   }
   panel.show({ eyebrow: MENU_BG + ' · Euroopa 2022–2026', title: v.title, html: bridge('euroopa') + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
+}
+
+/** A red ring clicked on the map of the war: the attacks a day in that sector of the front. */
+function openSector(id) {
+  const x = SECTORS.find((s) => s.id === id), k = FRONT_TEXT;
+  if (!x) return;
+  const times = (n) => (n === 1 ? 'ühe korra' : n + ' korda');
+  const say = (x.avg < 1 ? k.boxLow : k.box).replace('{n} korda', times(Math.round(x.avg))).replace('{max} korda', times(x.max));
+  float.show({ eyebrow: k.eyebrow, title: k.names[id], html: `<p>${say}</p><p>${k.note}</p><p class="src">${k.countSrc}</p>` });
 }
 
 /** A mark of the air war clicked on the map «Ukraina ja Venemaa»: its region's days, as a strip of the 61 days. */
@@ -1044,6 +1054,7 @@ function buildLegend() {
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     awUa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--amber)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
     awRu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--violet)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
+    awSector: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--plate)" stroke="var(--alert)" stroke-width="2.2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--alert)">9</text></svg>',
     awFront: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="var(--amber)" fill-opacity=".82"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/></svg>',
     awOcc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">?</text></svg>',
     awZero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="var(--muted)" stroke-width="1.4"/></svg>',
@@ -1118,10 +1129,10 @@ function start() {
     },
     sourceKeys: [...INCIDENTS.flatMap((i) => i.src), ...SCENARIOS.flatMap((s) => s.src || []), ...ABROAD.flatMap((m) => m.src), ...Object.values(VIEWS).flatMap((v) => v.src),
       ...PLACES.flatMap((p) => p.src), ...GULF_PLACES.flatMap((p) => p.src || []), ...GULF_TARGETS_SRC, 'mtvKRP', ...GULF_FINLAND_SRC, ...topicSourceKeys(), ...neighbourSources(), ...GLOSSARY.flatMap((g) => g.src || []), ...ATTACKS.flatMap((a) => a.src), ...ATTACKS_TEXT.src, ...UA_STRIKES.flatMap((a) => a.src), ...UA_STRIKES_TEXT.src,
-      ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])]
+      ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...FRONT_SRC, ...(HITS ? HITS.src : [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onInfobox: () => { if (float) float.hide(); }, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onSector: openSector, onInfobox: () => { if (float) float.hide(); }, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));

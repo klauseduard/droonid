@@ -204,6 +204,17 @@ export function hatch(col) {
 }
 
 export const ICON_PIXEL_RATIO = R;
+/** A front sector: a red ring that grows with the attacks a day. With text, the number stands in it; without, on the
+ *  widest view, it is a small ring only. */
+export function sectorImage(avg, text, c) {
+  const rad = text ? 8 + Math.sqrt(avg) * 2.2 : 3 + Math.sqrt(avg) * 1.05, half = Math.ceil(rad + 3), el = document.createElement('canvas');
+  el.width = el.height = 2 * half * R;
+  const g = el.getContext('2d'); g.scale(R, R); g.translate(half, half);
+  g.beginPath(); g.arc(0, 0, rad, 0, 7); g.fillStyle = c.plate; g.globalAlpha = text ? 0.82 : 0.35; g.fill(); g.globalAlpha = 1;
+  g.strokeStyle = c.alert; g.lineWidth = text ? 2.4 : 1.9; g.stroke();
+  if (text) { g.fillStyle = c.alert; g.font = '700 11px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 0.5); }
+  return el;
+}
 /** A country's name as an image, so that it can lie under the marks: labels made of page elements always lie over them. */
 export function nameImage(text, home, c) {
   const el = document.createElement('canvas'), g = el.getContext('2d'), font = '600 12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace', gap = 1.7;

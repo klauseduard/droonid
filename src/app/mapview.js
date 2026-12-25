@@ -3,7 +3,8 @@
 // from a server, and this page loads nothing but itself.
 
 import { palette } from './theme.js';
-import { makeIcons, hatch, imageData, nameImage, ICON_PIXEL_RATIO } from './icons.js';
+import { SECTORS, ringText } from '../content/front.js';
+import { makeIcons, hatch, imageData, nameImage, sectorImage, ICON_PIXEL_RATIO } from './icons.js';
 import { BANDS, NEAREST_UA, TARGETS, TOWNS, ZONES } from '../sim/world.js';
 import { ATTACKS } from '../content/ruattacks.js';
 import { UA_STRIKES } from '../content/uastrikes.js';
@@ -22,6 +23,7 @@ import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
 const maplibregl = globalThis.maplibregl;
+const SECTOR_Z = 4.7;   // from here on the rings of the front sectors carry their numbers
 const LIMIT_Z = 4.5;    // the edge of Estonia's airspace shows from here, so that a phone's first view has it
 const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m data
 
@@ -147,6 +149,7 @@ function staticData(geo) {
     'ua-strikes-hit': fc(UA_STRIKES.map((a) => line(smooth(a.path), { id: a.id }))),
     // the air war on the map «Ukraina ja Venemaa»: one mark per region of the defending country (src/content/airwar.js)
     'front': fc([...AIRWAR.filter((r) => FRONT.includes(r.iso)).map((r) => point(r.p, { icon: 'front-' + r.cls })), ...OCCUPIED.map((o) => point(o.p, { icon: 'front-occ' }))]),
+    'sectors': fc(SECTORS.map((x, i) => point(x.p, { id: x.id, small: 'sector-s:' + x.id, icon: 'sector-n:' + x.id, order: i }))),
     'country-names': fc(labelList().filter((l) => l.cls.startsWith('country') && l.z0 === 0).map((l) => point(l.p, { icon: 'name:' + l.text }))),
     'airwar': fc([...AIRWAR, CRIMEA].map((r) => point(r.p, { iso: r.iso, side: r.side, cls: r.cls })))
   };
@@ -216,6 +219,9 @@ function buildStyle(c, data) {
         } },
       // the dashed rings grow with the marks: their size at zoom 3, 4 and 6 follows «circle-radius» above
       sym('front', 'front', {}, { visibility: 'none', 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.76, 4, 1, 6, 1.5] }),
+      // the fighting by front sector: small rings on the widest view, where the front is narrow, and numbers from SECTOR_Z
+      sym('sectors-small', 'sectors', { maxzoom: SECTOR_Z }, { visibility: 'none', 'icon-image': ['get', 'small'], 'symbol-sort-key': ['get', 'order'] }),
+      sym('sectors', 'sectors', { minzoom: SECTOR_Z }, { visibility: 'none', 'symbol-sort-key': ['get', 'order'] }),
       { id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': c.amber, 'fill-opacity': ['match', ['get', 'basis'], 'taust', 0.04, 0.09] } },
       { id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': c.amber, 'line-width': ['match', ['get', 'basis'], 'taust', 0.9, 1.4], 'line-dasharray': [4, 3] } },
       { id: 'measure', type: 'line', source: 'measure', maxzoom: 6.4, paint: { 'line-color': c.violet, 'line-width': 1.6 } },
@@ -349,7 +355,8 @@ export function createMapView(container, geo, handlers = {}) {
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
   map.on('styleimagemissing', (e) => {
     const name = e.id.startsWith('name:') && e.id.slice(5);
-    const c = name ? nameImage(name, name === 'Eesti', colors) : icons[e.id] || patterns[e.id];
+    const sec = /^sector-(n|s):(.+)$/.exec(e.id), sv = sec && SECTORS.find((x) => x.id === sec[2]);
+    const c = sv ? sectorImage(sv.avg, sec[1] === 'n' ? ringText(sv.avg) : '', colors) : name ? nameImage(name, name === 'Eesti', colors) : icons[e.id] || patterns[e.id];
     if (c && !map.hasImage(e.id)) map.addImage(e.id, imageData(c), { pixelRatio: ICON_PIXEL_RATIO });
   });
 
@@ -417,7 +424,7 @@ export function createMapView(container, geo, handlers = {}) {
     for (const id of ['ua-areas-fill', 'ua-areas-hatch', 'ua-areas-line', 'ua-occupied-line']) vis(id, showUkraine);
     for (const id of ['ru-attacks-fill', 'ru-attacks-hit']) vis(id, showAttacks);
     for (const id of ['ua-strikes-fill', 'ua-strikes-hit']) vis(id, showUaStrikes);
-    vis('airwar', showAirwar); vis('front', showAirwar); vis('country-names', abroadState.visible || showUkraine);
+    vis('airwar', showAirwar); vis('front', showAirwar); vis('sectors', showAirwar); vis('sectors-small', showAirwar); vis('country-names', abroadState.visible || showUkraine);
     // with the marks of the air war, Ukraine and Russia share one neutral land colour, so that a mark's colour alone
     // names the attacker and no country is painted in the other side's colour
     if (map.getLayer('region-land')) {
@@ -477,6 +484,9 @@ export function createMapView(container, geo, handlers = {}) {
     if (place) { const pl = placeInfo(place.properties.id); if (pl) infobox(pl, pl.p); if (handlers.onPlace) handlers.onPlace(place.properties.id); return; }
     // a mark of the air war tells its region's days, before the areas below it
     if (showAirwar) {
+      const near = [[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]];
+      const sector = map.queryRenderedFeatures(near, { layers: ['sectors', 'sectors-small'] })[0];
+      if (sector && handlers.onSector) { popup.remove(); handlers.onSector(sector.properties.id); return; }
       const hit = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['airwar'] })[0];
       const r = hit && [...AIRWAR, CRIMEA].find((x) => x.iso === hit.properties.iso);
       if (r && handlers.onAirwar) { popup.remove(); handlers.onAirwar(r.iso); return; }

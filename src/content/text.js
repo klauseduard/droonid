@@ -370,7 +370,7 @@ export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis olid VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas või okupeeritud Krimmis Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Katkendring: rindejoon läbib oblastit ja loendus hõlmab ainult osa rünnakutest; küsimärgiga ring: ei ole teada, mitmel päeval droone oli. Klõpsa märgil või alal, et lugeda lähemalt.';
+export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis olid VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas või okupeeritud Krimmis Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Katkendring: rindejoon läbib oblastit ja loendus hõlmab ainult osa rünnakutest; küsimärgiga ring: ei ole teada, mitmel päeval droone oli. Punane ring tähistab rindelõiku. Kaarti suurendades ilmub ringi arv: Venemaa rünnakute keskmine arv päevas Ukraina kindralstaabi teadete järgi. Klõpsa märgil või alal, et lugeda lähemalt.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
@@ -399,6 +399,7 @@ export const LEGEND = [
   ['awRu', 'Venemaa piirkond või okupeeritud Krimm: päevad, mil Venemaa kaitseministeerium teatas Ukraina droonide allatulistamisest', 'ukraina'],
   ['awSize', 'mitmel päeval piirkonda nimetati, 1.10.–30.11.2026 (61 päeva)', 'ukraina'],
   ['awZero', 'ei nimetatud ühelgi päeval', 'ukraina'],
+  ['awSector', 'rindelõik; arv ringis näitab, mitu korda päevas Venemaa seal keskmiselt ründas (Ukraina kindralstaabi teadete järgi)', 'ukraina'],
   ['awFront', 'rindejoon läbib oblastit: loendus hõlmab ainult osa rünnakutest', 'ukraina'],
   ['awOcc', 'okupeeritud osa: ei ole teada, mitmel päeval droone oli', 'ukraina'],
   ['poi', 'õhusõjaga seotud paik', 'ukraina'],
