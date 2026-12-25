@@ -164,10 +164,10 @@ export const UA_PLACES = [
     src: ['iaeaGov2511', 'iaeaGov2607', 'iaeaGov2649', 'iaeaGov2665', 'iaeaGc69or1'] },
   // Russian plants: Russia's own claims, as circulated in IAEA documents; no IAEA assessment of them was read
   { id: 'ru-kursk-npp', p: [35.61, 51.68], icon: 'poi', view: 'ukraina', title: 'Kurski tuumaelektrijaam',
-    html: '<p>Venemaa esindaja ütles IAEA peakonverentsil, et 24. augustil 2025 ründasid droonid Kurski tuumaelektrijaama ala. Venemaa noodi järgi, mida IAEA levitab, tõrjuti 25. septembril 2025 Ukraina droon raadioelektroonilise võitluse vahenditega, misjärel droon kukkus Kurski teise tuumaelektrijaama ehitusplatsile, plahvatas ja kahjustas kaablitunnelit. Kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut neile juhtumitele ei leitud.</p>',
+    html: '<p>Venemaa esindaja ütles IAEA peakonverentsil, et 24. augustil 2025 ründasid droonid Kurski tuumaelektrijaama ala. Venemaa noodi järgi, mida IAEA levitab, tõrjuti 25. septembril 2025 elektrooniliste vahenditega Ukraina droon, mis kukkus seejärel Kurski teise tuumaelektrijaama ehitusplatsile, plahvatas ja kahjustas kaablitunnelit. Kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut neile juhtumitele ei leitud.</p>',
     src: ['iaeaGc69or9', 'infcirc1318'] },
   { id: 'ru-novovoronezh-npp', p: [39.20, 51.275], icon: 'poi', view: 'ukraina', title: 'Novovoroneži tuumaelektrijaam',
-    html: '<p>Venemaa noodi järgi, mida IAEA levitab, tõrjuti 6. oktoobril 2025 Ukraina droon raadioelektroonilise võitluse vahenditega, misjärel droon tabas töötava 6. energiaploki jahutustorni ja plahvatas. Kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut sellele ei leitud.</p>',
+    html: '<p>Venemaa noodi järgi, mida IAEA levitab, tõrjuti 6. oktoobril 2025 elektrooniliste vahenditega Ukraina droon, mis tabas seejärel töötava 6. energiaploki jahutustorni ja plahvatas. Kiirgusfoon Venemaa teatel ei muutunud. IAEA hinnangut sellele ei leitud.</p>',
     src: ['infcirc1321'] },
   { id: 'ru-smolensk-npp', p: [33.24, 54.17], icon: 'poi', view: 'ukraina', title: 'Smolenski tuumaelektrijaam',
     html: '<p>Venemaa esindaja ütles IAEA peakonverentsil, et 12. septembril 2025 põrkas Ukraina droon 125 meetri kõrgusel kokku 3. energiaploki ventilatsioonitoruga ja purustas mitu akent. IAEA hinnangut sellele ei leitud.</p>',

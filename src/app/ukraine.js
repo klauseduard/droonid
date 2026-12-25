@@ -11,8 +11,8 @@
 import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
 import { setHtml } from './html.js';
 
-export function createUkraine(stage, bar, ui) {
-  let mode = 'rynnakud', sel = null;
+export function createUkraine(stage, bar, ui, start = 'rynnakud') {
+  let mode = start, sel = null;
   setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.label}">${UKRAINE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });
 

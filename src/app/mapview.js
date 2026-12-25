@@ -416,7 +416,7 @@ export function createMapView(container, geo, handlers = {}) {
       const per = abroadState.visible && abroadState.period;
       if (per && (m.date < per.from || m.date >= per.to)) continue;
       const sel = m.id === abroadState.selected;
-      const icon = m.kind ? `abk-${m.kind}-${m.origin}` : 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '');
+      const icon = m.kind ? `abk-${m.kind}-${m.origin}${m.kind === 'missile' && m.result === 'shot' ? '-shot' : ''}` : 'ab-' + m.origin + (m.result === 'shot' ? '-shot' : '');
       out.push(point(m.p, { id: m.id, icon: icon + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
     }
     return fc(out);

@@ -1211,14 +1211,16 @@ export const ABROAD = [
       25.94,
       63.49
     ],
-    "origin": "unk",
+    "kind": "missile",
+    "origin": "ru",
     "result": "shot",
-    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli õhuväe teatel väga tõenäoliselt mehitamata. See tuli Venemaa poolt üle idapiiri ja oli Soome õhuruumis umbes pool tundi. 24. detsembri lõunaks olid rusud leitud, kuid ei olnud veel teada, kas tegu oli drooni või raketiga ja kellele see kuulus.",
+    "label": "väga tõenäoliselt Vene rakett",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult.",
     "src": [
-      "fiIlmav",
+      "fiTpUtva2512",
       "yleHornet",
-      "sttHornet",
-      "yleLeid2412"
+      "fiIlmav",
+      "sttHornet"
     ]
   }
 ];

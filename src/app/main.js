@@ -20,6 +20,7 @@ import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
+import { UPDATES } from '../content/updates.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
@@ -81,6 +82,7 @@ function showIntro(again) {
   setHtml(box, `<div class="intro-box" role="dialog" aria-modal="true" aria-labelledby="intro-title"><h2 id="intro-title">${NOTICE.title}</h2>${NOTICE.html}`
     + `<p class="ui"><button type="button" class="btn pri" id="intro-ok">${NOTICE.ok}</button></p></div>`);
   box.hidden = false;
+  box.onclick = null;   // the notice closes with its button only
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); try { localStorage.setItem(NOTICE_SEEN, '1'); } catch (e) { /* nothing to keep */ } };
   $('intro-ok').addEventListener('click', close);
@@ -862,9 +864,60 @@ function showContents() {
   };
   const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); $('contents').focus(); };
   $('toc-close').addEventListener('click', close);
-  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  box.onclick = (e) => { if (e.target === box) close(); };
   document.addEventListener('keydown', onKey);
   (box.querySelector('.toc-item[aria-current="true"]') || items[0]).focus();
+}
+
+// ---------- «Viimati lisatud» ----------
+
+/** Open the place that an entry of the list of additions names; the kinds are listed in src/content/updates.js. */
+function openUpdate(target) {
+  const [kind, id] = target.split(':'), part = id.split('/');
+  if (kind === 'mode') topics.openMode(...part);
+  else if (kind === 'incident') { go('kaart', 'eesti'); if (state.incident !== id) selectIncident(id); }
+  else if (kind === 'place') { go('kaart', part[0]); mapView.openPlace(part[1]); }
+  else if (kind === 'abroad') {
+    const a = state.abroad;
+    a.show = { ua: true, ru: true, unk: true }; a.area = 'euroopa'; a.range = null; a.selected = null;
+    syncAbroadButtons();
+    go('kaart', 'euroopa');
+    openAbroad(id);
+    // the reader comes from the map of Estonia, so the frame shows where the place lies
+    const p = ABROAD.find((x) => x.id === id).p;
+    mapView.fly({ box: [p[0] - 9, p[1] - 5.5, p[0] + 9, p[1] + 3], pitch: 0 });
+  } else {
+    // a view opens as a whole, without an incident that the reader chose there earlier
+    if (id === 'euroopa') { Object.assign(state.abroad, { selected: null, area: 'euroopa', range: null, show: { ua: true, ru: true, unk: true } }); syncAbroadButtons(); }
+    go(kind, id);
+  }
+}
+
+/** The whole list of additions in a window like the table of contents, by date, newest first. */
+function showUpdates() {
+  const box = $('intro'), days = [...new Set(UPDATES.items.map((x) => x.date))];
+  const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${x.go}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
+  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="upd-title"><h2 id="upd-title">${UPDATES.title}</h2>`
+    + (UPDATES.intro ? `<p class="note">${UPDATES.intro}</p>` : '')
+    + '<div class="upd-days">' + days.map((d) => `<section class="upd-day"><h3>${d}</h3><ul class="toc-list">${UPDATES.items.filter((x) => x.date === d).map(row).join('')}</ul></section>`).join('') + '</div>'
+    + `<p class="ui"><button type="button" class="btn" id="upd-close">${CONTENTS.close}</button></p></div>`);
+  const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); };
+  const back = () => { close(); const b = document.querySelector('[data-updates]'); if (b) b.focus(); };
+  const items = [...box.querySelectorAll('[data-update]')];
+  const onKey = (e) => {
+    if (e.key === 'Escape') { back(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+  };
+  for (const b of items) b.addEventListener('click', () => { close(); openUpdate(b.dataset.update); });
+  $('upd-close').addEventListener('click', back);
+  box.onclick = (e) => { if (e.target === box) back(); };
+  document.addEventListener('keydown', onKey);
+  box.hidden = false;
+  items[0].focus();
 }
 
 function buildMenus() {
@@ -989,6 +1042,8 @@ function start() {
       if (state.run || state.scenario !== 'juhtumid' || state.view !== 'eesti') go('kaart', 'eesti');
       if (state.incident !== id) selectIncident(id);
     },
+    onRecent: openUpdate,
+    onUpdates: showUpdates,
     /** The widest view with one origin only, on the Baltic area. */
     onOriginOnly: (origin) => {
       const a = state.abroad;

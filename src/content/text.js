@@ -7,6 +7,7 @@ export function hm(t) {
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 }
 
+import { UPDATES } from './updates.js';
 import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
 
 // Background texts that open on request under the commentary of the border scene.
@@ -47,6 +48,10 @@ export const QUESTIONS = {
 };
 const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
   + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
+/** «Viimati lisatud» on the first view: the entries of src/content/updates.js marked `first`, and a link to them all. */
+const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${UPDATES.recent}</h3><ul>`
+  + UPDATES.items.filter((x) => x.first).map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('')
+  + `</ul><p><button type="button" class="kicker-link" data-updates>${UPDATES.all}</button></p></nav>`;
 const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3>${qItems(QUESTIONS.items)}`
   + `<h4>${QUESTIONS.bg.heading}</h4>${qItems(QUESTIONS.bg.items)}</nav>`;
 
@@ -103,7 +108,7 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis teatatud droonidest lennujaamade ja sõjaväebaaside kohal. Nende päritolu ei ole kindlaks tehtud. Kopenhaageni ja Oslo puhul ei suutnud politsei tuvastada sedagi, kas droone üldse oli. Teadmata päritolu juhtumid on kaardil eraldi märgiga.</p>
-<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile, ning laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
+<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile. Raketina on märgitud ka lennuvahend, mille Soome hävitaja 23. detsembril 2026 alla tulistas: Soome valitsuse teatel oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Samuti on loendis laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas, enamasti ametiasutuse teade või uudis. Lisaks on läbi vaadatud kaks ingliskeelse Vikipeedia artiklit. Üks neist on loend õhuruumi rikkumistest riikides, mis ise ei sõdi, teine käsitleb 2026. aasta droonijuhtumeid Balti riikides ja Soomes. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
       'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Vikipeedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 23. detsembrist 2026. Vikipeedia artiklid on viimati läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
@@ -114,6 +119,7 @@ export const VIEWS = {
     // the first view: what happened and why, the reader's questions, then the scale as one dated figure and the map, so
     // that the questions begin on the panel's first screen of a laptop and one short swipe down on a phone
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise sõjapidamise, sealhulgas satelliitsignaalide segamise tõttu.</p>
+${recentList()}
 ${questionList()}
 <p>Kaitseminister Martin Herem kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
 <p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
@@ -220,7 +226,7 @@ export const SCENARIOS = [
     title: '15. september, Leedu',
     html: `<p>Ööl vastu 15. septembrit 2026 tulistas liitlaste hävitaja esimest korda drooni alla ka Leedu kohal. Enne keskööd märkasid Leedu radarid Valgevene poolt lähenevat objekti. See lendas Vilniusest lõuna poolt mööda, üle Lentvarise ja Trakai rajooni, ning jõudis Kaišiadoryse rajooni lõunaossa Kaunase veehoidla lähedale. Umbes kell 0.20 tabas seda Pratkūnai küla juures rakett, mille lasi Šiauliaist õhku tõusnud Itaalia hävitaja Eurofighter. Leedu riikliku kriisijuhtimiskeskuse juhi sõnul kestis kõik hea pool tundi.</p>
 <p>Rusudest leiti lõhkeaine, mis tehti kahjutuks. Kannatanutest ega kahjust ei teatatud. Droon kukkus põllule mõne kilomeetri kaugusel Kruonise pumphüdroelektrijaamast. Leedu õhuväe ülema sõnul ei ole andmeid, et elektrijaam oleks olnud drooni sihtmärk.</p>
-<p>Kelle droon see oli? Leedu president ütles 16. septembril, et esialgsetel andmetel oli see Gerbera-tüüpi, tõenäoliselt Vene droon, mis oli mõeldud Ukraina vastu ja mille viis kursilt kõrvale Ukraina elektrooniline sõjategevus. Samal päeval ütles ta ka, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult, et hoida ühiskonda pinges. Leedu kaitseminister kinnitas 17. septembril, et droon oli Vene oma ja selle sihtmärk oli Ukrainas. Peaminister ütles samal päeval, et selgust veel ei ole. Uurimise lõpptulemust ei olnud ülevaate koostamise ajaks avaldatud.</p>
+<p>Kelle droon see oli? Leedu president ütles 16. septembril, et esialgsetel andmetel oli see Gerbera-tüüpi, tõenäoliselt Vene droon, mis oli mõeldud Ukraina vastu, kuid kaldus Ukraina elektroonilise võitluse mõjul kursilt kõrvale. Samal päeval ütles ta ka, et droonidel võidakse lasta kursilt kõrvale kalduda tahtlikult, et hoida ühiskonda pinges. Leedu kaitseminister kinnitas 17. septembril, et droon oli Vene oma ja selle sihtmärk oli Ukrainas. Peaminister ütles samal päeval, et selgust veel ei ole. Uurimise lõpptulemust ei olnud ülevaate koostamise ajaks avaldatud.</p>
 <p>Nagu 19. mail Eestis, tulistati ka siin alles siis, kui hävitaja oli sihtmärgi tuvastanud. Leedu õhuväe ülema sõnul tiheda asustuse kohal drooni alla ei tulistata.</p>`
       + box('Kellaajad, teekond Vilniusest lõuna poolt üle Lentvarise ja Trakai rajooni, allatulistamise koht ja hävitajad: Leedu relvajõudude ja kriisijuhtimiskeskuse teated. Lõhkeaine ja hinnangud drooni päritolule: kaitseministri, presidendi ja peaministri sõnad.',
         'Piiriületuse koht ja aeg: neid ei ole avaldatud. Kiirus 200 km/h tuleneb poole tunni pikkusest ajavahemikust ja oletatud teekonnast. Ametlikku arvu ei ole. Lennukõrgus. Hävitajate teekond Šiauliaist. Raketi tüüpi ega laskude arvu ei ole avaldatud.'),
@@ -368,13 +374,13 @@ export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
   ship: { ua: 'Ukraina droonid', ru: 'Vene droon', unk: 'kinnitamata päritoluga droonid' }
 };
-export const originName = (m) => (m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
+export const originName = (m) => (m.label ? m.label : m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
 
 /** Legend entries: [symbol, text, where it applies]. kaart: the map at rest; lend: while a flight is shown; euroopa: the widest view. */
 export const LEGEND = [
   ['ab-ua', 'Ukraina droon', 'euroopa'],
   ['ab-ru', 'Vene droon', 'euroopa'],
-  ['ab-ru', 'Vene droon lähiriigis, kuni 20.11.2026', 'regioon laht'],
+  ['ab-ru', 'Vene droon lähiriigis, kuni 23.11.2026', 'regioon laht'],
   ['ab-ru-shot', 'Vene droon tulistati alla', 'regioon laht'],
   ['ab-unk', 'päritolu teadmata', 'euroopa'],
   ['ab-ua-shot', 'tulistati alla', 'euroopa'],
