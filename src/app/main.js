@@ -20,7 +20,7 @@ import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_EVENTS, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
-import { UPDATES } from '../content/updates.js';
+import { UPDATES, addressOf } from '../content/updates.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
@@ -42,7 +42,7 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
-import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, HITS } from '../content/airwar.js';
+import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, FRONT, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
 import { AS_OF } from '../content/share.js';
 
@@ -213,11 +213,16 @@ function showAbroad(keepScroll) {
 
 /** A mark of the air war clicked on the map «Ukraina ja Venemaa»: its region's days, as a strip of the 61 days. */
 function openAirwar(iso) {
+  if (iso === CRIMEA.iso) {
+    const k = AIRWAR_TEXT.crimea;
+    float.show({ eyebrow: k.eyebrow, title: k.title, html: `<p>${k.card.replace('{d}', CRIMEA.days)}</p><p>${k.note}</p>${stripSvg(CRIMEA.strip, 'ru')}<p class="src">${AIRWAR_TEXT.cardSrc.ru}</p>` });
+    return;
+  }
   const r = AIRWAR.find((x) => x.iso === iso);
   if (!r) return;
   float.show({ eyebrow: AIRWAR_TEXT.cardEyebrow[r.side], title: AIRWAR_TEXT.names[r.iso] || r.name,
     // a few regions carry a note that a reader would otherwise miss (St Petersburg inside the Leningrad oblast, Kaliningrad)
-    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${AIRWAR_TEXT.cardNote[r.iso] ? `<p>${AIRWAR_TEXT.cardNote[r.iso]}</p>` : ''}`
+    html: `<p>${AIRWAR_TEXT.card[r.side](r.days)}</p>${FRONT.includes(r.iso) ? `<p>${AIRWAR_TEXT.frontNote}</p>` : ''}${AIRWAR_TEXT.cardNote[r.iso] ? `<p>${AIRWAR_TEXT.cardNote[r.iso]}</p>` : ''}`
       + `${stripSvg(r.strip, r.side)}<p class="src">${AIRWAR_TEXT.cardSrc[r.side]}</p>`
       + ((AIRWAR_TEXT.cardNoteSrc[r.iso] || []).length ? `<p class="src">${AIRWAR_TEXT.cardNoteSrc[r.iso].map((k) => `<a href="${SOURCES[k].u}" rel="noopener">${sourceShort(k)}</a>`).join(' · ')}</p>` : '') });
 }
@@ -912,7 +917,7 @@ function showContents() {
 
 /** Open the place that an entry of the list of additions names; the kinds are listed in src/content/updates.js. */
 function openUpdate(address) {
-  // a question of the first view names the words to scroll to in its own address, after «|»
+  // an address may name the words to scroll to, after «|»
   const [target, words] = address.split('|'), [kind, id] = target.split(':'), part = id.split('/');
   if (kind === 'pane') { go('kaart', 'eesti'); panel.select(id); $('pane-' + id).scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 700); }
   else if (kind === 'mode') topics.openMode(...part);
@@ -933,9 +938,8 @@ function openUpdate(address) {
     go(kind, id);
   }
   // the paragraph that the entry speaks of, when it does not stand at the top; after the panel and the stage have settled
-  const see = words || (UPDATES.items.find((x) => x.go === target) || {}).see;
-  if (see) setTimeout(() => {
-    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(see));
+  if (words) setTimeout(() => {
+    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(words));
     if (!p) return;
     // on a phone the link first brings the stage into view by a smooth scroll, which this one has to outlast
     p.style.scrollMarginTop = '56px';
@@ -946,7 +950,7 @@ function openUpdate(address) {
 /** The whole list of additions in a window like the table of contents, by date, newest first. */
 function showUpdates() {
   const box = $('intro'), days = [...new Set(UPDATES.items.map((x) => x.date))];
-  const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${x.go}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
+  const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${addressOf(x)}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
   setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="upd-title"><h2 id="upd-title">${UPDATES.title}</h2>`
     + (UPDATES.intro ? `<p class="note">${UPDATES.intro}</p>` : '')
     + '<div class="upd-days">' + days.map((d) => `<section class="upd-day"><h3>${d}</h3><ul class="toc-list">${UPDATES.items.filter((x) => x.date === d).map(row).join('')}</ul></section>`).join('') + '</div>'
@@ -1040,6 +1044,8 @@ function buildLegend() {
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     awUa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--amber)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
     awRu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--violet)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
+    awFront: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="var(--amber)" fill-opacity=".82"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/></svg>',
+    awOcc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.2 2.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">?</text></svg>',
     awZero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="var(--muted)" stroke-width="1.4"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--muted)" stroke-width="1.3"/></svg>'
   };
@@ -1115,7 +1121,7 @@ function start() {
       ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onInfobox: () => { if (float) float.hide(); }, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));

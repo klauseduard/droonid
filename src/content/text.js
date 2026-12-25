@@ -7,7 +7,7 @@ export function hm(t) {
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 }
 
-import { UPDATES } from './updates.js';
+import { UPDATES, addressOf } from './updates.js';
 import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
 
 // Background texts that open on request under the commentary of the border scene.
@@ -51,7 +51,7 @@ const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" cla
   + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
 /** «Viimati lisatud» on the first view, after the questions (a newcomer's test, 25.12.2026): the entries of src/content/updates.js marked `first`, and a link to them all. */
 const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${UPDATES.recent}</h3><ul>`
-  + UPDATES.items.filter((x) => x.first).map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('')
+  + UPDATES.items.filter((x) => x.first).map((x) => `<li><button type="button" data-recent="${addressOf(x)}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('')
   + `</ul><p><button type="button" class="kicker-link" data-updates>${UPDATES.all}</button></p></nav>`;
 const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3>${qItems(QUESTIONS.items)}`
   + `<h4>${QUESTIONS.bg.heading}</h4>${qItems(QUESTIONS.bg.items)}</nav>`;
@@ -95,7 +95,7 @@ export const LANDING = {
  */
 export const BRIDGE = {
   euroopa: '',
-  ukrainaMap: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu. Kaart näitab, milliste Ukraina oblastite kohal oli Ukraina õhuväe teatel Venemaa droone ja rakette ning milliste Venemaa piirkondade kohal tulistati Venemaa kaitseministeeriumi teatel alla Ukraina droone.',
+  ukrainaMap: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu. Kaart näitab, milliste Ukraina oblastite kohal oli Ukraina õhuväe teatel Venemaa droone ja rakette ning milliste Venemaa piirkondade kohal, samuti okupeeritud Krimmi kohal, tulistati Venemaa kaitseministeeriumi teatel alla Ukraina droone.',
   sees: 'Siin on samad näidislennud, mis näitavad kaardil, kuidas droon võib Eesti õhuruumi eksida, nüüd drooni seest vaadatuna.',
   ukrainaTopic: 'Eestisse eksinud Ukraina droonid on osa õhusõjast Venemaa sõjas Ukraina vastu; siin on selle õhusõja ulatus kuude kaupa.',
   lt2609: 'See juhtum on siin võrdluseks: drooni tulistas alla Balti õhuturbe hävitaja, nagu 19. mail Eesti kohal.',
@@ -370,7 +370,7 @@ export const MONTH_UNTIL = ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini
 /** Shown above a figure of «Teemad» that is wider than the screen, as on a phone. */
 export const SCROLL_HINT = 'Joonis on ekraanist laiem: seda saab külgsuunas kerida.';
 
-export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis olid VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Klõpsa märgil või alal, et lugeda lähemalt.';
+export const UA_KEY = 'Hall: okupeeritud ala, joonistatud nende asulate ümbrusena, mis olid VIINA andmetel 4. detsembril 2026 Venemaa kontrolli all; selle serv ei ole rindejoon. Katkendjoon: Krimm, mille Venemaa annekteeris 2014, ja neli oblastit, mille annekteerimisest Venemaa teatas 2022; viirutus näitab nende halduspiire. Märgid: oranž ring Ukraina oblastis tähendab Ukraina õhuväe teateid Venemaa droonidest või rakettidest, violetne ring Venemaa piirkonnas või okupeeritud Krimmis Venemaa kaitseministeeriumi teateid Ukraina droonide allatulistamisest; suurus näitab, mitmel päeval 61-st (1.10.–30.11.2026). Katkendring: rindejoon läbib oblastit ja loendus hõlmab ainult osa rünnakutest; küsimärgiga ring: ei ole teada, mitmel päeval droone oli. Klõpsa märgil või alal, et lugeda lähemalt.';
 
 export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
@@ -396,9 +396,11 @@ export const LEGEND = [
   ['uaClaimed', 'neli oblastit, mille annekteerimisest Venemaa teatas 2022 (halduspiirid, mitte rindejoon)', 'ukraina'],
   // the air war's marks (fifty-fourth language pass)
   ['awUa', 'Ukraina oblast: päevad, mil Ukraina õhuvägi teatas Venemaa droonist või raketist', 'ukraina'],
-  ['awRu', 'Venemaa piirkond: päevad, mil Venemaa kaitseministeerium teatas Ukraina droonide allatulistamisest', 'ukraina'],
+  ['awRu', 'Venemaa piirkond või okupeeritud Krimm: päevad, mil Venemaa kaitseministeerium teatas Ukraina droonide allatulistamisest', 'ukraina'],
   ['awSize', 'mitmel päeval piirkonda nimetati, 1.10.–30.11.2026 (61 päeva)', 'ukraina'],
   ['awZero', 'ei nimetatud ühelgi päeval', 'ukraina'],
+  ['awFront', 'rindejoon läbib oblastit: loendus hõlmab ainult osa rünnakutest', 'ukraina'],
+  ['awOcc', 'okupeeritud osa: ei ole teada, mitmel päeval droone oli', 'ukraina'],
   ['poi', 'õhusõjaga seotud paik', 'ukraina'],
   ['drone', 'Ukraina droon, tegelik asukoht', 'lend'],
   ['drone-ghost', 'koht, kus droon enda arvates on', 'lend'],

@@ -52,3 +52,19 @@ test('distances to the other side\'s land: a few that can be checked on any map,
   const known = { 'RU-ROS': 277, 'RU-KDA': 360, 'RU-KGD': 336, 'RU-BEL': 58, 'UA-46': 530, 'UA-07': 370, 'UA-65': 7 };
   for (const [iso, km] of Object.entries(known)) assert.ok(Math.abs(AIRWAR_PLACES[iso].km - km) <= 15, `${iso}: ${AIRWAR_PLACES[iso].km}, expected about ${km}`);
 });
+
+test('occupied Crimea has a mark of its own, outside Russia\'s regions and Ukraine\'s', async () => {
+  const { CRIMEA } = await import('../src/content/airwar.js');
+  assert.equal(CRIMEA.days, 55);
+  assert.ok(!AIRWAR.some((r) => r.iso === CRIMEA.iso));
+  assert.match(AIRWAR_TEXT.crimea.card, /okupeeritud Krimmi .*\{d\} päeval/);
+});
+
+test('the dashed rings: the front\'s oblasts have marks, and the question marks stand in the occupied area', async () => {
+  const { FRONT, OCCUPIED } = await import('../src/content/airwar.js');
+  for (const iso of FRONT) assert.ok(AIRWAR.some((r) => r.iso === iso && r.side === 'ua'), iso);
+  const occ = JSON.parse(fs.readFileSync(new URL('../data/geo.json', import.meta.url), 'utf8')).region.ukraine.occupied.geometry;
+  const inRing = ([x, y], r) => { let s = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [c, d] = r[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) s = !s; } return s; };
+  const polys = occ.type === 'Polygon' ? [occ.coordinates] : occ.coordinates;
+  for (const o of OCCUPIED) assert.ok(polys.some((p) => inRing(o.p, p[0])), o.iso);
+});

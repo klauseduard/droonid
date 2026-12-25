@@ -180,6 +180,15 @@ export function makeIcons(c) {
     icons['ab-' + o + (shot ? '-shot' : '') + (sel ? '-sel' : '')] = abroad(o, shot, sel, c);
   }
   for (const k of ['missile', 'ship']) for (const o of ['ua', 'ru', 'unk']) for (const sel of [false, true]) icons[`abk-${k}-${o}${sel ? '-sel' : ''}`] = abroadKind(k, o, sel, c);
+  // the front line on the map of the war: a dashed ring around a mark of each class (its radius at zoom 4), and a dashed
+  // ring with a question mark on the occupied side
+  const dashed = (rad, q) => canvas((g) => {
+    g.beginPath(); g.arc(0, 0, rad, 0, 7); if (q) { g.fillStyle = c.plate; g.globalAlpha = 0.9; g.fill(); g.globalAlpha = 1; }
+    g.setLineDash([3.2, 2.6]); g.strokeStyle = c.ink; g.lineWidth = 1.5; g.stroke(); g.setLineDash([]);
+    if (q) { g.fillStyle = c.ink; g.font = '700 11px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, 0.5); }
+  });
+  [4.3, 6.7, 9.3, 12].forEach((rad, i) => { icons['front-' + i] = dashed(rad + 3, false); });
+  icons['front-occ'] = dashed(7.5, true);
   for (const o of ['ua', 'ru', 'unk']) for (const sel of [false, true]) icons[`abk-missile-${o}-shot${sel ? '-sel' : ''}`] = abroadKind('missile', o, sel, c, true);
   return icons;
 }
@@ -195,4 +204,20 @@ export function hatch(col) {
 }
 
 export const ICON_PIXEL_RATIO = R;
+/** A country's name as an image, so that it can lie under the marks: labels made of page elements always lie over them. */
+export function nameImage(text, home, c) {
+  const el = document.createElement('canvas'), g = el.getContext('2d'), font = '600 12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace', gap = 1.7;
+  g.font = font;
+  const chars = [...text.toUpperCase()], w = chars.reduce((s, ch) => s + g.measureText(ch).width + gap, 0) + 8;
+  el.width = Math.ceil(w * R); el.height = 20 * R;
+  g.scale(R, R); g.font = font; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  for (const pass of [0, 1]) {
+    let x = 4;
+    for (const ch of chars) {
+      if (pass === 0) { g.strokeStyle = c.plate; g.lineWidth = 3; g.globalAlpha = 0.85; g.strokeText(ch, x, 10); } else { g.globalAlpha = 1; g.fillStyle = home ? c.teal : c.muted; g.fillText(ch, x, 10); }
+      x += g.measureText(ch).width + gap;
+    }
+  }
+  return el;
+}
 export function imageData(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height); }
