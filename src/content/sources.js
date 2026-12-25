@@ -1429,6 +1429,11 @@ export const SOURCES = {
     "t": "SSS.fi, 25.12.2026: Ilmavoimien komentaja kuvailee alas ammuttua ohjusta hyökkäysaseeksi (soome keeles)",
     "u": "https://www.sss.fi/2026/12/ilmavoimien-komentaja-ohjus-matkasi-kohti-haapajarven-rajahdevarikkoa/"
   },
+  "modRu1511": {
+    "s": "Venemaa kaitseministeerium, 15.11.2026",
+    "t": "Venemaa kaitseministeerium (mod_russia), 15.11.2026: Сбили на подлете (vene keeles)",
+    "u": "https://t.me/mod_russia/69031"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

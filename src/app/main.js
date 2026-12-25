@@ -42,7 +42,7 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
-import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, HITS } from '../content/airwar.js';
+import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
 import { AS_OF } from '../content/share.js';
 
@@ -213,6 +213,11 @@ function showAbroad(keepScroll) {
 
 /** A mark of the air war clicked on the map «Ukraina ja Venemaa»: its region's days, as a strip of the 61 days. */
 function openAirwar(iso) {
+  if (iso === CRIMEA.iso) {
+    const k = AIRWAR_TEXT.crimea;
+    float.show({ eyebrow: k.eyebrow, title: k.title, html: `<p>${k.card.replace('{d}', CRIMEA.days)}</p><p>${k.note}</p>${stripSvg(CRIMEA.strip, 'ru')}<p class="src">${AIRWAR_TEXT.cardSrc.ru}</p>` });
+    return;
+  }
   const r = AIRWAR.find((x) => x.iso === iso);
   if (!r) return;
   float.show({ eyebrow: AIRWAR_TEXT.cardEyebrow[r.side], title: AIRWAR_TEXT.names[r.iso] || r.name,
@@ -1115,7 +1120,7 @@ function start() {
       ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...(HITS ? HITS.src : [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onInfobox: () => { if (float) float.hide(); }, onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));

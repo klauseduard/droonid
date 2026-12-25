@@ -195,4 +195,20 @@ export function hatch(col) {
 }
 
 export const ICON_PIXEL_RATIO = R;
+/** A country's name as an image, so that it can lie under the marks: labels made of page elements always lie over them. */
+export function nameImage(text, home, c) {
+  const el = document.createElement('canvas'), g = el.getContext('2d'), font = '600 12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace', gap = 1.7;
+  g.font = font;
+  const chars = [...text.toUpperCase()], w = chars.reduce((s, ch) => s + g.measureText(ch).width + gap, 0) + 8;
+  el.width = Math.ceil(w * R); el.height = 20 * R;
+  g.scale(R, R); g.font = font; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  for (const pass of [0, 1]) {
+    let x = 4;
+    for (const ch of chars) {
+      if (pass === 0) { g.strokeStyle = c.plate; g.lineWidth = 3; g.globalAlpha = 0.85; g.strokeText(ch, x, 10); } else { g.globalAlpha = 1; g.fillStyle = home ? c.teal : c.muted; g.fillText(ch, x, 10); }
+      x += g.measureText(ch).width + gap;
+    }
+  }
+  return el;
+}
 export function imageData(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height); }

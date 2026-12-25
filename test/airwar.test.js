@@ -52,3 +52,10 @@ test('distances to the other side\'s land: a few that can be checked on any map,
   const known = { 'RU-ROS': 277, 'RU-KDA': 360, 'RU-KGD': 336, 'RU-BEL': 58, 'UA-46': 530, 'UA-07': 370, 'UA-65': 7 };
   for (const [iso, km] of Object.entries(known)) assert.ok(Math.abs(AIRWAR_PLACES[iso].km - km) <= 15, `${iso}: ${AIRWAR_PLACES[iso].km}, expected about ${km}`);
 });
+
+test('occupied Crimea has a mark of its own, outside Russia\'s regions and Ukraine\'s', async () => {
+  const { CRIMEA } = await import('../src/content/airwar.js');
+  assert.equal(CRIMEA.days, 55);
+  assert.ok(!AIRWAR.some((r) => r.iso === CRIMEA.iso));
+  assert.match(AIRWAR_TEXT.crimea.card, /okupeeritud Krimmi.*\{d\}/);
+});
