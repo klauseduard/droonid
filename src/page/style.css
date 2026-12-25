@@ -367,6 +367,8 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .log time{font:12.5px var(--font-mono);color:var(--muted);padding-top:1px;font-variant-numeric:tabular-nums}
 .log .ee{color:var(--teal);font-weight:600} .log .ru{color:var(--amber)} .log .al{color:var(--alert);font-weight:600}
 .cards{display:grid;gap:10px;margin:0 0 14px}
+.card .steps{padding-left:18px;margin:6px 0 8px}
+.card .steps li{margin:0 0 5px}
 .card{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--plate);padding:10px 12px 12px}
 .card h3{margin:2px 0 6px;font-size:17px}
 .card p{font-family:var(--font-display);font-size:15px;line-height:1.45;margin:0 0 6px;max-width:none}

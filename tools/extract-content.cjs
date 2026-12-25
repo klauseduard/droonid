@@ -97,7 +97,8 @@ const STYLE = [
   ["Samal päeval jagab kanal väidet, et NATO riigid osalesid rünnakus ja et see annab põhjuse sõjaks.", "Samal päeval edastab kanal väite, et NATO riigid osalesid rünnakus, ja avaldab arvamust, et see annaks põhjuse sõjaks."],
   ["Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud ja et kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada.", "Venemaa välisministeeriumi pressiesindaja ütleb, et Balti riike on hoiatatud: kui nad hoiatust kuulda ei võta, tuleb neil vastusega arvestada."],
   ["Eesti välisministeerium annab Venemaa asjurile noodi ja nõuab valeväidete ja ähvarduste lõpetamist.", "Eesti välisministeerium annab Venemaa asjurile üle noodi ja nõuab, et Venemaa lõpetaks valeväidete levitamise ja ähvardamise."],
-  ["31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.", "Sellega ei nõustunud 31 protsenti ja 25 protsenti ei osanud seisukohta väljendada."],
+  // ERR's «väitega ei nõustunud 31 protsenti» can be read in two ways, so the two smaller figures are left out (25.12.2026)
+  [" 31 protsenti sellega ei nõustunud ja 25 protsenti ei osanud seisukohta öelda.", ""],
   ["Linnulennult on lähimast Ukraina alast Leningradi oblastis asuva Ust-Luga sadamani umbes 860 kilomeetrit.", "Ust-Luga sadam asub Leningradi oblastis, Ukraina lähimast punktist linnulennult umbes 860 kilomeetri kaugusel."],
   ["Kaitseministri andmetel on Eesti õhuruumi sisenenud 39 drooni tuhandetest, enamik vaid minutiteks.", "Kaitseministri andmetel on tuhandetest droonidest Eesti õhuruumi sisenenud 39, enamik vaid minutiteks."],
   ["Balti uuriva ajakirjanduse keskus Re:Baltica on jälginud, kuidas väide märtsis sündis.", "Balti uuriv väljaanne Re:Baltica on uurinud, kuidas väide märtsis sündis."],
@@ -195,16 +196,16 @@ const STYLE_TYPES = [
   ["Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.", "Lennukaugus on mudeliti umbes 900 kuni 3400 km ja lõhkepea kaalub 15 kuni 90 kg. Aeglasemad lendavad umbes 140, kiiremad üle 185 km/h."],
   ["Venemaa Geran-2 ehk Shahed-136. Üks Soomes", "Venemaa Geran-1 ehk Shahed-131 ja Geran-2 ehk Shahed-136. Üks Soomes"],
   ["Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu", "Kaitseminister Martin Heremi sõnul on õhutõrje reaktiivdroonide vastu"],
+  ["Peibutise ja ründedrooni piir on seega hägune, nagu näitas ka Rõugest leitud lõhkeainega peibutusdroon.", "Peibutise ja ründedrooni piir on seega hägune. See ei käi ainult Vene droonide kohta: kaitsepolitsei sõnul oli Rõugest leitud droon Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet."],
   ["Kaitseministri sõnul on püüdurdroonid Eestis olemas", "Kaitseminister Martin Heremi sõnul on püüdurdroonid Eestis olemas"],
   ["Seepärast pidas kaitseminister püüdurdroone", "Seepärast pidas kaitseminister Martin Herem püüdurdroone"],
   ["mida õhutõrje peab eristama ja millega droone tõrjutakse.</p>", "mida õhutõrje peab eristama ja millega droone tõrjutakse. Võrdluseks on lisatud õhupall.</p>"]
 ];
 const restyle = (x, table = STYLE) => { for (const [o, n] of table) if (x.includes(o)) { if (x.split(o).length !== 2) throw new Error('style pair occurs twice: ' + o); x = x.replace(o, () => n); styleUsed.add(o); } return x; };
+restyle(js(guide));   // the old guide's style pairs still have to apply; the tab's text is src/content/alertguide.js
 fs.writeFileSync(path.join(ROOT, 'src/content/alert.js'),
-`// What a threat alert means and what to do, and the alerts given so far. The author's text, copied from
+`// The alerts given so far. The author's text, copied from
 // reference/page.html by tools/extract-content.cjs. Change it there or in the script, not here.
-
-export const ALERT_GUIDE = ${restyle(js(guide))};
 
 export const ALERT_RECORD = ${restyle(js(record))};
 
@@ -813,6 +814,8 @@ SRC.ilkka2412 = { s: 'Ilkka-Pohjalainen, 24.12.2026', t: 'Ilkka-Pohjalainen, 24.
 // The object of 23.12.2026: very probably a Russian Kh-101 (the government of Finland, 25.12.2026).
 SRC.fiTpUtva2512 = { s: 'Soome valitsus, 25.12.2026', t: 'Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)', u: 'https://valtioneuvosto.fi/-/tp-utva-ssa-esilla-23.12.2026-tapahtunut-alueloukkaus' };
 SRC.yleStubb2512 = { s: 'Yle, 25.12.2026', t: 'Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
+SRC.kriisOhuteavitus = { s: 'kriis.ee: ohuteavitus', t: 'Riigikantselei, kriis.ee: Ohuteavitus ehk EE-ALARM (vaadatud 25.12.2026)', u: 'https://www.kriis.ee/ohuteavitus' };
+SRC.olevalmisVarjumine = { s: 'olevalmis.ee: varjumine', t: 'Päästeamet, olevalmis.ee: Varjumine (vaadatud 25.12.2026)', u: 'https://www.olevalmis.ee/varjumine' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
@@ -831,7 +834,7 @@ SRC.milAmari = { s: 'Kaitsevägi: Ämari lennubaas', t: 'Kaitsevägi: Ämari Air
 SRC.natoBap = { s: 'NATO: NATO Air Defence', t: 'NATO: NATO Air Defence (teemaleht, vaadatud 05.12.2026)', u: 'https://www.nato.int/cps/en/natohq/topics_132685.htm' };
 SRC.milTurk = { s: 'Kaitsevägi, 07.2026', t: 'Kaitsevägi, 07.2026: Turkish Air Force took over the NATO Baltic air defence mission in Estonian airspace', u: 'https://mil.ee/en/news/turkish-air-force-took-over-the-nato-baltic-air-defence-mission-in-estonian-airspace/' };
 SRC.paasteDroon2711 = { s: 'Päästeamet, 27.11.2026', t: 'Päästeamet, 27.11.2026: Päästeamet tuletab meelde: kui leiad võimaliku drooni või muu kahtlase objekti, anna sellest kohe teada helistades 112', u: 'https://www.rescue.ee/et/uudised/paeaesteamet-tuletab-meelde-kui-leiad-voimaliku-drooni-voi-muu-kahtlase-objekti-anna-sellest-kohe-teada-helistades-112-3748' };
-SRC.kriisDroonioht = { s: 'kriis.ee: eksinud droon', t: 'Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 06.12.2026)', u: 'https://www.kriis.ee/kriisideks-valmistumine-eestis/kriisideks-valmistumine-eestis/droonioht' };
+SRC.kriisDroonioht = { s: 'kriis.ee: eksinud droon', t: 'Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 25.12.2026)', u: 'https://www.kriis.ee/kriisideks-valmistumine-eestis/kriisideks-valmistumine-eestis/droonioht' };
 SRC.paasteMuudid = { s: 'Päästeamet: lõhkekeha leid', t: 'Päästeamet: Lõhkeaine või lahingumoona leid, peamised müüdid (vaadatud 06.12.2026)', u: 'https://www.rescue.ee/et/juhend/lohkeaine-voi-lahingumoona-leid/peamised-muudid' };
 SRC.paasteEeAlarm = { s: 'Päästeamet, 15.05.2026', t: 'Päästeamet, 15.05.2026: Meeldetuletus: kuidas käituda, kui saabub EE-ALARMi ohuhoiatus', u: 'https://www.rescue.ee/et/uudised/meeldetuletus-kuidas-kaeituda-kui-saabub-ee-alarmi-ohuhoiatus-3447' };
 SRC.icaoChicago = { s: 'Chicago konventsioon, 1944', t: 'ICAO: Convention on International Civil Aviation (Doc 7300/9), artiklid 1–3', u: 'https://www.icao.int/sites/default/files/publications/DocSeries/7300_cons.pdf' };

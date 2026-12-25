@@ -630,14 +630,13 @@ function showNotice() {
   $('notice-where').textContent = f.alerts.slice().sort().join(', ');
   $('notice-count').textContent = ` · ${f.alerts.length} ${f.alerts.length === 1 ? 'maakond' : 'maakonda'}`;
   // in a reconstruction the alert is the one that was given that night; in the other flights the model's rule gives it
-  const hour = state.clock0 == null ? 0 : ((state.t + state.clock0) % 86400 + 86400) % 86400 / 3600;
-  $('notice-title').textContent = !(state.spec && state.spec.scripted) ? 'Ohuteavitus simulatsioonis' : hour >= 6 && hour < 22 ? 'Ohuteavitus sel päeval' : 'Ohuteavitus sel ööl';
+  $('notice-title').textContent = !(state.spec && state.spec.scripted) ? 'Ohuteavitus simulatsioonis' : 'Rekonstruktsioon: ohuteavitus ' + (SCENARIOS.find((x) => x.id === state.scenario) || {}).date;
 }
 
 function render() {
   if (!state.run) return;
   mapView.renderFrame(state.t);
-  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Kell ' + clockText(state.t) + ' (ligikaudu)';
+  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Rekonstruktsioon · kell ' + clockText(state.t) + ' (ligikaudu)';
   showNotice();
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);

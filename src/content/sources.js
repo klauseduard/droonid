@@ -1394,6 +1394,16 @@ export const SOURCES = {
     "t": "Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)",
     "u": "https://yle.fi/a/74-20263911"
   },
+  "kriisOhuteavitus": {
+    "s": "kriis.ee: ohuteavitus",
+    "t": "Riigikantselei, kriis.ee: Ohuteavitus ehk EE-ALARM (vaadatud 25.12.2026)",
+    "u": "https://www.kriis.ee/ohuteavitus"
+  },
+  "olevalmisVarjumine": {
+    "s": "olevalmis.ee: varjumine",
+    "t": "Päästeamet, olevalmis.ee: Varjumine (vaadatud 25.12.2026)",
+    "u": "https://www.olevalmis.ee/varjumine"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
@@ -1481,7 +1491,7 @@ export const SOURCES = {
   },
   "kriisDroonioht": {
     "s": "kriis.ee: eksinud droon",
-    "t": "Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 06.12.2026)",
+    "t": "Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 25.12.2026)",
     "u": "https://www.kriis.ee/kriisideks-valmistumine-eestis/kriisideks-valmistumine-eestis/droonioht"
   },
   "paasteMuudid": {
