@@ -51,7 +51,7 @@ export const GULF_GROUPS = {
 };
 
 /** The shootdown of 23 December 2026 lies north of this map; a button opens the map of Europe, where it is marked. */
-export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Õhuväe teatel oli see väga tõenäoliselt mehitamata, kuid tüüp ja päritolu ei olnud samal päeval veel teada. Pyhäjärvi jääb siinsest kaardist põhja poole, seepärast on juhtum märgitud Euroopa kaardile.</p>'
+export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Õhuväe teatel oli see väga tõenäoliselt mehitamata, kuid tüüp ja päritolu ei olnud 24. detsembri lõunaks veel teada. Pyhäjärvi jääb siinsest kaardist põhja poole, seepärast on juhtum märgitud Euroopa kaardile.</p>'
   + '<p class="ui"><button type="button" class="btn" data-map="euroopa">Ava Euroopa kaart</button></p>';
 
 /** Finland's position, and the claims about it that the sources do not support. */
@@ -75,7 +75,7 @@ export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
 <li><b>«15. mail lendas Uusimaa kohal Ukraina droon.»</b> Sel ööl anti Uusimaal ohuteade, kuid ametkondade teatel ühtegi eksinud drooni Soome ei jõudnud.</li>
 </ol>`;
 
-export const GULF_FINLAND_SRC = ['fiIlmav', 'yleHornet', 'yleFDF1112', 'yleRaja1612', 'mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505', 'mtvStubb0712', 'yleOrpo0812', 'yleOrpo1312'];
+export const GULF_FINLAND_SRC = ['fiIlmav', 'yleHornet', 'yleLeid2412', 'yleFDF1112', 'yleRaja1612', 'mtvKRP', 'yleHak0405', 'yleOrpo2111', 'yleHak2111', 'mtvHak2111', 'yleHak1311', 'errValtonen', 'yleSupo', 'mtvStubb', 'yleFDF0405', 'yle1505', 'mtvStubb0712', 'yleOrpo0812', 'yleOrpo1312'];
 
 /** What the drones aim at. The list of targets itself is built from the marks. */
 export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Venemaa loodeosa sihtmärkideni. Enamik sihtmärke kuulub nafta väljaveo ahelasse: sadamad, kus nafta ja naftasaadused laevadele laaditakse, ja tehas, kus naftat töödeldakse. Kaitseväe luurekeskuse ülema sõnul ekspordib Venemaa Ust-Luga ja Primorski sadama kaudu «40 kuni 50 protsenti toornaftasaadusi».</p>
