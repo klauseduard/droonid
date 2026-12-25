@@ -20,7 +20,14 @@ given date.
 4. When every part with a check interval of 7 days has been checked, set
    `AS_OF` in `src/content/share.js` to the same day. The header shows that date
    as «seisuga …», and the link preview repeats it.
-5. Commit with a message that names the iteration, for example «Upkeep,
+5. Add what is new to `src/content/updates.js` («Viimati lisatud»), dated with
+   the day of adding it. The measure: does an earlier reader now know something
+   differently? New incidents and new parts belong there, and so do corrected
+   facts and important developments in a case. Wording, design and further
+   sources for the same statement do not. The first view shows the three entries
+   marked `first`; a correction is among them only when it concerns an incident
+   in Estonia or changes a main conclusion.
+6. Commit with a message that names the iteration, for example «Upkeep,
    2026-12-20: incidents, alerts and claims checked».
 
 A part whose interval is `on change` has no schedule. Check it when its source

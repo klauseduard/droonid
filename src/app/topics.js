@@ -36,7 +36,7 @@ export function createTopics(stage, track, panel, handlers) {
   // every text of a topic leaves unlinked the terms that lead back to the same topic
   const shown = panel;
   panel = Object.assign(Object.create(shown), { show: (c) => shown.show({ ...c, topic: current }) });
-  let current = null, sel = null, live = null, defMode = 'kihid', uaMode = 'rynnakud', startMode = 'klassid';
+  let current = null, sel = null, live = null, defMode = 'kihid', uaMode = 'rynnakud', startMode = 'klassid', openAt = null;
   const pane = () => document.getElementById('pane-selgitus');
   const topicLabel = (id) => (TOPICS.find((t) => t.id === id) || {}).label;
 
@@ -164,7 +164,12 @@ export function createTopics(stage, track, panel, handlers) {
   /** The same for «Mootor», from the engine's part in «Drooni sees». */
   const toEngines = `<p class="ui"><button type="button" class="btn" data-engine>${ENGINES.open}</button></p>`;
   const openEngines = () => { startMode = 'mootor'; handlers.onTopic('tyybid'); };
-  const openMode = (id) => { startMode = id; handlers.onTopic('tyybid'); };
+  /** Open a topic in one of its modes, and there one of its items (a drone model, for example). */
+  const openMode = (topic, mode, item) => {
+    if (topic === 'tyybid') startMode = mode; else openAt = mode;
+    handlers.onTopic(topic);
+    if (item) pick(item);
+  };
 
   /** The card of one model: each figure with who states it. */
   function modelCard(m) {
@@ -208,8 +213,8 @@ export function createTopics(stage, track, panel, handlers) {
   // ---------- «Tõrje» ----------
   const torje = {
     stage() {
-      defMode = 'kihid';
-      live = createDefence(stage, track, { pick: (id) => pick(id), mode: (m) => { defMode = m; pick(null); } });
+      defMode = openAt || 'kihid'; openAt = null;
+      live = createDefence(stage, track, { pick: (id) => pick(id), mode: (m) => { defMode = m; pick(null); } }, defMode);
     },
     bar() {},   // the defence view writes its own bar
     panel() {
@@ -245,8 +250,8 @@ export function createTopics(stage, track, panel, handlers) {
   // ---------- «Ukraina» ----------
   const ukraina = {
     stage() {
-      uaMode = 'rynnakud';
-      live = createUkraine(stage, track, { pick: (id) => pick(id), mode: (m) => { uaMode = m; pick(null); } });
+      uaMode = openAt || 'rynnakud'; openAt = null;
+      live = createUkraine(stage, track, { pick: (id) => pick(id), mode: (m) => { uaMode = m; pick(null); } }, uaMode);
     },
     bar() {},   // the Ukraine view writes its own bar
     panel() {
@@ -339,7 +344,6 @@ export function createTopics(stage, track, panel, handlers) {
   }
 
   return {
-    /** Open «Droonitüübid» in one of its modes. */
     openMode,
     /** Open a topic: its stage, its bar and its overview in the panel. */
     show(id) {

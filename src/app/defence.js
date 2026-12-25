@@ -36,8 +36,8 @@ export function visibleBeforeMin(w, totalKm, radarM) {
 
 const fmt = (v, d = 0) => v.toFixed(d).replace('.', ',');
 
-export function createDefence(stage, bar, ui) {
-  let mode = 'kihid', sel = null, unit = 'pct';
+export function createDefence(stage, bar, ui, start = 'kihid') {
+  let mode = start, sel = null, unit = 'pct';
   const modes = DEFENCE.modes.filter((m) => m.id !== 'eelarve' || BUDGETS.rows.length);
   setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${DEFENCE.label}">${modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });

@@ -174,19 +174,29 @@ test('every record that a click looks up by id has an id of its own', async () =
   }
 });
 
-test('«Viimati lisatud» names the latest incident, newest first, and every link leads somewhere', async () => {
-  const { RECENT } = await import('../src/content/text.js');
+test('«Viimati lisatud»: newest first, three on the first view, the latest incident named, every link leads somewhere', async () => {
+  const { UPDATES } = await import('../src/content/updates.js');
   const { ABROAD } = await import('../src/content/abroad.js');
-  const { COMPARE } = await import('../src/content/models.js');
+  const { INCIDENTS } = await import('../src/content/incidents.js');
+  const { COMPARE, MODELS } = await import('../src/content/models.js');
+  const { DEFENCE } = await import('../src/content/defence.js');
+  const { UKRAINE, UA_PLACES } = await import('../src/content/ukraine.js');
+  const { SCENARIOS: flights } = await import('../src/content/text.js');
   const iso = (d) => d.split('.').reverse().join('-');
-  assert.ok(RECENT.items.length <= 3);
-  const dates = RECENT.items.map((x) => iso(x.date));
+  const has = (list, id) => list.some((x) => x.id === id);
+  const dates = UPDATES.items.map((x) => iso(x.date));
   assert.deepEqual(dates, [...dates].sort().reverse());
-  for (const x of RECENT.items) {
-    const [kind, id] = x.go.split(':');
-    assert.ok(kind === 'abroad' ? ABROAD.some((m) => m.id === id) : COMPARE.modes.some((m) => m.id === id), x.go);
+  assert.equal(UPDATES.items.filter((x) => x.first).length, 3);
+  const modes = { tyybid: COMPARE.modes, torje: DEFENCE.modes, ukraina: UKRAINE.modes };
+  for (const x of UPDATES.items) {
+    if (!x.go) { assert.ok(!x.first, x.t); continue; }
+    const [kind, id] = x.go.split(':'), part = id.split('/');
+    const ok = kind === 'abroad' ? has(ABROAD, id) : kind === 'incident' ? has(INCIDENTS, id) : kind === 'kaart' ? has(MAPS, id)
+      : kind === 'teema' ? has(TOPICS, id) : kind === 'lend' ? has(flights, id) : kind === 'place' ? part[0] === 'ukraina' && has(UA_PLACES, part[1])
+        : kind === 'mode' && has(modes[part[0]] || [], part[1]) && (!part[2] || has(MODELS, part[2]) || /^cls-[0-6]$/.test(part[2]));
+    assert.ok(ok, x.go);
   }
   // an incident on the maps that is newer than everything in the list means that the list was forgotten
   const latest = ABROAD.reduce((a, b) => (b.date > a.date ? b : a));
-  assert.ok(RECENT.items.some((x) => x.go === 'abroad:' + latest.id) || latest.date < dates.at(-1), `missing: ${latest.id}, ${latest.date}`);
+  assert.ok(UPDATES.items.some((x) => x.go === 'abroad:' + latest.id) || latest.date < dates.at(-1), `missing: ${latest.id}, ${latest.date}`);
 });

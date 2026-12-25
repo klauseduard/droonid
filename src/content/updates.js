@@ -1,0 +1,40 @@
+/**
+ * What was added to the page or corrected on it, newest first (the author's wish, 25.12.2026). The first view shows the
+ * three entries marked `first`; the window behind the link shows them all.
+ *
+ * What belongs here: does an earlier reader now know something differently? New incidents and new parts do, and so do
+ * corrected facts and important developments in a case; wording, design and further sources do not. A correction is
+ * marked `first` only when it concerns an incident in Estonia or changes a main conclusion.
+ *
+ * date: the day on which it reached the page. An incident is a sentence in the past tense; a new part is a topic, a
+ * colon and its content; a correction begins with «Parandus:».
+ * go: 'abroad:<id>' an incident on the map of Europe, 'incident:<id>' one on the map of Estonia, 'place:<map>/<id>' a
+ * place on a map, 'mode:<topic>/<mode>[/<item>]' a mode of a topic, 'kaart:<id>' and 'teema:<id>' a view. No go: a plain line.
+ */
+export const UPDATES = {
+  recent: 'Viimati lisatud',
+  all: 'Täiendused ja parandused',
+  title: 'Täiendused ja parandused',
+  intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
+  items: [
+    { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:tyybid/juht', first: true },
+    { date: '23.12.2026', t: 'Soome hävitaja tulistas alla lennuvahendi, mis tuli üle idapiiri', go: 'abroad:c06', first: true },
+    { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:tyybid/mootor', first: true },
+    { date: '23.12.2026', t: 'Õhupall: mille poolest see droonist erineb ja kuidas seda sõjas kasutatakse', go: 'mode:tyybid/klassid/cls-6' },
+    { date: '23.12.2026', t: 'Parandus: Euroopa kaardil mitme juhtumi koht, kulg ja droonide päritolu', go: 'kaart:euroopa' },
+    { date: '23.12.2026', t: 'Parandus: millal ja kust lendas Krabi droon 11. novembril üle Läti', go: 'incident:i1111' },
+    { date: '23.12.2026', t: 'Drooni juhtimine: kui kaugele ulatub operaatori käsk ja millal lendab droon ise', go: 'mode:tyybid/juht' },
+    { date: '23.12.2026', t: 'Vene luuredroon Orlan-10: andmed, joonis ja foto', go: 'mode:tyybid/mudelid/orlan10' },
+    { date: '22.12.2026', t: 'Ukraina ballistiline rakett FP-7: mida president Zelenskõi on löökide kohta teatanud', go: 'kaart:ukraina' },
+    { date: '21.12.2026', t: 'Vene ründedroon Geran-1 ja väike tiibrakett S8000 «Banderol»: andmed ja joonised', go: 'mode:tyybid/mudelid/geran1' },
+    { date: '20.12.2026', t: 'Hävitatud Shahed-tüüpi droonid: Ukraina õhuväe andmed kuude kaupa', go: 'mode:ukraina/tyybid' },
+    { date: '20.12.2026', t: 'Rakettide ja droonide lend sihtmärgini: kõrgus, lennuaeg ja nähtavus radaril', go: 'mode:torje/lend' },
+    { date: '20.12.2026', t: 'Euroopa kaart: seitse novembri ja detsembri juhtumit Saksamaast Türgini', go: 'kaart:euroopa' },
+    { date: '20.12.2026', t: 'Kertši väina sild: rünnakud ja kahjustused alates 2022. aastast', go: 'place:ukraina/kerch-bridge' },
+    { date: '14.12.2026', t: 'Eesti õhuruumi sisenes droon ka 3. mail ja 1. septembril 2026', go: 'incident:i0503' },
+    { date: '14.12.2026', t: 'Droonid Ukraina ja Venemaa tuumaelektrijaamade juures: juhtumid IAEA dokumentides', go: 'kaart:ukraina' },
+    { date: '13.12.2026', t: 'Venemaa ja Ukraina õhurünnakud: piirkonnad rünnatud poole teadete järgi', go: 'kaart:ukraina' },
+    { date: '13.12.2026', t: 'Parandus: Aakre droon kukkus 24. augustil 2025, mitte 2026', go: 'incident:i250824' },
+    { date: '06.12.2026', t: 'Ülevaade avaldati' }
+  ]
+};

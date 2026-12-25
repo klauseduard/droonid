@@ -7,6 +7,7 @@ export function hm(t) {
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 }
 
+import { UPDATES } from './updates.js';
 import { ROUGE_TRACK, SENSORS, SENSORS_PLAN } from './sensors.js';
 
 // Background texts that open on request under the commentary of the border scene.
@@ -47,22 +48,10 @@ export const QUESTIONS = {
 };
 const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
   + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
-/**
- * What was added last, on the first view (the author's wish, 25.12.2026): the three latest additions of substance, newest
- * first. date: the day on which it was added here. An incident is a sentence in the past tense; a new part of the page is
- * a topic, a colon and its content. go: 'abroad:<id>' opens an incident on the map of Europe, 'mode:<id>' a mode of
- * «Droonitüübid». The test asks that the latest incident of the maps is named.
- */
-export const RECENT = {
-  heading: 'Viimati lisatud',
-  items: [
-    { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:juht' },
-    { date: '23.12.2026', t: 'Soome hävitaja tulistas alla üle idapiiri tulnud lennuvahendi', go: 'abroad:c06' },
-    { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:mootor' }
-  ]
-};
-const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${RECENT.heading}</h3><ul>`
-  + RECENT.items.map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('') + '</ul></nav>';
+/** «Viimati lisatud» on the first view: the entries of src/content/updates.js marked `first`, and a link to them all. */
+const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${UPDATES.recent}</h3><ul>`
+  + UPDATES.items.filter((x) => x.first).map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('')
+  + `</ul><p><button type="button" class="kicker-link" data-updates>${UPDATES.all}</button></p></nav>`;
 const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3>${qItems(QUESTIONS.items)}`
   + `<h4>${QUESTIONS.bg.heading}</h4>${qItems(QUESTIONS.bg.items)}</nav>`;
 
