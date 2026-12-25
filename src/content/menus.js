@@ -10,7 +10,6 @@ export const MENU_BG = 'Taust';
 /** «Kaardid»: the map views. id: a view of the map, or 'laht' for the Regioon view with the Gulf of Finland. */
 export const MAPS = [
   { id: 'eesti', label: 'Eesti', hint: 'juhtumid sõja ajal' },
-  { id: 'piiriala', label: 'Piiriala', hint: 'radar ja tulistamine, ruumiline vaade' },
   { id: 'laht', label: 'Soome laht', hint: 'sihtmärgid ja Lõuna-Soome juhtumid' },
   { id: 'regioon', label: 'Regioon', hint: 'mis suunast Ukraina droonid Soome lahele lähenevad' },
   { id: 'euroopa', label: 'Euroopa', hint: 'juhtumid teistes riikides 2022–2026', bg: true },
@@ -28,6 +27,8 @@ export const TOPICS = [
   { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
   { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' },
   { id: 'torje', label: 'Tõrje', hint: 'Eesti vahendid, allatulistamised ja kulud' },
+  // an invented landscape with a stage of its own; until 25.12.2026 it stood among the maps as «Piiriala»
+  { id: 'piiriala', label: 'Radar ja kahur', hint: 'miks droon jääb märkamata ja kuhu ei tohi tulistada' },
   { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
   { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine', bg: true },
   { id: 'ukraina', label: 'Ukraina', hint: 'Venemaa sõda ja droonirünnakud, Ukraina vastulöögid', bg: true }

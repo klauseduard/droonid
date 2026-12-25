@@ -8,8 +8,8 @@ import { DEMOS } from '../src/sim/scenarios.js';
 
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
-  assert.deepEqual(MAPS.map((m) => m.id), ['eesti', 'piiriala', 'laht', 'regioon', 'euroopa', 'ukraina']);
-  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'suudistused', 'torje', 'tyybid', 'sees', 'ukraina']);
+  assert.deepEqual(MAPS.map((m) => m.id), ['eesti', 'laht', 'regioon', 'euroopa', 'ukraina']);
+  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'suudistused', 'torje', 'piiriala', 'tyybid', 'sees', 'ukraina']);
   // the core comes first: no item of the background stands before an item of the core
   for (const list of [MAPS, TOPICS]) assert.ok(list.findIndex((x) => x.bg) > 0 && list.slice(list.findIndex((x) => x.bg)).every((x) => x.bg), 'background items must come last');
   // every flight has a group heading, a view of the map and a camera; the maps are not flights

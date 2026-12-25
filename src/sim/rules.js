@@ -65,7 +65,7 @@ export const RULES = [
     text: 'Rakett, mis on mõeldud üle 250-kraadise soojusjäljega sihtmärgi jaoks, ei ole külmema drooni vastu tõhus. Seetõttu on kolbmootoriga drooni simulatsioonis raskem tabada kui reaktiivmootoriga drooni. Arvud on oletused, mis lähtuvad 2026. aasta juhtumitest: teadaolevatest allatulistamise katsetest Balti riikide kohal õnnestus enamik, kuid 11. novembril Leedus rakett ei tabanud.' },
   { id: 'maapealne', group: 'tuli', basis: 'allikas', src: ['err1202'],
     title: 'Maapealne õhutõrje',
-    text: 'Maapealne õhutõrje ei ole rahuajal kogu riigis pidevas valmiduses: see nõuaks üle tuhande inimese teenistust aasta ringi. Kaardivaates «Eesti» seda kujutatud ei ole. Vaates «Piiriala» on selgitatud, miks tulistamine on piiratud ka siis, kui õhutõrje on valmis.' }
+    text: 'Maapealne õhutõrje ei ole rahuajal kogu riigis pidevas valmiduses: see nõuaks üle tuhande inimese teenistust aasta ringi. Kaardivaates «Eesti» seda kujutatud ei ole. Vaates «Radar ja kahur» on selgitatud, miks tulistamine on piiratud ka siis, kui õhutõrje on valmis.' }
 ];
 
 /**
