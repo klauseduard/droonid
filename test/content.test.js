@@ -173,3 +173,20 @@ test('every record that a click looks up by id has an id of its own', async () =
     assert.deepEqual(twice, [], `${name}: repeated ids`);
   }
 });
+
+test('«Viimati lisatud» names the latest incident, newest first, and every link leads somewhere', async () => {
+  const { RECENT } = await import('../src/content/text.js');
+  const { ABROAD } = await import('../src/content/abroad.js');
+  const { COMPARE } = await import('../src/content/models.js');
+  const iso = (d) => d.split('.').reverse().join('-');
+  assert.ok(RECENT.items.length <= 3);
+  const dates = RECENT.items.map((x) => iso(x.date));
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  for (const x of RECENT.items) {
+    const [kind, id] = x.go.split(':');
+    assert.ok(kind === 'abroad' ? ABROAD.some((m) => m.id === id) : COMPARE.modes.some((m) => m.id === id), x.go);
+  }
+  // an incident on the maps that is newer than everything in the list means that the list was forgotten
+  const latest = ABROAD.reduce((a, b) => (b.date > a.date ? b : a));
+  assert.ok(RECENT.items.some((x) => x.go === 'abroad:' + latest.id) || latest.date < dates.at(-1), `missing: ${latest.id}, ${latest.date}`);
+});

@@ -47,6 +47,22 @@ export const QUESTIONS = {
 };
 const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
   + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
+/**
+ * What was added last, on the first view (the author's wish, 25.12.2026): the three latest additions of substance, newest
+ * first. date: the day on which it was added here. An incident is a sentence in the past tense; a new part of the page is
+ * a topic, a colon and its content. go: 'abroad:<id>' opens an incident on the map of Europe, 'mode:<id>' a mode of
+ * «Droonitüübid». The test asks that the latest incident of the maps is named.
+ */
+export const RECENT = {
+  heading: 'Viimati lisatud',
+  items: [
+    { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:juht' },
+    { date: '23.12.2026', t: 'Soome hävitaja tulistas alla üle idapiiri tulnud lennuvahendi', go: 'abroad:c06' },
+    { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:mootor' }
+  ]
+};
+const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${RECENT.heading}</h3><ul>`
+  + RECENT.items.map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('') + '</ul></nav>';
 const questionList = () => `<nav class="qlist" aria-labelledby="qlist-h"><h3 id="qlist-h">${QUESTIONS.heading}</h3>${qItems(QUESTIONS.items)}`
   + `<h4>${QUESTIONS.bg.heading}</h4>${qItems(QUESTIONS.bg.items)}</nav>`;
 
@@ -114,6 +130,7 @@ export const VIEWS = {
     // the first view: what happened and why, the reader's questions, then the scale as one dated figure and the map, so
     // that the questions begin on the panel's first screen of a laptop and one short swipe down on a phone
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise sõjapidamise, sealhulgas satelliitsignaalide segamise tõttu.</p>
+${recentList()}
 ${questionList()}
 <p>Kaitseminister Martin Herem kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
 <p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>

@@ -989,6 +989,19 @@ function start() {
       if (state.run || state.scenario !== 'juhtumid' || state.view !== 'eesti') go('kaart', 'eesti');
       if (state.incident !== id) selectIncident(id);
     },
+    /** An entry of «Viimati lisatud»: an incident on the map of Europe, or a mode of «Droonitüübid». */
+    onRecent: (go2) => {
+      const [kind, id] = go2.split(':');
+      if (kind === 'mode') { topics.openMode(id); return; }
+      const a = state.abroad;
+      a.show = { ua: true, ru: true, unk: true }; a.area = 'euroopa'; a.range = null; a.selected = null;
+      syncAbroadButtons();
+      go('kaart', 'euroopa');
+      openAbroad(id);
+      // the reader comes from the map of Estonia, so the frame shows where the place lies
+      const p = ABROAD.find((x) => x.id === id).p;
+      mapView.fly({ box: [p[0] - 9, p[1] - 5.5, p[0] + 9, p[1] + 3], pitch: 0 });
+    },
     /** The widest view with one origin only, on the Baltic area. */
     onOriginOnly: (origin) => {
       const a = state.abroad;

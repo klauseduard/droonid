@@ -164,6 +164,7 @@ export function createTopics(stage, track, panel, handlers) {
   /** The same for «Mootor», from the engine's part in «Drooni sees». */
   const toEngines = `<p class="ui"><button type="button" class="btn" data-engine>${ENGINES.open}</button></p>`;
   const openEngines = () => { startMode = 'mootor'; handlers.onTopic('tyybid'); };
+  const openMode = (id) => { startMode = id; handlers.onTopic('tyybid'); };
 
   /** The card of one model: each figure with who states it. */
   function modelCard(m) {
@@ -338,6 +339,8 @@ export function createTopics(stage, track, panel, handlers) {
   }
 
   return {
+    /** Open «Droonitüübid» in one of its modes. */
+    openMode,
     /** Open a topic: its stage, its bar and its overview in the panel. */
     show(id) {
       if (!TOPIC[id]) id = TOPICS[0].id;
