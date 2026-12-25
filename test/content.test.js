@@ -220,3 +220,10 @@ test('two entries of the list of additions never share an address, so that each 
   const seen = new Map();
   for (const x of UPDATES.items.filter((y) => y.see)) { const a = addressOf(x); assert.ok(!seen.has(a), `${x.t} / ${seen.get(a)}`); seen.set(a, x.t); assert.ok(a.endsWith('|' + x.see)); }
 });
+
+test('a card on the map of Europe that leads on names an incident and a shootdown that exist', async () => {
+  const { ABROAD_MORE } = await import('../src/content/abroad-more.js');
+  const { ABROAD } = await import('../src/content/abroad.js');
+  const { SHOOTDOWNS } = await import('../src/content/defence.js');
+  for (const [id, x] of Object.entries(ABROAD_MORE)) { assert.ok(ABROAD.some((a) => a.id === id), id); assert.ok(SHOOTDOWNS.some((s) => x.go === 'mode:torje/alla/' + s.id), x.go); assert.ok(x.t); }
+});

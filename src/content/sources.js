@@ -1444,6 +1444,31 @@ export const SOURCES = {
     "t": "ÜRO inimõiguste seiremissioon Ukrainas (HRMMU): Protection of Civilians in Armed Conflict — November 2026",
     "u": "https://ukraine.ohchr.org/en/Protection-of-Civilians-in-Armed-Conflict-November-2026"
   },
+  "yleRaiv2512": {
+    "s": "Yle, 25.12.2026 (lõhkamine)",
+    "t": "Yle, 25.12.2026: Pyhäjärvellä alas ammuttu venäläisohjus raivattu onnistuneesti (soome keeles)",
+    "u": "https://yle.fi/a/74-20264016"
+  },
+  "yleRaja2512": {
+    "s": "Yle, 25.12.2026 (uurimine)",
+    "t": "Yle, 25.12.2026: Rajavartiolaitos julkaisi kuvan alas ammutusta venäläisestä risteilyohjuksesta (soome keeles)",
+    "u": "https://yle.fi/a/74-20264007"
+  },
+  "yleHakk2512": {
+    "s": "Yle, 25.12.2026 (Häkkänen)",
+    "t": "Yle, 25.12.2026: Puolustusministeri Antti Häkkänen Pyhäjärven ohjuksesta: Kyse on Venäjästä, ja se tekee tästä vakavaa (soome keeles)",
+    "u": "https://yle.fi/a/74-20264013"
+  },
+  "yleSotil2512": {
+    "s": "Yle, 25.12.2026 (sõjaväeallikad)",
+    "t": "Yle, 25.12.2026: Oliko jouluyllätys Venäjän juoni vai vahinko? Näin sotilaslähteet arvioivat Pyhäjärven ohjusta Ylelle (soome keeles)",
+    "u": "https://yle.fi/a/74-20264002"
+  },
+  "errToetus2512": {
+    "s": "ERR, 25.12.2026 (ühisavaldus)",
+    "t": "ERR, 25.12.2026: Põhja- ja Baltimaad: julgeolekuriskide suurenemise eest vastutab Venemaa",
+    "u": "https://www.err.ee/1610233675/pohja-ja-baltimaad-julgeolekuriskide-suurenemise-eest-vastutab-venemaa"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

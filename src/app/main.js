@@ -21,6 +21,7 @@ import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_EVENTS, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
 import { UPDATES, addressOf } from '../content/updates.js';
+import { ABROAD_MORE } from '../content/abroad-more.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
@@ -194,8 +195,9 @@ function showAbroad(keepScroll) {
   const srcOf = (m) => m.src.map((k) => (SOURCES[k].u ? `<a href="${SOURCES[k].u}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
   const m = ABROAD.find((x) => x.id === a.selected);
   // the chosen incident opens in the card over the map, so that the list here keeps its place
-  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${resultName(m)}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
+  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${resultName(m)}</p>${ABROAD_MORE[m.id] ? `<p><button type="button" class="btn" data-update="${ABROAD_MORE[m.id].go}">${ABROAD_MORE[m.id].t}</button></p>` : ''}<p class="src">Allikad: ${srcOf(m)}</p>` });
   else float.hide();
+  if (m && ABROAD_MORE[m.id]) float.body.querySelector('[data-update]').addEventListener('click', () => { const x = ABROAD_MORE[m.id].go; selectAbroad(m.id); openUpdate(x); });
   // the list shows what the map shows: the chosen origins, the area of the area buttons, and the period of the strip
   const box = a.area && a.area !== 'euroopa' && CAMERAS[a.area] ? CAMERAS[a.area].box : null;
   const inArea = (x) => !box || (x.p[0] >= box[0] && x.p[0] <= box[2] && x.p[1] >= box[1] && x.p[1] <= box[3]);
