@@ -54,16 +54,17 @@ function disc(r, fill, stroke, width, dash, halo) {
   });
 }
 
-function incident(kind, c, selected) {
+/** An incident in Estonia: a disc fell, a ring flew through; approx: the place is known only roughly, so the outline is
+ *  dashed. Whether an alert was given stands in the incident's text, not in the mark. */
+function incident(kind, c, selected, approx = false) {
   // a selection keeps the mark's colour, which says whose drone it was, and adds an ink ring
   const main = c.violet;
   return canvas((g) => {
     const ring = (r, col, w, dash) => { g.beginPath(); g.setLineDash(dash || []); g.arc(0, 0, r, 0, 7); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
     const dot = (r, col) => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = col; g.fill(); };
     dot(selected ? 13 : 11.5, c.plate);
-    if (kind === 'crash') dot(6.5, main);
-    else if (kind === 'nowarn') { dot(6, c.plate); ring(6, main, 2.4); }
-    else if (kind === 'pass') { dot(6, c.plate); ring(6, main, 2.2, [3.4, 2.8]); }
+    if (kind === 'crash') { dot(approx ? 4 : 6.5, main); if (approx) ring(7.4, main, 1.8, [3.4, 2.8]); }
+    else if (kind === 'pass') { dot(6, c.plate); ring(6, main, approx ? 2.2 : 2.4, approx ? [3.4, 2.8] : null); }
     else if (kind === 'shot') { dot(5.5, main); ring(10, c.teal, 2.4); }
     else if (kind === 'query') { dot(5.5, main); ring(10, c.muted, 1.8, [4.5, 3.5]); }
     if (selected) ring(kind === 'shot' || kind === 'query' ? 12.5 : 10, c.ink, 2.2);
@@ -174,7 +175,7 @@ export function makeIcons(c) {
     'seen': disc(3.6, c.plate, c.muted, 1.8),
     'poi': canvas((g) => { const p = () => { g.beginPath(); g.moveTo(0, -6.5); g.lineTo(6.5, 0); g.lineTo(0, 6.5); g.lineTo(-6.5, 0); g.closePath(); }; p(); g.strokeStyle = c.plate; g.lineWidth = 4; g.stroke(); p(); g.fillStyle = c.ink; g.fill(); })
   };
-  for (const k of ['crash', 'nowarn', 'pass', 'shot', 'query']) { icons['inc-' + k] = incident(k, c, false); icons['inc-' + k + '-sel'] = incident(k, c, true); }
+  for (const k of ['crash', 'pass', 'shot', 'query']) for (const a of [false, true]) for (const s of [false, true]) icons['inc-' + k + (a ? '-approx' : '') + (s ? '-sel' : '')] = incident(k, c, s, a);
   for (const o of ['ua', 'ru', 'unk']) for (const shot of [false, true]) for (const sel of [false, true]) {
     icons['ab-' + o + (shot ? '-shot' : '') + (sel ? '-sel' : '')] = abroad(o, shot, sel, c);
   }
