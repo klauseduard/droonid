@@ -148,7 +148,7 @@ ${questionList()}
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
-    title: 'Miks radar ei näe ja miks ei tulistata',
+    title: 'Miks radar drooni ei näe ja miks seda alla ei tulistata',
     html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti ja paremal Venemaa. Droon põikab mõneks minutiks üle piiri.</p>
 <p>Vaade vastab kahele küsimusele: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool «Radar» või «Kahur». Ülal on maastiku ruumiline vaade ja all joonis, mis küsimust selgitab. Sammud näitavad peamisi olukordi; seejärel saab liugureid ise liigutada.</p>
 <p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõikel on maapind radarist drooni suunas. Kõrgus on joonisel meetrites ja kaugus kilomeetrites, seega on kõrgused välja venitatud. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale.</p>
