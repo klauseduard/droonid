@@ -168,6 +168,7 @@ export function makeIcons(c) {
     'wreck-ee': cross(c.alert, c.plate),
     'gone': cross(c.amber, c.plate),
     'hit': burst(c.amber, c.plate),
+    'hit-ua': burst(c.violet, c.plate),   // a ship that Ukraine's drones hit: the colour of the attacker, as on the map of Europe
     'miss': burst(c.teal, c.plate),
     'tick': disc(3.2, c.plate, c.violet, 1.6),
     'seen': disc(3.6, c.plate, c.muted, 1.8),

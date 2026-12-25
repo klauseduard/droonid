@@ -28,7 +28,10 @@ import { COUNTIES } from './county-names.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
-const REGION_BOX = [-12, 34, 80, 76];      // lon0, lat0, lon1, lat1; wider than any view, so that its edge never shows (80° E: past Omsk, the farthest region the map «Ukraina ja Venemaa» names)
+const REGION_BOX = [-12, 34, 80, 76];      // lon0, lat0, lon1, lat1 (80° E: past Omsk, the farthest region the map «Ukraina ja Venemaa» names)
+// Beyond it the widest maps show the globe to its horizon, so the rest of the world is there in coarse outline (1:110m):
+// without it Siberia and North Africa ended in a straight edge and turned into sea.
+const WORLD_BOXES = [[-180, -60, -12, 84], [80, -60, 180, 84], [-12, -60, 80, 34], [-12, 76, 80, 84]];
 const DETAIL_BOX = [19.5, 53, 35.5, 62];
 const NEAR_BOX = [20.5, 56.8, 29.6, 60.7];   // where Natural Earth land is needed for cutting Estonia's outline
 
@@ -207,6 +210,9 @@ function outlines(topo, box, digits, skip = () => false) {
 
 const region = countries('node_modules/world-atlas/countries-50m.json', REGION_BOX, 2);
 const detail = countries('node_modules/world-atlas/countries-10m.json', DETAIL_BOX, 3);
+const WORLD = 'node_modules/world-atlas/countries-110m.json';
+const world = WORLD_BOXES.map((b) => countries(WORLD, b, 1));
+const worldLines = world.flatMap((w, i) => outlines(w.topo, WORLD_BOXES[i], 1));
 
 // Crimea. Natural Earth's default countries draw the peninsula as Russia, the situation on the ground since 2014. UN
 // General Assembly resolution 68/262 affirms Ukraine's territorial integrity within its internationally recognised
@@ -233,6 +239,7 @@ function lakes(box, digits, maxRank) {
   const out = [];
   for (const f of lakesRaw) {
     if (f.properties.scalerank > maxRank) continue;
+    if (f.properties.name === 'Kakhovka Reservoir') continue;   // drained after its dam was destroyed on 6 June 2023
     const g = clipGeometry(f.geometry, box, digits);
     if (g) out.push({ type: 'Feature', properties: { name: f.properties.name || '' }, geometry: g });
   }
@@ -343,6 +350,7 @@ const out = {
   note: 'Derived by tools/build-data.mjs. Coastlines, lakes and countries: Natural Earth. Boundary and counties of Estonia: © OpenStreetMap contributors, ODbL. Occupied area of Ukraine: contains information from VIINA, which is made available here under the Open Database License (ODbL).',
   regionBox: REGION_BOX,
   detailBox: DETAIL_BOX,
+  world: { countries: fc(world.flatMap((w) => w.features)), lines: worldLines },
   region: { countries: fc(region.features), lakes: fc(lakes(REGION_BOX, 2, 4)), lines: regionOutlines(), leningrad, ukraine },
   detail: {
     countries: fc(detail.features),
