@@ -123,10 +123,10 @@ export const VIEWS = {
 ${questionList()}
 ${recentList()}
 <p>Kaitseminister Martin Herem kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
-<p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
+<p>Kaardil on kümme juhtumit, mille kuupäev ja vähemalt umbkaudne koht on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`
       + box('Kohad ja kuupäevad: kaitseminister, ERR 02.12.2026. Aakre kuupäev: ERR ja prokuratuur. 3. mai ja 1. septembri juhtum: kaitsevägi ERR-i vahendusel. Juhtumite kirjeldused: iga juhtumi juures nimetatud allikad.',
-        'Märkide asukohad on küla või piirkonna täpsusega. Narva lahe, 3. mai ja 1. septembri märgi asukohad on tinglikud.', 'Lihtsustatud'),
+        'Märkide asukohad on küla või piirkonna täpsusega. Katkendliku kontuuriga juhtumite puhul nimetavad allikad ainult järve, lahte või Eesti nurka, seega on märgi koht umbkaudne.', 'Lihtsustatud'),
     src: ['kv0412', 'err1202', 'err1111', 'wBalt', 'errAakre', 'prok1223', 'osm', 'ne']
   },
   ukraina: {
@@ -427,8 +427,8 @@ export const LEGEND = [
   ['ab-ru', 'Vene tüüpi droon kukkus alla', 'lend'],
   ['miss', 'hävitaja rakett ei tabanud', 'lend'],
   ['inc-crash', 'juhtum: kukkus Eesti pinnale', 'kaart regioon laht'],
-  ['inc-nowarn', 'juhtum: õhupiiri rikkumine, ohuteavituseta', 'kaart regioon laht'],
   ['inc-pass', 'juhtum: sisenes Eesti õhuruumi ja lahkus', 'kaart regioon laht'],
+  ['inc-pass-approx', 'katkendlik kontuur: juhtumi koht on umbkaudne', 'kaart regioon laht'],
   ['inc-shot', 'juhtum: hävitaja tabamus', 'kaart regioon laht']
 ];
 

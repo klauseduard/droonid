@@ -60,7 +60,8 @@ export const INCIDENTS = [
           58.87
         ],
         "kind": "nowarn",
-        "land": false
+        "land": false,
+        "approx": true
       }
     ],
     "note": "<b>27.03 Peipsi järv.</b> Droonid rikkusid õhupiiri lühikest aega Peipsi järve piirkonnas. Lennusuuna põhjal ei peetud ohuteavitust vajalikuks. <span class=\"x-tag\">Taust</span> Samal päeval rünnati Ust-Luga sadamat.",
@@ -82,6 +83,7 @@ export const INCIDENTS = [
         ],
         "kind": "crash",
         "land": false,
+        "approx": true,
         "name": "Peipsi järv"
       },
       {
@@ -110,11 +112,12 @@ export const INCIDENTS = [
     "pins": [
       {
         "p": [
-          27.62,
-          57.98
+          27.45,
+          58.2
         ],
         "kind": "pass",
-        "land": false
+        "land": false,
+        "approx": true
       }
     ],
     "note": "<b>03.05 Peipsi ja Pihkva järv.</b> Kolonel Uku Aroldi sõnul põikas droon Peipsi ja Pihkva järve kohal Eesti õhuruumi, oli seal mõnda aega ja liikus teadaolevalt kahju tegemata tagasi Venemaale. ERR-i andmetel said ohuteavituse inimesed Võrumaal ja Ida-Virumaal.",
@@ -179,7 +182,8 @@ export const INCIDENTS = [
           59.5
         ],
         "kind": "nowarn",
-        "land": false
+        "land": false,
+        "approx": true
       }
     ],
     "note": "<b>18.07 Narva laht.</b> Droonid rikkusid õhupiiri lühikest aega Narva lahe piirkonnas. Lennusuuna põhjal ei peetud ohuteavitust vajalikuks.",
@@ -199,7 +203,8 @@ export const INCIDENTS = [
           57.8
         ],
         "kind": "pass",
-        "land": true
+        "land": true,
+        "approx": true
       }
     ],
     "note": "<b>01.09 Kagu-Eesti.</b> Kaitseväe kolonel Uku Aroldi sõnul on droone liikunud paralleelselt Eesti ja Läti idapiiriga ning tulnud ka Eestisse, mistõttu käivitati häire. Kaitseväe teatel püsis droon piiriala lähedal. ERR-iga rääkinud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.",

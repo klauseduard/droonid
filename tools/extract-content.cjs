@@ -47,6 +47,15 @@ const AAKRE_NOTE = '<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukk
       note: '<b>01.09 Kagu-Eesti.</b> Kaitseväe kolonel Uku Aroldi sõnul on droone liikunud paralleelselt Eesti ja Läti idapiiriga ning tulnud ka Eestisse, mistõttu käivitati häire. Kaitseväe teatel püsis droon piiriala lähedal. ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.',
       src: ['errArold0109', 'errNewsPolva0109'] }
   );
+  // places that a source names only as a lake, a bay or a corner of the country: their marks have a dashed outline (the
+  // author's decision, 25.12.2026); every new incident without a village or a site belongs here
+  const APPROX = { i0327: 0, i0331: 0, i0503: 0, i0718: 0, i0901: 0 };   // the index of the pin
+  for (const [id, k] of Object.entries(APPROX)) {
+    const e = inc.find((x) => x.id === id);
+    if (!e || !e.pins[k]) throw new Error('no pin for an approximate place: ' + id);
+    e.pins[k].approx = true;
+  }
+  inc.find((x) => x.id === 'i0503').pins[0].p = [27.45, 58.2];   // «Peipsi ja Pihkva järve kohal»: between the two, not at the southern one
   inc.sort((x, y) => x.date.localeCompare(y.date));
 }
 for (const i of inc) if (/joonis|lehel|\bleht\b/i.test(i.note + (i.more || ''))) throw new Error('an incident note still refers to the page: ' + i.id);

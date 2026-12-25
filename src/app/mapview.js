@@ -441,7 +441,7 @@ export function createMapView(container, geo, handlers = {}) {
     const out = [];
     for (const inc of INCIDENTS) for (const pin of inc.pins) {
       const sel = inc.id === selectedIncident;
-      out.push(point(pin.p, { id: inc.id, icon: 'inc-' + pin.kind + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
+      out.push(point(pin.p, { id: inc.id, icon: 'inc-' + (pin.kind === 'nowarn' ? 'pass' : pin.kind) + (pin.approx ? '-approx' : '') + (sel ? '-sel' : ''), order: sel ? 2 : 1 }));
     }
     return fc(out);
   }
