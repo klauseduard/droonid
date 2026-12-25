@@ -195,8 +195,8 @@ export const INCIDENTS = [
     "pins": [
       {
         "p": [
-          27.6,
-          57.78
+          27.45,
+          57.8
         ],
         "kind": "pass",
         "land": true

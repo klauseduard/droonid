@@ -1394,6 +1394,21 @@ export const SOURCES = {
     "t": "Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)",
     "u": "https://yle.fi/a/74-20263911"
   },
+  "kriisOhuteavitus": {
+    "s": "kriis.ee: ohuteavitus",
+    "t": "Riigikantselei, kriis.ee: Ohuteavitus ehk EE-ALARM (vaadatud 25.12.2026)",
+    "u": "https://www.kriis.ee/ohuteavitus"
+  },
+  "olevalmisVarjumine": {
+    "s": "olevalmis.ee: varjumine",
+    "t": "Päästeamet, olevalmis.ee: Varjumine (vaadatud 25.12.2026)",
+    "u": "https://www.olevalmis.ee/varjumine"
+  },
+  "emorJuuni26": {
+    "s": "Emor riigikantseleile, juuni 2026",
+    "t": "Riigikantselei, Emor: Avaliku arvamuse seireuuring (9.–15. juuni 2026), lk 8 ja 55",
+    "u": "https://www.riigikantselei.ee/sites/default/files/documents/2026-07/Avaliku%20arvamuse%20seireuuring%20%289.-15.%20juuni%202026%29_0.pdf"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
@@ -1481,7 +1496,7 @@ export const SOURCES = {
   },
   "kriisDroonioht": {
     "s": "kriis.ee: eksinud droon",
-    "t": "Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 06.12.2026)",
+    "t": "Riigikantselei, kriis.ee: Eksinud droon: käitumisjuhised (vaadatud 25.12.2026)",
     "u": "https://www.kriis.ee/kriisideks-valmistumine-eestis/kriisideks-valmistumine-eestis/droonioht"
   },
   "paasteMuudid": {

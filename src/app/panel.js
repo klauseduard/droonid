@@ -4,7 +4,8 @@ import { RULES, PARAMS } from '../sim/rules.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
 import { ALERT_SMS, ASSUME, BASIS_LABEL, GROUP_TITLE, eventText, hm } from '../content/text.js';
 import { setHtml } from './html.js';
-import { ALERT_GUIDE, ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
+import { ALERT_RECORD, ALERT_SRC } from '../content/alert.js';
+import { ALERT_BACKGROUND, ALERT_CARDS, ALERT_CARDS_SRC, ALERT_CHANNELS, ALERT_LEAD, ALERT_SMS_TITLE } from '../content/alertguide.js';
 import { closeTerm, linkTerms } from './glossary.js';
 import { NEIGHBOURS } from '../content/neighbours.js';
 import { SAFETY } from '../content/safety.js';
@@ -37,8 +38,9 @@ export function createPanel(handlers) {
   const sms = `<figure class="sms"><div class="sms-phone" aria-hidden="true"><div class="sms-bar"></div><div class="sms-bubble">${ALERT_SMS.text}</div></div>`
     + `<figcaption>${ALERT_SMS.caption}</figcaption></figure>`;
   setHtml($('pane-ohuteavitus'), '<p class="eyebrow">Ohuteavitus</p><h2>Mida ohuteavitus tähendab ja kuidas tegutseda</h2>'
-    + sms + ALERT_GUIDE
+    + ALERT_LEAD + ALERT_CARDS + srcLine(ALERT_CARDS_SRC)
     + [SAFETY.seen, SAFETY.found].map((x) => `<h3 id="safety-${x === SAFETY.seen ? 'seen' : 'found'}">${x.title}</h3>${x.html}${srcLine(x.src)}`).join('')
+    + `<h3>${ALERT_CHANNELS.title}</h3>${ALERT_CHANNELS.html}${srcLine(ALERT_CHANNELS.src)}`
     + '<h3>Näited kaardil</h3><p class="ui">Kui klõpsad näitel, avaneb kaardil lend või juhtum, kus on näha, millal ohuteavitus antakse ja millal mitte.</p><ul class="examples">'
     + '<li><button type="button" data-example="tabamus" data-jump="alert"><b>Teavitus enne piiri ületamist.</b> Jälg liigub maismaa poole ja maakond saab teavituse, kui droon on veel Venemaa kohal. Näidislend «Õhutõrje tabamus».</button></li>'
     + '<li><button type="button" data-example="segamine" data-jump="alert"><b>Teavitus liigub drooniga kaasa.</b> Esmalt saab teavituse üks maakond, siis järgmine. Näidislend «Segamine».</button></li>'
@@ -46,7 +48,8 @@ export function createPanel(handlers) {
     + '<li><button type="button" data-example="nov11"><b>Teavitus kaheksas maakonnas.</b> 11. novembri öö rekonstruktsioon.</button></li>'
     + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
     + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
-    + '</ul><h3>Teavitused 20. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
+    + `</ul><h3>${ALERT_BACKGROUND.title}</h3>${ALERT_BACKGROUND.html}<h3>${ALERT_SMS_TITLE}</h3>${sms}`
+    + '<h3>Teavitused 20. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
     + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
     + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join(''));
   $('pane-ohuteavitus').addEventListener('click', (ev) => {
@@ -75,7 +78,7 @@ export function createPanel(handlers) {
     linkTerms($('pane-reeglid'));
   })();
   (function sources() {
-    const used = new Set(['herem', 'kv0412', 'osm', 'ne']);
+    const used = new Set(['herem', 'kv0412', 'osm', 'ne', ...ALERT_CARDS_SRC, ...ALERT_CHANNELS.src]);
     for (const r of RULES) for (const k of r.src) used.add(k);
     for (const k of handlers.sourceKeys || []) used.add(k);
     let h = '<p class="eyebrow">Allikad ja märkused</p><h2>Millele ülevaade toetub</h2>'
@@ -147,7 +150,7 @@ export function createPanel(handlers) {
       for (const b of $('pane-selgitus').querySelectorAll('[data-origin-only]')) b.addEventListener('click', () => handlers.onOriginOnly(b.dataset.originOnly));
       for (const b of $('pane-selgitus').querySelectorAll('[data-topic]')) b.addEventListener('click', () => handlers.onTopic(b.dataset.topic));
       for (const b of $('pane-selgitus').querySelectorAll('[data-map]')) b.addEventListener('click', () => handlers.onMap(b.dataset.map));
-      for (const b of $('pane-selgitus').querySelectorAll('[data-pane]')) b.addEventListener('click', () => { select(b.dataset.pane); reveal(document.querySelector('.tabs')); });
+      for (const b of $('pane-selgitus').querySelectorAll('[data-pane]')) b.addEventListener('click', () => { const [pane, at] = b.dataset.pane.split('#'); select(pane); const el = at && $(at); if (el) el.scrollIntoView({ block: 'start' }); else reveal(document.querySelector('.tabs')); });
       // on a narrow screen the panel lies below the stage, so a button that changes the stage brings the stage into view
       for (const b of $('pane-selgitus').querySelectorAll('[data-map],[data-topic],[data-scenario],[data-origin-only],[data-engine],[data-recent]')) b.addEventListener('click', () => reveal(document.querySelector('.stage')));
     },

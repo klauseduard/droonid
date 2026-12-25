@@ -108,7 +108,7 @@ export const SIZES_SRC = [
 export const TYPES_MORE = [
   {
     "title": "miks peibutised ja ründedroonid lendavad koos",
-    "html": "<p>Õhutõrje ei tea ette, milline radarimärk kannab lõhkepead. Peibutis on tehtud nii, et see näeks radaril välja nagu ründedroon. Kui kaitsja tulistab kõiki märke, kulub tal laskemoon ja tähelepanu peibutistele. Kui ta valib, võib ta valida valesti.</p>\n<p>Vene Gerbera oli algul just selline odav peibutis. Ukraina sõjaväeluure teatel on sellest nüüdseks tehtud ka suurem relvastatud versioon Gerbera-2, mille lennukaugus on kuni 1200 km ja lõhkepea kuni 25 kg. Peibutise ja ründedrooni piir on seega hägune, nagu näitas ka Rõugest leitud lõhkeainega peibutusdroon.</p>",
+    "html": "<p>Õhutõrje ei tea ette, milline radarimärk kannab lõhkepead. Peibutis on tehtud nii, et see näeks radaril välja nagu ründedroon. Kui kaitsja tulistab kõiki märke, kulub tal laskemoon ja tähelepanu peibutistele. Kui ta valib, võib ta valida valesti.</p>\n<p>Vene Gerbera oli algul just selline odav peibutis. Ukraina sõjaväeluure teatel on sellest nüüdseks tehtud ka suurem relvastatud versioon Gerbera-2, mille lennukaugus on kuni 1200 km ja lõhkepea kuni 25 kg. Peibutist ja ründedrooni ei saa seega alati selgelt eristada. See ei käi ainult Vene droonide kohta: kaitsepolitsei sõnul oli Rõugest leitud droon Ukraina peibutusdroon, mille küljes oli viis kilogrammi lõhkeainet.</p>",
     "src": [
       "gerbera",
       "gerbera2",

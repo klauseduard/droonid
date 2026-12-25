@@ -46,3 +46,9 @@ test('every region with a mark has an Estonian name, and the card has a sentence
   for (const iso of Object.keys(AIRWAR_PLACES)) assert.ok(AIRWAR_TEXT.names[iso], `${iso} has no Estonian name`);
   for (const side of ['ua', 'ru']) assert.doesNotMatch(AIRWAR_TEXT.card[side](0), /\b0 päeval/);
 });
+
+test('distances to the other side\'s land: a few that can be checked on any map, in km', () => {
+  // the wrong ones until 25.12.2026 were Rostov 115, Krasnodar 217, Kaliningrad 683 and Lviv 627
+  const known = { 'RU-ROS': 277, 'RU-KDA': 360, 'RU-KGD': 336, 'RU-BEL': 58, 'UA-46': 530, 'UA-07': 370, 'UA-65': 7 };
+  for (const [iso, km] of Object.entries(known)) assert.ok(Math.abs(AIRWAR_PLACES[iso].km - km) <= 15, `${iso}: ${AIRWAR_PLACES[iso].km}, expected about ${km}`);
+});
