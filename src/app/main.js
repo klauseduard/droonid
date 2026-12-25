@@ -636,7 +636,7 @@ function showNotice() {
 function render() {
   if (!state.run) return;
   mapView.renderFrame(state.t);
-  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Rekonstruktsioon · kell ' + clockText(state.t) + ' (ligikaudu)';
+  $('clock').textContent = state.clock0 == null ? 'Lennu algusest ' + hm(state.t) : 'Rekonstruktsioon · umbes kell ' + clockText(state.t);
   showNotice();
   const scrub = $('scrub');
   if (scrub && document.activeElement !== scrub) scrub.value = Math.round(state.t);
@@ -913,7 +913,8 @@ function showContents() {
 /** Open the place that an entry of the list of additions names; the kinds are listed in src/content/updates.js. */
 function openUpdate(target) {
   const [kind, id] = target.split(':'), part = id.split('/');
-  if (kind === 'mode') topics.openMode(...part);
+  if (kind === 'pane') { go('kaart', 'eesti'); panel.select(id); $('pane-' + id).scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 700); }
+  else if (kind === 'mode') topics.openMode(...part);
   else if (kind === 'incident') { go('kaart', 'eesti'); if (state.incident !== id) selectIncident(id); }
   else if (kind === 'place') { go('kaart', part[0]); mapView.openPlace(part[1]); }
   else if (kind === 'abroad') {
@@ -933,7 +934,7 @@ function openUpdate(target) {
   // the paragraph that the entry speaks of, when it does not stand at the top; after the panel and the stage have settled
   const entry = UPDATES.items.find((x) => x.go === target);
   if (entry && entry.see) setTimeout(() => {
-    const p = [...$('pane-selgitus').querySelectorAll('p, li')].find((x) => x.textContent.includes(entry.see));
+    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(entry.see));
     if (!p) return;
     // on a phone the link first brings the stage into view by a smooth scroll, which this one has to outlast
     p.style.scrollMarginTop = '56px';

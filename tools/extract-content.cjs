@@ -196,7 +196,7 @@ const STYLE_TYPES = [
   ["Lennukaugus on 1000 kuni üle 2000 km, kiirus umbes 140 kuni üle 185 km/h, lõhkepea 50 kuni 120 kg.", "Lennukaugus on mudeliti umbes 900 kuni 3400 km ja lõhkepea kaalub 15 kuni 90 kg. Aeglasemad lendavad umbes 140, kiiremad üle 185 km/h."],
   ["Venemaa Geran-2 ehk Shahed-136. Üks Soomes", "Venemaa Geran-1 ehk Shahed-131 ja Geran-2 ehk Shahed-136. Üks Soomes"],
   ["Kaitseministri sõnul on õhutõrje reaktiivdroonide vastu", "Kaitseminister Martin Heremi sõnul on õhutõrje reaktiivdroonide vastu"],
-  ["Peibutise ja ründedrooni piir on seega hägune, nagu näitas ka Rõugest leitud lõhkeainega peibutusdroon.", "Peibutise ja ründedrooni piir on seega hägune. See ei käi ainult Vene droonide kohta: kaitsepolitsei sõnul oli Rõugest leitud droon Ukraina peibutusdroon, mille küljes oli viis kilo lõhkeainet."],
+  ["Peibutise ja ründedrooni piir on seega hägune, nagu näitas ka Rõugest leitud lõhkeainega peibutusdroon.", "Peibutist ja ründedrooni ei saa seega alati selgelt eristada. See ei käi ainult Vene droonide kohta: kaitsepolitsei sõnul oli Rõugest leitud droon Ukraina peibutusdroon, mille küljes oli viis kilogrammi lõhkeainet."],
   ["Kaitseministri sõnul on püüdurdroonid Eestis olemas", "Kaitseminister Martin Heremi sõnul on püüdurdroonid Eestis olemas"],
   ["Seepärast pidas kaitseminister püüdurdroone", "Seepärast pidas kaitseminister Martin Herem püüdurdroone"],
   ["mida õhutõrje peab eristama ja millega droone tõrjutakse.</p>", "mida õhutõrje peab eristama ja millega droone tõrjutakse. Võrdluseks on lisatud õhupall.</p>"]

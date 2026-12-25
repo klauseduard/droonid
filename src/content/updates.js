@@ -10,7 +10,7 @@
  * colon and its content; a correction begins with «Parandus:».
  * go: 'abroad:<id>' an incident on the map of Europe, 'incident:<id>' one on the map of Estonia, 'place:<map>/<id>' a
  * place on a map, 'mode:<topic>/<mode>[/<item>]' a mode of a topic, 'kaart:<id>' and 'teema:<id>' a view. No go: a plain line.
- * see: words of the panel's text to which the link scrolls, where the news is not at the top of the place that opens.
+ * 'pane:<id>' a tab of the panel. see: words of the panel's text to which the link scrolls, where the news is not at the top of the place that opens.
  */
 export const UPDATES = {
   recent: 'Viimati lisatud',
@@ -19,10 +19,12 @@ export const UPDATES = {
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
     { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett Kh-101', go: 'abroad:c06', first: true },
+    { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },
+    { date: '25.12.2026', t: 'Parandus: piirkondade kaugused joonisel «Kui sageli ja kui kaugel»', go: 'kaart:ukraina', see: 'Kui sageli ja kui kaugel' },
     { date: '25.12.2026', t: 'Euroopa kaart: viis juhtumit Soome lahelt ja Lõuna-Soomest', go: 'abroad:d01' },
     { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:tyybid/juht/ctl-sat', see: 'Venemaa kohal Starlink ei tööta', first: true },
     { date: '23.12.2026', t: 'Soome hävitaja tulistas alla lennuvahendi, mis tuli üle idapiiri', go: 'abroad:c06' },
-    { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:tyybid/mootor', first: true },
+    { date: '23.12.2026', t: 'Drooni mootor: kolb- ja reaktiivmootor', go: 'mode:tyybid/mootor' },
     { date: '23.12.2026', t: 'Õhupall: mille poolest see droonist erineb ja kuidas seda sõjas kasutatakse', go: 'mode:tyybid/klassid/cls-6' },
     { date: '23.12.2026', t: 'Parandus: Euroopa kaardil mitme juhtumi koht, kulg ja droonide päritolu', go: 'kaart:euroopa' },
     { date: '23.12.2026', t: 'Parandus: millal ja kust lendas Krabi droon 11. novembril üle Läti', go: 'incident:i1111' },
