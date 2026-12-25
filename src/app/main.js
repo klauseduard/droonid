@@ -911,8 +911,9 @@ function showContents() {
 // ---------- «Viimati lisatud» ----------
 
 /** Open the place that an entry of the list of additions names; the kinds are listed in src/content/updates.js. */
-function openUpdate(target) {
-  const [kind, id] = target.split(':'), part = id.split('/');
+function openUpdate(address) {
+  // a question of the first view names the words to scroll to in its own address, after «|»
+  const [target, words] = address.split('|'), [kind, id] = target.split(':'), part = id.split('/');
   if (kind === 'pane') { go('kaart', 'eesti'); panel.select(id); $('pane-' + id).scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 700); }
   else if (kind === 'mode') topics.openMode(...part);
   else if (kind === 'incident') { go('kaart', 'eesti'); if (state.incident !== id) selectIncident(id); }
@@ -932,9 +933,9 @@ function openUpdate(target) {
     go(kind, id);
   }
   // the paragraph that the entry speaks of, when it does not stand at the top; after the panel and the stage have settled
-  const entry = UPDATES.items.find((x) => x.go === target);
-  if (entry && entry.see) setTimeout(() => {
-    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(entry.see));
+  const see = words || (UPDATES.items.find((x) => x.go === target) || {}).see;
+  if (see) setTimeout(() => {
+    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(see));
     if (!p) return;
     // on a phone the link first brings the stage into view by a smooth scroll, which this one has to outlast
     p.style.scrollMarginTop = '56px';
