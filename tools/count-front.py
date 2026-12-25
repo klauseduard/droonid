@@ -22,7 +22,7 @@ ONE = re.compile(r'(проводили|провели|здійснив|здій�
 
 def number(low):
     x = [int(v) if v.isdigit() else WORDS[v] for v in NUM.findall(low)]
-    if x: return x[0] + x[1] if len(x) > 1 and x[0] in (20, 30, 40, 50, 60) and x[1] < 10 and re.search(r'(двадцять|тридцять|сорок|десят) \w+ (атак|раз|штурм|бо)', low) else x[0]
+    if x: return x[0] + x[1] if len(x) > 1 and x[0] in (20, 30, 40, 50, 60) and x[1] < 10 and re.search(r'(двадцять|тридцять|сорок|десят) [\w’]+ (атак|раз|штурм|бо)', low) else x[0]
     return 1 if ONE.search(low) else None
 
 

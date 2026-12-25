@@ -54,7 +54,7 @@ export const FRONT_DAYS = {
    "days": 58
   },
   "pokrovsk": {
-   "avg": 21.8,
+   "avg": 22.1,
    "max": 60,
    "days": 59
   },
