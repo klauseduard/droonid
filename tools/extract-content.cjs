@@ -801,6 +801,7 @@ SRC.yleLeid2412 = { s: 'Yle, 24.12.2026', t: 'Yle, 24.12.2026: Poliisi: Pyhäjä
 SRC.ilkka2412 = { s: 'Ilkka-Pohjalainen, 24.12.2026', t: 'Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)', u: 'https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437' };
 // The object of 23.12.2026: very probably a Russian Kh-101 (the government of Finland, 25.12.2026).
 SRC.fiTpUtva2512 = { s: 'Soome valitsus, 25.12.2026', t: 'Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)', u: 'https://valtioneuvosto.fi/-/tp-utva-ssa-esilla-23.12.2026-tapahtunut-alueloukkaus' };
+SRC.yleStubb2512 = { s: 'Yle, 25.12.2026', t: 'Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };

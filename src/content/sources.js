@@ -1389,6 +1389,11 @@ export const SOURCES = {
     "t": "Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)",
     "u": "https://valtioneuvosto.fi/-/tp-utva-ssa-esilla-23.12.2026-tapahtunut-alueloukkaus"
   },
+  "yleStubb2512": {
+    "s": "Yle, 25.12.2026",
+    "t": "Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)",
+    "u": "https://yle.fi/a/74-20263911"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
