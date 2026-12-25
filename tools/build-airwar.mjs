@@ -62,11 +62,14 @@ function inner(geom) {
   const ring = simplify(polys(geom).sort((p, q) => Math.abs(ringArea(q[0])) - Math.abs(ringArea(p[0])))[0][0], 0.02);
   let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
   for (const [x, y] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  // the oblasts of Leningrad and Karelia include parts of Ladoga and Onega, and a mark should not stand in a lake
+  const lakes = geo.region.lakes.features.filter((f) => /Ladoga|Onega/.test(f.properties.name)).flatMap((f) => polys(f.geometry));
+  const wet = (p) => lakes.some((l) => inRing(p[0], p[1], l[0])), shore = lakes.flatMap((l) => l[0]);
   let best = null, bestD = -1;
   for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
     const p = [x0 + ((x1 - x0) * i) / 40, y0 + ((y1 - y0) * j) / 40];
-    if (!inRing(p[0], p[1], ring)) continue;
-    let d = Infinity; for (const q of ring) d = Math.min(d, km(p, q));
+    if (!inRing(p[0], p[1], ring) || wet(p)) continue;
+    let d = Infinity; for (const q of ring) d = Math.min(d, km(p, q)); for (const q of shore) d = Math.min(d, km(p, q));
     if (d > bestD) { bestD = d; best = p; }
   }
   return best.map((v) => round(v, 2));
@@ -78,7 +81,8 @@ const FIXED = {
   'UA-23': [35.14, 47.84],   // Zaporizhzhia oblast: Zaporizhzhia city
   'UA-65': [32.62, 46.64],   // Kherson oblast: Kherson city
   'UA-32': [30.52, 50.45],   // Kyiv city and Kyiv oblast as one mark
-  'RU-MOW': [37.62, 55.75]   // Moscow city and Moscow oblast as one mark
+  'RU-MOW': [37.62, 55.75],  // Moscow city and Moscow oblast as one mark
+  'RU-LEN': [30.35, 59.2]    // Leningrad oblast: south of St Petersburg; its farthest point from the edge lies in Lake Ladoga
 };
 // Where a mark would cover a place diamond of the same map (Kyiv, Kherson and two nuclear plants), the mark is drawn at
 // a town of its region about 25 px away at zoom 4, because a click on the diamond opens the place and would leave the

@@ -26,10 +26,10 @@ export const GULF_PLACES = [
   { id: 'morozov', kind: 'target', p: [31.0, 59.98], icon: 'target', title: 'Morozovi tehas', label: 'Morozovi tehas',
     html: '<p>Lõhkeaineid ja raketikütust tootev tehas Neeva lähtel. Ukraina kindralstaabi teatel sai 9. novembril 2026 kahjustada kolm tootmistsehhi. Ukrajinska Pravda kirjutas, et tehast tabati uuesti 1. detsembril ja satelliidipiltide analüüsi järgi peatas tehas töö. ERR vahendas neid andmeid 2. ja 8. detsembril. Ukraina kindralstaap teatas 17. detsembril, et tehas peatas töö neljaks kuuks. Sõltumatut kinnitust sellele ei leitud.</p>',
     src: ['milMorozov', 'errSoda1743', 'errSoda1749', 'gs43222'] },
-  { id: 'naro', kind: 'target', p: [26.98, 60.0], icon: 'hit', title: 'Suursaare lähedal, 11. november 2026', label: 'Suursaar',
+  { id: 'naro', kind: 'target', p: [26.98, 60.0], icon: 'hit-ua', title: 'Suursaare lähedal, 11. november 2026', label: 'Naro-Fominsk',
     html: '<p>Ust-Lugale tehtud rünnaku ajal ründas Ukraina julgeolekuteenistus Soome lahel Vene raketikorvetti Naro-Fominsk. Kolonel Aron Kalmuse sõnul sai laev mitu tabamust, pardal oli hukkunuid ja vigastatuid ning korvett ei suutnud omal jõul edasi liikuda. Soome kaitsevägi kinnitas rünnakut.</p><p>Samal ööl viibis Soome õhuruumis umbes viis minutit droon; Soome uurib juhtumit kui võimalikku õhuruumi rikkumist.</p>',
     src: ['errKalmus', 'yle1211', 'yle1111'] },
-  { id: 'sparta', kind: 'target', p: [26.36, 60.0], icon: 'hit', title: 'Vaindloost põhja pool, 21. november 2026', label: 'Sparta II',
+  { id: 'sparta', kind: 'target', p: [26.36, 60.0], icon: 'hit-ua', title: 'Vaindloost põhja pool, 21. november 2026', label: 'Sparta II', side: 'right',
     html: '<p>Vene kaubalaev Sparta II sai droonirünnakus kahjustada ja süttis. Politsei- ja piirivalveameti teatel oli laev plahvatuste ajal Eesti majandusvööndis rahvusvahelisel laevateel, Vaindloo saarest 11 meremiili põhja pool. Seejärel triivis laev Soome vetesse.</p><p>Ukraina president kinnitas 24. novembril, et rünnaku korraldas Ukraina.</p>',
     src: ['errSparta', 'kiSparta'] },
   // --- Finland ---

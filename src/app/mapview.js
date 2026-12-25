@@ -22,6 +22,7 @@ import portrait from '../content/img/putin.jpg';
 import { NOV11_PATH } from '../sim/scenarios.js';
 
 const maplibregl = globalThis.maplibregl;
+const LIMIT_Z = 4.5;    // the edge of Estonia's airspace shows from here, so that a phone's first view has it
 const DETAIL_Z = 5.3;   // from this zoom on the 1:10m data replaces the 1:50m data
 
 /** Cameras are given as the area that must be visible, [west, south, east, north], and a pitch. */
@@ -30,7 +31,8 @@ export const CAMERAS = {
   laanemeri: { box: [19.5, 53.2, 31, 61.6], pitch: 0 },
   mustmeri: { box: [22.5, 40.2, 38, 49], pitch: 0 },
   laht: { box: [23.3, 58.6, 32.6, 61.7], pitch: 0 },
-  regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 30 },
+  // straight from above, so that distances compare and the scale line holds; the reader can still tilt the map (25.12.2026)
+  regioon: { box: [19.5, 50.2, 38, 61.6], pitch: 0 },
   // Ukraine and Russia to the Urals; the reader can pan east to western Siberia, where the farthest arrow ends
   ukraina: { box: [22.0, 43.6, 60.0, 59.5], pitch: 0 },
   eesti: { box: [21.5, 57.35, 29.3, 59.95], pitch: 0 }
@@ -116,6 +118,8 @@ function staticData(geo) {
   // places of the Ukraine view carry uav: true and are shown only there
   const places = [...PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: false, uav: pl.view === 'ukraina' })), ...GULF_PLACES.map((pl) => point(pl.p, { icon: pl.icon, id: pl.id, gulf: true, uav: false }))];
   return {
+    'world-countries': geo.world.countries,
+    'world-lines': fc([feat({ type: 'MultiLineString', coordinates: geo.world.lines })]),
     'region-countries': geo.region.countries,
     'region-lakes': geo.region.lakes,
     'region-lines': fc([feat({ type: 'MultiLineString', coordinates: geo.region.lines })]),
@@ -163,9 +167,12 @@ function buildStyle(c, data) {
     sources,
     layers: [
       { id: 'water', type: 'background', paint: { 'background-color': c.water } },
+      { id: 'world-land', type: 'fill', source: 'world-countries', paint: { 'fill-color': ['match', ['get', 'a2'], 'RU', c.landRU, c.land], 'fill-antialias': false } },
+      { id: 'world-lines', type: 'line', source: 'world-lines', paint: { 'line-color': c.border, 'line-width': 0.6 } },
       { id: 'region-land', type: 'fill', source: 'region-countries', paint: { 'fill-color': ['match', ['get', 'a2'], 'EE', c.landEE, 'RU', c.landRU, 'UA', c.landUA, c.land], 'fill-antialias': false } },
-      { id: 'region-lakes', type: 'fill', source: 'region-lakes', maxzoom: DETAIL_Z, paint: { 'fill-color': c.water } },
-      { id: 'region-lines', type: 'line', source: 'region-lines', maxzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.8 } },
+      // these two stay at every zoom: the detailed data covers only the Baltic area, where it is drawn over them
+      { id: 'region-lakes', type: 'fill', source: 'region-lakes', paint: { 'fill-color': c.water } },
+      { id: 'region-lines', type: 'line', source: 'region-lines', paint: { 'line-color': c.border, 'line-width': 0.8 } },
       // the Ukraine view: the occupied area filled (VIINA, by populated places), Crimea and the four claimed oblasts as
       // outlines, the oblasts also hatched (their borders, not the front). A territorial status, so a neutral grey of low
       // strength; amber stays for Russia's military activity, such as the attack arrows drawn over it.
@@ -182,8 +189,8 @@ function buildStyle(c, data) {
       { id: 'county-lines', type: 'line', source: 'counties', minzoom: 6.2, paint: { 'line-color': c.faint, 'line-width': 0.7 } },
       { id: 'detail-lines', type: 'line', source: 'detail-lines', minzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 0.9 } },
       { id: 'border-lv', type: 'line', source: 'border-lv', minzoom: DETAIL_Z, paint: { 'line-color': c.border, 'line-width': 1.1 } },
-      { id: 'limit', type: 'line', source: 'limit', minzoom: DETAIL_Z, paint: { 'line-color': c.teal, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
-      { id: 'border-ru', type: 'line', source: 'border-ru', minzoom: DETAIL_Z, paint: { 'line-color': c.ink, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
+      { id: 'limit', type: 'line', source: 'limit', minzoom: LIMIT_Z, paint: { 'line-color': c.teal, 'line-width': 1.2, 'line-dasharray': [4, 3] } },
+      { id: 'border-ru', type: 'line', source: 'border-ru', minzoom: LIMIT_Z, paint: { 'line-color': c.ink, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
       { id: 'bands', type: 'fill', source: 'bands', paint: { 'fill-color': c.violet, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.17, 6.4, 0.07] } },
       // as the bands: no outline. They show only on the two widest maps, so they need no fading by zoom, and they are a
       // little stronger than the bands, so that they still read over the amber occupied area
@@ -327,6 +334,11 @@ export function createMapView(container, geo, handlers = {}) {
     if (cam && Number.isFinite(cam.zoom)) minScale = scaleOf(cam.zoom - ZOOM_OUT_MARGIN, cam.center.lat);
   }
   limitZoom();
+  // a scale line, on the maps that are seen straight from above: on a tilted map one line cannot hold for the whole frame
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: 'metric' }), 'bottom-left');
+  const scaleEl = map.getContainer().querySelector('.maplibregl-ctrl-scale');
+  const syncScale = () => { if (scaleEl) scaleEl.style.visibility = map.getPitch() > 1 ? 'hidden' : 'visible'; };
+  map.on('pitch', syncScale); map.on('load', syncScale);
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
   map.on('styleimagemissing', (e) => {
     const c = icons[e.id] || patterns[e.id];
@@ -334,7 +346,7 @@ export function createMapView(container, geo, handlers = {}) {
   });
 
   // ---------- labels ----------
-  const gulfLabels = GULF_PLACES.filter((pl) => pl.label).map((pl) => ({ text: pl.label, p: pl.p, cls: pl.icon === 'target' ? 'target' : 'note', z0: 0, z1: 20, anchor: 'left', only: 'laht' }));
+  const gulfLabels = GULF_PLACES.filter((pl) => pl.label).map((pl) => ({ text: pl.label, p: pl.p, cls: pl.icon === 'target' ? 'target' : 'note', z0: 0, z1: 20, anchor: pl.side || 'left', only: 'laht' }));
   const labels = [...labelList(), ...gulfLabels].map((l) => {
     const el = document.createElement('div');
     el.className = 'lbl ' + l.cls; el.textContent = l.text;
@@ -402,7 +414,8 @@ export function createMapView(container, geo, handlers = {}) {
     // names the attacker and no country is painted in the other side's colour
     if (map.getLayer('region-land')) {
       const n = showAirwar;
-      map.setPaintProperty('region-land', 'fill-color', ['match', ['get', 'a2'], 'EE', colors.landEE, 'RU', n ? colors.land : colors.landRU, 'UA', n ? colors.land : colors.landUA, colors.land]);
+      const by = ['match', ['get', 'a2'], 'EE', colors.landEE, 'RU', n ? colors.land : colors.landRU, 'UA', n ? colors.land : colors.landUA, colors.land];
+      for (const id of ['world-land', 'region-land', 'detail-land']) map.setPaintProperty(id, 'fill-color', by);
     }
     if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine));
     if (map.getLayer('county-alert')) {

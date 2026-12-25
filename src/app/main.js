@@ -42,7 +42,7 @@ import { initTerms } from './glossary.js';
 import { GLOSSARY } from '../content/glossary.js';
 import { onThemeChange } from './theme.js';
 import { initLightbox } from './photos.js';
-import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, HITS } from '../content/airwar.js';
+import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
 import { AS_OF } from '../content/share.js';
 
@@ -472,7 +472,7 @@ function drawCalendar() {
       const shape = e.mark === 'wreck' ? `<path d="M${x - 4} ${my - 4}l8 8M${x + 4} ${my - 4}l-8 8" stroke="var(--violet)" stroke-width="2.2"/>`
         : e.mark === 'seen' ? `<circle cx="${x}" cy="${my}" r="3.6" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.8"/>`
           : e.mark === 'ru' ? `<rect x="${x - 4}" y="${my - 4}" width="8" height="8" fill="var(--amber)"/>`
-            : `<path d="M${x} ${my - 6}v12M${x - 6} ${my}h12M${x - 4.2} ${my - 4.2}l8.4 8.4M${x + 4.2} ${my - 4.2}l-8.4 8.4" stroke="var(--amber)" stroke-width="1.7"/>`;
+            : `<path d="M${x} ${my - 6}v12M${x - 6} ${my}h12M${x - 4.2} ${my - 4.2}l8.4 8.4M${x + 4.2} ${my - 4.2}l-8.4 8.4" stroke="var(--violet)" stroke-width="1.7"/>`;
       h += `<g class="gev" data-i="${i}" tabindex="0" role="button" aria-label="${day} ${e.name}"><polyline points="${x},${my + 6} ${x},${my + 8} ${gx[i]},${y - 11}" fill="none" stroke="var(--muted)" stroke-width="1"/>${shape}`
         + `<text x="${gx[i]}" y="${y}" text-anchor="middle">${day}</text>${narrow ? '' : `<text class="nm" x="${gx[i]}" y="${y + 12}" text-anchor="middle">${e.name.split(' ja ')[0]}</text>`}`
         + `<rect class="hit" x="${gx[i] - gw / 2}" y="${y - 12}" width="${gw}" height="${narrow ? 18 : 28}" fill="transparent"/><circle class="hit" cx="${x}" cy="${my}" r="9" fill="transparent"/></g>`;
@@ -1033,19 +1033,28 @@ function buildLegend() {
     ruDrone: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--amber)" opacity=".35"/></svg>',
     ruMissile: '<svg viewBox="0 0 24 24"><path d="M1 11h15V7.5l7 4.5l-7 4.5V13H1z" fill="var(--amber)" opacity=".55"/></svg>',
     uaStrike: '<svg viewBox="0 0 24 24"><path d="M1 8h13V4l9 8l-9 8v-4H1z" fill="var(--violet)" opacity=".38"/></svg>',
+    'border-ru': '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/></svg>',
     limit: '<svg viewBox="0 0 24 24"><path d="M1 12h22" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="5 3"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--alert)" fill-opacity=".3" stroke="var(--alert)" stroke-width="1.2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--alert)" stroke-width="1.2" opacity=".6"/></svg>',
     uaOccupied: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--ink)" fill-opacity=".2" stroke="var(--ink)" stroke-opacity=".75" stroke-width="1.2"/></svg>',
     uaCrimea: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>',
     awUa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--amber)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
     awRu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="var(--violet)" fill-opacity=".82" stroke="var(--paper)"/></svg>',
-    awSize: '<svg viewBox="0 0 24 24"><circle cx="3" cy="16" r="1.6" fill="var(--muted)"/><circle cx="7.5" cy="15" r="2.6" fill="var(--muted)"/><circle cx="13" cy="14" r="3.6" fill="var(--muted)"/><circle cx="19.5" cy="12.5" r="4.4" fill="var(--muted)"/></svg>',
     awZero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="var(--muted)" stroke-width="1.4"/></svg>',
     uaClaimed: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="var(--plate)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M3 14l10-10M7 20l14-14M15 20l6-6" stroke="var(--muted)" stroke-width="1.3"/></svg>'
   };
   for (const [key, text, where] of LEGEND) {
     if (!where.split(' ').includes(mode)) continue;
     const li = document.createElement('li');
+    if (key === 'awSize') {
+      // the four circles at the size that they have when the map opens (zoom 4 of the layer «airwar»), each over its range
+      li.className = 'aw-size';
+      const head = document.createElement('span'); head.textContent = text;
+      const row = document.createElement('div'); row.className = 'aw-size-row';
+      row.innerHTML = CLASS_DAYS.map(([a, b], i) => { const rad = [4.3, 6.7, 9.3, 12][i]; return `<span><svg viewBox="-13 -13 26 26" width="26" height="26" aria-hidden="true"><circle r="${rad}" fill="var(--muted)"/></svg>${a}–${b}</span>`; }).join('');
+      li.append(head, row); ul.appendChild(li);
+      continue;
+    }
     if (swatch[key]) li.innerHTML = swatch[key];
     else {
       const c = document.createElement('canvas'); c.width = c.height = 48;

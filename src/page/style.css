@@ -290,6 +290,10 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .info-fig figcaption{font:9.5px/1.25 var(--font-mono);color:var(--muted);margin-top:3px}
 .maplibregl-canvas{outline:none}
 .maplibregl-canvas-container.maplibregl-interactive{cursor:grab}
+.aw-size{display:block!important}
+.aw-size-row{display:flex;gap:12px;margin:4px 0 2px;font:11px var(--font-mono);color:var(--muted)}
+.aw-size-row>span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.maplibregl-ctrl-scale{background:color-mix(in srgb,var(--plate) 80%,transparent);border-color:var(--muted);color:var(--ink);font:11px var(--font-mono)}
 .maplibregl-ctrl-group{background:var(--plate);border:1px solid var(--line);box-shadow:none}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
 .maplibregl-ctrl button .maplibregl-ctrl-icon{filter:none}
