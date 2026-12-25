@@ -227,3 +227,10 @@ test('a card on the map of Europe that leads on names an incident and a shootdow
   const { SHOOTDOWNS } = await import('../src/content/defence.js');
   for (const [id, x] of Object.entries(ABROAD_MORE)) { assert.ok(ABROAD.some((a) => a.id === id), id); assert.ok(SHOOTDOWNS.some((s) => x.go === 'mode:torje/alla/' + s.id), x.go); assert.ok(x.t); }
 });
+
+test('the accusations stand in the order of their dates, and each has a source', async () => {
+  const { CLAIMS } = await import('../src/content/claims.js');
+  const { SOURCES } = await import('../src/content/sources.js');
+  for (let i = 1; i < CLAIMS.length; i++) assert.ok(CLAIMS[i - 1].date <= CLAIMS[i].date, CLAIMS[i].id);
+  for (const c of CLAIMS) for (const k of c.src || []) assert.ok(SOURCES[k], c.id + ' ' + k);
+});

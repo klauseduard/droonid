@@ -332,7 +332,8 @@ export function createTopics(stage, track, panel, handlers) {
         : c.actor === 'ee' ? `<path d="M${x} ${y - r - 2}L${x + r + 2} ${y}L${x} ${y + r + 2}L${x - r - 2} ${y}z" class="m ee"/>`
           : `<circle cx="${x}" cy="${y}" r="${r}" class="m ua"/>`;
       h += `<g class="ev${on ? ' sel' : ''}" data-claim="${c.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${c.when}, ${ACTOR[c.actor]}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/>${shape}`
-        + `<text class="when" x="${x + 11}" y="${y - 9}">${c.when.replace(/ kell .*|, .*| ja .*/, '')}</text>`
+        // a date at the right edge stands above its mark, where it still fits into the drawing
+        + `<text class="when" x="${x > x1 - 40 ? x : x + 11}" y="${x > x1 - 40 ? y - 17 : y - 9}"${x > x1 - 40 ? ' text-anchor="middle"' : ''}>${c.when.replace(/ kell .*|, .*| ja .*/, '')}</text>`
         + `${on ? `<circle cx="${x}" cy="${y}" r="${r + 5}" class="ring"/>` : ''}</g>`;
     }
     setHtml(stage, `<div class="topic-scroll claims-stage"><p class="stage-hint">${TOPIC_TEXT.claimsStage}</p><div class="fig-scroll">${h}</svg></div></div>`);

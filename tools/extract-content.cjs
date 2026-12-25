@@ -274,6 +274,10 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.splice(claims.findIndex((c) => c.id === 'v11') + 1, 0, { id: 'v11b', when: '22.05', date: '2026-05-22', actor: 'ee',
     text: 'Põhjamaade ja Balti riikide kaheksa välisministrit lükkavad ühisavalduses tagasi Venemaa ja Valgevene väited õhuruumi kohta ning mõistavad hukka Venemaa ähvardused Läti ja teiste piirkonna riikide vastu.',
     src: ['reutersNB8', 'wBalt'] });
+  // the supposition of 23.12.2026 that a missile over Lake Ladoga came from Estonia (the author's wish, 25.12.2026)
+  claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
+    text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
+    src: ['mkLadoga', 'drozdenko2312'] });
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
   if (!v09 || !v09.text.includes('Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri')) throw new Error('claim v09 has changed; check the distance comment');
@@ -310,7 +314,7 @@ export const CLAIM_CHECK = ${restyle(js(check))};
 
 export const CLAIM_CAUTION = ${restyle(js(caution))};
 
-export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'emorJuuni26', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt'];
+export const CLAIM_SRC = ['reb', 'meduzaProp', 'vm2703', 'rtviZakharova', 'errAbi', 'vmBalt', 'errUA', 'errNoot', 'errNoot2', 'reutersNB8', 'errVene', 'errRK', 'emorJuuni26', 'errEmor', 'errTarien', 'kas', 'kv0412', 'steno2511', 'err1202', 'wBalt', 'mkLadoga', 'drozdenko2312'];
 `);
 }
 
