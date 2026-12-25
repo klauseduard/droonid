@@ -312,7 +312,7 @@ export const ABROAD = [
     "when": "29.03.2026",
     "date": "2026-03-29",
     "country": "FI",
-    "place": "Kouvola ümbrus",
+    "place": "Kouvola ja Luumäki",
     "p": [
       26.7,
       60.87
@@ -1199,6 +1199,95 @@ export const ABROAD = [
     "src": [
       "svtOresund",
       "tv4Oresund"
+    ]
+  },
+  {
+    "id": "d01",
+    "when": "21.11.2026",
+    "date": "2026-11-21",
+    "country": "EE",
+    "place": "Soome laht, Eesti majandusvöönd",
+    "p": [
+      26.36,
+      60
+    ],
+    "kind": "ship",
+    "origin": "ua",
+    "result": "hit",
+    "text": "Vene kaubalaev Sparta II sai droonirünnakus kahjustada ja süttis. Venemaa ametnike sõnul ründas laeva kaks drooni. Kui laeval toimusid plahvatused, oli see Vaindloo saarest 11 meremiili põhja pool. Seejärel triivis laev Soome vetesse. Ukraina president kinnitas 24. novembril, et rünnaku korraldas Ukraina.",
+    "src": [
+      "errSparta",
+      "kiSparta"
+    ]
+  },
+  {
+    "id": "d02",
+    "when": "31.03.2026",
+    "date": "2026-03-31",
+    "country": "FI",
+    "place": "Parikkala",
+    "p": [
+      29.5,
+      61.55
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Ukraina droon kukkus alla. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud drooni sihtkoht Soomes. Droon kaldus kursilt kõrvale ja sellele aitasid kaasa satelliitnavigatsiooni segamine ja ilm.",
+    "src": [
+      "mtvKRP"
+    ]
+  },
+  {
+    "id": "d03",
+    "when": "11.04.2026",
+    "date": "2026-04-11",
+    "country": "FI",
+    "place": "Iitti",
+    "p": [
+      26.34,
+      60.89
+    ],
+    "origin": "ua",
+    "result": "crash",
+    "text": "Ukraina droon kukkus alla. See oli viimane neljast Ukraina droonist, mis 2026. aasta kevadel Soomes alla kukkusid. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud droonide sihtkoht Soomes. Droonid kaldusid kursilt kõrvale ja sellele aitasid kaasa satelliitnavigatsiooni segamine ja ilm.",
+    "src": [
+      "mtvKRP"
+    ]
+  },
+  {
+    "id": "d04",
+    "when": "03.05.2026",
+    "date": "2026-05-03",
+    "country": "FI",
+    "place": "Virolahti",
+    "p": [
+      27.7,
+      60.56
+    ],
+    "origin": "unk",
+    "result": "pass",
+    "what": "lendasid läbi",
+    "text": "Soome õhuvägi märkas varahommikul Virolahti kohal piiri lähedal droone. Soome kaitseväe teatel lendasid need mõnda aega piiriga rööbiti ja lahkusid Soome õhuruumist ida suunas. Alla neid ei tulistatud, sest kaitseväe sõnul olid droonid Venemaa piirile liiga lähedal.",
+    "src": [
+      "yleFDF0405"
+    ]
+  },
+  {
+    "id": "d05",
+    "when": "11.11.2026",
+    "date": "2026-11-11",
+    "country": "FI",
+    "place": "Soome lahe idaosa",
+    "p": [
+      27.45,
+      60.2
+    ],
+    "origin": "unk",
+    "result": "pass",
+    "what": "võimalik õhuruumi rikkumine",
+    "text": "Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.",
+    "src": [
+      "yle1111"
     ]
   },
   {

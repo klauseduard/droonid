@@ -59,6 +59,6 @@ with the period stated.
 | GNSS interference and Kaliningrad | Ukraina ja Venemaa: Kaliningrad's card | ICAO, ITU Radio Regulations Board, Lithuanian RRT | 90 | 2026-12-13 | |
 | Drone types and models | Teemad › Droonitüübid | manufacturers, analysts, media; photo licences | 90 | 2026-12-06 | |
 | Navigation, jamming, the example flights | Teemad › Lennu kulg, Drooni sees; Lennud | Defence Forces' article, minister's post | on change | 2026-12-06 | The model's rules and assumptions; tab Eeldused. |
-| Border zone | Kaardid › Piiriala | invented terrain; minister's post for the gun rule | on change | 2026-12-13 | |
+| Border zone | Teemad › Radar ja kahur | invented terrain; minister's post for the gun rule | on change | 2026-12-13 | |
 | Link preview | share/, src/content/share.js | the page itself | on change | 2026-12-06 | Change the image's file name when the image changes. |
 <!-- /upkeep-table -->

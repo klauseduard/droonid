@@ -51,7 +51,7 @@ export const GULF_GROUPS = {
 };
 
 /** The shootdown of 23 December 2026 lies north of this map; a button opens the map of Europe, where it is marked. */
-export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult. Pyhäjärvi jääb siinsest kaardist põhja poole, seepärast on juhtum märgitud Euroopa kaardile.</p>'
+export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult. Pyhäjärvi jääb siinsest kaardist põhja poole. Juhtum on märgitud Euroopa kaardile.</p>'
   + '<p class="ui"><button type="button" class="btn" data-map="euroopa">Ava Euroopa kaart</button></p>';
 
 /** Finland's position, and the claims about it that the sources do not support. */
@@ -86,3 +86,15 @@ export const GULF_COUNT = `<h3>Kui palju droone</h3>
 <p>Kaitseminister Martin Herem kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu kohta andmeid ei leitud. Yle andmetel väitis Leningradi oblasti kuberner Drozdenko, et 2026. aasta algusest on oblasti kohal alla tulistatud 1761 drooni. Ta nimetas ka üksikute ööde arve, näiteks 150 drooni ööl vastu 11. novembrit. Mitu drooni sihtmärki tabas, seda ta ei öelnud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister Hanno Pevkur hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
 export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'err1202', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512'];
+
+/** The timeline under the map «Soome laht»: what the map shows beside the incidents in Estonia. place: a mark of
+ *  GULF_PLACES; abroad: an incident of the map of Europe. Two drones of one day share a mark. */
+export const GULF_EVENTS = [
+  { date: '2026-03-29', mark: 'wreck', name: 'Kouvola ja Luumäki', place: 'fi-kouvola' },
+  { date: '2026-03-31', mark: 'wreck', name: 'Parikkala', place: 'fi-parikkala' },
+  { date: '2026-04-11', mark: 'wreck', name: 'Iitti', place: 'fi-iitti' },
+  { date: '2026-05-03', mark: 'seen', name: 'Virolahti', place: 'fi-virolahti' },
+  { date: '2026-09-01', mark: 'ru', name: 'Pellinki', abroad: 'a31' },
+  { date: '2026-11-11', mark: 'hit', name: 'Naro-Fominsk', place: 'naro' },
+  { date: '2026-11-21', mark: 'hit', name: 'Sparta II', place: 'sparta' }
+];

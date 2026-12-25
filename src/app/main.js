@@ -18,7 +18,7 @@ import { INCIDENTS } from '../content/incidents.js';
 import { ABROAD, COUNTRY_NAME } from '../content/abroad.js';
 import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
-import { GULF_COUNT, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
+import { GULF_COUNT, GULF_EVENTS, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
 import { UPDATES } from '../content/updates.js';
 import { createTopics, topicSourceKeys } from './topics.js';
@@ -30,7 +30,7 @@ import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
 import { GULF_FINLAND, GULF_FINLAND_SRC, GULF_GROUPS, GULF_NORTH } from '../content/gulf.js';
 import { SOURCES, sourceShort } from '../content/sources.js';
-import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, RESULT_NAME, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, RUN_ALT, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
+import { ABROAD_RANGE_TEXT, MONTH_ABBR, MONTH_FROM, MONTH_NAME, MONTH_UNTIL, LEGEND, NOTICE, ORIGIN_NAME, resultName, SCENARIOS, SCROLL_HINT, UA_KEY, originName, TIMELINE_MARKS, RUN_ALT, VIEWS, LANDING, CONTENTS, bridge, eventText, hm } from '../content/text.js';
 import { CAMERAS, createMapView } from './mapview.js';
 import { EXAGGERATION } from './border.js';
 import { createBorderView } from './borderview.js';
@@ -123,7 +123,7 @@ function showCommentary() {
   if (state.view === 'teema') { topics.commentary(); return; }
   if (state.view === 'piiriala') {
     const v = VIEWS.piiriala;
-    panel.show({ eyebrow: 'Piiriala · väljamõeldud maastik', title: v.title, html: v.html + v.after, src: v.src });
+    panel.show({ eyebrow: 'Radar ja kahur · väljamõeldud piiriala', title: v.title, html: v.html + v.after, src: v.src });
     return;
   }
   if (state.view === 'euroopa') { showAbroad(false); return; }
@@ -193,7 +193,7 @@ function showAbroad(keepScroll) {
   const srcOf = (m) => m.src.map((k) => (SOURCES[k].u ? `<a href="${SOURCES[k].u}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
   const m = ABROAD.find((x) => x.id === a.selected);
   // the chosen incident opens in the card over the map, so that the list here keeps its place
-  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${RESULT_NAME[m.result]}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
+  if (m) float.show({ eyebrow: `${COUNTRY_NAME[m.country]} · ${m.when}`, title: m.place, html: `<p>${esc(m.text)}</p><p class="src">${originName(m)} · ${resultName(m)}</p><p class="src">Allikad: ${srcOf(m)}</p>` });
   else float.hide();
   // the list shows what the map shows: the chosen origins, the area of the area buttons, and the period of the strip
   const box = a.area && a.area !== 'euroopa' && CAMERAS[a.area] ? CAMERAS[a.area].box : null;
@@ -205,7 +205,7 @@ function showAbroad(keepScroll) {
     const rows = ABROAD.filter((x) => x.country === c && a.show[x.origin] && inArea(x) && inPeriod(x));
     if (!rows.length) continue;
     list += `<details${m && m.country === c ? ' open' : ''}><summary>${COUNTRY_NAME[c]} <span>${rows.length} ${rows.length === 1 ? 'kirje' : 'kirjet'}</span></summary><ul>`;
-    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${originName(r)}, ${RESULT_NAME[r.result]}</span></button></li>`;
+    for (const r of rows) list += `<li><button type="button" data-abroad="${r.id}" aria-pressed="${r.id === a.selected}"><span>${esc(r.when)}</span><span><b>${esc(r.place)}:</b> ${originName(r)}, ${resultName(r)}</span></button></li>`;
     list += '</ul></details>';
   }
   panel.show({ eyebrow: MENU_BG + ' · Euroopa 2022–2026', title: v.title, html: bridge('euroopa') + v.html + list + '</div>' + v.after, src: v.src, keepScroll });
@@ -273,14 +273,24 @@ function setAbroadRange(ma, mb, final) {
   if (final) { mapView.setAbroad({ period: { from, to }, selected: a.selected }); showAbroad(true); }
 }
 
+/** The key under the timeline of Europe: the marks of the timeline in the words of the map's key. */
+function timelineKey() {
+  const word = (icon) => LEGEND.find((x) => x[0] === icon && x[2].includes('euroopa'))[1];
+  const item = (svg, icon) => `<li><svg viewBox="-9 -9 18 18" aria-hidden="true">${svg}</svg>${word(icon)}</li>`;
+  return '<ul class="tl-key">' + item('<circle r="4.4" fill="var(--violet)"/>', 'ab-ua') + item('<rect x="-4.2" y="-4.2" width="8.4" height="8.4" fill="var(--amber)"/>', 'ab-ru')
+    + item('<circle r="3.8" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>', 'ab-unk')
+    + item('<path d="M0 -5L4.4 4H-4.4Z" fill="var(--amber)"/>', 'abk-missile-ru') + item('<path d="M-5.4 -2H5.4L2.6 3.6H-2.6Z" fill="none" stroke="var(--muted)" stroke-width="1.5"/>', 'abk-ship-unk')
+    + item('<circle r="6.6" fill="none" stroke="var(--teal)" stroke-width="1.9"/>', 'ab-ua-shot') + '</ul>';
+}
+
 /** The chosen period on one axis; every incident is a mark in the shape and colour that it has on the map. Below the
  *  axis, the strip with two handles chooses the period; with a mouse, a drag across the axis does the same. */
 function drawAbroadTimeline() {
   const a = state.abroad, [ma, mb] = a.range || [0, SPAN_MONTHS], span = mb - ma;
   const W = 1000, x0 = 16, x1 = 984, from = monthIso(ma), to = monthIso(mb);
   const X = (iso) => x0 + (x1 - x0) * (monthOf(iso) - ma) / span;
-  // the tallest stack in 2026 has eight marks; the axis sits low enough for it
-  const AXIS = 96;
+  // the axis sits low enough for the tallest stack of 2026; a mark that was shot down has a ring, so the rows keep apart
+  const AXIS = 128, ROW = 12.5;
   let h = `<svg class="tl-detail" viewBox="0 0 ${W} ${AXIS + 22}" role="group" aria-label="Juhtumid teistes riikides ajajoonel, ${periodText(ma, mb)}"><rect class="brush" x="0" y="0" width="0" height="${AXIS}" hidden/><line class="axis" x1="${x0}" y1="${AXIS}" x2="${x1}" y2="${AXIS}"/>`;
   if (span <= 24) {
     // months; with more than 14 of them every third is named; January and the first month carry the year
@@ -303,10 +313,10 @@ function drawAbroadTimeline() {
   for (const m of [...ABROAD].sort((p, q) => (p.date < q.date ? -1 : 1))) {
     if (!a.show[m.origin] || m.date < from || m.date >= to) continue;
     const x = X(m.date);
-    let row = rows.findIndex((last) => x - last >= 11);
+    let row = rows.findIndex((last) => x - last >= 13);
     if (row < 0) { row = rows.length; rows.push(0); }
     rows[row] = x;
-    const y = AXIS - 10 - row * 10, sel = m.id === a.selected, r = sel ? 5 : 4;
+    const y = AXIS - 11 - row * ROW, sel = m.id === a.selected, r = sel ? 5 : 4;
     // a missile is a triangle and a ship a boat, in the colour of its origin; a drone keeps the shape of the map
     const paint = m.origin === 'ua' ? 'fill="var(--violet)"' : m.origin === 'ru' ? 'fill="var(--amber)"' : 'fill="var(--paper)" stroke="var(--muted)" stroke-width="1.4"';
     const shape = m.kind === 'missile' ? `<path d="M${x} ${y - r - 1}L${x + r} ${y + r}H${x - r}Z" ${paint}/>`
@@ -315,7 +325,7 @@ function drawAbroadTimeline() {
           : m.origin === 'ru' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="var(--amber)"/>`
             : `<circle cx="${x}" cy="${y}" r="${r - 0.8}" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2.4 2"/>`;
     h += `<g class="ev${sel ? ' sel' : ''}" data-id="${m.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${m.when} ${COUNTRY_NAME[m.country]}, ${m.place}">`
-      + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${sel ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" fill="none" stroke="var(--ink)" stroke-width="2"/>` : ''}</g>`;
+      + `<circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${shape}${m.result === 'shot' ? `<circle cx="${x}" cy="${y}" r="${r + 2.4}" fill="none" stroke="var(--teal)" stroke-width="1.7"/>` : ''}${sel ? `<circle cx="${x}" cy="${y}" r="${r + (m.result === 'shot' ? 4.6 : 3.4)}" fill="none" stroke="var(--ink)" stroke-width="2"/>` : ''}</g>`;
   }
   // the axis is redrawn on every change; the strip below it is made once, so that a handle keeps its drag
   let detail = $('track').querySelector('svg.tl-detail');
@@ -331,7 +341,10 @@ function drawAbroadTimeline() {
     detail = null;
   }
   const holder = document.createElement('div'); setHtml(holder, h + '</svg>');
+  const first = !detail;
   if (detail) detail.replaceWith(holder.firstChild); else $('track').prepend(holder.firstChild);
+  // on a phone the timeline is wider than the screen: the newest end shows first
+  if (first) { $('track').insertAdjacentHTML('beforeend', timelineKey()); requestAnimationFrame(() => { const el = $('track'); if (el.scrollWidth - el.clientWidth > 40) el.scrollLeft = el.scrollWidth; }); }
   const svgEl = $('track').querySelector('svg.tl-detail');
   for (const t of svgEl.querySelectorAll('text.yr')) {
     const y = Number(t.dataset.year), go = () => abroadRange.set((y - SPAN_FROM) * 12, (y - SPAN_FROM + 1) * 12);
@@ -406,7 +419,9 @@ function drawCalendar() {
   // and cut off from the season's axis by a break, so that the months keep their scale. On a phone the drawing is
   // narrower with larger text, the date labels stand on two alternating rows, and each year stands under its month.
   const early = INCIDENTS.filter((inc) => dayOfSeason(inc.date) < 0), narrow = !!(calNarrow && calNarrow.matches);
-  const W = narrow ? 560 : 1000, H = narrow ? 100 : 74, ya = narrow ? 64 : 52, ym = narrow ? 82 : 70, gap = narrow ? 66 : 40;
+  // under the map «Soome laht» the events in Finland and on the Gulf hang below the axis, and the months stand under them
+  const gulf = state.scenario === 'laht' && !state.run, low = gulf ? (narrow ? 58 : 46) : 0;
+  const W = narrow ? 560 : 1000, H = (narrow ? 100 : 74) + low, ya = narrow ? 64 : 52, ym = (narrow ? 82 : 70) + low, gap = narrow ? 66 : 40;
   const e0 = narrow ? 14 : 24, e1 = narrow ? 62 : 96, x0 = early.length ? (narrow ? 88 : 124) : e0, x1 = W - e0, days = 275;
   const X = (d) => x0 + (x1 - x0) * d / days;
   let h = `<svg class="cal${narrow ? ' narrow' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${CALENDAR_ARIA(early.length > 0)}"><line class="axis" x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}"/>`;
@@ -445,7 +460,30 @@ function drawCalendar() {
       + `<text x="${lx[i]}" y="${y}" text-anchor="middle">${inc.label.slice(0, 5)}</text>`
       + `<rect class="hit" x="${lx[i] - hw}" y="${y - 16}" width="${2 * hw}" height="${narrow ? 22 : 22}" fill="transparent"/><circle class="hit" cx="${x}" cy="${ya}" r="10" fill="transparent"/></g>`;
   });
+  if (gulf) {
+    const ev = GULF_EVENTS.map((e) => ({ e, x: X(dayOfSeason(e.date)) })), gx = [], gy = [], gw = narrow ? 58 : 74;
+    for (const r of narrow ? [0, 1] : [0]) {
+      const idx = ev.map((_, i) => i).filter((i) => i % (narrow ? 2 : 1) === r);
+      const xs = spreadLabels(idx.map((i) => ev[i].x), narrow ? 62 : gw + 6, e0 + gw / 2, x1 - gw / 2 + 2);
+      idx.forEach((i, k) => { gx[i] = xs[k]; gy[i] = ya + (narrow ? (r ? 62 : 38) : 36); });
+    }
+    ev.forEach(({ e, x }, i) => {
+      const my = ya + 11, y = gy[i], day = `${e.date.slice(8)}.${e.date.slice(5, 7)}`;
+      const shape = e.mark === 'wreck' ? `<path d="M${x - 4} ${my - 4}l8 8M${x + 4} ${my - 4}l-8 8" stroke="var(--violet)" stroke-width="2.2"/>`
+        : e.mark === 'seen' ? `<circle cx="${x}" cy="${my}" r="3.6" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.8"/>`
+          : e.mark === 'ru' ? `<rect x="${x - 4}" y="${my - 4}" width="8" height="8" fill="var(--amber)"/>`
+            : `<path d="M${x} ${my - 6}v12M${x - 6} ${my}h12M${x - 4.2} ${my - 4.2}l8.4 8.4M${x + 4.2} ${my - 4.2}l-8.4 8.4" stroke="var(--amber)" stroke-width="1.7"/>`;
+      h += `<g class="gev" data-i="${i}" tabindex="0" role="button" aria-label="${day} ${e.name}"><polyline points="${x},${my + 6} ${x},${my + 8} ${gx[i]},${y - 11}" fill="none" stroke="var(--muted)" stroke-width="1"/>${shape}`
+        + `<text x="${gx[i]}" y="${y}" text-anchor="middle">${day}</text>${narrow ? '' : `<text class="nm" x="${gx[i]}" y="${y + 12}" text-anchor="middle">${e.name.split(' ja ')[0]}</text>`}`
+        + `<rect class="hit" x="${gx[i] - gw / 2}" y="${y - 12}" width="${gw}" height="${narrow ? 18 : 28}" fill="transparent"/><circle class="hit" cx="${x}" cy="${my}" r="9" fill="transparent"/></g>`;
+    });
+  }
   $('track').innerHTML = h + '</svg>';
+  for (const g of $('track').querySelectorAll('.gev')) {
+    const e = GULF_EVENTS[Number(g.dataset.i)], open = () => (e.abroad ? openAbroad(e.abroad) : mapView.openPlace(e.place));
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', (k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); open(); } });
+  }
   for (const g of $('track').querySelectorAll('.ev')) {
     g.addEventListener('click', () => selectIncident(g.dataset.id));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIncident(g.dataset.id); } });
@@ -699,16 +737,17 @@ function clearRun() {
  * 'teema': a topic of TOPICS. A map or a topic ends the flight that was on the map.
  */
 function go(menu, id) {
+  if (id === 'piiriala') menu = 'teema';   // a topic with a stage of its own; old links name it among the maps
   closeMenus();
   // every choice from a menu closes the legend: it explains one view, and on a phone it covers a third of the map
   $('legend').open = false;
   if (menu === 'lend') { openFlight(id); remember(); return; }
   clearRun();
-  if (menu === 'teema') { state.topic = id; showView('teema'); panel.select('selgitus'); remember(); return; }
+  if (menu === 'teema' && id !== 'piiriala') { state.topic = id; showView('teema'); panel.select('selgitus'); remember(); return; }
   state.scenario = id === 'laht' ? 'laht' : 'juhtumid';
   state.gulfPanel = null;
   // an incident chosen on the map «Eesti» does not follow the reader to another map
-  if (menu === 'kaart' && id !== 'eesti' && state.incident) { state.incident = null; mapView.selectIncident(null); drawCalendar(); }
+  if (id !== 'eesti' && state.incident) { state.incident = null; mapView.selectIncident(null); drawCalendar(); }
   showView(id === 'laht' ? 'regioon' : id);
   panel.select('selgitus');
   remember();
@@ -717,6 +756,7 @@ function go(menu, id) {
 /** Where the page is, as a menu and an item: for the header. */
 function where() {
   if (state.view === 'teema') return ['teema', state.topic];
+  if (state.view === 'piiriala') return ['teema', 'piiriala'];
   if (state.run) return ['lend', state.scenario];
   if (state.scenario === 'laht') return ['kaart', 'laht'];
   return ['kaart', state.view];
@@ -745,7 +785,7 @@ function selectIncident(id) {
 // replaces the step instead of adding one. The first visit keeps an address without a hash.
 let restoring = false;
 const VALID = {
-  kaart: new Set([...MAPS.map((m) => m.id), 'laht']),
+  kaart: new Set([...MAPS.map((m) => m.id), 'laht', 'piiriala']),
   lend: new Set(SCENARIOS.filter((x) => x.view).map((x) => x.id)),
   teema: new Set(TOPICS.map((t) => t.id))
 };
@@ -832,7 +872,7 @@ function menuLists(cls = 'menu-item') {
 // ticked). The Back button in the header shows once the reader has taken a step inside the page, and steps back in the
 // browser's history, which in the browsers of Facebook and Messenger is often out of sight.
 const SEEN = 'droonid-seen';
-function seenSet() { try { return new Set(JSON.parse(localStorage.getItem(SEEN) || '[]')); } catch (e) { return new Set(); } }
+function seenSet() { try { return new Set(JSON.parse(localStorage.getItem(SEEN) || '[]').map((x) => (x === 'kaart:piiriala' ? 'teema:piiriala' : x))); } catch (e) { return new Set(); } }
 function markSeen() {
   const [m, id] = where(), s = seenSet();
   if (s.has(m + ':' + id)) return;

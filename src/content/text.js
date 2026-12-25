@@ -108,7 +108,7 @@ export const VIEWS = {
     title: 'Sama juhtub teistes riikides, mis ise ei sõdi',
     html: `<p>Eesti ei ole ainus. Alates 2022. aastast on selle sõja droone kukkunud või lennanud vähemalt kümnesse riiki, mis ise sõjas ei osale. Läänemere ääres on need 2026. aastal olnud peamiselt Ukraina droonid, mis kalduvad kõrvale teel Venemaa sihtmärkideni. Poolas ja Musta mere ääres on need peamiselt Vene droonid, mis ründavad Ukrainat.</p>
 <p>Lisaks on mitmes Lääne-Euroopa riigis teatatud droonidest lennujaamade ja sõjaväebaaside kohal. Nende päritolu ei ole kindlaks tehtud. Kopenhaageni ja Oslo puhul ei suutnud politsei tuvastada sedagi, kas droone üldse oli. Teadmata päritolu juhtumid on kaardil eraldi märgiga.</p>
-<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile. Raketina on märgitud ka lennuvahend, mille Soome hävitaja 23. detsembril 2026 alla tulistas: Soome valitsuse teatel oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Samuti on loendis laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
+<p>Loendis on ka raketid, mis on lennanud Poola õhuruumi või kukkunud Poola ja Moldova territooriumile. Raketina on märgitud ka lennuvahend, mille Soome hävitaja 23. detsembril 2026 alla tulistas: Soome valitsuse teatel oli see väga tõenäoliselt Venemaa tiibrakett Kh-101. Samuti on loendis laevad, mida droonid on tabanud Mustal merel Rumeenia ja Bulgaaria lähedal, ning Vene kaubalaev, mida Ukraina ründas 21. novembril 2026 Soome lahel. Rakett on kaardil kolmnurk ja laev paadikujuline märk. Värv näitab päritolu nagu droonidelgi.</p>
 <p>Vali märk kaardilt, ajajoonelt või loendist. Iga märk on üks juhtum või juhtumite rühm.</p>`,
     after: box('Iga juhtumi juures on nimetatud allikas, enamasti ametiasutuse teade või uudis. Lisaks on läbi vaadatud kaks ingliskeelse Vikipeedia artiklit. Üks neist on loend õhuruumi rikkumistest riikides, mis ise ei sõdi, teine käsitleb 2026. aasta droonijuhtumeid Balti riikides ja Soomes. Päritolu on märgitud nii, nagu selle on nimetanud vastava riigi ametivõimud või allikas.',
       'Kaardil on valik avalikes allikates kirjeldatud juhtumeid, mitte täielik loend. Rumeenias ja Moldovas on juhtumeid kümneid ning kaardil on neist vaid mõni. Asukohad on ligikaudsed. Vikipeedia kirjeid tasub enne edasikasutamist algallikast üle kontrollida. Viimane juhtum kaardil on 23. detsembrist 2026. Vikipeedia artiklid on viimati läbi vaadatud 20. detsembril 2026.', 'Lihtsustatud'),
@@ -148,7 +148,7 @@ ${questionList()}
     src: ['kv0412', 'herem', 'meduzaValdai', 'ne']
   },
   piiriala: {
-    title: 'Miks radar ei näe ja miks ei tulistata',
+    title: 'Miks radar drooni ei näe ja miks seda alla ei tulistata',
     html: `<p>Maastik on välja mõeldud. See ei kujuta ühtegi tegelikku kohta, radarit ega õhutõrjepositsiooni. Vasakul on Eesti ja paremal Venemaa. Droon põikab mõneks minutiks üle piiri.</p>
 <p>Vaade vastab kahele küsimusele: mida radar näeb ja kuhu kahur tohib tulistada. Vali allpool «Radar» või «Kahur». Ülal on maastiku ruumiline vaade ja all joonis, mis küsimust selgitab. Sammud näitavad peamisi olukordi; seejärel saab liugureid ise liigutada.</p>
 <p><b>Radar</b> näeb ainult sirgjooneliselt. Läbilõikel on maapind radarist drooni suunas. Kõrgus on joonisel meetrites ja kaugus kilomeetrites, seega on kõrgused välja venitatud. Maakera kumeruse tõttu jääb maapind radarist kaugemal allapoole, 40 kilomeetri kaugusel 94 meetrit, ja mets on radari jaoks nagu 45 meetri kõrgune sein. Viirutatud alas lendavat drooni radar ei näe. Kõrgemal lendavat drooni näeb radar kaugemalt; kõrgemal asuva antenniga radar näeb ka üle kumeruse kaugemale.</p>
@@ -374,6 +374,8 @@ export const KIND_NAME = {
   missile: { ua: 'Ukraina õhutõrjerakett', ru: 'Vene rakett', unk: 'kinnitamata päritoluga rakett' },
   ship: { ua: 'Ukraina droonid', ru: 'Vene droon', unk: 'kinnitamata päritoluga droonid' }
 };
+/** What happened, in the short line under an incident; `what` where a source only suspects it. */
+export const resultName = (m) => m.what || RESULT_NAME[m.result];
 export const originName = (m) => (m.label ? m.label : m.kind ? KIND_NAME[m.kind][m.origin] : ORIGIN_NAME[m.origin]);
 
 /** Legend entries: [symbol, text, where it applies]. kaart: the map at rest; lend: while a flight is shown; euroopa: the widest view. */
