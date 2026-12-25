@@ -260,7 +260,7 @@ function labelList() {
   // the Ukraine view: a few cities and the seas, for orientation
   for (const [text, lon, lat, cls, anchor] of [['Kiiev', 30.52, 50.45, 'town big no-dot', 'left'], ['Lviv', 24.03, 49.84, 'town big', 'left'], ['Harkiv', 36.23, 49.99, 'town big no-dot', 'left'],
     ['Dnipro', 35.05, 48.46, 'town big', 'left'], ['Odessa', 30.73, 46.48, 'town big', 'left'], ['Zaporižžja', 35.14, 47.84, 'town big', 'right'], ['Donetsk', 37.80, 48.00, 'town big', 'left'],
-    ['päevade arv teadmata', 39.75, 48.85, 'callout', 'left'], ['Krimm', 34.25, 44.55, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
+    ['teadmata, mitmel\npäeval droone oli', 39.75, 48.85, 'callout', 'left'], ['Krimm', 34.25, 44.55, 'note', 'center'], ['Must meri', 32.0, 43.9, 'note', 'center'], ['Aasovi meri', 36.7, 46.1, 'note', 'center']]) {
     // the callout beside the occupied oblasts needs room; on a phone the line under the map says the same
     L.push({ text, p: [lon, lat], cls, z0: cls === 'callout' ? 3.3 : 0, z1: 20, anchor, only: 'ukraina' });
   }

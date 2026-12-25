@@ -57,5 +57,5 @@ test('occupied Crimea has a mark of its own, outside Russia\'s regions and Ukrai
   const { CRIMEA } = await import('../src/content/airwar.js');
   assert.equal(CRIMEA.days, 55);
   assert.ok(!AIRWAR.some((r) => r.iso === CRIMEA.iso));
-  assert.match(AIRWAR_TEXT.crimea.card, /okupeeritud Krimmi.*\{d\}/);
+  assert.match(AIRWAR_TEXT.crimea.card, /okupeeritud Krimmi .*\{d\} päeval/);
 });
