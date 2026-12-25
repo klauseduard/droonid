@@ -68,3 +68,14 @@ test('the dashed rings: the front\'s oblasts have marks, and the question marks 
   const polys = occ.type === 'Polygon' ? [occ.coordinates] : occ.coordinates;
   for (const o of OCCUPIED) assert.ok(polys.some((p) => inRing(o.p, p[0])), o.iso);
 });
+
+test('the front\'s sectors: a name, a place and a count for each, and no day with more attacks than clashes', async () => {
+  const { SECTORS, FRONT_TEXT, FRONT_SRC, ringText } = await import('../src/content/front.js');
+  const { SOURCES } = await import('../src/content/sources.js');
+  assert.equal(SECTORS.length, 12);
+  for (const x of SECTORS) { assert.ok(FRONT_TEXT.names[x.id], x.id); assert.ok(x.avg >= 0 && x.max >= x.avg, x.id); assert.ok(x.p[0] > 30 && x.p[0] < 40 && x.p[1] > 45 && x.p[1] < 52, x.id); }
+  for (const k of FRONT_SRC) assert.ok(SOURCES[k], k);
+  assert.equal(ringText(0.4), '<1'); assert.equal(ringText(21.8), '22');
+  const { days } = JSON.parse(fs.readFileSync(new URL('../data/airwar/front-by-day.json', import.meta.url), 'utf8'));
+  for (const d of days) assert.ok(Object.values(d.sectors).reduce((a, b) => a + b, 0) <= d.clashes, d.date);
+});

@@ -21,6 +21,7 @@ export const UPDATES = {
     { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett H-101', go: 'abroad:c06', first: true },
     { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },
     { date: '25.12.2026', t: 'Parandus: piirkondade kaugused joonisel «Kui sageli ja kui kaugel»', go: 'kaart:ukraina', see: 'Kui sageli ja kui kaugel' },
+    { date: '25.12.2026', t: 'Sõjakaart: Venemaa rünnakud rindelõikude kaupa Ukraina kindralstaabi teadete järgi', go: 'kaart:ukraina', see: 'Punane ring tähistab rindelõiku' },
     { date: '25.12.2026', t: 'Sõjakaart: lisatud Krimm ning märgid rindejoone äärsete ja okupeeritud alade kohta', go: 'kaart:ukraina', see: 'Küsimärgiga katkendring on okupeeritud aladel' },
     { date: '25.12.2026', t: 'Euroopa kaart: viis juhtumit Soome lahelt ja Lõuna-Soomest', go: 'abroad:d01' },
     { date: '24.12.2026', t: 'Drooni juhtimine: Starlinki piirangud', go: 'mode:tyybid/juht/ctl-sat', see: 'Venemaa kohal Starlink ei tööta', first: true },

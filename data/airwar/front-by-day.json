@@ -1,0 +1,1108 @@
+{
+ "source": "General Staff of the Armed Forces of Ukraine, morning statements, Telegram GeneralStaffZSU",
+ "period": [
+  "2026-10-01",
+  "2026-11-30"
+ ],
+ "dayRule": "the statement of 08:00 counts for the day before",
+ "days": [
+  {
+   "date": "2026-10-01",
+   "statement": "https://t.me/GeneralStaffZSU/42441",
+   "clashes": 207,
+   "sectors": {
+    "n-slob": 0,
+    "s-slob": 11,
+    "kupjansk": 1,
+    "loman": 3,
+    "slovjansk": 7,
+    "kramatorsk": 0,
+    "kostjan": 27,
+    "pokrovsk": 30,
+    "oleksandr": 1,
+    "huljai": 5,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-02",
+   "statement": "https://t.me/GeneralStaffZSU/42453",
+   "clashes": 194,
+   "sectors": {
+    "s-slob": 8,
+    "kupjansk": 8,
+    "loman": 8,
+    "slovjansk": 4,
+    "kramatorsk": 0,
+    "kostjan": 21,
+    "pokrovsk": 19,
+    "oleksandr": 4,
+    "huljai": 7,
+    "orihhiv": 1,
+    "dnipro": 1
+   }
+  },
+  {
+   "date": "2026-10-03",
+   "statement": "https://t.me/GeneralStaffZSU/42466",
+   "clashes": 204,
+   "sectors": {
+    "n-slob": 4,
+    "s-slob": 13,
+    "kupjansk": 4,
+    "loman": 9,
+    "slovjansk": 7,
+    "kramatorsk": 2,
+    "kostjan": 16,
+    "pokrovsk": 31,
+    "oleksandr": 3,
+    "huljai": 5,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-04",
+   "statement": "https://t.me/GeneralStaffZSU/42473",
+   "clashes": 177,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 6,
+    "kupjansk": 1,
+    "loman": 7,
+    "slovjansk": 1,
+    "kramatorsk": 1,
+    "kostjan": 23,
+    "pokrovsk": 24,
+    "oleksandr": 1,
+    "huljai": 3,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "statement": "https://t.me/GeneralStaffZSU/42488",
+   "clashes": 184,
+   "sectors": {
+    "s-slob": 4,
+    "kupjansk": 5,
+    "loman": 8,
+    "slovjansk": 1,
+    "kramatorsk": 1,
+    "kostjan": 18,
+    "pokrovsk": 23,
+    "oleksandr": 0,
+    "huljai": 5,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-06",
+   "statement": "https://t.me/GeneralStaffZSU/42494",
+   "clashes": 202,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 11,
+    "kupjansk": 1,
+    "loman": 8,
+    "kramatorsk": 2,
+    "kostjan": 14,
+    "pokrovsk": 27,
+    "huljai": 13,
+    "orihhiv": 2,
+    "slovjansk": 0,
+    "oleksandr": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-07",
+   "statement": "https://t.me/GeneralStaffZSU/42516",
+   "clashes": 224,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 12,
+    "kupjansk": 2,
+    "loman": 4,
+    "slovjansk": 1,
+    "kostjan": 24,
+    "pokrovsk": 16,
+    "oleksandr": 1,
+    "huljai": 14,
+    "orihhiv": 1,
+    "kramatorsk": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-08",
+   "statement": "https://t.me/GeneralStaffZSU/42529",
+   "clashes": 211,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 5,
+    "kupjansk": 8,
+    "loman": 8,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 12,
+    "pokrovsk": 16,
+    "oleksandr": 2,
+    "huljai": 16,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "statement": "https://t.me/GeneralStaffZSU/42546",
+   "clashes": 218,
+   "sectors": {
+    "n-slob": 8,
+    "s-slob": 18,
+    "kupjansk": 2,
+    "loman": 8,
+    "slovjansk": 1,
+    "kramatorsk": 0,
+    "kostjan": 16,
+    "pokrovsk": 22,
+    "oleksandr": 0,
+    "huljai": 12,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-10",
+   "statement": "https://t.me/GeneralStaffZSU/42561",
+   "clashes": 221,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 10,
+    "kupjansk": 1,
+    "loman": 10,
+    "slovjansk": 6,
+    "kramatorsk": 0,
+    "kostjan": 18,
+    "pokrovsk": 20,
+    "oleksandr": 0,
+    "huljai": 21,
+    "orihhiv": 0,
+    "dnipro": 1
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "statement": "https://t.me/GeneralStaffZSU/42568",
+   "clashes": 264,
+   "sectors": {
+    "s-slob": 11,
+    "kupjansk": 12,
+    "loman": 13,
+    "slovjansk": 1,
+    "kramatorsk": 0,
+    "kostjan": 32,
+    "pokrovsk": 36,
+    "oleksandr": 5,
+    "huljai": 8,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "statement": "https://t.me/GeneralStaffZSU/42575",
+   "clashes": 203,
+   "sectors": {
+    "s-slob": 20,
+    "kupjansk": 0,
+    "loman": 6,
+    "slovjansk": 0,
+    "kramatorsk": 0,
+    "kostjan": 15,
+    "pokrovsk": 20,
+    "oleksandr": 1,
+    "huljai": 12,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "statement": "https://t.me/GeneralStaffZSU/42587",
+   "clashes": 229,
+   "sectors": {
+    "n-slob": 6,
+    "s-slob": 16,
+    "loman": 7,
+    "slovjansk": 8,
+    "kramatorsk": 0,
+    "kostjan": 12,
+    "pokrovsk": 39,
+    "huljai": 10,
+    "kupjansk": 0,
+    "oleksandr": 0,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "statement": "https://t.me/GeneralStaffZSU/42594",
+   "clashes": 260,
+   "sectors": {
+    "n-slob": 2,
+    "s-slob": 12,
+    "kupjansk": 18,
+    "loman": 7,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 22,
+    "pokrovsk": 30,
+    "oleksandr": 1,
+    "huljai": 16,
+    "orihhiv": 4,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "statement": "https://t.me/GeneralStaffZSU/42603",
+   "clashes": 304,
+   "sectors": {
+    "s-slob": 22,
+    "kupjansk": 3,
+    "loman": 8,
+    "slovjansk": 2,
+    "kramatorsk": 3,
+    "kostjan": 27,
+    "pokrovsk": 60,
+    "oleksandr": 0,
+    "huljai": 20,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "statement": "https://t.me/GeneralStaffZSU/42611",
+   "clashes": 238,
+   "sectors": {
+    "n-slob": 12,
+    "s-slob": 25,
+    "kupjansk": 1,
+    "loman": 5,
+    "slovjansk": 6,
+    "kramatorsk": 1,
+    "kostjan": 18,
+    "pokrovsk": 30,
+    "oleksandr": 2,
+    "huljai": 13,
+    "orihhiv": 7,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "statement": "https://t.me/GeneralStaffZSU/42625",
+   "clashes": 204,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 2,
+    "kupjansk": 11,
+    "loman": 6,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 21,
+    "pokrovsk": 30,
+    "oleksandr": 1,
+    "huljai": 9,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "statement": "https://t.me/GeneralStaffZSU/42633",
+   "clashes": 206,
+   "sectors": {
+    "n-slob": 4,
+    "s-slob": 26,
+    "kupjansk": 0,
+    "loman": 12,
+    "slovjansk": 7,
+    "kramatorsk": 0,
+    "kostjan": 15,
+    "pokrovsk": 21,
+    "oleksandr": 0,
+    "huljai": 11,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "statement": "https://t.me/GeneralStaffZSU/42640",
+   "clashes": 269,
+   "sectors": {
+    "s-slob": 13,
+    "kupjansk": 8,
+    "loman": 3,
+    "slovjansk": 9,
+    "kramatorsk": 0,
+    "kostjan": 37,
+    "pokrovsk": 30,
+    "oleksandr": 1,
+    "huljai": 20,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "statement": "https://t.me/GeneralStaffZSU/42652",
+   "clashes": 187,
+   "sectors": {
+    "s-slob": 5,
+    "kupjansk": 9,
+    "loman": 9,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 7,
+    "pokrovsk": 21,
+    "oleksandr": 1,
+    "huljai": 11,
+    "orihhiv": 2,
+    "dnipro": 1
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "statement": "https://t.me/GeneralStaffZSU/42660",
+   "clashes": 165,
+   "sectors": {
+    "n-slob": 2,
+    "s-slob": 14,
+    "kupjansk": 1,
+    "loman": 5,
+    "slovjansk": 1,
+    "kramatorsk": 0,
+    "kostjan": 11,
+    "pokrovsk": 15,
+    "oleksandr": 0,
+    "huljai": 12,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "statement": "https://t.me/GeneralStaffZSU/42675",
+   "clashes": 181,
+   "sectors": {
+    "s-slob": 5,
+    "kupjansk": 5,
+    "loman": 3,
+    "slovjansk": 5,
+    "kramatorsk": 0,
+    "kostjan": 23,
+    "pokrovsk": 19,
+    "oleksandr": 1,
+    "huljai": 10,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "statement": "https://t.me/GeneralStaffZSU/42683",
+   "clashes": 193,
+   "sectors": {
+    "s-slob": 8,
+    "kupjansk": 4,
+    "loman": 6,
+    "slovjansk": 4,
+    "kramatorsk": 0,
+    "kostjan": 13,
+    "pokrovsk": 16,
+    "oleksandr": 1,
+    "huljai": 13,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "statement": "https://t.me/GeneralStaffZSU/42689",
+   "clashes": 177,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 8,
+    "kupjansk": 0,
+    "loman": 8,
+    "slovjansk": 0,
+    "kramatorsk": 1,
+    "kostjan": 12,
+    "pokrovsk": 36,
+    "oleksandr": 0,
+    "huljai": 13,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-26",
+   "statement": "https://t.me/GeneralStaffZSU/42698",
+   "clashes": 196,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 6,
+    "kupjansk": 3,
+    "loman": 7,
+    "slovjansk": 3,
+    "kramatorsk": 0,
+    "kostjan": 22,
+    "pokrovsk": 26,
+    "oleksandr": 1,
+    "huljai": 15,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "statement": "https://t.me/GeneralStaffZSU/42718",
+   "clashes": 191,
+   "sectors": {
+    "s-slob": 5,
+    "kupjansk": 3,
+    "loman": 6,
+    "slovjansk": 2,
+    "kramatorsk": 3,
+    "kostjan": 15,
+    "pokrovsk": 32,
+    "oleksandr": 0,
+    "huljai": 17,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-28",
+   "statement": "https://t.me/GeneralStaffZSU/42725",
+   "clashes": 189,
+   "sectors": {
+    "n-slob": 4,
+    "s-slob": 7,
+    "kupjansk": 1,
+    "loman": 5,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 18,
+    "pokrovsk": 42,
+    "oleksandr": 1,
+    "huljai": 9,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "statement": "https://t.me/GeneralStaffZSU/42733",
+   "clashes": 211,
+   "sectors": {
+    "s-slob": 7,
+    "kupjansk": 0,
+    "loman": 8,
+    "slovjansk": 4,
+    "kramatorsk": 1,
+    "kostjan": 24,
+    "pokrovsk": 19,
+    "oleksandr": 0,
+    "huljai": 18,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "statement": "https://t.me/GeneralStaffZSU/42741",
+   "clashes": 173,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 9,
+    "kupjansk": 0,
+    "loman": 9,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 20,
+    "pokrovsk": 14,
+    "oleksandr": 0,
+    "huljai": 9,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "statement": "https://t.me/GeneralStaffZSU/42747",
+   "clashes": 264,
+   "sectors": {
+    "n-slob": 7,
+    "s-slob": 13,
+    "kupjansk": 0,
+    "loman": 10,
+    "slovjansk": 4,
+    "kramatorsk": 2,
+    "kostjan": 17,
+    "pokrovsk": 55,
+    "oleksandr": 1,
+    "huljai": 9,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "statement": "https://t.me/GeneralStaffZSU/42766",
+   "clashes": 205,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 8,
+    "kupjansk": 3,
+    "loman": 10,
+    "slovjansk": 3,
+    "kramatorsk": 0,
+    "kostjan": 20,
+    "pokrovsk": 31,
+    "oleksandr": 0,
+    "huljai": 7,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "statement": "https://t.me/GeneralStaffZSU/42784",
+   "clashes": 206,
+   "sectors": {
+    "n-slob": 8,
+    "s-slob": 10,
+    "kupjansk": 3,
+    "loman": 9,
+    "slovjansk": 1,
+    "kramatorsk": 0,
+    "kostjan": 21,
+    "pokrovsk": 13,
+    "oleksandr": 0,
+    "huljai": 7,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "statement": "https://t.me/GeneralStaffZSU/42802",
+   "clashes": 208,
+   "sectors": {
+    "n-slob": 12,
+    "s-slob": 5,
+    "kupjansk": 0,
+    "loman": 5,
+    "slovjansk": 9,
+    "kramatorsk": 2,
+    "kostjan": 24,
+    "pokrovsk": 15,
+    "oleksandr": 0,
+    "huljai": 6,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "statement": "https://t.me/GeneralStaffZSU/42815",
+   "clashes": 184,
+   "sectors": {
+    "n-slob": 2,
+    "s-slob": 6,
+    "kupjansk": 0,
+    "loman": 6,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 10,
+    "pokrovsk": 17,
+    "oleksandr": 0,
+    "huljai": 9,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "statement": "https://t.me/GeneralStaffZSU/42823",
+   "clashes": 188,
+   "sectors": {
+    "s-slob": 4,
+    "kupjansk": 2,
+    "loman": 3,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 11,
+    "pokrovsk": 16,
+    "oleksandr": 0,
+    "huljai": 9,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "statement": "https://t.me/GeneralStaffZSU/42830",
+   "clashes": 190,
+   "sectors": {
+    "s-slob": 5,
+    "kupjansk": 3,
+    "loman": 8,
+    "slovjansk": 2,
+    "kramatorsk": 0,
+    "kostjan": 15,
+    "pokrovsk": 5,
+    "oleksandr": 0,
+    "huljai": 8,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "statement": "https://t.me/GeneralStaffZSU/42837",
+   "clashes": 199,
+   "sectors": {
+    "n-slob": 4,
+    "s-slob": 8,
+    "kupjansk": 0,
+    "loman": 5,
+    "slovjansk": 4,
+    "kramatorsk": 1,
+    "kostjan": 23,
+    "pokrovsk": 9,
+    "oleksandr": 0,
+    "huljai": 3,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "statement": "https://t.me/GeneralStaffZSU/42846",
+   "clashes": 140,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 7,
+    "kupjansk": 0,
+    "loman": 4,
+    "slovjansk": 0,
+    "kramatorsk": 1,
+    "kostjan": 9,
+    "pokrovsk": 15,
+    "oleksandr": 0,
+    "huljai": 5,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "statement": "https://t.me/GeneralStaffZSU/42855",
+   "clashes": 156,
+   "sectors": {
+    "s-slob": 6,
+    "kupjansk": 0,
+    "loman": 6,
+    "slovjansk": 2,
+    "kramatorsk": 3,
+    "kostjan": 9,
+    "pokrovsk": 13,
+    "oleksandr": 0,
+    "huljai": 2,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "statement": "https://t.me/GeneralStaffZSU/42862",
+   "clashes": 125,
+   "sectors": {
+    "s-slob": 7,
+    "kupjansk": 0,
+    "loman": 2,
+    "slovjansk": 1,
+    "kramatorsk": 1,
+    "kostjan": 15,
+    "pokrovsk": 11,
+    "oleksandr": 2,
+    "huljai": 3,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "statement": "https://t.me/GeneralStaffZSU/42875",
+   "clashes": 167,
+   "sectors": {
+    "s-slob": 2,
+    "loman": 5,
+    "slovjansk": 1,
+    "kostjan": 14,
+    "pokrovsk": 6,
+    "huljai": 5,
+    "kupjansk": 0,
+    "kramatorsk": 0,
+    "oleksandr": 0,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "statement": "https://t.me/GeneralStaffZSU/42882",
+   "clashes": 175,
+   "sectors": {
+    "n-slob": 0,
+    "s-slob": 1,
+    "kupjansk": 0,
+    "loman": 4,
+    "slovjansk": 2,
+    "kramatorsk": 1,
+    "kostjan": 13,
+    "pokrovsk": 11,
+    "oleksandr": 0,
+    "huljai": 9,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "statement": "https://t.me/GeneralStaffZSU/42891",
+   "clashes": 273,
+   "sectors": {
+    "s-slob": 3,
+    "kupjansk": 1,
+    "loman": 15,
+    "slovjansk": 6,
+    "kramatorsk": 1,
+    "kostjan": 11,
+    "pokrovsk": 47,
+    "oleksandr": 3,
+    "huljai": 11,
+    "orihhiv": 8,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "statement": "https://t.me/GeneralStaffZSU/42908",
+   "clashes": 171,
+   "sectors": {
+    "s-slob": 3,
+    "kupjansk": 0,
+    "loman": 5,
+    "slovjansk": 3,
+    "kramatorsk": 1,
+    "kostjan": 10,
+    "pokrovsk": 17,
+    "oleksandr": 2,
+    "huljai": 4,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "statement": "https://t.me/GeneralStaffZSU/42915",
+   "clashes": 141,
+   "sectors": {
+    "s-slob": 5,
+    "kupjansk": 0,
+    "loman": 3,
+    "slovjansk": 4,
+    "kramatorsk": 0,
+    "kostjan": 18,
+    "pokrovsk": 7,
+    "oleksandr": 0,
+    "huljai": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "statement": "https://t.me/GeneralStaffZSU/42924",
+   "clashes": 135,
+   "sectors": {
+    "s-slob": 2,
+    "kupjansk": 0,
+    "loman": 4,
+    "slovjansk": 4,
+    "kramatorsk": 1,
+    "kostjan": 4,
+    "pokrovsk": 13,
+    "oleksandr": 0,
+    "huljai": 6,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "statement": "https://t.me/GeneralStaffZSU/42932",
+   "clashes": 165,
+   "sectors": {
+    "s-slob": 6,
+    "loman": 12,
+    "slovjansk": 3,
+    "kostjan": 12,
+    "pokrovsk": 18,
+    "huljai": 4,
+    "n-slob": 0,
+    "kupjansk": 0,
+    "kramatorsk": 0,
+    "oleksandr": 0,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "statement": "https://t.me/GeneralStaffZSU/42942",
+   "clashes": 211,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 4,
+    "kupjansk": 1,
+    "loman": 6,
+    "slovjansk": 12,
+    "kramatorsk": 1,
+    "kostjan": 16,
+    "pokrovsk": 17,
+    "oleksandr": 0,
+    "huljai": 2,
+    "orihhiv": 1,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "statement": "https://t.me/GeneralStaffZSU/42951",
+   "clashes": 278,
+   "sectors": {
+    "n-slob": 10,
+    "s-slob": 4,
+    "kupjansk": 1,
+    "loman": 13,
+    "slovjansk": 5,
+    "kramatorsk": 0,
+    "kostjan": 18,
+    "pokrovsk": 24,
+    "oleksandr": 2,
+    "huljai": 9,
+    "orihhiv": 4,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "statement": "https://t.me/GeneralStaffZSU/42961",
+   "clashes": 203,
+   "sectors": {
+    "n-slob": 2,
+    "s-slob": 7,
+    "kupjansk": 1,
+    "loman": 6,
+    "slovjansk": 5,
+    "kostjan": 9,
+    "pokrovsk": 26,
+    "oleksandr": 1,
+    "huljai": 6,
+    "orihhiv": 1,
+    "kramatorsk": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "statement": "https://t.me/GeneralStaffZSU/42975",
+   "clashes": 149,
+   "sectors": {
+    "s-slob": 3,
+    "kupjansk": 0,
+    "loman": 7,
+    "slovjansk": 6,
+    "kramatorsk": 0,
+    "kostjan": 17,
+    "pokrovsk": 15,
+    "oleksandr": 0,
+    "huljai": 7,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "statement": "https://t.me/GeneralStaffZSU/42986",
+   "clashes": 161,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 1,
+    "kupjansk": 0,
+    "loman": 4,
+    "slovjansk": 4,
+    "kramatorsk": 0,
+    "kostjan": 18,
+    "pokrovsk": 15,
+    "oleksandr": 1,
+    "huljai": 13,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "statement": "https://t.me/GeneralStaffZSU/42993",
+   "clashes": 203,
+   "sectors": {
+    "n-slob": 3,
+    "s-slob": 3,
+    "kupjansk": 0,
+    "loman": 12,
+    "slovjansk": 7,
+    "kramatorsk": 0,
+    "kostjan": 16,
+    "pokrovsk": 28,
+    "oleksandr": 2,
+    "huljai": 11,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "statement": "https://t.me/GeneralStaffZSU/42999",
+   "clashes": 167,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 2,
+    "kupjansk": 0,
+    "loman": 11,
+    "slovjansk": 2,
+    "kramatorsk": 1,
+    "kostjan": 7,
+    "pokrovsk": 21,
+    "oleksandr": 2,
+    "huljai": 8,
+    "orihhiv": 2,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "statement": "https://t.me/GeneralStaffZSU/43007",
+   "clashes": 136,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 3,
+    "kupjansk": 1,
+    "loman": 6,
+    "slovjansk": 5,
+    "kramatorsk": 1,
+    "kostjan": 14,
+    "pokrovsk": 16,
+    "oleksandr": 0,
+    "huljai": 5,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "statement": "https://t.me/GeneralStaffZSU/43015",
+   "clashes": 146,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 5,
+    "kupjansk": 1,
+    "loman": 4,
+    "slovjansk": 7,
+    "kramatorsk": 0,
+    "kostjan": 12,
+    "pokrovsk": 8,
+    "oleksandr": 0,
+    "huljai": 10,
+    "orihhiv": 3,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "statement": "https://t.me/GeneralStaffZSU/43022",
+   "clashes": 131,
+   "sectors": {
+    "n-slob": 4,
+    "s-slob": 1,
+    "kupjansk": 3,
+    "loman": 4,
+    "slovjansk": 7,
+    "kramatorsk": 0,
+    "kostjan": 12,
+    "pokrovsk": 8,
+    "oleksandr": 0,
+    "huljai": 11,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "statement": "https://t.me/GeneralStaffZSU/43028",
+   "clashes": 145,
+   "sectors": {
+    "n-slob": 1,
+    "s-slob": 2,
+    "kupjansk": 0,
+    "loman": 3,
+    "slovjansk": 5,
+    "kramatorsk": 0,
+    "kostjan": 15,
+    "pokrovsk": 21,
+    "oleksandr": 1,
+    "huljai": 4,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "statement": "https://t.me/GeneralStaffZSU/43041",
+   "clashes": 100,
+   "sectors": {
+    "s-slob": 1,
+    "kupjansk": 1,
+    "loman": 4,
+    "slovjansk": 6,
+    "kramatorsk": 0,
+    "kostjan": 12,
+    "pokrovsk": 3,
+    "huljai": 1,
+    "oleksandr": 0,
+    "orihhiv": 0,
+    "dnipro": 0
+   }
+  }
+ ]
+}

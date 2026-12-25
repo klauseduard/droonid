@@ -77,7 +77,7 @@ export const AIRWAR_PLACES = {
   'UA-05': {"side":"ua","name":"Vinnytsya","p":[28.72,48.8],"km":335},
   'UA-07': {"side":"ua","name":"Volyn","p":[24.72,51.25],"km":370},
   'UA-12': {"side":"ua","name":"Dnipropetrovs'k","p":[34.96,48.58],"km":111},
-  'UA-14': {"side":"ua","name":"Donets'k","p":[37.56,48.72],"km":14},
+  'UA-14': {"side":"ua","name":"Donets'k","p":[36.98,48.6],"km":14},
   'UA-18': {"side":"ua","name":"Zhytomyr","p":[28.4,50.72],"km":281},
   'UA-21': {"side":"ua","name":"Transcarpathia","p":[22.95,48.46],"km":656},
   'UA-23': {"side":"ua","name":"Zaporizhzhya","p":[35.35,48],"km":34},

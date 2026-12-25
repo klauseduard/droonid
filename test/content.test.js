@@ -183,7 +183,8 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
   const { UKRAINE, UA_PLACES } = await import('../src/content/ukraine.js');
   const { CONTROL } = await import('../src/content/control.js');
   const { AIRWAR_TEXT } = await import('../src/content/airwar.js');
-  const texts = JSON.stringify([CONTROL, AIRWAR_TEXT]);
+  const { FRONT_TEXT } = await import('../src/content/front.js');
+  const texts = JSON.stringify([CONTROL, AIRWAR_TEXT, FRONT_TEXT]);
   const { SCENARIOS: flights } = await import('../src/content/text.js');
   const iso = (d) => d.split('.').reverse().join('-');
   const has = (list, id) => list.some((x) => x.id === id);

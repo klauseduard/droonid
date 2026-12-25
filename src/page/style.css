@@ -249,7 +249,7 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
   #notice-where,.notice .btn{display:none}
   .notice-count{display:inline}
 }
-.legend{position:absolute;right:10px;top:10px;max-width:min(300px,calc(100% - 20px));background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-md);font-size:13.5px}
+.legend{position:absolute;right:10px;top:10px;z-index:3;max-width:min(300px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--plate);border:1px solid var(--line);border-radius:var(--radius-md);font-size:13.5px}
 .legend summary{cursor:pointer;padding:6px 10px;font:600 13px var(--font-display);list-style:none}
 .legend summary::-webkit-details-marker{display:none}
 .legend summary::before{content:"+ ";font-family:var(--font-mono);color:var(--muted)}

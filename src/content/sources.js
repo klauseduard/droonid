@@ -1434,6 +1434,16 @@ export const SOURCES = {
     "t": "Venemaa kaitseministeerium (mod_russia), 15.11.2026: Сбили на подлете (vene keeles)",
     "u": "https://t.me/mod_russia/69031"
   },
+  "gsFront": {
+    "s": "Ukraina kindralstaap, 1.10.–30.11.2026",
+    "t": "Ukraina kindralstaap (GeneralStaffZSU): hommikused teated Telegramis, 1.10.–30.11.2026 (ukraina keeles)",
+    "u": "https://t.me/GeneralStaffZSU"
+  },
+  "unNov26": {
+    "s": "ÜRO, november 2026",
+    "t": "ÜRO inimõiguste seiremissioon Ukrainas (HRMMU): Protection of Civilians in Armed Conflict — November 2026",
+    "u": "https://ukraine.ohchr.org/en/Protection-of-Civilians-in-Armed-Conflict-November-2026"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
