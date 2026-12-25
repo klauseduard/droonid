@@ -561,7 +561,7 @@ abroad.push(
     text: 'Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.', src: ['yle1111'] },
   // the type and the origin by the authorities' investigation of 25.12.2026: «very probably»
   { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], kind: 'missile', origin: 'ru', result: 'shot', label: 'väga tõenäoliselt Vene rakett',
-    text: 'Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa selles kindel olla.', src: ['fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
+    text: 'Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa milleski kindel olla.', src: ['fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)

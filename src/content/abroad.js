@@ -1304,7 +1304,7 @@ export const ABROAD = [
     "origin": "ru",
     "result": "shot",
     "label": "väga tõenäoliselt Vene rakett",
-    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa selles kindel olla.",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas raketiga AIM-120 alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa milleski kindel olla.",
     "src": [
       "fiTpUtva2512",
       "errStubb2512",

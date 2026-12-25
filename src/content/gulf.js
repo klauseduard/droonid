@@ -51,7 +51,7 @@ export const GULF_GROUPS = {
 };
 
 /** The shootdown of 23 December 2026 lies north of this map; a button opens the map of Europe, where it is marked. */
-export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa selles kindel olla. Pyhäjärvi jääb siinsest kaardist põhja poole. Juhtum on märgitud Euroopa kaardile.</p>'
+export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa milleski kindel olla. Pyhäjärvi jääb siinsest kaardist põhja poole. Juhtum on märgitud Euroopa kaardile.</p>'
   + '<p class="ui"><button type="button" class="btn" data-map="euroopa">Ava Euroopa kaart</button></p>';
 
 /** Finland's position, and the claims about it that the sources do not support. */
