@@ -25,7 +25,7 @@ export const SHOOTDOWNS = [
     src: ['lvMod0814', 'lvNaf0820', 'stripes0814'] },
   { id: 'lt260915', date: '2026-09-15', when: '15.09.2026', country: 'Leedu', result: 'alla', aircraft: 'Itaalia Eurofighter',
     html: '<p>Šiauliai lennubaasist tõusnud Itaalia Eurofighterid tulistasid kesköö järel Kaišiadoryse rajoonis alla drooni. See oli esimene Leedu kohal alla tulistatud droon. Euromaidan Pressi andmetel kinnitas Leedu kaitseministeerium, et kasutati rakette. Rakettide tüüpi allikad ei nimeta.</p>'
-      + '<p>President Nausėda sõnul oli see olemasolevate andmete järgi Gerbera-tüüpi droon, kõige tõenäolisemalt Venemaa oma, mis oli mõeldud Ukraina vastu ja mille viis kursilt kõrvale Ukraina elektrooniline sõjategevus.</p>',
+      + '<p>President Nausėda sõnul oli see olemasolevate andmete järgi Gerbera-tüüpi droon, kõige tõenäolisemalt Venemaa oma, mis oli mõeldud Ukraina vastu, kuid kaldus Ukraina elektroonilise võitluse mõjul kursilt kõrvale.</p>',
     src: ['lrt0915', 'emp0915', 'lrtGerbera'] },
   { id: 'lt261111', date: '2026-11-11', when: '10.–11.11.2026', country: 'Leedu', result: 'mööda', aircraft: 'NATO hävitajad',
     html: '<p>Leedu kaitseväe staabiülema sõnul püüdsid NATO hävitajad Biržai lähedal kaks korda Valgevene suunalt tulnud drooni alla tulistada, kuid ei tabanud. Üks rakett lendas droonist mööda ja hävitas end ise. Selle rusud leiti Biržai rajoonist.</p>'
