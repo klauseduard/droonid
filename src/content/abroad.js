@@ -1214,7 +1214,7 @@ export const ABROAD = [
     "kind": "ship",
     "origin": "ua",
     "result": "hit",
-    "text": "Vene kaubalaev Sparta II sai droonirünnakus kahjustada ja süttis. Venemaa ametnike sõnul ründas laeva kaks drooni. Plahvatuste ajal oli laev Vaindloo saarest 11 meremiili põhja pool, seejärel triivis see Soome vetesse. Ukraina president kinnitas 24. novembril, et rünnaku korraldas Ukraina.",
+    "text": "Vene kaubalaev Sparta II sai droonirünnakus kahjustada ja süttis. Venemaa ametnike sõnul ründas laeva kaks drooni. Kui laeval toimusid plahvatused, oli see Vaindloo saarest 11 meremiili põhja pool. Seejärel triivis laev Soome vetesse. Ukraina president kinnitas 24. novembril, et rünnaku korraldas Ukraina.",
     "src": [
       "errSparta",
       "kiSparta"
@@ -1232,7 +1232,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ukraina droon kukkus alla. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud see suunatud Soome. Drooni eksimist mõjutasid satelliitnavigatsiooni segamine ja ilm.",
+    "text": "Ukraina droon kukkus alla. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud drooni sihtkoht Soomes. Droon kaldus kursilt kõrvale ja sellele aitasid kaasa satelliitnavigatsiooni segamine ja ilm.",
     "src": [
       "mtvKRP"
     ]
@@ -1249,7 +1249,7 @@ export const ABROAD = [
     ],
     "origin": "ua",
     "result": "crash",
-    "text": "Ukraina droon kukkus alla. See oli viimane neljast Ukraina droonist, mis 2026. aasta kevadel Soomes alla kukkusid. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud need suunatud Soome. Droonide eksimist mõjutasid satelliitnavigatsiooni segamine ja ilm.",
+    "text": "Ukraina droon kukkus alla. See oli viimane neljast Ukraina droonist, mis 2026. aasta kevadel Soomes alla kukkusid. Soome keskkriminaalpolitsei ja piirivalve uurimise järgi ei olnud droonide sihtkoht Soomes. Droonid kaldusid kursilt kõrvale ja sellele aitasid kaasa satelliitnavigatsiooni segamine ja ilm.",
     "src": [
       "mtvKRP"
     ]
@@ -1266,6 +1266,7 @@ export const ABROAD = [
     ],
     "origin": "unk",
     "result": "pass",
+    "what": "lendasid läbi",
     "text": "Soome õhuvägi märkas varahommikul Virolahti kohal piiri lähedal droone. Soome kaitseväe teatel lendasid need mõnda aega piiriga rööbiti ja lahkusid Soome õhuruumist ida suunas. Alla neid ei tulistatud, sest kaitseväe sõnul olid droonid Venemaa piirile liiga lähedal.",
     "src": [
       "yleFDF0405"
@@ -1284,7 +1285,7 @@ export const ABROAD = [
     "origin": "unk",
     "result": "pass",
     "what": "võimalik õhuruumi rikkumine",
-    "text": "Soome kaitseministeerium kahtlustas, et droon viibis veidi pärast kella 2 öösel umbes viis minutit Soome õhuruumis. Drooni päritolu ministeerium ei nimetanud.",
+    "text": "Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.",
     "src": [
       "yle1111"
     ]

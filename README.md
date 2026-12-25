@@ -11,7 +11,7 @@ committed, so the page builds without the snapshot.
 
 The header has three menus. Each lists the Estonian story and what explains it
 first, and the background after the heading «Taust». **Kaardid** holds the map
-views: Eesti, Piiriala, Soome laht and Regioon, then Euroopa and Ukraina ja
+views: Eesti, Soome laht and Regioon, then Euroopa and Ukraina ja
 Venemaa under «Taust». **Euroopa** shows drone incidents in countries that are not at war,
 2022–2026, and some missiles and ships hit by drones; a chosen incident opens
 in a box over the map that the reader can drag aside. **Ukraina ja Venemaa**
@@ -33,7 +33,7 @@ incidents in Finland; a click on a Finnish mark shows Finland's position in
 the panel. **Eesti** shows eight named incidents and their timeline: the seven of 2026
 and the Aakre crash, which the minister's post lists among them and public
 sources date to 24 August 2025; the timeline gives it a segment of its own.
-**Piiriala** is an invented piece of border, with two questions: what a radar
+**Radar ja kahur** (a topic) is an invented piece of border, with two questions: what a radar
 sees (mode «Radar»), and where a gun may fire (mode «Kahur»). A 3D overview
 places the radar, the forest, the gun and the villages; below it, a 2D figure
 explains the mode: a cross-section from the radar in the drone's direction,
