@@ -716,7 +716,7 @@ function showView(view, keepCamera) {
     if (wide) mapView.setLayers({ scheme: false, nov11: false, incidents: false });
     else if (view === 'ukraina') mapView.setLayers({ scheme: false, nov11: false, incidents: false });
     else if (gulf) mapView.setLayers({ scheme: false, nov11: false, incidents: true, gulf: true });
-    else mapView.setLayers({ scheme: !state.run || state.scenario === 'wave', nov11: !!state.run && state.scenario === 'nov11', incidents: !state.run });
+    else mapView.setLayers({ measure: view === 'regioon' && !state.run, scheme: !state.run || state.scenario === 'wave', nov11: !!state.run && state.scenario === 'nov11', incidents: !state.run });
   }
   buildLegend();
   if (scene) drawBar();

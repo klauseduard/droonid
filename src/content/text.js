@@ -48,7 +48,7 @@ export const QUESTIONS = {
 };
 const qItems = (list) => '<ul>' + list.map((x) => `<li><button type="button" class="q" ${x.go[0]}="${x.go[1]}"><span class="q-q">${x.q}</span>`
   + `<span class="q-t">${x.t}</span><span class="q-tag">${x.tag}</span></button></li>`).join('') + '</ul>';
-/** «Viimati lisatud» on the first view: the entries of src/content/updates.js marked `first`, and a link to them all. */
+/** «Viimati lisatud» on the first view, after the questions (a newcomer's test, 25.12.2026): the entries of src/content/updates.js marked `first`, and a link to them all. */
 const recentList = () => `<nav class="recent" aria-labelledby="recent-h"><h3 id="recent-h">${UPDATES.recent}</h3><ul>`
   + UPDATES.items.filter((x) => x.first).map((x) => `<li><button type="button" data-recent="${x.go}"><span class="d">${x.date}</span> <span class="t">${x.t}</span></button></li>`).join('')
   + `</ul><p><button type="button" class="kicker-link" data-updates>${UPDATES.all}</button></p></nav>`;
@@ -119,8 +119,8 @@ export const VIEWS = {
     // the first view: what happened and why, the reader's questions, then the scale as one dated figure and the map, so
     // that the questions begin on the panel's first screen of a laptop and one short swipe down on a phone
     html: `<p class="standfirst">Venemaa sihtmärkide poole teel olnud Ukraina kaugdroonid on korduvalt eksinud Eesti õhuruumi, kaitseväe hinnangul peamiselt Venemaa elektroonilise sõjapidamise, sealhulgas satelliitsignaalide segamise tõttu.</p>
-${recentList()}
 ${questionList()}
+${recentList()}
 <p>Kaitseminister Martin Herem kirjutas detsembri algul, et sel aastal on Ukraina droonid Eesti õhuruumi sisenenud kaheteistkümnel päeval, enamasti minutiteks. Kokku on neid olnud 39 ja kuus neist on Eesti territooriumile kukkunud. Üks neist kuuest, Aakre droon, kukkus ERR-i ja prokuratuuri andmetel juba 24. augustil 2025. Mitmel neist kaheteistkümnest päevast rünnati Soome lahe ääres asuvat Ust-Luga naftasadamat, mis on Eesti piirist umbes 30 kilomeetri kaugusel.</p>
 <p>Kaardil on kümme juhtumit, mille koht ja kuupäev on teada: üheksa 2026. aastast ja Aakre 2025. aastast. Aastatest 2022–2024 ei leitud ülevaate koostamisel avalikest allikatest ühtegi juhtumit, kus sõjaline droon oleks sisenenud Eesti õhuruumi või kukkunud Eestisse. Kõiki 39 drooni kaart ei näita, sest kaitseminister ei nimeta kõiki päevi ega seda, mitu drooni igal päeval sisenes. Ajajoonel on ülevaate allikates kirjeldatud juhtumid kuni 20. detsembrini 2026. Vali juhtum ajajoonelt või kaardilt. Sinakasroheline katkendjoon merel on territoriaalmere piir: selleni ulatub Eesti õhuruum.</p>
 <p>Ülevaade on isiklik projekt, mitte ametlik väljaanne; lähemalt vahekaardil «Allikad».</p>`

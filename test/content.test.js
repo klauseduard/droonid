@@ -205,3 +205,11 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
   const latest = ABROAD.reduce((a, b) => (b.date > a.date ? b : a));
   assert.ok(UPDATES.items.some((x) => x.go === 'abroad:' + latest.id) || latest.date < dates.at(-1), `missing: ${latest.id}, ${latest.date}`);
 });
+
+test('every mark of an incident in Estonia stands inside Estonia\'s airspace', async () => {
+  const fs = await import('node:fs');
+  const { INCIDENTS } = await import('../src/content/incidents.js');
+  const ring = JSON.parse(fs.readFileSync(new URL('../data/geo.json', import.meta.url), 'utf8')).airspace.ring;
+  const inside = ([x, y]) => { let s = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) s = !s; } return s; };
+  for (const inc of INCIDENTS) for (const pin of inc.pins) assert.ok(inside(pin.p), `${inc.id} ${pin.p}`);
+});

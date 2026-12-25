@@ -293,7 +293,7 @@ export function createMapView(container, geo, handlers = {}) {
   let showAirwar = false;
   let showUkraine = false;
   let alerted = '';
-  let showNov11 = false, showScheme = true, showGulf = false;
+  let showNov11 = false, showScheme = true, showMeasure = false, showGulf = false;
   let selectedIncident = null;
 
   // The first style already holds the incidents and the rings of the scheme, so nothing has to wait for the map to load.
@@ -367,7 +367,7 @@ export function createMapView(container, geo, handlers = {}) {
   let incidentsVisible = true;
   function refreshLabels() {
     const z = map.getZoom(), wide = abroadState.visible;
-    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showScheme) || (l.only === 'euroopa' && !wide && !showUkraine) || (l.only === 'kodu' && (wide || showUkraine)) || (l.only === 'laht' && !showGulf) || (l.only === 'ukraina' && !showUkraine) || (l.only === 'attacks' && !showAttacks) || (l.only === 'uastrikes' && !showUaStrikes);
+    for (const l of labels) l.el.hidden = z < l.z0 || z >= l.z1 || (l.cls === 'measure' && !showMeasure) || (l.only === 'euroopa' && !wide && !showUkraine) || (l.only === 'kodu' && (wide || showUkraine)) || (l.only === 'laht' && !showGulf) || (l.only === 'ukraina' && !showUkraine) || (l.only === 'attacks' && !showAttacks) || (l.only === 'uastrikes' && !showUaStrikes);
     for (const l of incidentLabels) {
       l.el.hidden = !incidentsVisible || (z < l.z0 && l.id !== selectedIncident);
       l.el.classList.toggle('sel', l.id === selectedIncident);
@@ -387,7 +387,9 @@ export function createMapView(container, geo, handlers = {}) {
   }
   function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
   function applyToggles() {
-    for (const id of ['bands', 'measure', 'ticks']) vis(id, showScheme);
+    vis('bands', showScheme);
+      // the measured distance to Ust-Luga belongs to the regional map only: on the map of Estonia it read as a drone's path
+      for (const id of ['measure', 'ticks']) vis(id, showMeasure);
     vis('nov11', showNov11);
     vis('incidents', incidentsVisible);
     vis('abroad', abroadState.visible || showRuNear);
@@ -619,8 +621,8 @@ export function createMapView(container, geo, handlers = {}) {
       if (reduced) map.jumpTo(to); else map.flyTo(Object.assign(to, { duration: 1400, essential: true }));
     },
     /** What the static layers show: scheme (bands and the measuring line), the 11 November track, incident marks. */
-    setLayers({ scheme, nov11, incidents, gulf }) {
-      showScheme = scheme; showNov11 = nov11; incidentsVisible = incidents;
+    setLayers({ scheme, nov11, incidents, gulf, measure }) {
+      showScheme = scheme; showMeasure = !!measure; showNov11 = nov11; incidentsVisible = incidents;
       if (showGulf !== !!gulf) { showGulf = !!gulf; if (map.getLayer('places')) map.setFilter('places', placeFilter(showGulf, showUkraine)); popup.remove(); }
       refreshLabels();
       whenReady(applyToggles);
