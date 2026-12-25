@@ -213,3 +213,9 @@ test('every mark of an incident in Estonia stands inside Estonia\'s airspace', a
   const inside = ([x, y]) => { let s = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) s = !s; } return s; };
   for (const inc of INCIDENTS) for (const pin of inc.pins) assert.ok(inside(pin.p), `${inc.id} ${pin.p}`);
 });
+
+test('two entries of the list of additions never share an address, so that each link reaches its own words', async () => {
+  const { UPDATES, addressOf } = await import('../src/content/updates.js');
+  const seen = new Map();
+  for (const x of UPDATES.items.filter((y) => y.see)) { const a = addressOf(x); assert.ok(!seen.has(a), `${x.t} / ${seen.get(a)}`); seen.set(a, x.t); assert.ok(a.endsWith('|' + x.see)); }
+});

@@ -20,7 +20,7 @@ import { createSound } from './sound.js';
 import { heardAt, pickListener } from '../sim/listener.js';
 import { GULF_COUNT, GULF_EVENTS, GULF_PLACES, GULF_TARGETS_INTRO, GULF_TARGETS_SRC } from '../content/gulf.js';
 import { PLACES } from '../content/places.js';
-import { UPDATES } from '../content/updates.js';
+import { UPDATES, addressOf } from '../content/updates.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
@@ -917,7 +917,7 @@ function showContents() {
 
 /** Open the place that an entry of the list of additions names; the kinds are listed in src/content/updates.js. */
 function openUpdate(address) {
-  // a question of the first view names the words to scroll to in its own address, after «|»
+  // an address may name the words to scroll to, after «|»
   const [target, words] = address.split('|'), [kind, id] = target.split(':'), part = id.split('/');
   if (kind === 'pane') { go('kaart', 'eesti'); panel.select(id); $('pane-' + id).scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 700); }
   else if (kind === 'mode') topics.openMode(...part);
@@ -938,9 +938,8 @@ function openUpdate(address) {
     go(kind, id);
   }
   // the paragraph that the entry speaks of, when it does not stand at the top; after the panel and the stage have settled
-  const see = words || (UPDATES.items.find((x) => x.go === target) || {}).see;
-  if (see) setTimeout(() => {
-    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(see));
+  if (words) setTimeout(() => {
+    const p = [...$('pane-selgitus').querySelectorAll('h3, h4, p, li')].find((x) => x.textContent.includes(words));
     if (!p) return;
     // on a phone the link first brings the stage into view by a smooth scroll, which this one has to outlast
     p.style.scrollMarginTop = '56px';
@@ -951,7 +950,7 @@ function openUpdate(address) {
 /** The whole list of additions in a window like the table of contents, by date, newest first. */
 function showUpdates() {
   const box = $('intro'), days = [...new Set(UPDATES.items.map((x) => x.date))];
-  const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${x.go}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
+  const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${addressOf(x)}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
   setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="upd-title"><h2 id="upd-title">${UPDATES.title}</h2>`
     + (UPDATES.intro ? `<p class="note">${UPDATES.intro}</p>` : '')
     + '<div class="upd-days">' + days.map((d) => `<section class="upd-day"><h3>${d}</h3><ul class="toc-list">${UPDATES.items.filter((x) => x.date === d).map(row).join('')}</ul></section>`).join('') + '</div>'

@@ -44,3 +44,7 @@ export const UPDATES = {
     { date: '06.12.2026', t: 'Ülevaade avaldati' }
   ]
 };
+
+/** Where an entry leads, with the words to scroll to after «|». Several entries open the same map, so each link carries
+ *  its own words; a lookup by the map alone sent them all to the first entry's paragraph (found 25.12.2026). */
+export const addressOf = (x) => x.go + (x.see ? '|' + x.see : '');
