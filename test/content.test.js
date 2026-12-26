@@ -197,7 +197,7 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
     const [kind, id] = x.go.split(':'), part = id.split('/');
     const ok = kind === 'pane' ? id === 'ohuteavitus' : kind === 'abroad' ? has(ABROAD, id) : kind === 'incident' ? has(INCIDENTS, id) : kind === 'kaart' ? has(MAPS, id)
       : kind === 'teema' ? has(TOPICS, id) : kind === 'lend' ? has(flights, id) : kind === 'place' ? part[0] === 'ukraina' && has(UA_PLACES, part[1])
-        : kind === 'mode' && has(modes[part[0]] || [], part[1]) && (!part[2] || has(MODELS, part[2]) || /^cls-[0-6]$/.test(part[2]) || (part[1] === 'juht' && CONTROL.panel[part[2].replace('ctl-', '')]));
+        : kind === 'mode' && has(modes[part[0]] || [], part[1]) && (!part[2] || has(MODELS, part[2]) || /^cls-[0-8]$/.test(part[2]) || (part[1] === 'juht' && CONTROL.panel[part[2].replace('ctl-', '')]));
     assert.ok(ok, x.go);
     // the words to which a link scrolls stand in the text; a changed text would otherwise leave the reader searching
     if (x.see) assert.ok(texts.includes(x.see), x.see);

@@ -768,6 +768,10 @@ svg.chain{font-size:15px}
 .cls-card .task{font:600 11.5px var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px}
 .cls-card h3{font:800 17px/1.2 var(--font-display);margin:0}
 .cls-panel svg{width:100%;max-width:360px;height:auto}
+/* the cut through the sea on the card of naval drones */
+.sea-fig{margin:10px 0 14px}.sea-fig figcaption{font:600 13px var(--font-display);margin:0 0 6px}.sea-cut{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--plate)}
+.sea-water{fill:color-mix(in srgb,var(--teal) 10%,var(--plate))}.sea-bed{fill:color-mix(in srgb,var(--muted) 26%,var(--plate))}
+.sea-link{stroke:var(--violet);stroke-width:1.6;stroke-dasharray:3 4;fill:none}.sea-route{stroke:var(--teal);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
 .pane figure.photo{margin:14px 0 10px}
 .pane figure.photo img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--plate)}
 .pane figure.photo figcaption{font:13px/1.45 var(--font-display);color:var(--muted);margin-top:6px}

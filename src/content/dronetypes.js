@@ -1,7 +1,7 @@
 // Drone types by task. The author's text and drawings, copied from reference/page.html by tools/extract-content.cjs.
 // The drawings are general symbols, not drawings of particular models.
 
-export const TYPES_INTRO = "<p>Droonideks nimetatakse väga erinevaid lennuvahendeid. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised tüübid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse. Võrdluseks on lisatud õhupall.</p>";
+export const TYPES_INTRO = "<p>Droonideks nimetatakse väga erinevaid mehitamata masinaid, mis liiguvad õhus, merel või maismaal. Eestisse on sattunud kaugmaa ründedroonid ja neid saatvad peibutusdroonid. Teised lendavad droonid aitavad mõista, mida õhutõrje peab eristama ja millega droone tõrjutakse. Lisatud on ka mere- ja maismaadroonid ning võrdluseks õhupall.</p>";
 
 export const TYPES = [
   {

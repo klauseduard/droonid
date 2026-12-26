@@ -6,7 +6,8 @@
 
 import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_SRC } from '../content/claims.js';
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC, bridge } from '../content/text.js';
-import { SIZES_SRC, TYPES, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
+import { ALL_TYPES as TYPES } from '../content/moredrones.js';
+import { SIZES_SRC, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
 import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
 import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
@@ -123,7 +124,7 @@ export function createTopics(stage, track, panel, handlers) {
         const i = Number(sel.slice(4)), t = TYPES[i];
         const models = MODELS.filter((m) => m.role.toLowerCase().includes(t.name.toLowerCase()));
         const list = models.length ? `<h3>${COMPARE.classModels}</h3><p class="ui">${models.map((m) => `<button type="button" class="btn" data-cmpmodel="${m.id}">${m.name}</button>`).join(' ')}</p>` : `<p class="ui note">${COMPARE.classNoModels}</p>`;
-        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + (t.html ? `<h3>${t.title}</h3>${t.html}` : photoFigure(CLASS_PHOTO[t.name]) + list) + navButtons(i + 1, TYPES.length), src: t.src || TYPES_SRC });
+        panel.show({ eyebrow: `Droonitüübid · ${t.task}`, title: t.name, html: `<div class="cls-panel">${t.svg}</div><p>${t.text}</p><p class="ex">${t.examples}</p>` + (t.html ? `<h3>${t.title}</h3>${t.figure ? `<figure class="sea-fig"><figcaption>${t.figure.title}</figcaption>${t.figure.svg}</figure>` : ''}${t.html}` : photoFigure(CLASS_PHOTO[t.name]) + list) + navButtons(i + 1, TYPES.length), src: t.src || TYPES_SRC });
         bindPane({ step: (n) => pick(n === 'all' ? null : 'cls-' + (Number(n) - 1)), cmpmodel: (id) => pick(id) });
         return;
       }

@@ -13,7 +13,8 @@
 
 import { ENGINES } from '../content/engines.js';
 import { MODELS, COMPARE } from '../content/models.js';
-import { TYPES, TYPES_NOTE } from '../content/dronetypes.js';
+import { TYPES_NOTE } from '../content/dronetypes.js';
+import { ALL_TYPES as TYPES } from '../content/moredrones.js';
 import { PARAMS } from '../sim/rules.js';
 import { createControl } from './control.js';
 import { createEngines } from './engines.js';
@@ -69,7 +70,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
   const origin = (m) => `<tspan class="o ${m.origin}">${COMPARE.origin[m.origin]}</tspan>`;
   const pickable = (m, inner, x, y) => `<g class="mdl${m.id === sel ? ' sel' : ''}" data-model="${m.id}" tabindex="0" role="button" aria-label="${m.name}" transform="translate(${x} ${y})">${inner}</g>`;
 
-  /** The six classes of drones by task and the balloon, each a card with a drawing; id cls-0 … in the order of TYPES. */
+  /** The classes of drones by task, the balloon, and the drones that do not fly, each a card with a drawing; id cls-0 … in the order of TYPES. */
   function drawClasses() {
     return `<div class="cls-grid">${TYPES.map((t, i) => `<div class="cls-card mdl${'cls-' + i === sel ? ' sel' : ''}" data-model="cls-${i}" tabindex="0" role="button" aria-label="${t.name}">`
       + `<div class="cls-sv">${t.svg}</div><p class="task">${t.task}</p><h3>${t.name}</h3></div>`).join('')}</div>`;

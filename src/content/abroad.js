@@ -894,8 +894,8 @@ export const ABROAD = [
     "country": "BG",
     "place": "Must meri, Bulgaaria majandusvöönd",
     "p": [
-      29.5,
-      43.2
+      29.48,
+      42.87
     ],
     "kind": "ship",
     "origin": "unk",
