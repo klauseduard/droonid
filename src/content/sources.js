@@ -1969,6 +1969,11 @@ export const SOURCES = {
     "t": "ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni",
     "u": "https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni"
   },
+  "up0704": {
+    "s": "Ukrajinska Pravda, 07.04.2026",
+    "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
+    "u": "https://www.pravda.com.ua/eng/news/2026/04/07/8029076"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

@@ -76,7 +76,7 @@ export function createUkraine(stage, bar, ui, topic, start) {
    *  the incident in Estonia below, so that equal dates meet and unequal ones are seen to stand apart. On one long axis
    *  the nights of late March would lie a few pixels from each other. */
   function drawStrikes() {
-    const nw = isNarrow(), W = nw ? NW : 1000, x0 = nw ? 34 : 110, x1 = W - (nw ? 2 : 20), step = (x1 - x0) / 31, rowH = nw ? 42 : 50, top = 26, T = CALENDAR, r = nw ? 4.4 : 8;
+    const nw = isNarrow(), W = nw ? NW : 1000, x0 = nw ? 42 : 110, x1 = W - (nw ? 2 : 20), step = (x1 - x0) / 31, rowH = nw ? 42 : 50, top = 26, T = CALENDAR, r = nw ? 4.4 : 8;
     const H = top + T.months.length * rowH + 6, days = new Map(), over = new Set([...OBLAST_DAYS, ...PORT_NIGHTS.map((n) => n.date)]);
     for (const n of PORT_NIGHTS) days.set(n.date, { ...days.get(n.date), port: n });
     for (const n of INCIDENTS) if (n.date >= '2026-03') days.set(n.date, { ...days.get(n.date), ee: n });

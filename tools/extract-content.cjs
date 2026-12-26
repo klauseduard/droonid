@@ -950,6 +950,7 @@ SRC.brovdi1704 = { s: 'Robert Brovdi, 17.04.2026', t: 'Ukraina droonivägede ül
 SRC.ins2703 = { s: 'The Insider, 27.03.2026', t: 'The Insider, 27.03.2026: Ust-Luga ja Primorski sadamat rünnati taas (vene keeles)', u: 'https://theins.ru/news/285868' };
 SRC.err3103ul = { s: 'ERR, 31.03.2026', t: 'ERR, 31.03.2026: Kaitsevägi teatas drooniohust piiri ääres, laiendas seda Harjumaani', u: 'https://www.err.ee/1609982190/kaitsevagi-teatas-drooniohust-piiri-aares-laiendas-seda-harjumaani' };
 SRC.errMichal2503 = { s: 'ERR, 25.03.2026', t: 'ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni', u: 'https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni' };
+SRC.up0704 = { s: 'Ukrajinska Pravda, 07.04.2026', t: 'Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)', u: 'https://www.pravda.com.ua/eng/news/2026/04/07/8029076' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
 SRC.ewIris = { s: 'Estonian World, 22.06.2026', t: 'Estonian World, 22.06.2026: Estonia receives its first IRIS-T medium-range air defence system', u: 'https://estonianworld.com/security/estonia-receives-its-first-iris-t-medium-range-air-defence-system/' };
