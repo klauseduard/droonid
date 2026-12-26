@@ -1489,6 +1489,201 @@ export const SOURCES = {
     "t": "Moskovski Komsomolets, 23.12.2026: В России предположили, откуда запущена сбитая над Ладогой ракета (vene keeles)",
     "u": "https://www.mk.ru/politics/2026/12/23/v-rossii-predpolozhili-otkuda-zapushhena-sbitaya-nad-ladogoy-raketa.html"
   },
+  "ekiMere": {
+    "s": "EKI, meredroon",
+    "t": "EKI ühendsõnastik: meredroon",
+    "u": "https://sonaveeb.ee/search/unif/dlall/dsall/meredroon/1/est"
+  },
+  "ekiAllvee": {
+    "s": "EKI, allveedroon",
+    "t": "EKI ühendsõnastik: allveedroon",
+    "u": "https://sonaveeb.ee/search/unif/dlall/dsall/allveedroon/1/est"
+  },
+  "ekiMaismaa": {
+    "s": "EKI, maismaadroon",
+    "t": "EKI ühendsõnastik: maismaadroon",
+    "u": "https://sonaveeb.ee/search/unif/dlall/dsall/maismaadroon/1/est"
+  },
+  "navalMurena": {
+    "s": "Naval News, 13.08.2024",
+    "t": "Naval News, 13.08.2024: New Russian Navy 'Murena' Maritime Drone Shown With Possible Starlink (inglise keeles)",
+    "u": "https://www.navalnews.com/naval-news/2024/08/new-russian-navy-murena-maritime-drone/"
+  },
+  "csisMeri": {
+    "s": "CSIS, 27.02.2025",
+    "t": "CSIS, 27.02.2025: Maritime Domain Lessons from Russia-Ukraine | Conflict in Focus (inglise keeles)",
+    "u": "https://www.csis.org/analysis/maritime-domain-lessons-russia-ukraine-conflict-focus"
+  },
+  "mitVesi": {
+    "s": "MIT Media Lab",
+    "t": "MIT Media Lab: An underwater navigation system powered by sound (inglise keeles)",
+    "u": "https://www.media.mit.edu/articles/an-underwater-navigation-system-powered-by-sound/"
+  },
+  "errRobotid": {
+    "s": "ERR, 23.10.2023",
+    "t": "ERR, 23.10.2023: Kristjan Tabri ja Heigo Mõlder: meretaristut võiksid valvata robotid",
+    "u": "https://www.err.ee/1609141636/kristjan-tabri-ja-heigo-molder-meretaristut-voiksid-valvata-robotid"
+  },
+  "navalMagura": {
+    "s": "Naval News, 27.09.2023",
+    "t": "Naval News, 27.09.2023: Ukraine's Magura V5 USV on the stage at DSEI 2023 (inglise keeles)",
+    "u": "https://www.navalnews.com/event-news/dsei-2023/2023/09/ukraines-magura-v5-usv-on-the-stage-at-dsei-2023/"
+  },
+  "edrMurena": {
+    "s": "EDR Magazine, 18.08.2024",
+    "t": "EDR Magazine, 18.08.2024: Army-2024 - Murena-300S unmanned surface vehicle unveiled (inglise keeles)",
+    "u": "https://www.edrmagazine.eu/murena-300s-unmanned-surface-vehicle-unveiled"
+  },
+  "saildroneLm": {
+    "s": "Saildrone, 07.07.2025",
+    "t": "Saildrone, 07.07.2025: Boosting Allied Awareness in NATO Task Force X Baltic Sea Demo (inglise keeles)",
+    "u": "https://www.saildrone.com/news/unmanned-unmatched-saildrone-boosts-allied-awareness-in-nato-task-force-x-baltic-demo"
+  },
+  "saildroneSe": {
+    "s": "Defence Industry Europe, 26.10.2026",
+    "t": "Defence Industry Europe, 26.10.2026: Sweden contracts Saildrone to operate four uncrewed vessels for Baltic Sea surveillance (inglise keeles)",
+    "u": "https://defence-industry.eu/sweden-contracts-saildrone-to-operate-four-uncrewed-vessels-for-baltic-sea-surveillance/"
+  },
+  "twzMaritska": {
+    "s": "TWZ, 25.09.2023",
+    "t": "TWZ, 25.09.2023: Our Best Look At Ukraine's 'Marichka' Submarine Drone (inglise keeles)",
+    "u": "https://www.twz.com/our-best-look-at-ukraines-marichka-submarine-drone"
+  },
+  "navyAlpv": {
+    "s": "USA merevägi, teabeleht",
+    "t": "USA merevägi (US Navy), teabeleht: Small Unmanned Surface Vehicles (sUSV) Family of Systems (inglise keeles)",
+    "u": "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/4288613/small-unmanned-surface-vehicles-susv-family-of-systems-fos/"
+  },
+  "noaaAuv": {
+    "s": "NOAA, allveesõidukid",
+    "t": "USA ookeaniamet NOAA: What is the difference between an AUV and a ROV? (inglise keeles)",
+    "u": "https://oceanservice.noaa.gov/facts/auv-rov.html"
+  },
+  "noaaGlider": {
+    "s": "NOAA, allveeliugur",
+    "t": "USA ookeaniamet NOAA: What is an ocean glider? (inglise keeles)",
+    "u": "https://oceanservice.noaa.gov/facts/ocean-gliders.html"
+  },
+  "hurriyetUnye": {
+    "s": "Hürriyet, 26.03.2026",
+    "t": "Hürriyet, 26.03.2026: MSB: NATO Irak Misyonu'nun çekilmesi kararlaştırılmıştır (türgi keeles)",
+    "u": "https://www.hurriyet.com.tr/gundem/ingiltere-ile-eurofighter-sozlesmesi-msb-3-yil-boyunca-teknik-destek-hizmetleri-saglanacak-43136742"
+  },
+  "hotnewsConst": {
+    "s": "HotNews, 05.06.2026",
+    "t": "HotNews, 05.06.2026: O dronă marină ucraineană a explodat în Portul Constanța (rumeenia keeles)",
+    "u": "https://hotnews.ro/explozie-in-portul-constanta-incidentul-la-scurt-timp-dupa-ce-a-fost-gasita-o-drona-marina-2264639"
+  },
+  "epConst": {
+    "s": "Jevropeiska Pravda, 03.07.2026",
+    "t": "Jevropeiska Pravda, 03.07.2026: Україна відповіла на письмовий запит Румунії про інцидент з морським дроном у Констанці (ukraina keeles)",
+    "u": "https://www.eurointegration.com.ua/news/2026/07/3/7240905/"
+  },
+  "militConst": {
+    "s": "Militarnõi, 05.06.2026",
+    "t": "Militarnõi, 05.06.2026: ВМС ЗСУ пояснили, як український дрон опинився в румунському порту (ukraina keeles)",
+    "u": "https://militarnyi.com/uk/news/vms-zsu-poyasnyly-yak-ukrayinskyj-dron-opynyvsya-v-rumunskomu-portu/"
+  },
+  "noaaMaps": {
+    "s": "NOAA Ocean Exploration",
+    "t": "NOAA Ocean Exploration: What is an AUV? (inglise keeles)",
+    "u": "https://oceanexplorer.noaa.gov/facts/auv.html"
+  },
+  "natoTfx": {
+    "s": "NATO, 14.01.2025",
+    "t": "NATO, 14.01.2025: NATO launches 'Baltic Sentry' to increase critical infrastructure security (inglise keeles)",
+    "u": "https://www.nato.int/cps/en/natohq/news_232122.htm"
+  },
+  "errTaaniMere": {
+    "s": "ERR, 26.06.2025",
+    "t": "ERR, 26.06.2025: Taani merevägi võtab Läänemerel kasutusele USA meredroonid",
+    "u": "https://www.err.ee/1609730598/taani-merevagi-votab-laanemerel-kasutusele-usa-meredroonid"
+  },
+  "rusiMeri": {
+    "s": "RUSI, 20.08.2024",
+    "t": "RUSI, 20.08.2024: Uncrewed Platforms Have Been Critical to Ukraine’s Success in the Black Sea (inglise keeles)",
+    "u": "https://www.rusi.org/explore-our-research/publications/commentary/uncrewed-platforms-have-been-critical-ukraines-success-black-sea"
+  },
+  "kpUkMod": {
+    "s": "Kyiv Post, 26.02.2026",
+    "t": "Kyiv Post, 26.02.2026, Briti kaitseministeeriumi ülevaade: British Defence Intelligence Update Ukraine 26 February 2026 (inglise keeles)",
+    "u": "https://www.kyivpost.com/amp/post/70956"
+  },
+  "milCowan": {
+    "s": "Kaitsevägi, Admiral Cowan",
+    "t": "Kaitsevägi: miinijahtija Admiral Cowan",
+    "u": "https://mil.ee/uksused/merevagi/miinisoja-divisjon/eml-admiral-cowan/"
+  },
+  "milMiin": {
+    "s": "Kaitsevägi, miinisõja divisjon",
+    "t": "Kaitsevägi: miinisõja divisjon",
+    "u": "https://mil.ee/uksused/merevagi/miinisoja-divisjon/"
+  },
+  "janesNaro": {
+    "s": "Janes, 12.11.2026",
+    "t": "Janes, 12.11.2026: Finland detects strike on Russian warship; Ukraine claims attack (inglise keeles)",
+    "u": "https://www.janes.com/defence-intelligence-insights/defence-news/sea/finland-detects-strike-on-russian-warship-ukraine-claims-attack"
+  },
+  "errSparta": {
+    "s": "ERR News, 21.11.2026",
+    "t": "ERR News, 21.11.2026: Russian cargo ship on fire in Gulf of Finland after reported drone strike",
+    "u": "https://news.err.ee/1610202715/russian-cargo-ship-on-fire-in-gulf-of-finland-a"
+  },
+  "uaModUgv": {
+    "s": "Ukraina kaitseministeerium, 11.11.2026",
+    "t": "Ukraina kaitseministeerium, 11.11.2026: UGVs and cargo drones: how Ukraine is scaling up frontline logistics and evacuation (inglise keeles)",
+    "u": "https://mod.gov.ua/en/explainers/ukraine-ugvs-cargo-drones-frontline-logistics"
+  },
+  "fpUgv": {
+    "s": "Foreign Policy, 13.04.2026",
+    "t": "Foreign Policy, 13.04.2026: Pressed by Russian Drones, Ukraine Turns to Ground Robots (inglise keeles)",
+    "u": "https://foreignpolicy.com/2026/04/13/russia-ukraine-war-drones-ground-robots-ugvs/"
+  },
+  "milremThemis": {
+    "s": "Milrem Robotics, THeMIS",
+    "t": "Milrem Robotics: THeMIS (inglise keeles)",
+    "u": "https://milremrobotics.com/themis/"
+  },
+  "uaModTermit": {
+    "s": "Ukraina kaitseministeerium, 21.06.2025",
+    "t": "Ukraina kaitseministeerium, 21.06.2025: «Залізні солдати»: арсенал наших підрозділів може посилити багатофункціональний НРК (ukraina keeles)",
+    "u": "https://mod.gov.ua/news/zalizni-soldati-arsenal-nashih-pidrozdiliv-mozhe-posiliti-bagatofunkczionalnij-nrk"
+  },
+  "kurjer": {
+    "s": "www1.ru, 29.10.2024",
+    "t": "www1.ru, 29.10.2024: Первые роботы «Курьер» поступили российской армии (vene keeles)",
+    "u": "https://www1.ru/news/2024/10/29/pervye-roboty-kurer-postupili-rossiiskoi-armii.html"
+  },
+  "errMaismaa": {
+    "s": "ERR, 26.03.2026",
+    "t": "ERR, 26.03.2026: ERR Ukrainas: tapatsoonide tõttu kasutab armee üha enam maismaadroone",
+    "u": "https://www.err.ee/1609979013/err-ukrainas-tapatsoonide-tottu-kasutab-armee-uha-enam-maismaadroone"
+  },
+  "wotrUgv": {
+    "s": "War on the Rocks, 02.09.2026",
+    "t": "War on the Rocks, 02.09.2026: Ukraine’s Ground Robots and the Economics of Survival (inglise keeles)",
+    "u": "https://warontherocks.com/2026/09/ukraines-ground-robots-and-the-economics-of-survival/"
+  },
+  "ieeeUgv": {
+    "s": "IEEE Spectrum, juuli 2026",
+    "t": "IEEE Spectrum, juuli 2026: How Cheap Ground Robots Are Rewriting Frontline Warfare in Ukraine (inglise keeles)",
+    "u": "https://spectrum.ieee.org/ukraine-ground-drones"
+  },
+  "uaModMissions": {
+    "s": "Ukraina kaitseministeerium, 08.12.2026",
+    "t": "Ukraina kaitseministeerium, 08.12.2026: Понад 200 000 місій НРК виконали Сили оборони з початку року (ukraina keeles)",
+    "u": "https://mod.gov.ua/news/ponad-200-000-misii-z-pochatku-roku-syly-oborony-vchetvero-zbilshyly-vykorystannia-nrk"
+  },
+  "shephardThemis": {
+    "s": "Shephard, 05.03.2026",
+    "t": "Shephard, 05.03.2026: Milrem outlines plans for Havoc and Vector as Ukrainian THeMIS numbers set to double (inglise keeles)",
+    "u": "https://www.shephardmedia.com/news/landwarfareintl/milrem-outlines-havoc-and-vector-plans-as-ukrainian-themis-numbers-set-to-double/"
+  },
+  "errVark": {
+    "s": "ERR, 05.01.2025",
+    "t": "ERR, 05.01.2025: Mereväe ülem Värk: kumbki sõdiv osapool ei oma Mustal merel ülekaalu",
+    "u": "https://www.err.ee/1609567576/merevae-ulem-vark-kumbki-sodiv-osapool-ei-oma-mustal-merel-ulekaalu"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",
@@ -2868,11 +3063,6 @@ export const SOURCES = {
     "s": "ERR News, 13.11.2026",
     "t": "ERR News, 13.11.2026: Officer: Russian warship hit multiple times in Baltic, with casualties",
     "u": "https://news.err.ee/1610195272/officer-russian-warship-hit-multiple-times-in-baltic-with-casualties"
-  },
-  "errSparta": {
-    "s": "ERR News, 21.11.2026",
-    "t": "ERR News, 21.11.2026: Russian cargo ship on fire in Gulf of Finland after reported drone strike",
-    "u": "https://news.err.ee/1610202715/russian-cargo-ship-on-fire-in-gulf-of-finland-a"
   },
   "reutersPrimorsk": {
     "s": "Reuters, 02.04.2026",
