@@ -25,6 +25,8 @@ import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content
 import { createDefence } from './defence.js';
 import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
 import { OIL } from '../content/oil.js';
+import { CALENDAR, OTHER_DAYS, PORT_NIGHTS } from '../content/portnights.js';
+import { INCIDENTS } from '../content/incidents.js';
 import { createUkraine } from './ukraine.js';
 import { CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } from '../content/photos.js';
 import { photoFigure } from './photos.js';
@@ -288,20 +290,23 @@ export function createTopics(stage, track, panel, handlers) {
         bindPane({ step: (n) => pick(n === 'all' ? null : 'o' + OIL[Number(n) - 1].month) });
         return;
       }
-      const s = PORT_STRIKES.find((x) => x.id === sel);
-      if (s) {
-        const i = PORT_STRIKES.indexOf(s);
-        panel.show({ eyebrow: `${UKRAINE.topics[topic]} · ${UKRAINE.modes.find((x) => x.id === 'loogid').label}`, title: `${s.when}: ${s.place}`,
-          html: s.html + navButtons(i + 1, PORT_STRIKES.length), src: s.src });
-        bindPane({ step: (n) => pick(n === 'all' ? null : PORT_STRIKES[Number(n) - 1].id) });
-        return;
-      }
+      if (sel && sel.startsWith('d2026')) { dayPanel(sel.slice(1)); return; }
       const o = UKRAINE.overview[uaMode];
       panel.show({ eyebrow: `${topic === 'ukraina' ? MENU_BG : 'Teema'} · ${UKRAINE.topics[topic]}`, title: o.title, html: (topic === 'ukraina' ? bridge('ukrainaTopic') : '') + o.html, src: o.src });
       bindPane({});
     },
     select() { if (live && live.select) live.select(sel); }
   });
+  /** A day of the calendar: what is known of the port, what of Estonia, and a way to the incident on the map. */
+  function dayPanel(date) {
+    const days = [...new Set([...PORT_NIGHTS.map((n) => n.date), ...INCIDENTS.map((n) => n.date).filter((d) => d >= '2026-03')])].sort(), i = days.indexOf(date);
+    const port = PORT_NIGHTS.find((n) => n.date === date), ee = INCIDENTS.find((n) => n.date === date), other = OTHER_DAYS[date], more = PORT_STRIKES.find((x) => x.date === date), C = CALENDAR;
+    const html = (port ? `<h3>${C.portHead(C.ports[port.where])}</h3>${more ? more.html : `<p>${port.text}</p>`}` : `<h3>${C.noPort}</h3><p>${other.text}</p>`)
+      + (ee ? `<h3>${C.eeHead(ee.name)}</h3><p>${ee.note.replace(/^<b>.*?<\/b>\s*/, '')}</p><p class="ui"><button type="button" class="btn" data-recent="incident:${ee.id}">${C.open}</button></p>` : `<p class="note">${C.noEe}</p>`);
+    panel.show({ eyebrow: `${UKRAINE.topics.nafta} · ${UKRAINE.modes.find((x) => x.id === 'loogid').label}`, title: `${Number(date.slice(8))}. ${C.months[Number(date.slice(5, 7)) - 3]} 2026`,
+      html: html + navButtons(i + 1, days.length), src: uniq([...(port || other).src, ...(more ? more.src : []), ...(ee ? ee.src || [] : [])]) });
+    bindPane({ step: (n) => pick(n === 'all' ? null : 'd' + days[Number(n) - 1]) });
+  }
   const ukraina = warTopic('ukraina'), nafta = warTopic('nafta');
 
   const TOPIC = { ukraina, nafta, kulg, sees, tyybid, torje, suudistused };
@@ -402,5 +407,5 @@ export function createTopics(stage, track, panel, handlers) {
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {
-  return uniq([...TYPES_SRC, ...TYPES.flatMap((t) => t.src || []), ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...ENGINES.panel.src, ...defenceSources(), ...ukraineSources()]);
+  return uniq([...TYPES_SRC, ...TYPES.flatMap((t) => t.src || []), ...SIZES_SRC, ...TYPES_MORE.flatMap((m) => m.src), ...CLAIM_SRC, ...CLAIMS_RU_SRC, ...mechanismSources(), ...modelSources(), ...ENGINES.panel.src, ...defenceSources(), ...ukraineSources(), ...PORT_NIGHTS.flatMap((n) => n.src), ...Object.values(OTHER_DAYS).flatMap((n) => n.src)]);
 }
