@@ -8,9 +8,10 @@
 <div class="app" id="app" data-view="eesti">
   <header class="head">
     <div class="head-title">
-      <p class="kicker">Interaktiivne ülevaade · seisuga <span id="as-of">20.12.2026</span> · <button type="button" class="kicker-link" id="contents"></button> · <button type="button" class="kicker-link" id="about"></button></p>
+      <p class="kicker">Interaktiivne ülevaade · <span id="as-of"></span> · <button type="button" class="kicker-link" id="contents"></button> · <button type="button" class="kicker-link" id="about"></button></p>
       <h1><a class="home" id="home" href="./">Droonid Eesti <em>õhuruumis</em></a></h1>
       <p class="lede" id="lede"></p>
+      <p class="alert-row" id="alert-row"></p>
     </div>
     <nav class="menus" id="menus" aria-label="Vaated"></nav>
   </header>
@@ -28,7 +29,6 @@
       <div class="border-fig" id="border-fig"></div>
     </div>
     <div id="topic" class="topic" hidden></div>
-    <div class="intro" id="intro" hidden></div>
     <aside class="float" id="float" hidden aria-labelledby="float-title">
       <div class="float-head" tabindex="0" title="Lohista või liiguta nooleklahvidega"><p class="float-eyebrow eyebrow"></p><h3 class="float-title" id="float-title"></h3><button type="button" class="float-x" aria-label="Sulge">×</button></div>
       <div class="float-body"></div>
@@ -96,6 +96,8 @@
     <div class="pane" role="tabpanel" id="pane-reeglid" aria-labelledby="tab-reeglid" hidden></div>
     <div class="pane" role="tabpanel" id="pane-allikad" aria-labelledby="tab-allikad" hidden></div>
   </aside>
+  <!-- the windows: the notice, the table of contents, the list of additions -->
+  <div class="intro" id="intro" hidden></div>
 </div>
 <!--LIBS-->
 <script>

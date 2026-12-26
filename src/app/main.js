@@ -46,7 +46,6 @@ import { initLightbox } from './photos.js';
 import { FRONT_SRC, FRONT_TEXT, SECTORS } from '../content/front.js';
 import { AIRWAR, AIRWAR_SRC, AIRWAR_TEXT, CLASS_DAYS, CRIMEA, FRONT, HITS } from '../content/airwar.js';
 import { airwarPanel, stripSvg } from './airwar.js';
-import { AS_OF } from '../content/share.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,6 +75,16 @@ function tourNav(id) {
   const next = SCENARIOS.find((x) => x.id === TOUR.order[i + 1]);
   return '<p class="ui stepnav">' + (next ? `<button type="button" class="btn" data-scenario="${next.id}">${TOUR.next(next.label)}</button>` : '')
     + `<button type="button" class="btn" data-topic="kulg">${TOUR.back}</button></p>`;
+}
+
+/** An open window keeps the Tab key: from its last control to the first and back, never to the page behind it. */
+function holdFocus(e) {
+  const box = $('intro');
+  if (e.key !== 'Tab' || box.hidden) return;
+  const all = [...box.querySelectorAll('button, a[href], input, select')].filter((x) => x.offsetParent);
+  if (!all.length) return;
+  const i = all.indexOf(document.activeElement);
+  if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === all.length - 1)) { e.preventDefault(); all[e.shiftKey ? (i <= 0 ? all.length - 1 : i - 1) : 0].focus(); }
 }
 
 function showIntro(again) {
@@ -149,7 +158,7 @@ function showCommentary() {
   }
   const v = VIEWS[state.view];
   const regional = state.view === 'regioon';
-  panel.show({ eyebrow: regional ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · 2025–2026', title: v.title, html: regional ? withAttacks(v.html, 'regioon') : v.html, src: regional ? [...v.src, ...ATTACKS_TEXT.src] : v.src });
+  panel.show({ eyebrow: regional ? 'Regioon · Ukrainast Soome laheni' : 'Eesti · 2025–2026', title: v.title, html: regional ? withAttacks(v.html, 'regioon') : `<p class="alert-row in-panel">${LANDING.alertRow}</p>${v.html}`, src: regional ? [...v.src, ...ATTACKS_TEXT.src] : v.src });
 }
 
 /** The Gulf of Finland: what the drones aim at, or, after a click on a Finnish mark or the button, Finland's position. */
@@ -518,7 +527,8 @@ const MARK_COLOR = { al: '--alert', cr: '--alert', ee: '--teal', ru: '--amber', 
 function altitudeBand(run, X, x0, x1, many) {
   if (!run.frames.some((f) => f.tracks.length)) { altNowX = null; return { svg: '', height: 0 }; }
   const i = Math.max(0, many ? run.drones.findIndex((d) => d.eeEntries > 0) : 0), id = run.drones[i].id;
-  const fr = run.frames, H = 46, top = 14, bottom = H - 4;
+  // on a phone's narrow strip the two labels stand on two rows
+  const two = x1 - x0 < 600, fr = run.frames, H = two ? 60 : 46, top = two ? 28 : 14, bottom = H - 4;
   let maxAlt = 0;
   const aloft = (f) => f.s[i] === 1 || f.s[i] === 2;   // flying, or falling after a hit
   for (const f of fr) if (aloft(f)) maxAlt = Math.max(maxAlt, f.d[i * 6 + 3]);
@@ -539,18 +549,20 @@ function altitudeBand(run, X, x0, x1, many) {
   svg += `<line class="alt-base" x1="${x0}" x2="${x1}" y1="${bottom}" y2="${bottom}"/>`;
   if (pts.length > 1) svg += `<polyline class="alt-line" points="${pts.join(' ')}"/>`;
   svg += `<text x="${x0}" y="10">${RUN_ALT.label(scaleTop)}${many ? ' · ' + RUN_ALT.wave(i + 1) : ''}</text>`;
-  if (spans.length) svg += `<text x="${x1}" y="10" text-anchor="end">${RUN_ALT.tracked}</text>`;
+  if (spans.length) svg += two ? `<text x="${x0}" y="23">${RUN_ALT.tracked}</text>` : `<text x="${x1}" y="10" text-anchor="end">${RUN_ALT.tracked}</text>`;
   svg += `<line class="alt-now" id="alt-now" x1="${x0}" x2="${x0}" y1="${top - 2}" y2="${bottom}"/></g>`;
   altNowX = X;
   return { svg, height: H };
 }
 let altNowX = null;
 function drawRunTimeline() {
-  const run = state.run, end = run.stats.endT, W = 1000, x0 = 8, x1 = 992, X = (t) => x0 + (x1 - x0) * t / end;
+  const run = state.run, end = run.stats.endT, narrow = !!(calNarrow && calNarrow.matches);
+  // on a phone the strip is as wide as the screen, so that the whole flight and its slider stay in view
+  const W = narrow ? Math.max(260, $('track').clientWidth) : 1000, x0 = 8, x1 = W - 8, X = (t) => x0 + (x1 - x0) * t / end;
   const entered = new Set(run.drones.filter((d) => d.eeEntries > 0).map((d) => d.id)), many = run.drones.length > 1;
   const AH = altitudeBand(run, X, x0, x1, many);
   let h = `<svg viewBox="0 0 ${W} ${40 + AH.height}" aria-hidden="true">${AH.svg}<g transform="translate(0 ${AH.height})"><line class="axis" x1="${x0}" y1="22" x2="${x1}" y2="22"/>`;
-  const stepH = end > 5 * 3600 ? 3600 : end > 2 * 3600 ? 1800 : 900;
+  const stepH = narrow ? [900, 1800, 3600, 7200, 10800, 14400].find((s) => (x1 - x0) * s / end >= 52) || 21600 : end > 5 * 3600 ? 3600 : end > 2 * 3600 ? 1800 : 900;
   // with a clock time the ticks stand on round times of day, so the first one is not at the start of the run
   const first = state.clock0 == null ? 0 : (stepH - state.clock0 % stepH) % stepH;
   for (let t = first; t <= end; t += stepH) h += `<line class="tick" x1="${X(t)}" y1="17" x2="${X(t)}" y2="27"/><text x="${X(t)}" y="38" text-anchor="${t === 0 ? 'start' : 'middle'}">${clockText(t)}</text>`;
@@ -563,7 +575,7 @@ function drawRunTimeline() {
     h += `<line x1="${X(e.t)}" y1="${tall ? 4 : 10}" x2="${X(e.t)}" y2="22" stroke="var(${MARK_COLOR[cls]})" stroke-width="${tall ? 2.2 : 1.4}"/>`;
   }
   h += '</g></svg><label class="scrub"><input type="range" id="scrub" min="0" max="' + end + '" step="10" value="' + Math.round(state.t) + '" aria-label="Lennu aeg"></label>';
-  $('track').innerHTML = '<div>' + h + '</div>';
+  $('track').innerHTML = `<div${narrow ? ' class="fit"' : ''}>` + h + '</div>';
   $('scrub').addEventListener('input', (e) => { state.t = Number(e.target.value); render(); });
 }
 
@@ -800,6 +812,14 @@ function selectIncident(id) {
 // the browser of Facebook or Messenger, and a link can open one view. Choosing another incident while one is chosen
 // replaces the step instead of adding one. The first visit keeps an address without a hash.
 let restoring = false;
+/** Where the page and the panel stood at the reader's last click; the click itself may already change their height. */
+const left = { y: 0, p: 0 };
+function notePlace() { left.y = scrollY; left.p = $('pane-selgitus').scrollTop; }
+/** After Back: the place that the step kept, once the view has its height again. */
+function returnToPlace(s) {
+  const put = () => { scrollTo({ top: (s && s.y) || 0, behavior: 'instant' }); $('pane-selgitus').scrollTop = (s && s.p) || 0; };
+  requestAnimationFrame(() => { put(); requestAnimationFrame(put); });
+}
 const VALID = {
   kaart: new Set([...MAPS.map((m) => m.id), 'laht', 'piiriala']),
   lend: new Set(SCENARIOS.filter((x) => x.view).map((x) => x.id)),
@@ -819,6 +839,8 @@ function remember() {
   const swap = inc(h) && inc(location.hash) && view(h) === view(location.hash);
   // each step carries its depth, so that the Back button shows only when a step inside the page lies behind
   const i = (history.state && history.state.i) || 0;
+  // the step that the reader leaves keeps its place on the page and in the panel, as they were at the click
+  try { if (!swap) history.replaceState({ ...history.state, i, y: left.y, p: left.p }, '', location.href); } catch (e) { /* a sandboxed page */ }
   try { if (swap) history.replaceState({ i }, '', h); else history.pushState({ i: i + 1 }, '', h); } catch (e) { /* a sandboxed page keeps its address */ }
   syncBack();
 }
@@ -899,7 +921,7 @@ function syncBack() { const b = $('back'); if (b) b.hidden = !(history.state && 
 
 function showContents() {
   const box = $('intro'), lists = menuLists('toc-item'), seen = seenSet(), [cm, cid] = where();
-  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="toc-title"><h2 id="toc-title">${CONTENTS.title}</h2><p class="note">${CONTENTS.intro}</p>`
+  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="toc-title"><button type="button" class="intro-x" aria-label="${CONTENTS.close}">×</button><h2 id="toc-title">${CONTENTS.title}</h2><p class="note">${CONTENTS.intro}</p>`
     // one column for each menu on a wide screen, one after another on a narrow one
     + '<div class="toc-cols">' + Object.keys(MENU_LABEL).map((m) => `<section class="toc-col"><h3>${MENU_LABEL[m]}</h3><ul class="toc-list">${lists[m]}</ul></section>`).join('') + '</div>'
     + `<p class="ui"><button type="button" class="btn" id="toc-close">${CONTENTS.close}</button></p></div>`);
@@ -920,6 +942,7 @@ function showContents() {
   };
   const close = () => { box.hidden = true; document.removeEventListener('keydown', onKey); $('contents').focus(); };
   $('toc-close').addEventListener('click', close);
+  box.querySelector('.intro-x').addEventListener('click', close);
   box.onclick = (e) => { if (e.target === box) close(); };
   document.addEventListener('keydown', onKey);
   (box.querySelector('.toc-item[aria-current="true"]') || items[0]).focus();
@@ -963,7 +986,7 @@ function openUpdate(address) {
 function showUpdates() {
   const box = $('intro'), days = [...new Set(UPDATES.items.map((x) => x.date))];
   const row = (x) => `<li>${x.go ? `<button type="button" class="toc-item" data-update="${addressOf(x)}"><b>${x.t}</b></button>` : `<span class="toc-item"><b>${x.t}</b></span>`}</li>`;
-  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="upd-title"><h2 id="upd-title">${UPDATES.title}</h2>`
+  setHtml(box, `<div class="intro-box toc-box" role="dialog" aria-modal="true" aria-labelledby="upd-title"><button type="button" class="intro-x" aria-label="${CONTENTS.close}">×</button><h2 id="upd-title">${UPDATES.title}</h2>`
     + (UPDATES.intro ? `<p class="note">${UPDATES.intro}</p>` : '')
     + '<div class="upd-days">' + days.map((d) => `<section class="upd-day"><h3>${d}</h3><ul class="toc-list">${UPDATES.items.filter((x) => x.date === d).map(row).join('')}</ul></section>`).join('') + '</div>'
     + `<p class="ui"><button type="button" class="btn" id="upd-close">${CONTENTS.close}</button></p></div>`);
@@ -980,6 +1003,7 @@ function showUpdates() {
   };
   for (const b of items) b.addEventListener('click', () => { close(); openUpdate(b.dataset.update); });
   $('upd-close').addEventListener('click', back);
+  box.querySelector('.intro-x').addEventListener('click', back);
   box.onclick = (e) => { if (e.target === box) back(); };
   document.addEventListener('keydown', onKey);
   box.hidden = false;
@@ -1091,7 +1115,10 @@ function start() {
   $('about').textContent = LANDING.about;
   // the date of the last check of the parts that are checked every week (UPKEEP.md), one constant for the header and
   // the link preview
-  $('as-of').textContent = AS_OF;
+  // the date of the newest addition; until when the incidents have been checked stands in the text of the map of Estonia
+  $('as-of').textContent = LANDING.updated(UPDATES.items[0].date);
+  setHtml($('alert-row'), LANDING.alertRow);
+  $('alert-row').querySelector('button').addEventListener('click', () => { panel.select('ohuteavitus'); $('safety-seen').scrollIntoView({ block: 'start' }); });
   $('about').addEventListener('click', () => showIntro(true));
   $('contents').textContent = CONTENTS.link;
   $('contents').addEventListener('click', showContents);
@@ -1134,7 +1161,7 @@ function start() {
       ...AIRWAR_SRC.ua, ...AIRWAR_SRC.ru, ...AIRWAR_SRC.missiles, ...FRONT_SRC, ...(HITS ? HITS.src : [])]
   });
   try {
-    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onSector: openSector, onInfobox: () => { if (float) float.hide(); }, onReady: () => { if (state.run) render(); },
+    mapView = createMapView($('map'), geo, { onIncident: selectIncident, onAbroad: openAbroad, onAirwar: openAirwar, onSector: openSector, onInfobox: () => { if (float) float.hide(); }, onPlaceCard: (c) => float.show({ eyebrow: '', ...c }), onReady: () => { if (state.run) render(); },
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));
@@ -1204,7 +1231,10 @@ function start() {
   drawBar();
   showCommentary();
   syncMenus();
-  addEventListener('popstate', () => { restore(); syncBack(); });
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* the browser keeps its own way */ }
+  document.addEventListener('click', notePlace, true);
+  document.addEventListener('keydown', holdFocus);
+  addEventListener('popstate', (e) => { restore(); syncBack(); returnToPlace(e.state); });
   if (location.hash) restore();
   // the first step of this page in the history has depth 0; a link from outside opens at depth 0 as well
   try { if (!history.state) history.replaceState({ i: 0 }, '', location.href); } catch (e) { /* a sandboxed page */ }

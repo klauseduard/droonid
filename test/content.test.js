@@ -248,3 +248,12 @@ test('oil and the budget: yearly sums of the strikes, no value in the gap, share
   for (const m of UKRAINE.modes) { assert.ok(UKRAINE.hint[m.id] && UKRAINE.note[m.id], m.id); for (const s of UKRAINE.overview[m.id].src) assert.ok(SOURCES[s], s); }
   assert.ok(!JSON.stringify(UKRAINE).includes('AJUTINE'));
 });
+
+test('every kind of bar has a colour in the styles, and no Russian drone is violet', async () => {
+  const fs = await import('node:fs');
+  const css = fs.readFileSync(new URL('../src/page/style.css', import.meta.url), 'utf8');
+  const { BUDGETS } = await import('../src/content/defence.js');
+  const { MODELS } = await import('../src/content/models.js');
+  for (const side of new Set([...BUDGETS.rows.map((r) => r.side), ...MODELS.map((m) => m.origin)])) assert.match(css, new RegExp(`svg\\.cmp \\.bar\\.${side}[,{]`), side);
+  for (const rule of css.match(/\.bar\.ru[\w-]*[^{}]*\{[^}]*\}/g)) assert.ok(!rule.includes('--violet') || rule.includes('.bar.ua'), rule);
+});

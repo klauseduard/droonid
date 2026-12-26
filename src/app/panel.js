@@ -117,7 +117,7 @@ export function createPanel(handlers) {
       const x = eventText(e, many);
       if (!x) continue;
       logItems.push(e.t);
-      h += `<li data-t="${e.t}"><time>${logClock(e.t)}</time><span class="${x.cls || ''}">${x.html}</span></li>`;
+      h += `<li data-t="${e.t}"><button type="button"><time>${logClock(e.t)}</time><span class="${x.cls || ''}">${x.html}</span></button></li>`;
     }
     if (!logItems.length) h += '<li><time></time><span>Selles läbimängus ei jõudnud ükski droon Eesti lähedale.</span></li>';
     pane.innerHTML = h + '</ul>';
@@ -130,13 +130,20 @@ export function createPanel(handlers) {
     });
   }
 
+  /** On a phone the panel lies below the stage: after a choice on the stage its text comes into view, and after the
+   *  choice ends the stage, if the reader has left it. */
+  const revealChoice = (chosen) => {
+    if (chosen) { reveal(document.querySelector('.tabs')); return; }
+    const r = document.querySelector('.stage').getBoundingClientRect();
+    if (r.bottom < 80) reveal(document.querySelector('.stage'));
+  };
   const reveal = (el) => {
     if (!el || !window.matchMedia('(max-width: 860px)').matches) return;
     el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return {
-    select,
+    select, revealChoice,
     /** Commentary: { eyebrow, title, html, src }. */
     show(c) {
       $('pane-selgitus').innerHTML = `<p class="eyebrow">${esc(c.eyebrow || '')}</p><h2>${esc(c.title)}</h2>${c.html}${srcLine(c.src)}`;

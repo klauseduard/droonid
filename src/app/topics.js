@@ -315,6 +315,7 @@ export function createTopics(stage, track, panel, handlers) {
     if (current === 'kulg') t.bar();
     t.panel();
     panel.select('selgitus');
+    panel.revealChoice(!!id);
   }
 
   // ---------- the accusation timeline on the stage ----------

@@ -254,7 +254,6 @@ export const COMPARE = {
   toTarget: 860, toBorder: 30,
   toTargetLabel: '860 km: Ukraina lähimast punktist Ust-Lugani',
   fighterMin: (kmh) => `hävitaja väikseim kiirus ${kmh} km/h`,
-  race: { play: 'Esita võidulend', label: '860 kilomeetri võidulend', start: 'Ukraina', end: 'Ust-Luga', clock: (t) => `lennuaeg ${t}` },
   note: 'Arvud on tootjate, valitsuste, analüütikute ja ajakirjanike avaldatud ligikaudsed väärtused. Drooni andmetes on iga arvu juures kirjas, kellelt see pärineb. Heledam tulp on hinnang, mitte tootja või valitsuse avaldatud arv.',
   panelHint: 'Klõpsa joonisel droonil, et näha selle andmeid. Joonise all saab valida, mida võrrelda.',
   tasksTitle: 'Droonitüübid ja õhupall',
