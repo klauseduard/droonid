@@ -8,11 +8,14 @@ import { CLAIMS, CLAIM_AFTER, CLAIM_CAUTION, CLAIM_CHECK, CLAIM_OPENING, CLAIM_S
 import { CLAIMS_ABOUT_RUSSIA, CLAIM_WEIGHT, CLAIMS_RU_SRC, bridge } from '../content/text.js';
 import { ALL_TYPES as TYPES } from '../content/moredrones.js';
 import { SIZES_SRC, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../content/dronetypes.js';
-import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
+import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
 import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { isNarrow, onNarrow, rowsTimeline } from './narrow.js';
-import { chainSvg, createChain, createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
+import { createFlight } from './flight.js';
+import { FLIGHT, STEPS } from '../content/flight.js';
+import { srcLine } from './panel.js';
+import { createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { CONTROL } from '../content/control.js';
 import { ENGINES } from '../content/engines.js';
@@ -33,7 +36,8 @@ const ACTOR = { ru: 'Venemaa', ee: 'Eesti ja liitlased', ua: 'Ukraina' };
 
 /**
  * stage: the element that replaces the map; track: the bar's track; panel: the panel of main.js.
- * handlers: { onScenario(id), onMap(id), onTopic(id), runDemo(id) -> { spec, run }, sound() -> the page's one sound }
+ * handlers: { onScenario(id), onMap(id), onTopic(id), runDemo(id) -> { spec, run }, sound() -> the page's one sound, world,
+ *             onStep() after a new step of «Lennu kulg», toStage() }
  */
 export function createTopics(stage, track, panel, handlers) {
   // every text of a topic leaves unlinked the terms that lead back to the same topic
@@ -49,27 +53,29 @@ export function createTopics(stage, track, panel, handlers) {
   }
 
   // ---------- «Lennu kulg» ----------
+  // the one view whose steps have addresses of their own: #teema/kulg/<step>
   const kulg = {
-    stage() { live = createChain(stage, { step: (n) => pick(n), open: (id) => handlers.onScenario(id), inside: () => handlers.onTopic('sees') }); },
-    bar() {
-      setHtml(track, `<div class="steps-bar" role="group" aria-label="Lennu kulg">${CHAIN.map((c) => `<button type="button" class="btn" data-step="${c.n}" aria-pressed="${c.n === sel}"><b>${c.n}</b> ${c.title}</button>`).join('')}</div>`);
-      for (const b of track.querySelectorAll('[data-step]')) b.addEventListener('click', () => pick(Number(b.dataset.step)));
+    stage() {
+      live = createFlight(stage, { world: handlers.world, show: (c) => { panel.show(c); bindPane({ control: openControl }); }, pane, more: flightMore, frame: () => stage.closest('.stage'),
+        changed: handlers.onStep, toTop: handlers.toStage });
     },
-    panel() {
-      const c = CHAIN.find((x) => x.n === sel);
-      if (c) {
-        panel.show({ eyebrow: `Lennu kulg · ${c.n}/6`, title: c.title, html: c.html + (c.control ? toControl : '') + navButtons(c.n, CHAIN.length), src: c.src });
-      } else {
-        const list = '<ol class="step-list">' + CHAIN.map((x) => `<li><button type="button" data-step="${x.n}"><b>${x.n}</b> ${x.title}</button></li>`).join('') + '</ol>';
-        // each cause with an example flight opens it on the map; the undisturbed flight before the causes, all at once after
-        const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p>`
-          + (m.flight ? `<p class="ui"><button type="button" class="btn" data-scenario="${m.flight}">${TOUR.open}</button></p>` : '') + '</div>').join('');
-        panel.show({ eyebrow: 'Teema · Lennu kulg', title: MECH_TITLE, html: MECH_LEAD + list + `<h3>${MEANS_TITLE}</h3>${TOUR.plain}<div class="means">${means}</div>${TOUR.all}` + TOPIC_TEXT.toInside, src: mechanismSources() });
-      }
-      bindPane({ step: (n) => pick(n === 'all' ? null : Number(n)), control: openControl });
-    },
-    select() { if (live) live.select(sel); }
+    bar() { setHtml(track, ''); },
+    panel() { live.panel(); },
+    select() {}
   };
+  /** What opens under a step: the longer explanation, the example flight on the map, and on two steps the causes. */
+  function flightMore(id) {
+    const st = STEPS[id];
+    let h = st.flight ? `<p class="ui"><button type="button" class="btn" data-scenario="${st.flight}">${FLIGHT.openMap}</button> ${FLIGHT.openMapNote}</p>` : '';
+    if (st.alert) h += `<p class="ui"><button type="button" class="btn" data-pane="ohuteavitus">${FLIGHT.alertMore}</button></p>`;
+    for (const n of st.more) { const c = CHAIN[n - 1]; h += `<details class="more"><summary>${FLIGHT.more}: ${c.title}</summary><div>${c.html}${c.control ? toControl : ''}${srcLine(c.src)}</div></details>`; }
+    if (id === 'start' || id === 'koik') {
+      const means = MEANS.map((m) => `<div class="mean ${m.who}"><p class="task">${m.kind}</p><h3>${m.title}</h3><p>${m.html}</p>`
+        + (m.flight ? `<p class="ui"><button type="button" class="btn" data-scenario="${m.flight}">${TOUR.open}</button></p>` : '') + '</div>').join('');
+      h += `<details class="more"><summary>${MEANS_TITLE}</summary><div>${MECH_LEAD}<div class="means">${means}</div>${TOUR.plain}${TOUR.all}${TOPIC_TEXT.toInside}${srcLine(mechanismSources())}</div></details>`;
+    }
+    return h;
+  }
 
   // ---------- «Drooni sees» ----------
   const sees = {
@@ -313,7 +319,6 @@ export function createTopics(stage, track, panel, handlers) {
     sel = id;
     const t = TOPIC[current];
     t.select();
-    if (current === 'kulg') t.bar();
     t.panel();
     panel.select('selgitus');
     panel.revealChoice(!!id);
@@ -385,12 +390,15 @@ export function createTopics(stage, track, panel, handlers) {
     /** Draw the stage again, after the screen became narrow or wide; the choice and the mode stay. */
     redraw() { if (!current) return; if (live && live.redraw) live.redraw(); else TOPIC[current].stage(); },
     get current() { return current; },
+    /** The step of «Lennu kulg», for the address; null at its start and in the other topics. */
+    get step() { return current === 'kulg' && live && live.step !== 'start' ? live.step : null; },
+    /** Show a step of «Lennu kulg» that an address names, at its end. */
+    showStep(id) { if (current === 'kulg' && live && live.step !== id) live.enter(id, 'still'); },
+    get live() { return live; },
     label: topicLabel,
     sourceKeys: () => topicSourceKeys()
   };
 }
-
-export { chainSvg };
 
 /** Every source key that the topics cite, for the list of sources; it needs no instance. */
 export function topicSourceKeys() {

@@ -30,7 +30,7 @@ export const QUESTIONS = {
   items: [
     { q: 'Kas keegi sihtis Eestit?', t: 'Kaitseminister Martin Heremi hinnangul mitte: Ukraina droonid satuvad siia tahtmatult. Ukraina välisministeerium väidab, et Venemaa suunab droone Balti riikidesse sihilikult, kuid seni ei ole seda tõendatud.', tag: 'vastus', go: ['data-recent', 'teema:suudistused|droonid satuvad siia tahtmatult'] },
     { q: 'Kuhu droonid teel olid?', t: 'Sihtmärgid Soome lahe ääres ja juhtumid Lõuna-Soomes.', tag: 'kaart', go: ['data-map', 'laht'] },
-    { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Mis võib juhtuda stardist sihtmärgini; joonise nupud viivad näidislendudele.', tag: 'joonis', go: ['data-topic', 'kulg'] },
+    { q: 'Miks droonid kursilt kõrvale kalduvad?', t: 'Vali, mis drooniga teel juhtub, ja vaata väikesel kaardil, kuhu ta lendab.', tag: 'näidislend', go: ['data-topic', 'kulg'] },
     { q: 'Miks droone alati alla ei tulistata?', t: 'Kaitseminister Martin Heremi sõnul on droonid siin enamasti vaid minuteid ja madalal näeb radar neid katkendlikult. Kaitseväe sõnul jääb lask tegemata, kui rakett või rusud võivad tabada inimesi.', tag: '3D', go: ['data-map', 'piiriala'] },
     { q: 'Kuidas üks droon siiski alla tulistati?', t: '19. mail Põltsamaa kohal: rekonstruktsioon kaardil.', tag: 'lend', go: ['data-scenario', 'mai19'] },
     { q: 'Millega Eesti droone tõrjub?', t: 'Eesti vahendid, allatulistamised Balti riikide, Poola ja Soome kohal ning kulud.', tag: 'joonis', go: ['data-topic', 'torje'] },
@@ -191,12 +191,12 @@ export const SCENARIOS = [
   { id: 'segamine', group: 'Näidislend', label: 'Segamine', view: 'eesti', camera: { box: [25.7, 57.5, 30.1, 60.05], pitch: 20 }, speed: 300, start: 1200,
     title: 'Segamine',
     html: `<p>Segamisalas kaotab droon satelliitnavigatsiooni signaali ja lendab edasi inertsiaalanduri järgi. Anduri suunaviga viib ta kursilt kõrvale. Katkendjoonega kujutis tähistab kohta, kus droon enda arvates on.</p>
-<p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Hiljem pöördub ta uuesti sihtmärgi poole ja lendab sinna läbi Ida-Virumaa.</p>
-<p>Hävitajad jõuavad drooni juurde ja mööduvad sellest mitu korda, kuid ei tulista: droon lendab madalal ja hiljem on lennusuunas Venemaa.</p>`
+<p>Kui signaal taastub, võtab droon selles näites ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Näide lõpeb 112 minutit pärast starti, kui droon on veel õhus: allikates ei ole kirjas, mis temast edasi saab.</p>
+<p>Hävitajad jõuavad drooni juurde mõni minut enne näite lõppu. Nad ei tulista. Kaitseministri sõnul on 100 meetri kõrgusel või madalamal lõhkev rakett ohtlik ka maapealsetele objektidele, droon aga lendab 80 meetri kõrgusel.</p>`
       + NAV_MORE
-      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise sõjapidamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Tulistamise piirangud: kaitseminister Martin Herem, ERR 12.11.2026 ja 02.12.2026.',
-        'Segamisala asukoht, suunavea suurus (14°) ning ettearvamatu suund ja selle kestus on ette antud, et mehhanism oleks näha.'),
-    src: ['kv0412', 'errHoiatus', 'err1202'] },
+      + box('Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise sõjapidamise tõttu. Segajast eemale jõudnud droon võib hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna: kaitseväe artikkel. Miks madalal lendavat drooni ei tulistata: kaitseminister Martin Heremi postitus ja ERR 12.11.2026.',
+        'Segamisala asukoht, suunavea suurus (14°) ja ettearvamatu suund on ette antud, et mehhanism oleks näha. Valitud on ka hetk, mil näide lõpeb.'),
+    src: ['kv0412', 'herem', 'errHoiatus'] },
   { id: 'voltsimine', group: 'Näidislend', label: 'Võltsitud signaal', view: 'eesti', camera: { box: [26.7, 58.75, 29.5, 60.0], pitch: 20 }, speed: 300, start: 4200,
     title: 'Võltsitud signaal',
     html: `<p>Selles näites on drooni sihtmärk Ust-Luga sadam. Sadama lähedal antakse droonile ette võltsitud asukoht: ta usub, et on tegelikust asukohast 41 kilomeetrit kirde pool. Kurssi parandades lendab ta tegelikult läände, Narva lahe kohale.</p>

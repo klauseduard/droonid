@@ -23,6 +23,7 @@ import { PLACES } from '../content/places.js';
 import { UPDATES, addressOf } from '../content/updates.js';
 import { ABROAD_MORE } from '../content/abroad-more.js';
 import { createTopics, topicSourceKeys } from './topics.js';
+import { STEPS } from '../content/flight.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
@@ -702,6 +703,7 @@ function setPlaying(on) {
 function showView(view, keepCamera) {
   state.view = view;
   $('app').dataset.view = view;
+  $('app').dataset.topic = view === 'teema' ? state.topic : '';
   syncMenus();
   const scene = view === 'piiriala', topic = view === 'teema';
   $('map').hidden = scene || topic; $('border').hidden = !scene; $('topic').hidden = !topic;
@@ -809,7 +811,7 @@ function selectIncident(id) {
 
 // ---------- the browser's history ----------
 // Each choice of a view, a flight or an incident is a step in the browser's history, written in the address's hash
-// (#kaart/piiriala, #lend/mai19, #kaart/eesti/i0519), so that Back returns to the previous step, as a reader expects in
+// (#kaart/piiriala, #lend/mai19, #kaart/eesti/i0519, #teema/kulg/segamine), so that Back returns to the previous step, as a reader expects in
 // the browser of Facebook or Messenger, and a link can open one view. Choosing another incident while one is chosen
 // replaces the step instead of adding one. The first visit keeps an address without a hash.
 let restoring = false;
@@ -828,7 +830,7 @@ const VALID = {
 };
 function hashOf() {
   const [menu, id] = where();
-  return '#' + menu + '/' + id + (menu === 'kaart' && id === 'eesti' && state.incident ? '/' + state.incident : '');
+  return '#' + menu + '/' + id + (menu === 'kaart' && id === 'eesti' && state.incident ? '/' + state.incident : menu === 'teema' && id === 'kulg' && topics.step ? '/' + topics.step : '');
 }
 function remember() {
   if (typeof history === 'undefined') return;
@@ -837,7 +839,7 @@ function remember() {
   const h = hashOf();
   if (h === location.hash || (!location.hash && h === '#kaart/eesti')) return;
   const view = (x) => x.split('/').slice(0, 2).join('/'), inc = (x) => x.split('/').length > 2;
-  const swap = inc(h) && inc(location.hash) && view(h) === view(location.hash);
+  const swap = h.startsWith('#kaart') && inc(h) && inc(location.hash) && view(h) === view(location.hash);
   // each step carries its depth, so that the Back button shows only when a step inside the page lies behind
   const i = (history.state && history.state.i) || 0;
   // the step that the reader leaves keeps its place on the page and in the panel, as they were at the click
@@ -847,11 +849,14 @@ function remember() {
 }
 /** Show the step that the address names; an unknown address shows the first view. */
 function restore() {
-  const m = /^#(kaart|lend|teema)\/([\w-]+)(?:\/(i\w+))?$/.exec(location.hash);
-  const ok = m && VALID[m[1]].has(m[2]) && (!m[3] || INCIDENTS.some((i) => i.id === m[3]));
+  const m = /^#(kaart|lend|teema)\/([\w-]+)(?:\/(\w+))?$/.exec(location.hash);
+  const ok = m && VALID[m[1]].has(m[2]) && (!m[3] || (m[1] === 'teema' ? m[2] === 'kulg' && m[3] in STEPS : INCIDENTS.some((i) => i.id === m[3])));
   restoring = true;
   try {
-    if (ok) go(m[1], m[2]); else go('kaart', 'eesti');
+    const flight = ok && m[1] === 'teema' && m[2] === 'kulg';
+    // a step back inside «Lennu kulg» keeps the view, with what the reader has set there
+    if (!(flight && state.view === 'teema' && state.topic === 'kulg')) { if (ok) go(m[1], m[2]); else go('kaart', 'eesti'); }
+    if (flight) { topics.showStep(m[3] || 'start'); return; }
     const want = ok && m[3] ? m[3] : null;
     if (state.view === 'eesti' && !state.run && state.incident !== want) selectIncident(want || state.incident);
   } finally { restoring = false; }
@@ -1172,7 +1177,10 @@ function start() {
       onScenario: (id) => go('lend', id),
       onMap: (id) => go('kaart', id),
       runDemo: (id) => { const spec = buildScenario(id, { seed: state.seed, count: 40 }); return { spec, run: runScenario(world, spec) }; },
-      sound: theSound
+      sound: theSound, world,
+      onStep: remember,
+      // on a phone a new step starts with the map at the upper edge
+      toStage: () => { if (matchMedia('(max-width: 860px)').matches) scrollTo({ top: document.querySelector('.head').offsetHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
     });
   } catch (err) {
     console.error(String((err && err.stack) || err));

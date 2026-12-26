@@ -9,7 +9,7 @@
  * date: the day on which it reached the page. An incident is a sentence in the past tense; a new part is a topic, a
  * colon and its content; a correction begins with «Parandus:».
  * go: 'abroad:<id>' an incident on the map of Europe, 'incident:<id>' one on the map of Estonia, 'place:<map>/<id>' a
- * place on a map, 'mode:<topic>/<mode>[/<item>]' a mode of a topic, 'kaart:<id>' and 'teema:<id>' a view. No go: a plain line.
+ * place on a map, 'mode:<topic>/<mode>[/<item>]' a mode of a topic, 'kaart:<id>', 'teema:<id>' and 'lend:<id>' a view. No go: a plain line.
  * 'pane:<id>' a tab of the panel. see: words of the panel's text to which the link scrolls, where the news is not at the top of the place that opens.
  */
 export const UPDATES = {
@@ -18,8 +18,10 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
+    { date: '26.12.2026', t: 'Lennu kulg: vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab', go: 'teema:kulg', first: true },
+    { date: '26.12.2026', t: 'Parandus: näidislennul «Segamine» ei pöördu droon enam tagasi sihtmärgi poole, sest allikates seda ei ole', go: 'lend:segamine' },
     { date: '26.12.2026', t: 'Nafta ja riigieelarve: löökide mõju Venemaa naftatöötlemisele ja löökide põhjused', go: 'mode:nafta/nafta' },
-    { date: '26.12.2026', t: 'Mere- ja maismaadroonid: liigid, juhtimine ja miks meredroon võõrasse randa satub', go: 'mode:tyybid/klassid/cls-7', first: true },
+    { date: '26.12.2026', t: 'Mere- ja maismaadroonid: liigid, juhtimine ja miks meredroon võõrasse randa satub', go: 'mode:tyybid/klassid/cls-7' },
     { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett H-101', go: 'abroad:c06', first: true },
     { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },
     { date: '25.12.2026', t: 'Parandus: piirkondade kaugused joonisel «Kui sageli ja kui kaugel»', go: 'kaart:ukraina', see: 'Kui sageli ja kui kaugel' },
