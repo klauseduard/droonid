@@ -257,3 +257,10 @@ test('every kind of bar has a colour in the styles, and no Russian drone is viol
   for (const side of new Set([...BUDGETS.rows.map((r) => r.side), ...MODELS.map((m) => m.origin)])) assert.match(css, new RegExp(`svg\\.cmp \\.bar\\.${side}[,{]`), side);
   for (const rule of css.match(/\.bar\.ru[\w-]*[^{}]*\{[^}]*\}/g)) assert.ok(!rule.includes('--violet') || rule.includes('.bar.ua'), rule);
 });
+
+test('labels for a phone fit its width', async () => {
+  const { CLAIMS } = await import('../src/content/claims.js');
+  const { UKRAINE } = await import('../src/content/ukraine.js');
+  for (const c of CLAIMS) assert.ok(c.short && c.short.length <= 34, `${c.id}: ${c.short}`);
+  assert.ok(UKRAINE.oil.runsNarrow.every((x) => x.length <= 36));
+});

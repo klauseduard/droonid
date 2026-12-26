@@ -11,6 +11,7 @@
 import { DEFENCE, SHOOTDOWNS, LAYERS, BUDGETS, PROFILES } from '../content/defence.js';
 import { minVisibleAltM } from '../sim/horizon.js';
 import { setHtml } from './html.js';
+import { NW, isNarrow, rowsTimeline } from './narrow.js';
 
 /**
  * The flight of one weapon in the profile drawing: its altitude in metres at a distance dKm from the target, and the
@@ -44,42 +45,43 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
 
   const pickable = (id, label, inner, x, y) => `<g class="mdl${id === sel ? ' sel' : ''}" data-pick="${id}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">${inner}</g>`;
 
-  /** Reach of each means: a block from the ground to its height over its distance. Both axes are logarithmic,
-   *  distance from 0.5 km to 100 km and height from 10 m to 30 km, so that a machine gun and a medium-range missile
-   *  fit in one drawing and the band below 100 m, where the drones that reached Estonia flew, stays visible. Means
-   *  without a published reach are listed by name under the drawing; fighters are not bound to a place. */
+  /** A side view of the airspace at true scale, the same for distance and height: the reach of each means as an area with
+   *  a rounded edge, since no missile reaches its greatest distance and its greatest height at once. The layer below
+   *  100 m, in which the drones that reached Estonia flew, is a line at the ground, and that is the point of the
+   *  drawing. Means without a published reach are listed by name under it; fighters are not bound to a place. */
   function drawLayers() {
-    const W = 1000, x0 = 110, x1 = 960, y0 = 330, y1 = 30;
-    const lg = Math.log10;
-    const X = (km) => x0 + (x1 - x0) * (lg(Math.max(km, 0.5)) - lg(0.5)) / (lg(100) - lg(0.5));
-    const Y = (km) => y0 - (y0 - y1) * (lg(Math.max(km, 0.01)) - lg(0.01)) / (lg(30) - lg(0.01));
+    const nw = isNarrow(), W = nw ? NW : 1000, x0 = nw ? 34 : 60, k = (W - x0 - (nw ? 4 : 40)) / 45, y1 = 26, y0 = y1 + 22 * k;
+    const X = (km) => x0 + km * k, Y = (km) => y0 - km * k;
     const ground = LAYERS.filter((l) => l.reachKm && l.heightKm).sort((a, b) => b.reachKm - a.reachKm);
     const other = LAYERS.filter((l) => !(l.reachKm && l.heightKm));
-    const perRow = 4, rows = Math.ceil(other.length / perRow), H = y0 + 70 + rows * 34;
-    let h = `<svg class="cmp layers" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.layersLabel}">`;
-    // the band in which the drones flew, under everything else
-    h += `<rect class="band" x="${x0}" y="${Y(0.1)}" width="${x1 - x0}" height="${y0 - Y(0.1)}"/><text class="band-t" x="${x1 - 6}" y="${y0 - 6}" text-anchor="end">${DEFENCE.band}</text>`;
-    // blocks, widest first so that the small ones lie on top
-    // labels sit right of each block's top corner; going down from the highest block, each keeps 36 px from the last
-    const labelY = new Map();
-    let last = -Infinity;
-    for (const l of [...ground].sort((a, b) => b.heightKm - a.heightKm)) { const y = Math.max(Y(l.heightKm) + 14, last + 36); labelY.set(l.id, y); last = y; }
+    const perRow = nw ? 1 : 4, step = nw ? 34 : 34, top = y0 + (nw ? 100 : 62), H = top + 24 + Math.ceil(other.length / perRow) * step;
+    let h = `<svg class="cmp layers${nw ? ' nw' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${DEFENCE.layersLabel}">`;
+    for (const km of [5, 10, 15, 20]) h += `<path class="grid" d="M${x0} ${Y(km)}H${W - (nw ? 4 : 40)}"/><text class="dim" x="${x0 - 7}" y="${Y(km) + 4}" text-anchor="end">${km}</text>`;
+    // the widest first, so that the small ones lie on top; a name stands inside its area when that is wide, else beside it
+    let beside = null;
     ground.forEach((l) => {
-      const xr = X(l.reachKm), yt = Y(l.heightKm), ly = labelY.get(l.id);
-      const block = `<rect class="dome ${l.status}" x="${x0}" y="${yt}" width="${xr - x0}" height="${y0 - yt}" rx="6"/>`;
-      const lab = `<path class="lead" d="M${xr} ${yt + 6}L${xr + 10} ${ly - 4}"/><text class="nm" x="${xr + 14}" y="${ly}">${l.name}</text><text class="dim" x="${xr + 14}" y="${ly + 15}">${String(l.reachKm).replace('.', ',')} km · ${l.heightKm} km</text>`;
-      h += pickable(l.id, `${l.name}: ${l.reachKm} km, ${l.heightKm} km`, block + lab, 0, 0);
+      const xr = X(l.reachKm), yt = Y(l.heightKm), rx = (xr - x0) * 0.55, ry = (y0 - yt) * 0.62, wide = l.reachKm > 20;
+      const area = `<path class="dome ${l.status}" d="M${x0} ${y0}V${yt}H${xr - rx}Q${xr} ${yt} ${xr} ${yt + ry}V${y0}Z"/>`;
+      const reach = `${String(l.reachKm).replace('.', ',')} km · ${l.heightKm} km`, status = DEFENCE.status[l.status];
+      let lab;
+      if (wide) lab = `<text class="nm" x="${x0 + (xr - x0) * 0.42}" y="${yt + 34}">${l.name}</text><text class="dim" x="${x0 + (xr - x0) * 0.42}" y="${yt + 50}">${reach}</text><text class="dim" x="${x0 + (xr - x0) * 0.42}" y="${yt + 65}">${status}</text>`;
+      else {
+        const lx = X(nw ? 12 : 10.5), ly = beside == null ? yt + (nw ? -16 : 4) : beside + 40;
+        beside = ly;
+        lab = `<path class="lead" d="M${xr - rx * 0.3} ${yt + ry * 0.35}L${lx - 6} ${ly - 4}"/><text class="nm halo" x="${lx}" y="${ly}">${l.name}</text><text class="dim halo" x="${lx}" y="${ly + 15}">${reach} · ${status}</text>`;
+      }
+      h += pickable(l.id, `${l.name}: ${l.reachKm} km, ${l.heightKm} km`, area + lab, 0, 0);
     });
-    // axes over the blocks
-    h += `<path class="axis" d="M${x0} ${y0}H${x1}M${x0} ${y0}V${y1}"/>`;
-    for (const km of [0.5, 1, 2, 5, 10, 20, 50, 100]) h += `<path class="tick" d="M${X(km)} ${y0}v6"/><text class="dim" x="${X(km)}" y="${y0 + 22}" text-anchor="middle">${String(km).replace('.', ',')} km</text>`;
-    for (const [km, t] of [[0.01, '10 m'], [0.1, '100 m'], [1, '1 km'], [5, '5 km'], [20, '20 km']]) h += `<path class="tick" d="M${x0} ${Y(km)}h-6"/><text class="dim" x="${x0 - 10}" y="${Y(km) + 4}" text-anchor="end">${t}</text>`;
-    h += `<text class="dim" x="${x1}" y="${y0 + 44}" text-anchor="end">${DEFENCE.axisDistance}</text><text class="dim" x="${x0}" y="${y1 - 12}" text-anchor="start">${DEFENCE.axisHeight}</text>`;
-    // means without a published reach
-    h += `<text class="row" x="${x0}" y="${y0 + 62}">${DEFENCE.noReach}</text>`;
+    h += `<path class="axis" d="M${x0} ${y0}H${W - (nw ? 4 : 40)}M${x0} ${y0}V${y1}"/><path class="low" d="M${x0} ${y0 - Math.max(1.5, 0.1 * k / 2)}H${W - (nw ? 4 : 40)}" style="stroke-width:${Math.max(3, 0.1 * k)}"/>`;
+    for (const km of [0, 10, 20, 30, 40]) h += `<path class="tick" d="M${X(km)} ${y0}v6"/><text class="dim" x="${X(km)}" y="${y0 + 20}" text-anchor="middle">${km}</text>`;
+    h += `<text class="dim" x="${W - (nw ? 4 : 40)}" y="${y0 + 20}" text-anchor="end">${nw ? '' : DEFENCE.axisDistance}</text><text class="dim" x="${nw ? 0 : x0 - 26}" y="14">${DEFENCE.axisHeight}</text>`;
+    if (nw) h += `<text class="dim" x="${W - 4}" y="${y0 + 34}" text-anchor="end">${DEFENCE.axisDistance}</text>`;
+    // what the thin line is: its label stands over it, on a phone under the axis in two lines
+    const band = nw ? [DEFENCE.band.split(': ')[0] + ':', DEFENCE.band.split(': ')[1]] : [DEFENCE.band];
+    h += band.map((b, i) => `<text class="band-t halo" x="${nw ? 0 : X(39)}" y="${nw ? y0 + 54 + i * 14 : y0 - 12}" text-anchor="${nw ? 'start' : 'end'}">${b}</text>`).join('');
+    h += `<text class="row" x="${nw ? 0 : x0}" y="${top}">${DEFENCE.noReach}</text>`;
     other.forEach((l, i) => {
-      const x = x0 + (i % perRow) * 212, y = y0 + 86 + Math.floor(i / perRow) * 34;
-      h += pickable(l.id, l.name, `<rect class="chip-r ${l.status}" x="0" y="-16" width="204" height="26" rx="5"/><text class="nm" x="10" y="2">${l.name}</text>`, x, y);
+      h += pickable(l.id, l.name, `<rect class="chip-r ${l.status}" x="0" y="-16" width="${nw ? NW - 2 : 218}" height="26" rx="5"/><text class="nm" x="10" y="2">${l.name}</text>`, (nw ? 1 : x0) + (i % perRow) * 226, top + 26 + Math.floor(i / perRow) * step);
     });
     return h + '</svg>';
   }
@@ -88,6 +90,7 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
    *  The axis is broken between October 2025 and March 2026, where nothing happened, so that the 2026 marks get
    *  the width; labels alternate above and below the axis so that close dates do not overlap. */
   function drawShootdowns() {
+    if (isNarrow()) return rowsTimeline(SHOOTDOWNS.map((x) => ({ id: x.id, mark: `<circle class="shot ${x.result}" r="8"/>`, when: x.when, head: x.country, sub: x.aircraft })), { label: DEFENCE.axisLabel, pickable, cls: 'shots' });
     const W = 1000, H = 330, x0 = 60, x1 = 960, AX = 165;
     const day = (iso) => Date.parse(iso + 'T00:00:00Z');
     const parts = [{ from: day('2025-08-15'), to: day('2025-10-15'), a: x0, b: x0 + 110 },
@@ -118,19 +121,22 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
    *  the amount axis is logarithmic, because Russia spends over a hundred times what Estonia spends. A reference line
    *  shows NATO's goal where DEFENCE.goal gives one. */
   function drawBudgets() {
-    const rows = BUDGETS.rows, rowH = 34, x0 = 160, x1 = 760, H = rows.length * rowH + 60;
+    const nw = isNarrow(), rows = BUDGETS.rows, rowH = nw ? 42 : 34, x0 = nw ? 0 : 160, x1 = nw ? NW - 44 : 760, H = rows.length * rowH + (nw ? 80 : 60);
     const pct = unit === 'pct', cap = 10, L0 = 0, L1 = Math.log10(300);
     const X = pct ? (v) => x0 + (x1 - x0) * Math.min(v, cap) / cap : (v) => x0 + (x1 - x0) * (Math.log10(Math.max(v, 1)) - L0) / (L1 - L0);
-    let h = `<svg class="cmp bars" viewBox="0 0 1000 ${H}" role="group" aria-label="${pct ? DEFENCE.budgetLabel : DEFENCE.budgetUsdLabel}">`;
+    let h = `<svg class="cmp bars${nw ? ' nw' : ''}" viewBox="0 0 ${nw ? NW : 1000} ${H}" role="group" aria-label="${pct ? DEFENCE.budgetLabel : DEFENCE.budgetUsdLabel}">`;
     const ticks = pct ? [0, 2, 4, 6, 8, 10].map((v) => [v, `${v} %`]) : [1, 3, 10, 30, 100, 300].map((v) => [v, `${v} mld`]);
-    for (const [v, t] of ticks) h += `<path class="tick" d="M${X(v)} 14V${rows.length * rowH + 24}"/><text class="dim" x="${X(v)}" y="${rows.length * rowH + 42}" text-anchor="middle">${t}</text>`;
-    if (pct && DEFENCE.goal) h += `<path class="ref" d="M${X(DEFENCE.goal.pct)} 8V${rows.length * rowH + 28}"/><text class="reft" x="${X(DEFENCE.goal.pct) + 6}" y="${rows.length * rowH + 56}">${DEFENCE.goal.label}</text>`;
+    for (const [v, t] of ticks) h += `<path class="tick" d="M${X(v)} 14V${rows.length * rowH + 24}"/><text class="dim" x="${X(v)}" y="${rows.length * rowH + 42}" text-anchor="${nw && X(v) === 0 ? 'start' : 'middle'}">${nw ? t.replace(' mld', '') : t}</text>`;
+    if (pct && DEFENCE.goal) h += `<path class="ref" d="M${X(DEFENCE.goal.pct)} 8V${rows.length * rowH + 28}"/>${nw ? DEFENCE.goal.label.split(': ').map((g, i) => `<text class="reft" x="0" y="${rows.length * rowH + 56 + i * 15}">${g}${i ? '' : ':'}</text>`).join('') : `<text class="reft" x="${X(DEFENCE.goal.pct) + 6}" y="${rows.length * rowH + 56}">${DEFENCE.goal.label}</text>`}`;
     rows.forEach((r, i) => {
       const y = 20 + i * rowH, v = pct ? r.pct : r.usdBn, cut = pct && v > cap, xe = cut ? x1 + 40 : X(v);
-      const inner = `<text class="nm" x="${x0 - 12}" y="${y + 15}" text-anchor="end">${r.country}</text>`
+      const value = pct ? `${fmt(r.pct, 1)} %  ·  ${r.usd}` : `${r.usd}  ·  ${fmt(r.pct, 1)} %`;
+      const inner = nw ? `<rect class="hit" x="0" y="${y - 14}" width="${NW}" height="${rowH}"/><text class="nm halo" x="0" y="${y}">${r.country}</text><text class="val halo" x="${NW}" y="${y}" text-anchor="end">${value}</text>`
+        + `<rect class="bar ${r.side}${r.est ? ' est' : ''}" x="0" y="${y + 6}" width="${Math.max(2, xe)}" height="13"/>` + (cut ? `<path class="cut" d="M${x1 + 8} ${y + 24}l7 -22M${x1 + 18} ${y + 24}l7 -22"/>` : '')
+        : `<text class="nm" x="${x0 - 12}" y="${y + 15}" text-anchor="end">${r.country}</text>`
         + `<rect class="bar ${r.side}${r.est ? ' est' : ''}" x="${x0}" y="${y + 3}" width="${Math.max(2, xe - x0)}" height="18"/>`
         + (cut ? `<path class="cut" d="M${x1 + 8} ${y + 26}l8 -28M${x1 + 18} ${y + 26}l8 -28"/>` : '')
-        + `<text class="val" x="${xe + 8}" y="${y + 16}">${pct ? `${fmt(r.pct, 1)} %  ·  ${r.usd}` : `${r.usd}  ·  ${fmt(r.pct, 1)} %`}</text>`;
+        + `<text class="val" x="${xe + 8}" y="${y + 16}">${value}</text>`;
       h += pickable(r.id, `${r.country}: ${fmt(r.pct, 1)} %, ${r.usd}`, inner, 0, 0);
     });
     return `<p class="unit-toggle" role="group" aria-label="${DEFENCE.unitLabel}">${DEFENCE.units.map((u) => `<button type="button" class="btn" data-unit="${u.id}" aria-pressed="${u.id === unit}">${u.label}</button>`).join('')}</p>` + h + '</svg>';
@@ -143,11 +149,15 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
    */
   let tMin = 0, rafId = 0;
   const P = PROFILES, T = P.text, D = P.distanceKm;
-  const PW = 1000, px0 = 120, px1 = 940, py0 = 330, py1 = 24;
+  // the frame of the drawing, set anew at each drawing for a wide stage or a phone
+  let PW = 1000, px0 = 120, px1 = 940;
+  const py0 = 330, py1 = 24;
   const PX = (dKm) => px0 + (px1 - px0) * (1 - dKm / D);
   const PY = (m) => py0 - (py0 - py1) * (Math.log10(Math.max(m, 10)) - 1) / (5 - 1);
   const endMin = Math.max(...P.weapons.map((w) => D / w.kmh * 60));
   function drawProfiles() {
+    const nw = isNarrow();
+    [PW, px0, px1] = nw ? [NW, 48, NW - 10] : [1000, 120, 940];
     let h = `<p class="prof-controls"><button type="button" class="btn" id="prof-play">${T.play}</button> <label for="prof-t">${T.time} <output id="prof-t-out">0 min</output></label><input type="range" id="prof-t" min="0" max="${Math.ceil(endMin)}" step="0.5" value="${tMin}"></p>`;
     // the key: what the grey area, the colours, the bands, the dashes and the dots mean
     const sw = {
@@ -160,7 +170,7 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
       dot: '<circle class="mk ru" cx="11" cy="8" r="5"/>'
     };
     h += `<ul class="prof-key">${T.key.map(([k, t]) => `<li><svg class="prof-sw" viewBox="0 0 22 16" width="22" height="16" aria-hidden="true">${sw[k]}</svg>${t}</li>`).join('')}</ul>`;
-    h += `<svg class="cmp profiles" viewBox="0 0 ${PW} ${py0 + 52}" role="group" aria-label="${T.label}">`;
+    h += `<svg class="cmp profiles${nw ? ' nw' : ''}" viewBox="0 0 ${PW} ${py0 + 52}" role="group" aria-label="${T.label}">`;
     // the area under the radar horizon
     const pts = [];
     for (let d = 0; d <= D; d += 2) pts.push(`${PX(d).toFixed(1)},${PY(minVisibleAltM(d, P.radarM)).toFixed(1)}`);
@@ -179,12 +189,12 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
       // a label above its line, except the lowest flight, whose label goes below so that it does not touch the next line up
       const lowest = !w.apexKm && w.markM === Math.min(...P.weapons.filter((x) => !x.apexKm).map((x) => x.markM));
       const y = w.apexKm ? PY(profileAltM(w, D / 2, D)) - 8 : PY(w.markM) + (lowest ? 17 : -6);
-      h += `<text class="w-name ${w.side}" x="${w.apexKm ? PX(D / 2) : PX(D) + 22}" y="${y}" text-anchor="${w.apexKm ? 'middle' : 'start'}">${w.name}${w.assumed ? ' (' + T.assumed + ')' : ''}</text>`;
+      h += `<text class="w-name ${w.side}" x="${w.apexKm ? PX(D / 2) : PX(D) + (nw ? 10 : 22)}" y="${y}" text-anchor="${w.apexKm ? 'middle' : 'start'}">${w.name}${w.assumed ? ' (' + T.assumed + ')' : ''}</text>`;
       h += `<circle class="mk ${w.side}" id="pm-${w.id}" r="6" cx="${PX(D)}" cy="${PY(profileAltM(w, D, D))}"/>`;
     });
     // axes: distance to the target, altitude; the radar and the target at the right end
     h += `<path class="axis" d="M${px0} ${py0}H${px1}M${px0} ${py0}V${py1}"/>`;
-    for (const d of [300, 250, 200, 150, 100, 50, 0]) h += `<path class="tick" d="M${PX(d)} ${py0}v6"/><text class="dim" x="${PX(d)}" y="${py0 + 22}" text-anchor="middle">${d}</text>`;
+    for (const d of nw ? [300, 200, 100, 0] : [300, 250, 200, 150, 100, 50, 0]) h += `<path class="tick" d="M${PX(d)} ${py0}v6"/><text class="dim" x="${PX(d)}" y="${py0 + 22}" text-anchor="middle">${d}</text>`;
     for (const [m, t] of [[10, '10 m'], [100, '100 m'], [1000, '1 km'], [10000, '10 km'], [100000, '100 km']]) h += `<path class="tick" d="M${px0} ${PY(m)}h-6"/><text class="dim" x="${px0 - 10}" y="${PY(m) + 4}" text-anchor="end">${t}</text>`;
     h += `<text class="dim" x="${(px0 + px1) / 2}" y="${py0 + 44}" text-anchor="middle">${T.axisDistance}</text><text class="dim" x="${px0}" y="${py1 - 8}">${T.axisHeight}</text>`;
     h += `<path class="radar" d="M${px1} ${py0}l-6 -16h12z"/><text class="dim" x="${px1 - 10}" y="${py0 - 22}" text-anchor="end">${T.radar} · ${T.target}</text>`;
@@ -244,6 +254,7 @@ export function createDefence(stage, bar, ui, start = 'kihid') {
 
   draw();
   return {
+    redraw: draw,
     stop() { stopPlay(); },
     start() {},
     select(id) { sel = id; for (const g of stage.querySelectorAll('[data-pick]')) g.classList.toggle('sel', g.dataset.pick === id); },

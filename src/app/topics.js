@@ -11,6 +11,7 @@ import { SIZES_SRC, TYPES_INTRO, TYPES_MORE, TYPES_NOTE, TYPES_SRC } from '../co
 import { CHAIN, DRIFT, INSIDE, MEANS, MEANS_TITLE, MECH_LEAD, MECH_TITLE, PARTS, TOPIC_TEXT, TOUR } from '../content/mechanism.js';
 import { MENU_BG, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
+import { isNarrow, onNarrow, rowsTimeline } from './narrow.js';
 import { chainSvg, createChain, createInside, driftKm, driftParams, windKm, mechanismSources } from './mechanism.js';
 import { createCompare } from './compare.js';
 import { CONTROL } from '../content/control.js';
@@ -322,6 +323,14 @@ export function createTopics(stage, track, panel, handlers) {
 
   /** Three lanes, March to December 2026: Russia, Estonia and its allies, Ukraine. */
   function drawClaims() {
+    if (isNarrow()) {
+      const col = { ru: 0, ee: 1, ua: 2 }, mark = { ru: '<rect class="m ru" x="-7" y="-7" width="14" height="14"/>', ee: '<path class="m ee" d="M0 -9L9 0L0 9L-9 0z"/>', ua: '<circle class="m ua" r="7"/>' };
+      const pickable = (id, label, inner, x, y) => `<g class="ev mdl${id === sel ? ' sel' : ''}" data-claim="${id}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">${inner}</g>`;
+      const rows = CLAIMS.map((c) => ({ id: c.id, mark: mark[c.actor], col: col[c.actor], when: c.when.replace(/ kell .*|, .*| ja .*/, ''), head: c.short, sub: ACTOR[c.actor] }));
+      setHtml(stage, `<div class="topic-scroll claims-stage"><p class="stage-hint">${TOPIC_TEXT.claimsStage}</p><div class="fig-scroll">${rowsTimeline(rows, { label: 'Väide ja vastused ajajoonel, märtsist detsembrini 2026', pickable, rowH: 42, cls: 'claim-lanes', cols: 3, under: true })}</div></div>`);
+      bindClaims();
+      return;
+    }
     const W = 1000, H = 370, x0 = 160, x1 = 980, t0 = Date.parse('2026-03-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
     const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
     // the lanes leave room above them for marks that stack: four Russian statements fall within two weeks in March
@@ -349,6 +358,9 @@ export function createTopics(stage, track, panel, handlers) {
         + `${on ? `<circle cx="${x}" cy="${y}" r="${r + 5}" class="ring"/>` : ''}</g>`;
     }
     setHtml(stage, `<div class="topic-scroll claims-stage"><p class="stage-hint">${TOPIC_TEXT.claimsStage}</p><div class="fig-scroll">${h}</svg></div></div>`);
+    bindClaims();
+  }
+  function bindClaims() {
     for (const g of stage.querySelectorAll('[data-claim]')) {
       const go = () => pick(sel === g.dataset.claim ? null : g.dataset.claim);
       g.addEventListener('click', go);
@@ -370,6 +382,8 @@ export function createTopics(stage, track, panel, handlers) {
     /** Write the topic's panel text again, for example after the reader came back from another tab. */
     commentary() { if (current) TOPIC[current].panel(); },
     hide() { if (live) live.stop(); },
+    /** Draw the stage again, after the screen became narrow or wide; the choice and the mode stay. */
+    redraw() { if (!current) return; if (live && live.redraw) live.redraw(); else TOPIC[current].stage(); },
     get current() { return current; },
     label: topicLabel,
     sourceKeys: () => topicSourceKeys()

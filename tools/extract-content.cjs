@@ -281,6 +281,9 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
     text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
     src: ['mkLadoga', 'drozdenko2312'] });
+  // a few words for the timeline on a phone, where each entry has a row of its own
+  const CLAIM_SHORT = { v01: 'Droone kukub Balti riikides', v02: 'Väike kanal süüdistab NATO riike', v03: 'Suur kanal väidab: õhuruum avati', v04: 'Riigitelevisioon kordab väidet', v05: 'Eesti eitab loa andmist', v06: 'Väidab, et Balti riike hoiatati', v07: 'Läti: Venemaalt ei tulnud midagi', v08: 'Balti riigid: väide on alusetu', v09: 'Süüdistab naabreid kaasosaluses', v10: 'Vabandab ja eitab loa küsimist', v11: 'Eesti noot valeväidete vastu', v11b: 'Kaheksa riiki lükkab väited tagasi', v12: 'Väidab: Eesti annab varjatult loa', v13: 'Kaitseminister: luba ei ole antud', v14: 'Kaitsevägi: droonid siit ei stardi', v15: 'Oletus: rakett lasti välja Eestist' };
+  for (const c of claims) { c.short = CLAIM_SHORT[c.id]; if (!c.short) throw new Error('no short label for the accusation ' + c.id); }
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
   if (!v09 || !v09.text.includes('Ukraina põhjapiirist Leningradi oblastini üle 1400 kilomeetri')) throw new Error('claim v09 has changed; check the distance comment');

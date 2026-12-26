@@ -557,6 +557,14 @@ svg.blueprint .burst{fill:var(--amber);stroke:var(--plate)}
 .cmp-bar{display:flex;flex-wrap:wrap;gap:6px}
 .cmp-stage .note{max-width:90ch}
 svg.cmp{display:block;width:100%;height:auto;min-width:700px}
+/* drawn for a phone: as wide as the screen, with text at its real size (src/app/narrow.js) */
+svg.cmp.nw,.fig-scroll>svg.nw{min-width:0;max-width:460px;overflow:visible} svg.cmp .hit{fill:transparent}
+svg.cmp.nw.hangar .none{font-size:11px}
+svg.cmp .halo{paint-order:stroke;stroke:var(--plate);stroke-width:3px;stroke-linejoin:round}
+svg.cmp .hd{font-size:13px} svg.cmp .axis.thin{stroke-width:1;stroke:var(--line)} svg.cmp .gap-line{stroke-dasharray:3 4}
+svg.cmp.rows .mdl.sel .hd{fill:var(--pick);font-weight:700}
+svg.cmp.layers .grid{stroke:var(--line)} svg.cmp.layers .low{stroke:var(--violet);fill:none}
+.fig-scroll>svg.claim-lanes.nw{min-width:0} .fig-scroll>svg.chain.nw{min-width:0;max-width:460px;border-bottom:1px solid var(--line)}
 svg.cmp text{font-family:var(--font-display);fill:var(--ink)}
 svg.cmp .row{font:600 12px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;fill:var(--muted)}
 svg.cmp .nm{font-size:13px;font-weight:700} svg.cmp .dim{font:11px var(--font-mono);fill:var(--muted)}
@@ -758,7 +766,7 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
 .cmp.layers .axis{stroke:var(--ink);stroke-width:1.5}
 .cmp.layers .tick{stroke:var(--muted)}
 .cmp.layers .band{fill:var(--alert);opacity:.12}
-.cmp.layers .band-t{font:12px var(--font-mono);fill:var(--alert)}
+.cmp.layers .band-t{font:12px var(--font-mono);fill:var(--violet)} svg.cmp.nw.layers .band-t{font-size:11.5px}
 .cmp.layers .dome{fill:var(--teal);fill-opacity:.16;stroke:var(--teal);stroke-width:1.5}
 .cmp.layers .dome.tarnimisel{stroke-dasharray:6 4}
 .cmp.layers .chip-r{fill:var(--plate);stroke:var(--teal);stroke-width:1.5}
@@ -897,7 +905,7 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .cmp.types .bar.ru-s8,.prof-sw .bar.ru-s8{fill:var(--muted)}
 .cmp.types .gap,.prof-sw .gap{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
 .prof-sw .bar.ru{fill:var(--amber)}
-.cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)}
+.cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)} .cmp.types.nw .share{font-size:10px}
 .cmp.types .bar.ru-all,.prof-sw .bar.ru-all{fill:var(--amber);opacity:.45}
 
 /* «Droonitüübid», the mode «Juhtimine» (src/app/control.js) */
