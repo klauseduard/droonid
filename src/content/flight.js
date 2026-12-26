@@ -9,77 +9,77 @@
 export const STEPS = {
   start: {
     title: 'Enne starti',
-    text: 'Droonile antakse kaasa teekond: punktid, mille järgi ta lendab. Sihtmärk on siin Ust-Luga sadam, umbes 30 kilomeetrit Eesti piirist.',
-    basis: 'Näitlik lend. Teekond ja kiirus on valitud, mitte ühestki päris juhtumist.', src: [], more: [1], next: ['vale', 'teel']
+    text: 'Droonile antakse ette teekond: teekonnapunktid, mille järgi ta lendab. Selles näites on sihtmärk Ust-Luga sadam, mis asub Eesti piirist umbes 30 kilomeetri kaugusel.',
+    basis: 'See on näidislend. Teekond ja kiirus on näite jaoks valitud ega pärine ühestki tegelikust juhtumist.', src: [], more: [1], next: ['vale', 'teel']
   },
   vale: {
     title: 'Üks teekonnapunkt on vale',
     text: 'Navigatsioon töötab laitmatult ja droon lendab täpselt sinna, kuhu kästi.',
-    after: ({ km, enters }) => `Punkt on praegu ${km} kilomeetrit õigest kohast eemal ja ${enters ? 'tee viib läbi Eesti õhuruumi.' : 'tee ei puuduta Eesti õhuruumi.'}`,
-    tip: 'Nihuta punast punkti kaardil ja vaata, millal tee Eestisse ulatub.',
-    end: ({ enters }) => (enters ? 'Läbis Eesti õhuruumi' : 'Eestisse ei jõudnud'),
-    other: 'Viga võib olla ka mujal teekonnas ja viia drooni hoopis teise suunda.',
-    basis: 'Kaitseminister Martin Herem on nimetanud seadistusviga võimaliku põhjusena. Ühegi päris juhtumi kohta ei ole teada, et see nii oli.', src: ['err1202'], more: [1], flight: 'seadistus'
+    after: ({ km, enters }) => `Punkt on praegu ${km} kilomeetri kaugusel õigest kohast ja ${enters ? 'teekond kulgeb läbi Eesti õhuruumi.' : 'teekond jääb Eesti õhuruumist välja.'}`,
+    tip: 'Nihuta kaardil punast punkti ja vaata, millal teekond Eesti õhuruumi ulatub.',
+    end: ({ enters }) => (enters ? 'Läbis Eesti õhuruumi' : 'Eesti õhuruumi ei sattunud'),
+    other: 'Viga võib olla ka teekonna mõnes teises kohas ja viia drooni hoopis teise suunda.',
+    basis: 'Kaitseminister Martin Herem nimetas võimaliku põhjusena seadistusviga. Ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.', src: ['err1202'], more: [1], flight: 'seadistus'
   },
   teel: {
     title: 'Droon on teel', row: 'Teekond on õige, droon stardib',
-    text: 'Satelliidid näitavad droonile, kus ta on. Inimest, kes teda kogu tee juhiks, üldjuhul ei ole.',
-    basis: 'Asukoht satelliitide järgi ja side puudumine: allikate järgi. Lend: näitlik.', src: ['errNewsGNSS'], more: [2, 3], next: ['segamine', 'volts', 'tabamus', 'sihtmark']
+    text: 'Droon määrab oma asukoha satelliitide signaali järgi. Üldjuhul ei ole inimest, kes teda kogu lennu ajal juhiks.',
+    basis: 'Asukoha määramise ja side selgitus on ülevaate enda koostatud. Allikad on allpool avatavates osades. Lend ise on näide.', src: [], more: [2, 3], next: ['segamine', 'volts', 'tabamus', 'sihtmark']
   },
   sihtmark: {
-    title: 'Midagi ei juhtu',
-    text: 'Signaal on kogu aeg olemas ja droon lendab punktist punkti.',
-    after: 'Droon jõudis Ust-Lugasse ega sattunud Eesti õhuruumi. Narvast möödus ta paarikümne kilomeetri kauguselt.',
-    end: 'Jõudis sihtmärgini', other: 'Ka siis ei pruugi droon sihtmärgini jõuda, näiteks kui õhutõrje selle alla tulistab.',
+    title: 'Lend kulgeb plaanipäraselt',
+    text: 'Satelliitsignaal on kogu aeg olemas ja droon lendab teekonnapunktist teekonnapunkti.',
+    after: 'Droon jõudis Ust-Luga sadamani ega sattunud Eesti õhuruumi. Narvast möödus ta paarikümne kilomeetri kauguselt.',
+    end: 'Jõudis sihtmärgini', other: 'Droon ei pruugi sihtmärgini jõuda ka siis, kui signaal on olemas: õhutõrje võib ta näiteks alla tulistada.',
     basis: 'Arvutatud näide.', src: [], more: [], flight: 'plaan'
   },
   segamine: {
     title: 'Signaali segatakse',
-    text: 'Droon ei tea enam, kus ta on. Ta arvutab oma asukohta pöörete ja kiirenduste järgi ning arvab, et on endiselt teel.',
-    after: ({ deg, noticed }) => (deg === 0 ? 'Suunaviga ei ole ja droon püsib ka signaalita õigel teel.' : noticed ? 'Tegelikult kaldub ta iga minutiga kaugemale kõrvale.' : 'Tegelikult kaldub ta iga minutiga natuke kõrvale.'),
-    other: 'Signaal ei pruugi tagasi tulla ja droon võib kalduda ka teisele poole.', slide: true,
-    basis: 'Kaitseväe hinnangul on segamine peamine põhjus, miks droonid eksivad. Segamisala koht ja suunaviga on oletus.', src: ['kv0412'], more: [4], flight: 'segamine', next: ({ noticed }) => (noticed ? ['tagasi', 'triiv'] : ['vaike'])
+    text: 'Satelliitsignaal kaob ja droon ei tea enam täpselt, kus ta on. Ta arvutab oma asukohta pöörete ja kiirenduste järgi ning usub, et on endiselt õigel teekonnal.',
+    after: ({ deg, noticed }) => (deg === 0 ? 'Suunaviga ei ole ja droon püsib ka signaalita õigel teekonnal.' : noticed ? 'Tegelikult viib suunaviga teda iga minutiga teekonnast kaugemale.' : 'Tegelikult viib suunaviga teda iga minutiga natuke kõrvale.'),
+    other: 'Signaal ei pruugi taastuda ja droon võib kõrvale kalduda ka teisele poole.', slide: true,
+    basis: 'Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise sõjapidamise tõttu ja segamine on osa sellest. See, kuidas droon signaalita oma asukohta arvutab, on ülevaate enda selgitus. Segamisala asukoht ja suunavea suurus on oletused.', src: ['kv0412'], more: [4], flight: 'segamine', next: ({ noticed }) => (noticed ? ['tagasi', 'triiv'] : ['vaike'])
   },
   vaike: {
-    title: 'Väike viga',
-    text: ({ deg }) => (deg === 0 ? 'Droon püsis ka ilma signaalita õigel teel.' : 'Droon oli teest ainult natuke kõrval.'),
-    after: ({ deg }) => (deg === 0 ? 'Kui signaal tagasi tuli, lendas ta edasi sihtmärgini.' : 'Kui signaal tagasi tuli, parandas ta kurssi ja lendas sihtmärgini.'),
+    title: 'Suunaviga on väike',
+    text: ({ deg }) => (deg === 0 ? 'Droon on ka ilma signaalita õigel teekonnal.' : 'Droon on teekonnast ainult natuke kõrval.'),
+    after: ({ deg }) => (deg === 0 ? 'Kui signaal taastus, lendas ta edasi sihtmärgini.' : 'Kui signaal taastus, parandas ta kurssi ja lendas sihtmärgini.'),
     end: 'Jõudis sihtmärgini', other: 'Piiri lähedal võib ka väike viga drooni Eestisse viia.',
-    basis: 'Arvutatud näide. Kui suur viga päriselt tekib, ei ole teada.', src: [], more: [4]
+    basis: 'Lend on arvutatud näide. Kui suur suunaviga tegelikult tekib, ei ole teada.', src: [], more: [4]
   },
   tagasi: {
-    title: 'Droon otsib sihtmärki uuesti', row: 'Droon leiab sihtmärgi uuesti',
-    text: 'Signaal on tagasi ja droon saab aru, et on kõrvale kaldunud.',
-    after: 'Droon lendas uuesti sihtmärgi poole. Eesti õhuruumi ta ei jõudnud.',
+    title: 'Droon otsib sihtmärki uuesti',
+    text: 'Signaal taastub ja droon avastab, et on teekonnast kõrval.',
+    after: 'Droon lendas uuesti sihtmärgi poole. Eesti õhuruumi ta ei sattunud.',
     end: 'Jõudis sihtmärgini', other: 'Droon võib teel uuesti segamisalasse sattuda.',
-    basis: 'Kaitseväe hinnangul võib droon pärast segamist oma sihtmärki uuesti otsida. Lend on arvutatud näide.', src: ['kv0412'], more: [6]
+    basis: 'Kaitseväe hinnangul võib segajast eemale jõudnud droon hakata uuesti otsima oma varasemat sihtmärki. Lend on arvutatud näide.', src: ['kv0412'], more: [6]
   },
   triiv: {
-    title: 'Ettearvamatu suund',
-    text: 'Signaal on tagasi, aga droon ei võta õiget suunda.',
-    after: 'Droon lendas üle Peipsi Eestisse, kuigi keegi teda siia ei saatnud. Kuhu ta edasi lendab, ei ole ette teada.',
-    end: 'Jõudis Eestisse, edasine teadmata', other: 'Suund võib olla ükskõik milline, ka Eestist eemale.', alert: true,
-    basis: 'Kaitseväe hinnangul võib droon pärast segamist võtta ettearvamatu suuna. Miks ta just sellise suuna võtab ja mis temast edasi saab, meie allikates kirjas ei ole. Siinne suund on valitud ja lend jääb pooleli.', src: ['kv0412'], more: [6], flight: 'segamine'
+    title: 'Ettearvamatu suund', row: 'Droon võtab ettearvamatu suuna',
+    text: 'Signaal taastub, kuid droon ei pöördu õigele teekonnale tagasi.',
+    after: 'Droon lendas üle Peipsi järve Eestisse, kuigi tema sihtmärk oli Ust-Luga. Näide lõpeb, kui droon on veel õhus: kuhu ta edasi lendab, ei ole teada.',
+    end: 'Sattus Eestisse, edasine teadmata', other: 'Droon võib lennata ükskõik mis suunas, ka Eestist eemale.', alert: true,
+    basis: 'Kaitseväe hinnangul võib segajast eemale jõudnud droon võtta ettearvamatu suuna. Miks ta sellise suuna võtab ja mis temast edasi saab, ei ole selle ülevaate allikates kirjas. Suund ja näite lõpuhetk on valitud.', src: ['kv0412'], more: [6], flight: 'segamine'
   },
   volts: {
-    title: 'Signaal võltsitakse',
+    title: 'Droon saab võltsitud signaali',
     text: 'Võltsitud signaal ütleb droonile, et ta on mujal. Droon usub seda ja parandab kurssi.',
-    after: 'Parandus viis drooni kõrvale. Sihtmärgi asemel kukkus ta merre Eesti ranniku lähedal.',
+    after: 'Droon pööras vales suunas. Seal, kus ta arvas sihtmärgi olevat, sööstis ta alla ja kukkus Eesti ranniku lähedal merre.',
     end: 'Kukkus Eesti vetesse', other: 'Võltsitud signaal võib viia drooni ka mujale, näiteks Eestist eemale.',
-    basis: 'Kaitsevägi ja kaitseminister räägivad elektroonilisest mõjust üldiselt. Võltsimise koht ja ulatus on oletus.', src: ['kv0412', 'err1202'], more: [4], flight: 'voltsimine'
+    basis: 'Kaitsevägi räägib elektroonilisest sõjapidamisest ja kaitseminister Martin Herem elektroonilisest mõjust üldiselt. Koht, kus droon võltsitud signaali saab, ja nihke suurus on oletused.', src: ['kv0412', 'err1202'], more: [4], flight: 'voltsimine'
   },
   tabamus: {
     title: 'Õhutõrje tabab drooni',
-    text: 'Droon jõuab Venemaa õhutõrje ulatusse.',
-    after: 'Droon sai pihta, aga ei hävinud. Kahjustatud droon ei hoidnud enam kurssi, kaldus Eesti poole ja kukkus maha.',
+    text: 'Droon jõuab Venemaa õhutõrje laskeulatusse.',
+    after: 'Droon sai pihta, kuid ei hävinud. Kahjustatud droon ei suutnud enam kurssi hoida, kaldus Eesti poole ja kukkus alla.',
     end: 'Kukkus Eestisse', other: 'Tabatud droon võib ka kohe hävida või kukkuda alla Venemaal.', alert: true,
-    basis: 'Kaitseminister on nimetanud õhutõrje tabamust võimaliku põhjusena. See, kuidas kahjustatud droon käitub, on oletus.', src: ['err1202'], more: [5], flight: 'tabamus'
+    basis: 'Kaitseminister Martin Herem nimetas võimaliku põhjusena õhutõrje kineetilist mõju ehk tabamust. See, kuidas kahjustatud droon käitub, on oletus.', src: ['err1202'], more: [5], flight: 'tabamus'
   },
   koik: {
     title: 'Kuus näidet ühel kaardil',
     text: 'Kõik kuus lendu algavad samast kohast ja kõigi sihtmärk on Ust-Luga, mitte Eesti. Näited on valitud nii, et oleks näha, kuidas droon võib Eestisse sattuda.',
-    tip: 'Vajuta reale, siis tõuseb see tee kaardil esile.',
-    basis: 'Need on näited, mitte tõenäosused. Nende järgi ei saa öelda, kui sageli droon päriselt Eestisse satub.', src: [], more: []
+    tip: 'Klõpsa real, et see lend kaardil esile tõsta.',
+    basis: 'Näidete järgi ei saa öelda, kui sageli droonid tegelikult Eestisse satuvad.', src: [], more: []
   }
 };
 
@@ -91,26 +91,26 @@ export const WAY_TO = { start: [], vale: ['start'], teel: ['start'], segamine: [
 
 /** The six ways on one map. at: the minute at which the number stands on the way; ee: whether it reaches Estonia. */
 export const WAYS = [
-  { step: 'sihtmark', at: 104, ee: false, text: 'Mitte midagi ei juhtu', end: 'jõudis sihtmärgini' },
+  { step: 'sihtmark', at: 104, ee: false, text: 'Lend kulgeb plaanipäraselt', end: 'jõudis sihtmärgini' },
   { step: 'vale', at: 88, ee: true, text: 'Üks teekonnapunkt on vale', end: 'läbis Eesti õhuruumi' },
-  { step: 'tagasi', at: 72, ee: false, text: 'Signaali segatakse, droon leiab tee tagasi', end: 'jõudis sihtmärgini' },
-  { step: 'triiv', at: 92, ee: true, text: 'Signaali segatakse, droon võtab ettearvamatu suuna', end: 'jõudis Eestisse, edasine teadmata' },
-  { step: 'volts', at: 119, ee: true, text: 'Signaal võltsitakse', end: 'kukkus Eesti vetesse' },
+  { step: 'tagasi', at: 72, ee: false, text: 'Signaali segatakse, droon otsib sihtmärki uuesti', end: 'jõudis sihtmärgini' },
+  { step: 'triiv', at: 92, ee: true, text: 'Signaali segatakse, droon võtab ettearvamatu suuna', end: 'sattus Eestisse, edasine teadmata' },
+  { step: 'volts', at: 119, ee: true, text: 'Droon saab võltsitud signaali', end: 'kukkus Eesti vetesse' },
   { step: 'tabamus', at: 108, ee: true, text: 'Õhutõrje tabab drooni', end: 'kukkus Eestisse' }
 ];
 
 /** Words of the view: the panel, the controls and the marks on the map. */
 export const FLIGHT = {
   eyebrow: 'Lennu kulg', choose: 'Vali, mis näites edasi juhtub', others: 'Vaata teisi näiteid',
-  few: 'Need on valitud näited. Tegelikult on võimalusi rohkem ja mitu põhjust võib ka kokku langeda.',
+  few: 'Need on valitud näited. Tegelikult on võimalusi rohkem ja põhjusi võib korraga olla mitu.',
   all: 'Vaata kõiki kuut näidet ühel kaardil', otherwise: 'Võib minna ka teisiti.', slider: 'Suunaviga segamise ajal',
-  here: 'oled siin', seen: 'vaadatud', basis: 'Allikas ja oletus', more: 'Loe lähemalt',
+  here: 'oled siin', seen: 'vaadatud', basis: 'Allikad ja oletused', more: 'Loe lähemalt',
   again: '↻ Vaata uuesti', toEnd: 'Lõpuni »', restart: '⟲ Algusest', list: '☰ Näited',
   openMap: 'Näidislend kaardil', openMapNote: 'Sarnane lend suurel kaardil koos Eesti õhupildi, ohuteavituse ja hävitajatega.', alertMore: 'Mida ohuteavitus tähendab',
-  illustration: 'Illustratsioon: lennud ja segamisala on välja mõeldud', aria: 'Lihtsustatud kaart ühe drooni lennust',
-  signal: 'Satelliitsignaal', signals: ['olemas', 'kadunud', 'võltsitud'], error: 'Droon eksib oma asukohas', noError: 'ei eksi', inside: 'Eesti õhuruumis',
-  insideNow: ['ei', 'jah'], insideEnd: { never: 'ei käinud', was: 'käis', still: 'jah', fell: 'kukkus alla' }, alert: 'Ohuteavitus näites:',
+  illustration: 'Illustratsioon: lennud ja märgitud alad on välja mõeldud', aria: 'Lihtsustatud kaart: ühe drooni lend',
+  signal: 'Satelliitsignaal', signals: ['olemas', 'kadunud', 'võltsitud'], error: 'Asukohaviga', noError: 'puudub', inside: 'Eesti õhuruumis',
+  insideNow: ['ei', 'jah'], insideEnd: { never: 'ei olnud', was: 'oli', still: 'jah', fell: 'kukkus alla' }, alert: 'Ohuteavitus näites:',
   grip: 'Vale teekonnapunkt: nihuta nooleklahvidega',
   map: { ee: 'EESTI', ru: 'VENEMAA', lv: 'LÄTI', peipsi: 'Peipsi', narva: 'Narva', target: 'Ust-Luga', right: 'õige koht', wrong: 'vale punkt', jam: 'segamisala', spoof: 'võltsitud signaal', ad: 'Venemaa õhutõrje',
-    hit: 'sai pihta', entered: 'siit Eestisse', arrived: 'jõudis kohale', fell: 'kukkus alla', fellSea: 'kukkus merre', here: 'siin droon on', believes: ['siin arvab', 'droon end olevat'], unknown: 'edasi ei ole teada' }
+    hit: 'sai pihta', entered: 'sisenes Eestisse', arrived: 'jõudis sihtmärgini', fell: 'kukkus alla', fellSea: 'kukkus merre', here: 'tegelik asukoht', believes: ['siin arvab', 'droon end olevat'], unknown: 'edasi ei ole teada' }
 };

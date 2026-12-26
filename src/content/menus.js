@@ -24,7 +24,7 @@ export const FLIGHT_BG = ['lt2609', 'lt2507'];
 
 /** «Teemad»: views that draw on the stage and show their text in the panel when the reader clicks something. */
 export const TOPICS = [
-  { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
+  { id: 'kulg', label: 'Lennu kulg', hint: 'vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab' },
   // why drones fly towards the Gulf of Finland belongs to the core; until 26.12.2026 it stood in the topic «Ukraina»
   { id: 'nafta', label: 'Nafta ja sõda', hint: 'miks droonid Soome lahe poole lendavad ja kas löögid mõjuvad' },
   { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' },

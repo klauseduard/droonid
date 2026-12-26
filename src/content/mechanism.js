@@ -43,8 +43,8 @@ export const STATES = [
     html: '<p>Navigatsioon töötab laitmatult, kuid üks teekonnapunkt on sisestatud valesti. Droon lendab täpselt sinna, kuhu kästi, ja jõuab Eesti õhuruumi. Viga ei ole drooni navigatsioonis, vaid selles, mis droonile enne starti anti.</p>',
     basis: 'Kaitseminister Martin Herem nimetas võimaliku põhjusena seadistusviga. Vale teekonnapunkti asukoht on näite jaoks valitud. Ühegi tegeliku juhtumi kohta ei ole teada, et selle põhjus oli seadistusviga.' },
   { id: 'segamine',
-    html: '<p>Segamisalas kaob satelliitsignaal. Droon lendab edasi inertsiaalanduri järgi ja usub, et on teekonnal (katkendjoon), kuigi suunaviga viib teda kõrvale (pidev joon). Kui signaal taastub, avastab droon, et ta on teekonnast kõrval. Selles näites võtab ta seejärel ettearvamatu suuna.</p>',
-    basis: 'Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise sõjapidamise tõttu ja segajast eemale jõudnud droon võib lennata ettearvamatus suunas. Segamisala asukoht, suunavea suurus ja ettearvamatu suuna kestus on näite jaoks valitud.' },
+    html: '<p>Segamisalas kaob satelliitsignaal. Droon lendab edasi inertsiaalanduri järgi ja usub, et on teekonnal (katkendjoon), kuigi suunaviga viib teda kõrvale (pidev joon). Kui signaal taastub, avastab droon, et ta on teekonnast kõrval. Selles näites võtab ta seejärel ettearvamatu suuna ja lendab üle Peipsi järve Eestisse. Näide lõpeb, kui droon on veel õhus.</p>',
+    basis: 'Kaitseväe hinnangul eksivad droonid teelt peamiselt Venemaa elektroonilise sõjapidamise tõttu ja segajast eemale jõudnud droon võib lennata ettearvamatus suunas. Segamisala asukoht, suunavea suurus, ettearvamatu suund ja hetk, mil näide lõpeb, on näite jaoks valitud. Mis droonist edasi saab, ei ole allikates kirjas.' },
   { id: 'voltsimine',
     html: '<p>Võltsitud signaal ütleb droonile, et ta on mujal, kui ta tegelikult on. Droon usaldab signaali, parandab kurssi ja lendab hoopis kõrvale. Seal, kus droon arvab sihtmärgi olevat, sööstab ta alla.</p>',
     basis: 'Kaitsevägi ja kaitseminister Martin Herem on võimaliku põhjusena nimetanud Venemaa elektroonilist mõju. Selles ülevaates on võltsimine segamisest lahus hoitud. Koht, kus droon võltsitud signaali saab, ja nihke suurus on näite jaoks valitud.' },
@@ -107,8 +107,8 @@ export const TOUR = {
   plain: '<p class="ui"><button type="button" class="btn" data-scenario="plaan">Plaanitud lend</button> Võrdluseks lend, mida miski ei sega: droon läbib oma teekonnapunktid ja radar näeb seda ainult lõiguti.</p>',
   all: '<p class="ui"><button type="button" class="btn" data-scenario="wave">Vaba läbimäng</button> Nelikümmend drooni korraga: juhus otsustab, keda segatakse, keda tabab Venemaa õhutõrje ja kes eksib. Ükski läbimäng ei ole hinnang.</p>',
   next: (label) => `Järgmine: ${label}`,
-  back: 'Kõik põhjused',
-  menu: { label: 'Lennu kulg', hint: 'miks droon kursilt kõrvale kaldub; kõik näidislennud' }
+  back: 'Lennu kulg',
+  menu: { label: 'Lennu kulg', hint: 'miks droon kursilt kõrvale kaldub: vali, mis teel juhtub' }
 };
 
 /**
