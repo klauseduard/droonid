@@ -45,13 +45,13 @@ export const DEFENCE = {
     { id: 'lend', label: 'Kuidas relvad lendavad' }
   ],
   hint: {
-    kihid: 'Eesti tõrjevahendid selle järgi, kui kaugele ja kui kõrgele need ulatuvad: kaugus vasakult paremale, kõrgus alt üles. Mõlemad teljed on logaritmilised, et lühimaa- ja keskmaaraketid mahuksid ühele joonisele ning alla 100 meetri kõrgune kiht oleks näha. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
+    kihid: 'Joonisel on õhuruum küljelt vaadatuna, kaugus ja kõrgus samas mõõtkavas. Ümarad alad tähistavad, kui kaugele ja kui kõrgele Eesti tõrjevahendid ulatuvad. Õhukiht kuni 100 meetri kõrgusel on selles mõõtkavas vaid peenike joon maapinna kohal. Klõpsa vahendil, et lugeda, mis see on ja kes seda kasutab.',
     alla: 'Ülevaate allikates kirjeldatud juhtumid, kus Balti riikide või Poola kohal on drooni alla tulistatud või püütud alla tulistada. Lisatud on 23. detsembri 2026 juhtum Soomes: alla tulistatud lennuvahend oli Soome valitsuse 25. detsembri teate järgi väga tõenäoliselt Venemaa tiibrakett H-101. Teisi juhtumeid kirjeldavad allikad on viimati läbi vaadatud 20. detsembril 2026. Täidetud ring: tulistati alla. Tühi ring: lasti mööda. Klõpsa ringil, et lugeda, mida tulistamisel kasutati.',
     lend: 'Viis relva, mis stardivad samal hetkel 300 kilomeetri kauguselt: kaugus vasakult paremale, kõrgus alt üles logaritmilisel skaalal. Vali liuguriga aeg või vajuta «Esita». Hall ala jääb radarihorisondist allapoole: seal ei näe sihtmärgi juures seisev radar lendavat drooni ega raketti.',
     eelarve: 'Sõjalised kulud 2025. aastal protsendina sisemajanduse koguproduktist (SKP), kõigi riikide kohta ühe meetodiga arvutatud. Klõpsa tulbal, et näha ka riigi enda 2026. aasta eelarvearvu.'
   },
   note: {
-    kihid: 'Ulatus on tootja või kaitseväe avaldatud suurim tabamiskaugus ja -kõrgus; tegelik ulatus sõltub sihtmärgist ja ilmast. Asukohti joonisel ei ole. Vahendid, mille ulatust allikad ei anna, on joonise all ainult nimega.',
+    kihid: 'Ulatus on tootja või kaitseväe avaldatud suurim tabamiskaugus ja -kõrgus; tegelik ulatus sõltub sihtmärgist ja ilmast. Alade ümar serv on lihtsustus, sest allikad ei ütle, kui kõrgele vahend eri kaugustel ulatub. Asukohti joonisel ei ole. Vahendid, mille ulatust allikad ei anna, on joonise all ainult nimega.',
     alla: 'Relv on nimetatud ainult nii, nagu allikas selle nimetab. Ühegi allatulistamise hinna kohta andmeid ei leitud.',
     lend: 'Joonisel on sihtmärgi juures üks radar. Selle antenni kõrguseks on oletatud 30 meetrit. Hall ala on arvutatud eeldusel, et maa on sile ja atmosfäär tavaline. Mets, pinnamood ja segajad vähendavad nähtavust veelgi. Ballistilise raketi kaar on lihtsustatud. Lennuajad on arvutatud allikates toodud kiiruste järgi. Ainult Iskander-M-i lennuaeg on sõjandusanalüütiku hinnang.',
     eelarve: 'Allikas: Stockholmi rahu-uuringute instituudi SIPRI andmebaas, 2026. aasta aprill. Venemaa ja Ukraina arvud on SIPRI hinnangud (heledam tulp). SIPRI märgib, et Poola arvust puuduvad mõned teiste ministeeriumide kaitsekulud ja Ukraina arv sisaldab pensione ja piirivalvet, kuid mitte välisabi. Ukraina tulp on joonisel lühendatud.'
@@ -64,9 +64,9 @@ export const DEFENCE = {
   unitLabel: 'Ühik',
   budgetUsdLabel: 'Sõjalised kulud miljardites USA dollarites, logaritmiline skaala',
   budgetLabel: 'Sõjalised kulud protsendina SKP-st',
-  axisDistance: 'kaugus (logaritmiline skaala)',
-  axisHeight: 'kõrgus (logaritmiline skaala)',
-  band: 'alla 100 m: siin näevad radarid kaitseministri sõnul drooni vaid katkendlikult',
+  axisDistance: 'kaugus, km',
+  axisHeight: 'kõrgus, km',
+  band: 'alla 100 m: radar näeb drooni katkendlikult (kaitseminister)',
   noReach: 'Ulatust allikad ei anna:',
   back: 'Kõik riigid',
   overview: {

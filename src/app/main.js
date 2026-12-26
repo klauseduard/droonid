@@ -26,6 +26,7 @@ import { createTopics, topicSourceKeys } from './topics.js';
 import { TOUR } from '../content/mechanism.js';
 import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
 import { setHtml } from './html.js';
+import { onNarrow } from './narrow.js';
 import { createRange } from './abroadrange.js';
 import { ATTACKS, ATTACKS_TEXT } from '../content/ruattacks.js';
 import { UA_STRIKES, UA_STRIKES_TEXT } from '../content/uastrikes.js';
@@ -1165,6 +1166,7 @@ function start() {
       /** A Finnish mark on the Gulf of Finland map also opens Finland's text in the panel. */
       onPlace: (id) => { if (id.startsWith('fi-') && state.scenario === 'laht' && !state.run) { state.gulfPanel = 'soome'; showGulf(); panel.select('selgitus'); } } });
     markWideFigures($('topic'));
+    onNarrow(() => { if (state.view === 'teema') topics.redraw(); });
     topics = createTopics($('topic'), $('track'), panel, {
       onTopic: (id) => go('teema', id),
       onScenario: (id) => go('lend', id),

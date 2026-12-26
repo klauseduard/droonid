@@ -102,7 +102,7 @@ export const UKRAINE = {
   },
   oil: {
     label: 'Venemaal töödeldud nafta ja kinnitatud löögid naftatöötlemistehastele kuude kaupa: 2024. aasta jaanuaris töödeldi 5,4 ja 2026. aasta juunis 3,8 miljonit barrelit päevas, 2026. aasta novembri esialgne hinnang on 3,3 miljonit.',
-    runs: 'Venemaa tehastes töödeldud nafta, miljonit barrelit päevas', hits: 'Kinnitatud löögid naftatöötlemistehastele', gap: ['andmed', 'puuduvad'],
+    runs: 'Venemaa tehastes töödeldud nafta, miljonit barrelit päevas', runsNarrow: ['Venemaa tehastes töödeldud nafta', 'miljonit barrelit päevas'], hits: 'Kinnitatud löögid naftatöötlemistehastele', gap: ['andmed', 'puuduvad'],
     note: 'Töödeldud nafta arvud on Rahvusvahelise Energiaagentuuri (IEA) hinnangud 17. septembrist 2026. Septembri ja oktoobri kohta vabalt kättesaadavat hinnangut ei leitud, novembri arv on 11. detsembri esialgne hinnang. Löögid on selle ülevaate jaoks kuude kaupa kokku arvutatud IEA 22. detsembri loendist. Seal on ainult kinnitatud drooni- ja raketilöögid tehastele, mis suudavad töödelda vähemalt 40 000 barrelit päevas.',
     budgetTitle: 'Nafta ja sõjalised kulud Venemaa riigieelarves', budgetLabel: 'Nafta- ja gaasitulu osakaal Venemaa riigieelarve tuludes langes 2018. aasta 46 protsendilt 2025. aastaks 23 protsendini, sõjaliste kulude osakaal eelarve kuludes kasvas samal ajal 22 protsendilt 39 protsendini, ja 2026. aasta kohta on arvud ainult osa aasta kohta: 19 ja 44 protsenti.', part: { oil: 'jaan–nov', war: 'jaan–juuni' },
     budget: { oil: ['Nafta- ja gaasitulu', 'protsenti kõigist eelarvetuludest'], war: ['Sõjalised kulud', 'protsenti kõigist eelarvekuludest'] },
@@ -110,6 +110,7 @@ export const UKRAINE = {
   },
   typesLabel: 'Ukraina õhuväe teatel hävitatud Shahed-tüüpi droonid kuude kaupa, 2025. aasta jaanuarist 2026. aasta novembrini',
   typeKey: [['all', 'Shahed-tüüpi droonid kokku'], ['piston', 'kolbmootoriga Shahed-131/136 (oktoobrist koos peibutistega)'], ['jet', 'reaktiivsed Shahed-238'], ['s8000', 'S8000 «Banderol»'], ['missing', 'kokkuvõtet ei leitud']],
+  typeShare: 'arv tulba kohal: reaktiivdroonide osakaal protsentides',
   typeCard: (r) => (r.missing ? '<p>Selle kuu kokkuvõtet ülevaate koostamisel ei leitud.</p>'
     : r.jet ? `<p>Ukraina õhuväe kuukokkuvõtte järgi hävitati sel kuul ${r.jet.toLocaleString('et-EE')} reaktiivset drooni Shahed-238 ja ${r.piston.toLocaleString('et-EE')} kolbmootoriga drooni Shahed-131/136${r.decoysIn ? ' koos peibutistega Gerbera ja Parodija' : ''}. Reaktiivdroonide osakaal oli ${Math.round(100 * r.jet / (r.jet + r.piston))} protsenti. Lisaks teatas õhuvägi ${r.s8000} hävitatud S8000 «Banderolist».</p>`
     : `<p>Ukraina õhuväe kuukokkuvõtte järgi hävitati sel kuul ${r.all.toLocaleString('et-EE')} Shahed-tüüpi drooni. Tüüpe kokkuvõte ei erista.</p>`),

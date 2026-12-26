@@ -14,6 +14,7 @@
 import { ENGINES } from '../content/engines.js';
 import { MODELS, COMPARE } from '../content/models.js';
 import { TYPES_NOTE } from '../content/dronetypes.js';
+import { NW, isNarrow } from './narrow.js';
 import { ALL_TYPES as TYPES } from '../content/moredrones.js';
 import { PARAMS } from '../sim/rules.js';
 import { createControl } from './control.js';
@@ -77,35 +78,43 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
   /** The silhouettes at one scale in rows: Ukrainian, Russian, and an interceptor for comparison. Each row is as tall
    *  as its widest wingspan, so that no drawing reaches into the next row. */
   function drawModels() {
-    const s = 24;   // pixels per metre
-    let y = 10, h = '', right = 0;   // right: the right edge of the widest row
+    // a row breaks where the drawing would become wider than the stage, so that the text keeps its size
+    const nw = isNarrow(), maxW = nw ? NW : 1000, s = nw ? 20 : 24, least = nw ? 114 : 130, space = nw ? 8 : 36;   // s: pixels per metre
+    let y = nw ? 44 : 10, h = '';
     for (const o of ['ua', 'ru', 'def']) {
-      const list = models.filter((m) => m.origin === o && !m.only);
-      if (!list.length) continue;
-      const tall = Math.max(60, ...list.map((m) => (m.span ? m.span * s : 60)));
-      h += `<text class="row" x="10" y="${y + 14}">${COMPARE.rows[o]}</text>`;
-      const cy = y + 30 + tall / 2;
-      let x = 20;
-      for (const m of list) {
-        // a model without published dimensions gets an empty frame instead of an invented outline; with a span but no
-        // length, the frame is as tall as the span at scale
-        const known = m.span && m.length, W = known ? m.length * s : 128, half = m.span ? m.span * s / 2 : 30;
-        const cell = Math.max(W, 130);
-        const body = known ? `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
-        h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${m.name}</text>`
-          + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.sizeText ? m.sizeText : m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
-        right = Math.max(right, x + cell);
-        x += cell + 36;
+      const all = models.filter((m) => m.origin === o && !m.only);
+      if (!all.length) continue;
+      h += `<text class="row" x="${nw ? 0 : 10}" y="${y + 14}">${COMPARE.rows[o]}</text>`;
+      y += 30;
+      const cellOf = (m) => Math.max(m.span && m.length ? m.length * s : 128, least);
+      const lines = [[]];
+      let used = nw ? 0 : 20;
+      for (const m of all) {
+        const c = cellOf(m);
+        if (used + c > maxW && lines.at(-1).length) { lines.push([]); used = nw ? 0 : 20; }
+        lines.at(-1).push(m); used += c + space;
       }
-      y = cy + tall / 2 + 50;
+      for (const list of lines) {
+        const tall = Math.max(60, ...list.map((m) => (m.span ? m.span * s : 60))), cy = y + tall / 2;
+        let x = nw ? 0 : 20;
+        for (const m of list) {
+          // a model without published dimensions gets an empty frame instead of an invented outline; with a span but no
+          // length, the frame is as tall as the span at scale
+          const known = m.span && m.length, W = known ? m.length * s : nw ? 110 : 128, half = m.span ? m.span * s / 2 : 30, cell = cellOf(m);
+          const body = known ? `<g class="sil ${m.origin}${m.sizeEst ? ' est' : ''}">${silhouette(m, s)}</g>` : `<rect class="unknown" x="${-W / 2}" y="${-half}" width="${W}" height="${2 * half}" rx="6"/><text class="none" x="0" y="4" text-anchor="middle">${m.span ? COMPARE.noLength : COMPARE.noSize}</text>`;
+          h += pickable(m, body + `<text class="nm" x="0" y="${tall / 2 + 20}" text-anchor="middle">${nw ? m.name.split(' (')[0] : m.name}</text>${nw && m.name.includes(' (') ? `<text class="dim" x="0" y="${tall / 2 + 48}" text-anchor="middle">${m.name.split(' (')[1].replace(')', '')}</text>` : ''}`
+            + `<text class="dim" x="0" y="${tall / 2 + 35}" text-anchor="middle">${m.sizeText ? m.sizeText : m.span && !known ? fmt(m.span, 1) + ' m × ?' : known ? fmt(m.span, 1) + ' m × ' + fmt(m.length, 1) + ' m' : ''}</text>`, x + cell / 2, cy);
+          x += cell + space;
+        }
+        y = cy + tall / 2 + (nw ? 62 : 50);
+      }
     }
-    // the drawing is as wide as its widest row, so that a long row scales down instead of being cut off
-    const vw = Math.max(1000, Math.ceil(right + 20));
+    const vw = maxW;
     // the scale bar in the top right corner, as on a map: two one-metre segments, the first filled, with 0, 1 and 2 m
-    const sx = vw - 30 - 2 * s, sy = 16;
+    const sx = vw - (nw ? 16 : 30) - 2 * s, sy = nw ? 6 : 16;
     h += `<g class="scalebar" aria-hidden="true"><text class="row" x="${sx - 12}" y="${sy + 6}" text-anchor="end">${COMPARE.scaleLabel}</text><rect class="sf" x="${sx}" y="${sy}" width="${s}" height="5"/><rect class="se" x="${sx + s}" y="${sy}" width="${s}" height="5"/>`
       + [0, 1, 2].map((m) => `<text class="dim" x="${sx + m * s}" y="${sy + 17}" text-anchor="middle">${m === 2 ? '2 m' : m}</text>`).join('') + '</g>';
-    return `<svg class="cmp hangar" viewBox="0 0 ${vw} ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
+    return `<svg class="cmp hangar${nw ? ' nw' : ''}" viewBox="0 0 ${vw} ${y + 16}" role="group" aria-label="${COMPARE.hangarLabel}">${h}</svg>`;
   }
 
   /**
@@ -116,6 +125,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
     const list = models.filter((m) => (!m.only || m.only.includes(mode)) && (m.origin !== 'def' || (m[key] && m[key].v != null)));
     const vmax = Math.max(...list.map((m) => (m[key] && m[key].v) || 0), ref || 0) * (log ? 1.6 : 1.08);
     const L0 = 3, L1 = log ? Math.log10(vmax) : 0;
+    if (isNarrow()) return narrowBars(key, unit, ref, refLabel, extra, log, list, vmax, L1);
     const x0 = 250, x1 = extra ? 640 : 800, rowH = 34;
     const X = (v) => (log ? x0 + (x1 - x0) * (Math.log10(Math.max(v, 1000)) - L0) / (L1 - L0) : x0 + (x1 - x0) * v / vmax);
     let h = `<svg class="cmp bars" viewBox="0 0 1000 ${list.length * rowH + 70}" role="group" aria-label="${COMPARE.modes.find((x) => x.id === mode).label}">`;
@@ -135,6 +145,22 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
       const x = X(10 ** e);
       h += `<path class="tick" d="M${x} 20V${list.length * rowH + 34}"/><text class="dim" x="${x}" y="${list.length * rowH + 48}" text-anchor="middle">${(10 ** e).toLocaleString('et-EE')}</text>`;
     }
+    return h + '</svg>';
+  }
+
+  /** The same bars for a phone: the name stands above its bar, the figure at the right end of the name's line or, when
+   *  more belongs to it, on a line of its own under the bar. */
+  function narrowBars(key, unit, ref, refLabel, extra, log, list, vmax, L1) {
+    const rowH = extra ? 58 : 42, X = (v) => (log ? NW * (Math.log10(Math.max(v, 1000)) - 3) / (L1 - 3) : NW * v / vmax), end = list.length * rowH + 6;
+    let h = `<svg class="cmp bars nw" viewBox="0 0 ${NW} ${end + (log ? 26 : ref ? 24 : 6)}" role="group" aria-label="${COMPARE.modes.find((x) => x.id === mode).label}">`;
+    if (ref) { const r = X(ref), right = r > NW / 2; h += `<path class="ref" d="M${r} 0V${end}"/><text class="reft" x="${right ? Math.min(r + 60, NW) : r}" y="${end + 16}" text-anchor="${right ? 'end' : 'start'}">${refLabel}</text>`; }
+    if (log) for (let e = 3; e <= Math.floor(L1); e++) h += `<path class="tick" d="M${X(10 ** e)} 0V${end}"/><text class="dim" x="${X(10 ** e)}" y="${end + 16}" text-anchor="${e === 3 ? 'start' : 'middle'}">${(10 ** e).toLocaleString('et-EE')}</text>`;
+    list.forEach((m, i) => {
+      const y = i * rowH, fig = m[key], has = fig && fig.v != null, value = has ? `${fig.text || fmt(fig.v)} ${unit}` : (fig && fig.text) || COMPARE.noData;
+      h += pickable(m, `<rect class="hit" x="0" y="${y}" width="${NW}" height="${rowH}"/><text class="nm halo" x="0" y="${y + 14}">${m.name} ${origin(m)}</text><text class="${has ? 'val' : 'none'} halo" x="${NW}" y="${y + 14}" text-anchor="end">${value}</text>`
+        + (has ? `<rect class="bar ${m.origin}${fig.est ? ' est' : ''}" x="0" y="${y + 20}" width="${Math.max(2, X(fig.v))}" height="13"/>` + (fig.lo != null ? `<path class="range" d="M${X(fig.lo)} ${y + 26.5}H${X(fig.v)}"/>` : '') : '')
+        + (has && extra ? `<text class="dim halo" x="0" y="${y + 46}">${extra(m).replace(/^[\s·]+/, '')}</text>` : ''), 0, 0);
+    });
     return h + '</svg>';
   }
 
@@ -174,6 +200,7 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
 
   draw();
   return {
+    redraw: draw,
     stop() { if (control) control.stop(); if (engines) engines.stop(); },
     start() {},
     select(id) { sel = id; if (control) { control.select(rowOf(id)); return; } for (const g of stage.querySelectorAll('[data-model]')) g.classList.toggle('sel', g.dataset.model === id); },

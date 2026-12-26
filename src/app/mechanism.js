@@ -18,6 +18,7 @@ import { buildScenario } from '../sim/scenarios.js';
 import { SCENARIOS, eventText, hm } from '../content/text.js';
 import { CHAIN, CHAIN_LABELS, INSIDE, MEANS, PARTS, PART_STATE, STATES } from '../content/mechanism.js';
 import { setHtml } from './html.js';
+import { isNarrow } from './narrow.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEED = 240;   // seconds of flight per second of playback
@@ -35,6 +36,14 @@ export function mechanismSources() {
 const PLANE = 'M-11 -1.6L5 -1.6L11 0L5 1.6L-11 1.6Z M-1 -1.6L-6 -9L-2.6 -9L4 -1.6Z M-1 1.6L-6 9L-2.6 9L4 1.6Z M-11 -1.6L-13 -4.5L-10.5 -4.5L-8.5 -1.6Z M-11 1.6L-13 4.5L-10.5 4.5L-8.5 1.6Z';
 const SAT = 'M-4 -4h8v8h-8z M-15 -2.5h9v5h-9z M6 -2.5h9v5h-9z';
 
+/** On a phone the scheme stands in three parts, one under the other, each at its real size: the start and the way with
+ *  satellites, the jamming and the way into Estonia, the air defence and the target. The parts overlap a little, so that
+ *  the route runs on from one to the next. */
+const CUTS = [[8, 378, 268], [386, 340, 330], [690, 306, 330]];   // from x, width, height
+export function chainParts() {
+  const inner = chainSvg();
+  return CUTS.map(([x, w, h]) => inner.replace(/viewBox="0 0 1000 330"/, `viewBox="${x} 0 ${w} ${h}"`).replace('class="chain"', 'class="chain nw"')).join('');
+}
 export function chainSvg() {
   const L = CHAIN_LABELS;
   const mark = (n, x, y) => `<g class="num" data-step="${n}" tabindex="0" role="button" aria-label="${n}. ${CHAIN[n - 1].title}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
@@ -213,12 +222,12 @@ export function driftParams() {
 export function createChain(stage, ui) {
   // under the diagram, the demo flights that show the same steps moving on the map
   const label = (id) => (SCENARIOS.find((x) => x.id === id) || {}).label || id;
-  setHtml(stage, `<div class="chain-stage"><figure class="chain-fig"><div class="fig-scroll">${chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`
+  setHtml(stage, `<div class="chain-stage"><figure class="chain-fig"><div class="fig-scroll">${isNarrow() ? chainParts() : chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`
     + `<section class="chain-live"><h3>${CHAIN_LABELS.liveTitle}</h3><p class="stage-hint">${CHAIN_LABELS.liveHint}</p><p class="live-btns">${STATES.map((s) => `<button type="button" class="btn" data-open="${s.id}">${label(s.id)}</button>`).join('')}`
     + `<button type="button" class="btn" data-inside>${CHAIN_LABELS.inside}</button></p></section></div>`);
   for (const b of stage.querySelectorAll('[data-open]')) b.addEventListener('click', () => ui.open(b.dataset.open));
   // the drawing uses only part of its 1000 × 330 canvas; crop the canvas to the drawing so that it fills the stage
-  const svg = stage.querySelector('svg.chain');
+  const svg = stage.querySelector('svg.chain:not(.nw)');
   if (svg && svg.getBBox) {
     try {
       const b = svg.getBBox();

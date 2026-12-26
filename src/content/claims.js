@@ -12,7 +12,8 @@ export const CLAIMS = [
     "src": [
       "mil2503",
       "wBalt"
-    ]
+    ],
+    "short": "Droone kukub Balti riikides"
   },
   {
     "id": "v02",
@@ -22,7 +23,8 @@ export const CLAIMS = [
     "text": "Väike Telegrami kanal küsib, kust allakukkunud droonid lendasid. Samal päeval edastab kanal väite, et NATO riigid osalesid rünnakus, ja avaldab arvamust, et see annaks põhjuse sõjaks.",
     "src": [
       "reb"
-    ]
+    ],
+    "short": "Väike kanal süüdistab NATO riike"
   },
   {
     "id": "v03",
@@ -32,7 +34,8 @@ export const CLAIMS = [
     "text": "Enam kui kolme miljoni jälgijaga Telegrami kanal teatab, et Balti riigid on «ametlikult avanud oma õhuruumi». Kanal avaldab kaardi, millel droonide teekond kulgeb üle Balti riikide.",
     "src": [
       "reb"
-    ]
+    ],
+    "short": "Suur kanal väidab: õhuruum avati"
   },
   {
     "id": "v04",
@@ -43,7 +46,8 @@ export const CLAIMS = [
     "src": [
       "reb",
       "meduzaProp"
-    ]
+    ],
+    "short": "Riigitelevisioon kordab väidet"
   },
   {
     "id": "v05",
@@ -54,7 +58,8 @@ export const CLAIMS = [
     "src": [
       "vm2703",
       "vmBalt"
-    ]
+    ],
+    "short": "Eesti eitab loa andmist"
   },
   {
     "id": "v06",
@@ -65,7 +70,8 @@ export const CLAIMS = [
     "src": [
       "rtviZakharova",
       "reb"
-    ]
+    ],
+    "short": "Väidab, et Balti riike hoiatati"
   },
   {
     "id": "v07",
@@ -75,7 +81,8 @@ export const CLAIMS = [
     "text": "Läti välisministeerium ütleb uurivale väljaandele Re:Baltica, et ei ole Venemaalt midagi saanud.",
     "src": [
       "reb"
-    ]
+    ],
+    "short": "Läti: Venemaalt ei tulnud midagi"
   },
   {
     "id": "v08",
@@ -85,7 +92,8 @@ export const CLAIMS = [
     "text": "Eesti, Läti ja Leedu välisministrid nimetavad ühisavalduses väidet täiesti alusetuks.",
     "src": [
       "vmBalt"
-    ]
+    ],
+    "short": "Balti riigid: väide on alusetu"
   },
   {
     "id": "v09",
@@ -96,6 +104,7 @@ export const CLAIMS = [
     "src": [
       "errAbi"
     ],
+    "short": "Süüdistab naabreid kaasosaluses",
     "note": "Selle ülevaate jaoks tehtud arvutus kaardiandmete põhjal: linnulennult on Ukraina põhjapiirist Leningradi oblasti piirini umbes 700 kilomeetrit ja Ust-Luga sadamani umbes 860 kilomeetrit. Lühimad sirged teed, mis kulgevad ainult üle Ukraina ja Venemaa, on vastavalt umbes 710 ja 880 kilomeetrit."
   },
   {
@@ -106,7 +115,8 @@ export const CLAIMS = [
     "text": "Ukraina välisministeerium palub Balti riikidelt vabandust ja kinnitab, et Eesti, Läti, Leedu ega Soome ei ole lubanud oma õhuruumi kasutada ja Ukraina ei ole seda ka taotlenud.",
     "src": [
       "errUA"
-    ]
+    ],
+    "short": "Vabandab ja eitab loa küsimist"
   },
   {
     "id": "v11",
@@ -117,7 +127,8 @@ export const CLAIMS = [
     "src": [
       "errNoot",
       "errNoot2"
-    ]
+    ],
+    "short": "Eesti noot valeväidete vastu"
   },
   {
     "id": "v11b",
@@ -128,7 +139,8 @@ export const CLAIMS = [
     "src": [
       "reutersNB8",
       "wBalt"
-    ]
+    ],
+    "short": "Kaheksa riiki lükkab väited tagasi"
   },
   {
     "id": "v12",
@@ -138,7 +150,8 @@ export const CLAIMS = [
     "text": "Venemaa välisministeerium kutsub välja Eesti ajutise asjuri ja väidab, et Eesti annab Ukrainale varjatult oma õhuruumi.",
     "src": [
       "errVene"
-    ]
+    ],
+    "short": "Väidab: Eesti annab varjatult loa"
   },
   {
     "id": "v13",
@@ -148,7 +161,8 @@ export const CLAIMS = [
     "text": "Kaitseminister Martin Herem ütleb riigikogus, et Eesti ei ole Ukrainale luba andnud ja Ukraina ei ole seda ka küsinud.",
     "src": [
       "errRK"
-    ]
+    ],
+    "short": "Kaitseminister: luba ei ole antud"
   },
   {
     "id": "v14",
@@ -158,7 +172,8 @@ export const CLAIMS = [
     "text": "Kaitsevägi lükkab tagasi ka väite, nagu startiksid droonid Balti riikidest või Soomest.",
     "src": [
       "kv0412"
-    ]
+    ],
+    "short": "Kaitsevägi: droonid siit ei stardi"
   },
   {
     "id": "v15",
@@ -169,7 +184,8 @@ export const CLAIMS = [
     "src": [
       "mkLadoga",
       "drozdenko2312"
-    ]
+    ],
+    "short": "Oletus: rakett lasti välja Eestist"
   }
 ];
 
