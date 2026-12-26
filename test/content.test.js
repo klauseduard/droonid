@@ -9,7 +9,7 @@ import { DEMOS } from '../src/sim/scenarios.js';
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
   assert.deepEqual(MAPS.map((m) => m.id), ['eesti', 'laht', 'regioon', 'euroopa', 'ukraina']);
-  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'suudistused', 'torje', 'piiriala', 'tyybid', 'sees', 'ukraina']);
+  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'nafta', 'suudistused', 'torje', 'piiriala', 'tyybid', 'sees', 'ukraina']);
   // the core comes first: no item of the background stands before an item of the core
   for (const list of [MAPS, TOPICS]) assert.ok(list.findIndex((x) => x.bg) > 0 && list.slice(list.findIndex((x) => x.bg)).every((x) => x.bg), 'background items must come last');
   // every flight has a group heading, a view of the map and a camera; the maps are not flights
@@ -191,7 +191,7 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
   const dates = UPDATES.items.map((x) => iso(x.date));
   assert.deepEqual(dates, [...dates].sort().reverse());
   assert.equal(UPDATES.items.filter((x) => x.first).length, 3);
-  const modes = { tyybid: COMPARE.modes, torje: DEFENCE.modes, ukraina: UKRAINE.modes };
+  const modes = { tyybid: COMPARE.modes, torje: DEFENCE.modes, ukraina: UKRAINE.modes.filter((x) => x.topic === 'ukraina'), nafta: UKRAINE.modes.filter((x) => x.topic === 'nafta') };
   for (const x of UPDATES.items) {
     if (!x.go) { assert.ok(!x.first, x.t); continue; }
     const [kind, id] = x.go.split(':'), part = id.split('/');
@@ -233,4 +233,18 @@ test('the accusations stand in the order of their dates, and each has a source',
   const { SOURCES } = await import('../src/content/sources.js');
   for (let i = 1; i < CLAIMS.length; i++) assert.ok(CLAIMS[i - 1].date <= CLAIMS[i].date, CLAIMS[i].id);
   for (const c of CLAIMS) for (const k of c.src || []) assert.ok(SOURCES[k], c.id + ' ' + k);
+});
+
+test('oil and the budget: yearly sums of the strikes, no value in the gap, shares that fit their status', async () => {
+  const { BUDGET_SHARE, OIL, OIL_HITS } = await import('../src/content/oil.js');
+  const { SOURCES } = await import('../src/content/sources.js');
+  const { UKRAINE } = await import('../src/content/ukraine.js');
+  const sum = (y) => OIL.filter((r) => r.month.startsWith(y)).reduce((a, r) => a + r.hits, 0);
+  assert.equal(sum('2024'), OIL_HITS[2024]); assert.equal(sum('2025'), OIL_HITS[2025]);
+  assert.ok(sum('2026') <= OIL_HITS[2026], 'December 2026 is not drawn');
+  assert.deepEqual(OIL.filter((r) => r.runs == null).map((r) => r.month), ['2026-09', '2026-10']);
+  for (const r of OIL) assert.ok(r.runs == null || (r.runs > 3 && r.runs < 6), r.month);
+  for (const k of ['oil', 'war']) { assert.equal(BUDGET_SHARE[k].length, 9); assert.deepEqual(BUDGET_SHARE[k].filter((x) => x.is === 'part').map((x) => x.year), [2026]); }
+  for (const m of UKRAINE.modes) { assert.ok(UKRAINE.hint[m.id] && UKRAINE.note[m.id], m.id); for (const s of UKRAINE.overview[m.id].src) assert.ok(SOURCES[s], s); }
+  assert.ok(!JSON.stringify(UKRAINE).includes('AJUTINE'));
 });

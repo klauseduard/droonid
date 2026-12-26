@@ -18,6 +18,7 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
+    { date: '26.12.2026', t: 'Nafta ja riigieelarve: löökide mõju Venemaa naftatöötlemisele ja löökide põhjused', go: 'mode:nafta/nafta' },
     { date: '26.12.2026', t: 'Mere- ja maismaadroonid: liigid, juhtimine ja miks meredroon võõrasse randa satub', go: 'mode:tyybid/klassid/cls-7', first: true },
     { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett H-101', go: 'abroad:c06', first: true },
     { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },

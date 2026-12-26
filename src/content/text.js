@@ -135,7 +135,7 @@ ${recentList()}
 <h3>Väljaspool kaarti</h3>
 <p><b>Operatsioon «Ämblikuvõrk», 1. juuni 2025.</b> Ukraina droonid ründasid Venemaa sügavuses asuvaid lennubaase, ka Irkutski ja Murmanski oblastis. Ukraina kindralstaabi teatel tabati 41 lennukit; Meduza analüüsi järgi on foto- ja videotõenditega kinnitatud 10–13 lennuki kaotus.</p>
 <p><b>Liibüa ja Mali.</b> 22. novembril 2026 tabati Liibüas Bengasi sadamas Vene korvetti Merkuri. Nii Ukraina julgeolekuteenistus SBU kui ka Liibüa idaosa ohvitserid teatasid, et seda ründasid Ukraina meredroonid. CNN kirjutas 2026. aasta septembris Ukraina allikatele viidates, et Ukraina droonispetsialiste on ka Liibüas ja Malis. Ukraina ametlikku kinnitust sellele ei leitud. Liibüa Tripoli valitsuse kaitseministeerium eitab, et Misrata baasi kohta on sõlmitud kokkulepe. Venemaa ja Mali süüdistavad Ukrainat Malis relvarühmituste toetamises; Ukraina välisministeerium lükkab süüdistused tagasi ja ütleb, et usaldusväärseid tõendeid ei ole esitatud.</p>
-<p class="ui"><button type="button" class="btn" data-topic="ukraina">Vaade «Ukraina»</button> Venemaa droonirünnakud kuude kaupa, sõja hind ja Ukraina löögid naftasadamatele.</p>`,
+<p class="ui"><button type="button" class="btn" data-topic="ukraina">Droonisõda arvudes</button> Venemaa droonirünnakud kuude kaupa ja sõja hind.</p><p class="ui"><button type="button" class="btn" data-topic="nafta">Nafta ja sõda</button> Ukraina löögid naftasadamatele ja nende mõju.</p>`,
     src: ['viina', 'pbs1012', 'kiSpider', 'meduzaSpider', 'ifxBenghazi', 'apBenghazi', 'cnnAfrica', 'le360Libya', 'ifxMfaMali', 'mtSpb', 'mtPeskov', 'meduzaSim']
   },
   regioon: {

@@ -1684,6 +1684,166 @@ export const SOURCES = {
     "t": "ERR, 05.01.2025: Mereväe ülem Värk: kumbki sõdiv osapool ei oma Mustal merel ülekaalu",
     "u": "https://www.err.ee/1609567576/merevae-ulem-vark-kumbki-sodiv-osapool-ei-oma-mustal-merel-ulekaalu"
   },
+  "ieaRuns": {
+    "s": "IEA, 17.09.2026 (joonis)",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), 17.09.2026: Russian crude oil throughput, 2024-2027. Litsents CC BY 4.0 (inglise keeles)",
+    "u": "https://www.iea.org/data-and-statistics/charts/russian-crude-oil-throughput-2024-2027-pp"
+  },
+  "ieaRefin": {
+    "s": "IEA, 17.09.2026",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), 17.09.2026: Russian refining sector struggles amid intensifying Ukrainian attacks (inglise keeles)",
+    "u": "https://www.iea.org/commentaries/russian-refining-sector-struggles-amid-intensifying-ukrainian-attacks"
+  },
+  "ieaOmrSep26": {
+    "s": "IEA, 11.09.2026",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), naftaturu aruanne, 11.09.2026 (inglise keeles)",
+    "u": "https://www.iea.org/reports/oil-market-report-september-2026"
+  },
+  "ieaOmrNov23": {
+    "s": "IEA, 14.11.2023",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), naftaturu aruanne, 14.11.2023 (inglise keeles)",
+    "u": "https://www.iea.org/reports/oil-market-report-november-2023"
+  },
+  "ieaOmrFeb25": {
+    "s": "IEA, 13.02.2025",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), naftaturu aruanne, 13.02.2025 (inglise keeles)",
+    "u": "https://www.iea.org/reports/oil-market-report-february-2025"
+  },
+  "ieaOmrDec26": {
+    "s": "IEA, 11.12.2026",
+    "t": "Rahvusvaheline Energiaagentuur (IEA), naftaturu aruanne, 11.12.2026 (inglise keeles)",
+    "u": "https://www.iea.org/reports/oil-market-report-december-2026"
+  },
+  "kplerOkt26": {
+    "s": "Kpler, 28.10.2026",
+    "t": "Kpler, 28.10.2026: Russian oil outlook: winter 2026-27 diesel scenarios (inglise keeles)",
+    "u": "https://www.kpler.com/blog/winter-2026-27-scenarios-for-the-russian-oil-industry"
+  },
+  "carnegieOkt25": {
+    "s": "Carnegie, oktoober 2025",
+    "t": "Carnegie, oktoober 2025: Have Ukrainian Drones Really Knocked Out 38% of Russia’s Oil Refining Capacity? (inglise keeles)",
+    "u": "https://carnegieendowment.org/en/russia-eurasia/politika/2025/10/russia-refinery-damages"
+  },
+  "minfinOil": {
+    "s": "Venemaa rahandusministeerium, 03.12.2026",
+    "t": "Venemaa rahandusministeerium, 03.12.2026: nafta- ja gaasitulud (vene keeles)",
+    "u": "https://minfin.gov.ru/ru/statistics/fedbud/oil/"
+  },
+  "geoMon": {
+    "s": "Geopolitical Monitor, 19.10.2026",
+    "t": "Geopolitical Monitor, 19.10.2026: Unpacking Ukraine’s Campaign against Russian Refineries (inglise keeles)",
+    "u": "https://www.geopoliticalmonitor.com/ukraine-refinery-strikes-russia/"
+  },
+  "riddleJuuli26": {
+    "s": "Riddle, 29.07.2026",
+    "t": "Riddle, 29.07.2026: How Ukraine’s Campaign Against Refineries Is Reshaping Russia’s War Economy (inglise keeles)",
+    "u": "https://ridl.io/how-ukraine-s-campaign-against-refineries-is-reshaping-russia-s-war-economy/"
+  },
+  "minfinAasta": {
+    "s": "Venemaa rahandusministeerium, 05.05.2026",
+    "t": "Venemaa rahandusministeerium, 05.05.2026: föderaaleelarve täitmine aastate kaupa (vene keeles)",
+    "u": "https://minfin.gov.ru/OpenData/7710168360-fedbud_year/data-20260505T0100-structure-20220211T0100.csv"
+  },
+  "minfinNov26": {
+    "s": "Venemaa rahandusministeerium, 11.12.2026",
+    "t": "Venemaa rahandusministeerium, 11.12.2026: föderaaleelarve täitmine 2026. aasta jaanuarist novembrini (vene keeles)",
+    "u": "https://minfin.gov.ru/ru/press-center/?id_4=40820-predvaritelnaya_otsenka_ispolneniya_federalnogo_byudzheta_za_yanvar-noyabr_2026_goda"
+  },
+  "minfin2025": {
+    "s": "Venemaa rahandusministeerium, 19.01.2026",
+    "t": "Venemaa rahandusministeerium, 19.01.2026: föderaaleelarve täitmine 2025. aastal (vene keeles)",
+    "u": "https://minfin.gov.ru/ru/press-center/?id_4=40166-predvaritelnaya_otsenka_ispolneniya_federalnogo_byudzheta_za_2025_god"
+  },
+  "reutOil2312": {
+    "s": "Reuters, 23.12.2026",
+    "t": "Reuters Hydrocarbon Processingu vahendusel, 23.12.2026: Russia's oil and gas revenue seen at 6-yr low despite price surge (inglise keeles)",
+    "u": "https://hydrocarbonprocessing.com/news/2026/12/russias-oil-and-gas-revenue-seen-at-6-yr-low-despite-price-surge/"
+  },
+  "swpMonitor": {
+    "s": "SWP, 31.08.2026",
+    "t": "SWP, Janis Kluge, 31.08.2026: Russian Budget Monitor. Litsents CC BY 4.0 (inglise keeles)",
+    "u": "https://www.swp-berlin.org/en/publication/russian-budget-monitor"
+  },
+  "mtSalajas": {
+    "s": "The Moscow Times, 28.09.2026",
+    "t": "The Moscow Times, 28.09.2026: Власти РФ заложили рекордный рост военных расходов в 27г (vene keeles)",
+    "u": "https://ru.themoscowtimes.com/2026/09/28/eksklyuziv-vlasti-rf-zalozhili-rekordnyy-rost-voennykh-raskhodov-v-27g-a207227"
+  },
+  "mtBelousov": {
+    "s": "The Moscow Times, 17.12.2026",
+    "t": "The Moscow Times, 17.12.2026: Белоусов озвучил рекордные расходы РФ на армию в 26г — 8% ВВП (vene keeles)",
+    "u": "https://ru.themoscowtimes.com/2026/12/17/belousov-ozvuchil-rekordnye-rashody-rf-na-armiyu-v-26g-8-vvp-a814558"
+  },
+  "creaApr26": {
+    "s": "CREA, 13.04.2026",
+    "t": "CREA, 13.04.2026: March 2026 — Monthly analysis of Russian fossil fuel exports and sanctions (inglise keeles)",
+    "u": "https://energyandcleanair.org/march-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/"
+  },
+  "sbu1112": {
+    "s": "SBU, 11.12.2026",
+    "t": "Ukraina julgeolekuteenistus SBU, Telegram, 11.12.2026 (ukraina keeles)",
+    "u": "https://t.me/SBUkr/19262"
+  },
+  "gs1611": {
+    "s": "Ukraina kindralstaap, 16.11.2026",
+    "t": "Ukraina kindralstaap, Telegram, 16.11.2026 (ukraina keeles)",
+    "u": "https://t.me/GeneralStaffZSU/42919"
+  },
+  "zel1210": {
+    "s": "Zelenskõi, 12.10.2026",
+    "t": "President Volodõmõr Zelenskõi, Telegram, 12.10.2026: kõnest Varssavi julgeolekufoorumil (ukraina keeles)",
+    "u": "https://t.me/V_Zelenskiy_official/21323"
+  },
+  "zel3008": {
+    "s": "Zelenskõi, 30.08.2026",
+    "t": "President Volodõmõr Zelenskõi, Telegram, 30.08.2026 (ukraina keeles)",
+    "u": "https://t.me/V_Zelenskiy_official/20641"
+  },
+  "zel1409": {
+    "s": "Zelenskõi, 14.09.2025",
+    "t": "President Volodõmõr Zelenskõi, Telegram, 14.09.2025 (ukraina keeles)",
+    "u": "https://t.me/V_Zelenskiy_official/16097"
+  },
+  "bancheroDets26": {
+    "s": "Baird Maritime, 21.12.2026",
+    "t": "Baird Maritime, 21.12.2026: Russian seaborne crude exports rise 10 per cent as Saudi shipments fall (inglise keeles)",
+    "u": "https://www.bairdmaritime.com/shipping/tankers/russian-seaborne-crude-exports-rise"
+  },
+  "oxfNafta": {
+    "s": "Oxford Institute for Energy Studies, juuli 2026",
+    "t": "Oxford Institute for Energy Studies, juuli 2026: The Domestic and Global Impact of Ukraine’s Attacks on Russian Oil Infrastructure (inglise keeles)",
+    "u": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/07/Comment-The-Impact-of-Ukraine-attacks-on-Russian-energy-infrastructure.pdf"
+  },
+  "kpPeskov": {
+    "s": "Kyiv Post, 31.03.2026",
+    "t": "Kyiv Post, 31.03.2026: Ukraine Ignores Kremlin Threats on Baltic Region Drone Strikes (inglise keeles)",
+    "u": "https://www.kyivpost.com/post/73432"
+  },
+  "mtPutin24": {
+    "s": "The Moscow Times, 11.04.2024",
+    "t": "The Moscow Times, 11.04.2024: Путин назвал удары по энергетике Украины ответом на атаки российских НПЗ (vene keeles)",
+    "u": "https://ru.themoscowtimes.com/2024/04/11/putin-nazval-udari-poenergetike-ukraini-otvetom-naataki-rossiiskih-npz-a127649"
+  },
+  "kremlin1012": {
+    "s": "Kreml, 10.12.2026",
+    "t": "Kreml, 10.12.2026: president Putini esinemise stenogramm (vene keeles)",
+    "u": "http://kremlin.ru/events/president/transcripts/81516"
+  },
+  "lieberNafta": {
+    "s": "Lieber Institute, 07.07.2026",
+    "t": "Lieber Institute (West Point), 07.07.2026: Ukraine’s Attacks on Oil Infrastructure and the “War-Sustaining” Debate (inglise keeles)",
+    "u": "https://lieber.westpoint.edu/ukraines-attacks-oil-infrastructure-war-sustaining-debate/"
+  },
+  "errTsahkna2703": {
+    "s": "ERR, 27.03.2026 (Tsahkna)",
+    "t": "ERR, 27.03.2026: Läti: Venemaa püüab Ukraina tehtud õhurünnakuid siduda Balti riikidega",
+    "u": "https://www.err.ee/1609979970/lati-venemaa-puuab-ukraina-tehtud-ohurunnakuid-siduda-balti-riikidega"
+  },
+  "sipriOkt26": {
+    "s": "SIPRI, 14.10.2026",
+    "t": "SIPRI, 14.10.2026: Military spending in Russia’s draft federal budget for 2027 to 2029 (inglise keeles)",
+    "u": "https://www.sipri.org/commentary/topical-backgrounder/2026/military-spending-russias-draft-federal-budget-2027-2029"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

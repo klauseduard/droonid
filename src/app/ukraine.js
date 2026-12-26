@@ -1,19 +1,22 @@
-// «Ukraina»: two modes, chosen in the bar:
+// The topics «Droonisõda arvudes» (rynnakud, tyybid) and «Nafta ja sõda» (loogid, nafta), whose modes are chosen in the bar:
 //   rynnakud  Russia's drones over Ukraine month by month, January 2024 to October 2026; a click on a bar opens the
 //             month, with what else the sources say about it
 //   loogid    Ukraine's strikes on the Russian oil ports on the Gulf of Finland on a time axis; a click opens what each
 //             side reported
 //   tyybid    Shahed-type drones the Air Force reports destroyed each month, by type where its summaries give types
 //             (jet-powered Shahed-238 apart from August 2026); a month without a summary is drawn as an empty frame
+//   nafta     Russia's oil refining and the confirmed strikes on refineries by month, and two shares of its federal budget
 //
 // Invariant: every bar is one published monthly figure of MONTHLY; nothing is interpolated or estimated.
 
 import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
+import { BUDGET_SHARE, OIL } from '../content/oil.js';
 import { setHtml } from './html.js';
 
-export function createUkraine(stage, bar, ui, start = 'rynnakud') {
-  let mode = start, sel = null;
-  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.label}">${UKRAINE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
+export function createUkraine(stage, bar, ui, topic, start) {
+  const modes = UKRAINE.modes.filter((x) => x.topic === topic);
+  let mode = start || modes[0].id, sel = null;
+  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.topics[topic]}">${modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });
 
   const pickable = (id, label, inner, x, y) => `<g class="mdl${id === sel ? ' sel' : ''}" data-pick="${id}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">${inner}</g>`;
@@ -86,9 +89,52 @@ export function createUkraine(stage, bar, ui, start = 'rynnakud') {
     return h + '</svg>';
   }
 
+  /** Russia's oil refining as a line, and below it the confirmed strikes on refineries as bars, on one axis of months. */
+  function drawOil() {
+    const W = 1000, H = 440, x0 = 64, x1 = 972, step = (x1 - x0) / OIL.length, t0 = 44, t1 = 246, b0 = 296, b1 = 392, T = UKRAINE.oil;
+    const X = (i) => x0 + step * (i + 0.5), Y = (v) => t1 - (t1 - t0) * v / 6, B = (n) => b1 - (b1 - b0) * n / 25;
+    const num = (v) => v.toFixed(1).replace('.', ',');
+    let h = `<svg class="cmp months oil" viewBox="0 0 ${W} ${H}" role="group" aria-label="${T.label}"><text class="nm" x="${x0}" y="24">${T.runs}</text><text class="nm" x="${x0}" y="${b0 - 18}">${T.hits}</text>`;
+    for (const v of [0, 2, 4, 6]) h += `<path class="grid" d="M${x0} ${Y(v)}H${x1}"/><text class="dim" x="${x0 - 10}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    h += `<path class="grid" d="M${x0} ${B(20)}H${x1}"/><text class="dim" x="${x0 - 10}" y="${B(20) + 4}" text-anchor="end">20</text><path class="axis" d="M${x0} ${b1}H${x1}"/>`;
+    OIL.forEach((r, i) => { if (r.month.endsWith('-01')) h += `<path class="tick" d="M${x0 + i * step} ${t0 - 6}V${b1 + 8}"/><text class="dim" x="${x0 + i * step + 5}" y="${b1 + 24}">${r.month.slice(0, 4)}</text>`; });
+    // the line breaks where the source gives no value; a first estimate stands alone as an open ring
+    let pen = false, d = '';
+    OIL.forEach((r, i) => { if (r.runs == null || r.first) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)} ${Y(r.runs)}`; pen = true; });
+    h += `<path class="run-line" d="${d}"/>`;
+    const gap = OIL.map((r, i) => (r.runs == null ? i : -1)).filter((i) => i >= 0);
+    h += `<text class="dim" x="${X((gap[0] + gap.at(-1)) / 2)}" y="${Y(4.9)}" text-anchor="middle">${T.gap[0]}</text><text class="dim" x="${X((gap[0] + gap.at(-1)) / 2)}" y="${Y(4.9) + 15}" text-anchor="middle">${T.gap[1]}</text>`;
+    OIL.forEach((r, i) => {
+      let inner = r.hits ? `<rect class="bar oil-hit" x="${-step * 0.34}" y="${B(r.hits) - b1}" width="${step * 0.68}" height="${b1 - B(r.hits)}"/>` : '';
+      if (r.runs != null) inner += `<circle class="run-pt${r.first ? ' first' : ''}" cx="0" cy="${Y(r.runs) - b1}" r="${r.first ? 5 : 3}"/>`;
+      if (r.first || i === 0 || r.month === '2026-07') inner += `<text class="nm" x="0" y="${Y(r.runs) - b1 + (i === 0 ? -12 : 22)}" text-anchor="${r.first ? 'end' : 'middle'}">${num(r.runs)}</text>`;
+      inner += `<rect class="hit" x="${-step / 2}" y="${t0 - b1}" width="${step}" height="${b1 - t0}"/>`;
+      h += pickable('o' + r.month, monthLabel(r.month), inner, X(i), b1);
+    });
+    return h + '</svg>';
+  }
+
+  /** Two shares of Russia's federal budget side by side, one bar a year; a part of a year is an open bar. */
+  function drawBudget() {
+    const W = 1000, H = 300, y0 = 236, y1 = 56, T = UKRAINE.oil, Y = (v) => y0 - (y0 - y1) * v / 50;
+    let h = `<svg class="cmp budget" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.budgetLabel}">`;
+    for (const [key, x0, x1] of [['oil', 64, 488], ['war', 548, 972]]) {
+      const rows = BUDGET_SHARE[key], step = (x1 - x0) / rows.length, w = step * 0.7;
+      h += `<text class="nm" x="${x0}" y="22">${T.budget[key][0]}</text><text class="dim" x="${x0}" y="38">${T.budget[key][1]}</text>`;
+      for (const v of [0, 25, 50]) h += `<path class="${v ? 'grid' : 'axis'}" d="M${x0} ${Y(v)}H${x1}"/><text class="dim" x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+      rows.forEach((r, i) => {
+        const x = x0 + step * i + (step - w) / 2;
+        h += `<rect class="bar sh-${key} ${r.is}" x="${x}" y="${Y(r.share)}" width="${w}" height="${y0 - Y(r.share)}"/><text class="nm" x="${x + w / 2}" y="${Y(r.share) - 6}" text-anchor="middle">${Math.round(r.share)}</text>`
+          + `<text class="dim" x="${x + w / 2}" y="${y0 + 18}" text-anchor="middle">${r.year}</text>` + (r.is === 'part' ? `<text class="dim" x="${x + w / 2}" y="${y0 + 34}" text-anchor="middle">${T.part[key]}</text>` : '');
+      });
+    }
+    return h + '</svg>';
+  }
+
   function draw() {
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
-    const body = mode === 'rynnakud' ? drawMonths() : mode === 'tyybid' ? drawTypes() : drawStrikes();
+    // «nafta» closes the first box that scrolls sideways and opens a second, so that the text between them stays in view
+    const body = mode === 'rynnakud' ? drawMonths() : mode === 'tyybid' ? drawTypes() : mode === 'nafta' ? `${drawOil()}</div><p class="note">${UKRAINE.oil.note}</p><h3 class="fig-h">${UKRAINE.oil.budgetTitle}</h3><div class="fig-scroll">${drawBudget()}` : drawStrikes();
     setHtml(stage, `<div class="topic-scroll cmp-stage"><p class="stage-hint">${UKRAINE.hint[mode]}</p><div class="fig-scroll">${body}</div><p class="note">${UKRAINE.note[mode]}</p></div>`);
     for (const g of stage.querySelectorAll('[data-pick]')) {
       const go = () => ui.pick(g.dataset.pick === sel ? null : g.dataset.pick);
