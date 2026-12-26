@@ -91,11 +91,12 @@ export const DEMOS = {
     return { id: 'seadistus', kind: 'demo', seed: 3, zones: [], bounds: DEMO_BOUNDS,
       drones: [Object.assign({}, demoBase, { route, force: { immune: true }, configError: { waypoint: 1 } })] };
   },
-  /** Jamming: a heading error while the fix is lost, an unpredictable heading when it returns, then the target again. */
+  /** Jamming: a heading error while the fix is lost, an unpredictable heading when it returns. The example stops over
+   *  Estonia, in the air: no source says what such a drone does next, so the model does not turn it back to the target. */
   segamine: () => ({
-    id: 'segamine', kind: 'demo', seed: 3, bounds: DEMO_BOUNDS,
+    id: 'segamine', kind: 'demo', seed: 3, bounds: DEMO_BOUNDS, durationS: 112 * 60,
     zones: [{ id: 'z-demo', c: [28.85, 58.15], rKm: 45, jam: true, spoof: false, adPerMin: 0, basis: 'näidis' }],
-    drones: [Object.assign({}, demoBase, { force: { immune: true, noSpoof: true, biasDeg: -14, reacquire: 'wander', wanderHeading: 292, wanderMin: 34 } })]
+    drones: [Object.assign({}, demoBase, { force: { immune: true, noSpoof: true, biasDeg: -14, reacquire: 'wander', wanderHeading: 292, wanderMin: 400 } })]
   }),
   /** Spoofing near the target: the drone believes it is east of its true place and ends west of the port. */
   voltsimine: () => ({
@@ -106,7 +107,8 @@ export const DEMOS = {
   /** A hit that does not destroy: the damaged drone turns away and comes down later. */
   tabamus: () => ({
     id: 'tabamus', kind: 'demo', seed: 3, bounds: DEMO_BOUNDS,
-    zones: [{ id: 'z-demo', c: TARGETS.ustluga.p, rKm: 35, jam: false, spoof: false, adPerMin: 0, basis: 'näidis' }],
+    // an invented place; the hit lies inside its circle
+    zones: [{ id: 'z-demo', c: [28.95, 59.22], rKm: 42, jam: false, spoof: false, adPerMin: 0, basis: 'näidis' }],
     drones: [Object.assign({}, demoBase, { force: { immune: true, damageAtS: 5400, damageHeading: 264, fallAfterMin: 28, steady: true } })]
   })
 };

@@ -44,6 +44,33 @@ test('jamming: the believed position separates from the true one, and the drone 
   const noFire = r.events.filter((e) => e.type === 'no-fire');
   assert.ok(noFire.length > 0 && noFire.every((e) => e.reasons.includes('madal') || e.reasons.includes('piir')));
   assert.ok(noFire.some((e) => e.reasons.includes('madal')));
+  // no source says what follows an unpredictable direction: the example stops in the air over Estonia, with no turn back
+  assert.ok(!types(r).includes('reseek') && !types(r).includes('hit-target'));
+  assert.equal(r.drones[0].status, STATUS.FLYING);
+  assert.ok(world.overLand(r.drones[0].pos) && world.inAirspace(r.drones[0].pos));
+});
+
+test('«Lennu kulg»: every branch ends as its text says, and the list of the six ways agrees', async () => {
+  const { flightSpec } = await import('../src/sim/branches.js');
+  const entersEstonia = (R) => types(R.r).includes('enter-ee');
+  const { WAYS } = await import('../src/content/flight.js');
+  const of = (step, set) => { const spec = flightSpec(step, set); return { spec, r: runScenario(world, spec) }; };
+  const hit = (R) => types(R.r).includes('hit-target');
+  for (const w of WAYS) {
+    const R = of(w.step);
+    assert.equal(entersEstonia(R), w.ee, w.step);
+    assert.equal(hit(R), ['sihtmark', 'vale', 'tagasi'].includes(w.step), w.step);
+  }
+  // a small error leaves no trace: the drone reaches its target without Estonia
+  const small = of('vaike', { off: [0, 0], deg: 4 });
+  assert.ok(hit(small) && !entersEstonia(small) && !types(small.r).includes('wander'));
+  // the point in its right place gives the planned flight
+  assert.ok(!entersEstonia(of('vale', { off: [0, 0], deg: 14 })));
+  assert.equal(last(of('volts').r, 'crash').where, 'ee-water');
+  assert.equal(last(of('tabamus').r, 'crash').where, 'ee-land');
+  // the hit lies inside the drawn circle of the air defence
+  const T = of('tabamus'), z = T.spec.zones[0];
+  assert.ok(distKm(last(T.r, 'damaged').p, z.c) < z.rKm);
 });
 
 test('spoofing: the drone dives where it believes the target is, 41 km away, into Estonian waters', () => {

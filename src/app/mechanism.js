@@ -1,6 +1,4 @@
-// Two topics of the menu «Teemad»:
-//   «Lennu kulg»   createChain: a fixed drawing of one flight, from programming to the target, with numbered places
-//                  where it can go wrong; a click on a number selects that step, and the panel shows its text;
+// The topic «Drooni sees» of the menu «Teemad», and the arithmetic of a heading error («Lennu kulg» is in flight.js):
 //   «Drooni sees»  createInside: the five demo flights of the map, played back from the same simulation runs: a
 //                  simplified map with the true track and the believed position, and the parts of the drone with
 //                  their state at that moment. The bar holds the choice of flight and the playback.
@@ -16,9 +14,8 @@ import { STATUS } from '../sim/drone.js';
 import { destination, distKm } from '../sim/geo.js';
 import { buildScenario } from '../sim/scenarios.js';
 import { SCENARIOS, eventText, hm } from '../content/text.js';
-import { CHAIN, CHAIN_LABELS, INSIDE, MEANS, PARTS, PART_STATE, STATES } from '../content/mechanism.js';
+import { CHAIN, INSIDE, MEANS, PARTS, PART_STATE, STATES } from '../content/mechanism.js';
 import { setHtml } from './html.js';
-import { isNarrow } from './narrow.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEED = 240;   // seconds of flight per second of playback
@@ -30,77 +27,9 @@ export function mechanismSources() {
   return [...new Set([...CHAIN.flatMap((c) => c.src), ...MEANS.flatMap((m) => m.src), 'kv0412', 'herem'])];
 }
 
-// ---------- the chain: one fixed drawing ----------
-
 /** A small aircraft seen from above, nose to the right, centred on 0,0. */
 const PLANE = 'M-11 -1.6L5 -1.6L11 0L5 1.6L-11 1.6Z M-1 -1.6L-6 -9L-2.6 -9L4 -1.6Z M-1 1.6L-6 9L-2.6 9L4 1.6Z M-11 -1.6L-13 -4.5L-10.5 -4.5L-8.5 -1.6Z M-11 1.6L-13 4.5L-10.5 4.5L-8.5 1.6Z';
 const SAT = 'M-4 -4h8v8h-8z M-15 -2.5h9v5h-9z M6 -2.5h9v5h-9z';
-
-/** On a phone the scheme stands in three parts, one under the other, each at its real size: the start and the way with
- *  satellites, the jamming and the way into Estonia, the air defence and the target. The parts overlap a little, so that
- *  the route runs on from one to the next. */
-const CUTS = [[8, 378, 268], [386, 340, 330], [690, 306, 330]];   // from x, width, height
-export function chainParts() {
-  const inner = chainSvg();
-  return CUTS.map(([x, w, h]) => inner.replace(/viewBox="0 0 1000 330"/, `viewBox="${x} 0 ${w} ${h}"`).replace('class="chain"', 'class="chain nw"')).join('');
-}
-export function chainSvg() {
-  const L = CHAIN_LABELS;
-  const mark = (n, x, y) => `<g class="num" data-step="${n}" tabindex="0" role="button" aria-label="${n}. ${CHAIN[n - 1].title}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
-  const plane = (x, y, cls = '', rot = 0) => `<path class="plane ${cls}" d="${PLANE}" transform="translate(${x} ${y}) rotate(${rot})"/>`;
-  const sat = (x, y) => `<path class="sat" d="${SAT}" transform="translate(${x} ${y})"/>`;
-  return `<svg class="chain" viewBox="0 0 1000 330" role="img" aria-label="Skeem: teekond sisestatakse enne starti; lennu ajal annavad asukoha satelliidid ja inertsiaalandur; side üldjuhul puudub; Venemaa kohal segamine ja õhutõrje; sihtmärk Soome lahe ääres; Eesti asub teekonna lõpuosa kõrval, kuhu eksinud droon võib sattuda.">
-  <rect class="band ua" x="20" y="236" width="170" height="26"/><rect class="band ru" x="190" y="236" width="690" height="26"/><rect class="band sea" x="880" y="236" width="100" height="26"/>
-  <text class="bl" x="30" y="253">${L.ukraina}</text><text class="bl" x="200" y="253">${L.venemaa}</text><text class="bl" x="890" y="253">${L.laht}</text>
-  <path class="border" d="M600 268H880"/>
-  <rect class="band ee" x="600" y="270" width="280" height="50"/><text class="bl" x="612" y="312">${L.eesti}</text>
-
-  <rect class="card" x="28" y="44" width="122" height="78" rx="4"/>
-  <path class="route-mini" d="M44 108L70 92L96 98L122 70L138 60"/><circle class="wp" cx="70" cy="92" r="3"/><circle class="wp" cx="96" cy="98" r="3"/><circle class="wp" cx="122" cy="70" r="3"/>
-  <text class="sm" x="89" y="138" text-anchor="middle">${L.route}</text>
-  <path class="arrow" d="M89 144L89 205"/><path class="head" d="M84 198L89 207L94 198"/>
-  ${mark(1, 160, 52)}
-
-  <path class="route" d="M90 228C140 228 160 150 220 150L860 150C900 150 915 205 925 226"/>
-  ${plane(90, 222, '', -30)}
-  <text class="sm" x="70" y="232" text-anchor="end">${L.start}</text>
-
-  ${sat(300, 34)}${sat(520, 26)}${sat(760, 34)}
-  <text class="sm" x="520" y="12" text-anchor="middle">${L.sats}</text>
-  <path class="sig" d="M300 42L330 142M520 34L338 142"/>
-  <path class="sig lost" d="M520 34L632 142M760 42L640 142"/>
-  ${mark(2, 400, 70)}
-
-  ${plane(334, 150)}
-  <rect class="ins" x="290" y="166" width="88" height="17" rx="2"/><text class="xs" x="334" y="178" text-anchor="middle">${L.ins}</text>
-
-  <path class="mast" d="M200 236L206 200L212 236M206 200V194"/>
-  <path class="wave" d="M214 192q8 8 0 16M222 186q14 14 0 28M232 180q20 20 0 40"/>
-  <g class="nolink"><circle cx="268" cy="200" r="11"/><path d="M260 192L276 208"/></g>
-  <text class="sm" x="252" y="226">${L.noLink}</text>
-  ${mark(3, 268, 170)}
-
-  <path class="tower" d="M590 236L598 196L606 236M598 196V188"/>
-  <path class="jam" d="M598 188m-36 0a36 36 0 0 1 72 0M598 188m-66 0a66 66 0 0 1 132 0M598 188m-96 0a96 96 0 0 1 192 0"/>
-  <text class="sm ru" x="616" y="230">${L.jam}</text>
-  ${plane(636, 150)}
-  ${mark(4, 560, 206)}
-
-  <path class="launcher" d="M780 236l12 -16l6 4l-12 16z M778 236h28"/>
-  <path class="shot" d="M796 220Q810 180 842 156"/>
-  <text class="sm ru" x="812" y="230">${L.ad}</text>
-  ${mark(5, 830, 196)}
-
-  <rect class="target" x="918" y="219" width="13" height="13"/><text class="sm ru" x="924" y="212" text-anchor="middle">${L.target}</text>
-
-  <path class="stray" d="M700 150C690 200 690 250 708 296"/>
-  ${plane(712, 300, 'true', 70)}
-  <text class="sm" x="728" y="304">${L.stray}</text>
-  <path class="fighter" d="${PLANE}" transform="translate(826 286) rotate(200) scale(.9)"/>
-  <path class="radar" d="M846 304a10 10 0 0 1 20 0M856 304v10M850 314h12"/>
-  ${mark(6, 664, 296)}
-</svg>`;
-}
 
 // ---------- the inside view: a simplified map ----------
 
@@ -213,37 +142,6 @@ export function windKm(ms, km, kmh) { return (ms * 3.6 * km / kmh).toFixed(1).re
 /** The parameters behind the drift sentence: the model's typical heading error, the one of the demo flight, the speed. */
 export function driftParams() {
   return { sigma: PARAMS.driftSigmaDeg.value, demo: Math.abs(buildScenario('segamine').drones[0].force.biasDeg), kmh: PARAMS.speedKmh.value };
-}
-
-/**
- * «Lennu kulg» on the stage. ui.step(n) is called when the reader picks a numbered place; ui.step(null) for none.
- * Returns { select(n) } so that the panel can select a step too.
- */
-export function createChain(stage, ui) {
-  // under the diagram, the demo flights that show the same steps moving on the map
-  const label = (id) => (SCENARIOS.find((x) => x.id === id) || {}).label || id;
-  setHtml(stage, `<div class="chain-stage"><figure class="chain-fig"><div class="fig-scroll">${isNarrow() ? chainParts() : chainSvg()}</div><figcaption>${CHAIN_LABELS.note}</figcaption></figure>`
-    + `<section class="chain-live"><h3>${CHAIN_LABELS.liveTitle}</h3><p class="stage-hint">${CHAIN_LABELS.liveHint}</p><p class="live-btns">${STATES.map((s) => `<button type="button" class="btn" data-open="${s.id}">${label(s.id)}</button>`).join('')}`
-    + `<button type="button" class="btn" data-inside>${CHAIN_LABELS.inside}</button></p></section></div>`);
-  for (const b of stage.querySelectorAll('[data-open]')) b.addEventListener('click', () => ui.open(b.dataset.open));
-  // the drawing uses only part of its 1000 × 330 canvas; crop the canvas to the drawing so that it fills the stage
-  const svg = stage.querySelector('svg.chain:not(.nw)');
-  if (svg && svg.getBBox) {
-    try {
-      const b = svg.getBBox();
-      if (b.width > 100) svg.setAttribute('viewBox', `${(b.x - 12).toFixed(0)} ${(b.y - 12).toFixed(0)} ${(b.width + 24).toFixed(0)} ${(b.height + 24).toFixed(0)}`);
-    } catch { /* a hidden stage has no box; the full canvas is kept */ }
-  }
-  for (const b of stage.querySelectorAll('[data-inside]')) b.addEventListener('click', () => ui.inside());
-  function select(n) {
-    for (const g of stage.querySelectorAll('[data-step]')) g.classList.toggle('sel', Number(g.dataset.step) === n);
-  }
-  for (const g of stage.querySelectorAll('[data-step]')) {
-    const pick = () => { const n = Number(g.dataset.step); ui.step(g.classList.contains('sel') ? null : n); };
-    g.addEventListener('click', pick);
-    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  }
-  return { select, stop() {}, start() {} };
 }
 
 /**

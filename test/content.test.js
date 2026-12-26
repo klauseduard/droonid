@@ -5,6 +5,7 @@ import { SOURCES } from '../src/content/sources.js';
 import { FLIGHT_GROUPS, MAPS, MENU_LABEL, TOPICS } from '../src/content/menus.js';
 import { CHAIN, MEANS, STATES } from '../src/content/mechanism.js';
 import { DEMOS } from '../src/sim/scenarios.js';
+import { STEPS, TREE, WAYS, WAY_TO } from '../src/content/flight.js';
 
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
@@ -35,6 +36,26 @@ test('every source that «Lennu kulg» cites is in the list of sources', () => {
   const keys = [...CHAIN.flatMap((c) => c.src), ...MEANS.flatMap((m) => m.src)];
   assert.deepEqual(keys.filter((k) => !SOURCES[k]), []);
   assert.deepEqual(CHAIN.map((c) => c.n), [1, 2, 3, 4, 5, 6]);
+});
+
+test('every step of «Lennu kulg» can be reached, and names sources and flights that exist', () => {
+  const ids = Object.keys(STEPS), a = { km: 32, enters: true, deg: 14, noticed: true };
+  assert.deepEqual(Object.keys(WAY_TO).sort(), ids.slice().sort());
+  // every step stands in the tree, but for the small error, which the slider opens, and the map of all six
+  assert.deepEqual(ids.filter((id) => !TREE.some((r) => r[0] === id)), ['vaike', 'koik']);
+  const next = new Set();
+  for (const [id, st] of Object.entries(STEPS)) {
+    assert.deepEqual((st.src || []).filter((k) => !SOURCES[k]), [], id);
+    if (st.flight) assert.ok(DEMOS[st.flight], `${id}: no example flight ${st.flight}`);
+    for (const n of st.more) assert.ok(CHAIN[n - 1], `${id}: no explanation ${n}`);
+    for (const on of typeof st.next === 'function' ? [true, false].flatMap((noticed) => st.next({ ...a, noticed })) : st.next || []) { next.add(on); assert.equal(WAY_TO[on].at(-1), id, `${on} does not follow ${id}`); }
+    // an ending says what can go otherwise: the examples are not all that can happen
+    if (st.end) assert.ok(st.other, `${id}: nothing said about other outcomes`);
+  }
+  assert.deepEqual(ids.filter((id) => !next.has(id)), ['start', 'koik']);
+  // every explanation opens under some step
+  for (const c of CHAIN) assert.ok(Object.values(STEPS).some((s) => s.more.includes(c.n)), `explanation ${c.n} opens nowhere`);
+  assert.equal(WAYS.length, 6);
 });
 
 test('every figure of the drone comparison names who states it, and every source exists', async () => {

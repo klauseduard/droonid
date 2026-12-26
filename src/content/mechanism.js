@@ -6,9 +6,7 @@
 import { ENGINES } from './engines.js';
 import { NAV_ANTENNA, NAV_LINK, NAV_PLAN, NAV_POSITION } from './navigation.js';
 
-export const MECH_TITLE = 'Kaugdroon lendab ette antud teekonda ja teab oma asukohta täpselt ainult seni, kuni teda ei segata';
-
-export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole enamasti lennu ajal pilooti: otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on.</p><p class="ui">Joonisel on lennu kulg stardist sihtmärgini. Klõpsa numbril joonisel või allpool, et lugeda, mis selles kohas toimub.</p>';
+export const MECH_LEAD = '<p>Kaugmaa ründedroonil ei ole enamasti lennu ajal pilooti: otsused on tehtud enne starti. Lennu ajal sõltub droon sellest, kas ta teab, kus ta on.</p>';
 
 /** Short texts of the topic views «Lennu kulg», «Drooni sees» and «Süüdistused». */
 export const TOPIC_TEXT = {
@@ -26,7 +24,7 @@ const SIDE = `<p>${NAV_LINK} Mõne kaugdrooni kohta on siiski teateid, et käsk 
   + `<p>Mobiilsidet kasutavad Meduza 2025. aasta analüüsi järgi mõlemad pooled ainult lisavahendina ja enamik kaugdroone lendab ilma selleta. Ukraina õhuväe pressiesindaja Juri Ihnati sõnul on Venemaa korduvalt proovinud droone mobiilsidevõrgu kaudu juhtida ja leitud on SIM-kaardiga modemeid. The War Zone kirjutas 2024. aastal, et Shahedidest leitud SIM-kaardid olid Ukraina mobiilioperaatorite omad. Uurimisrühma Molfar andmetel katsetas Venemaa ka mitme teise riigi, sealhulgas Leedu operaatorite SIM-kaarte. Venemaa ametnikud on Ukrajinska Pravda andmetel omakorda korduvalt väitnud, et Ukraina muudab mobiilsidevõrgu kaudu kaugdroonide teekonda lennu ajal.</p>`;
 const SIDE_SRC = ['kpLiutyi', 'huttonFP1', 'rbcShahed', 'meduzaSim', 'twzSim', 'molfarSim', 'upSimRu'];
 
-/** The numbered parts of the chain. n: the number in the drawing. */
+/** The longer explanations of what happens on the way; they open under the steps of «Lennu kulg» (flight.js, more). */
 export const CHAIN = [
   { n: 1, title: 'Enne starti', html: `<p>${NAV_PLAN} Kaitseminister Martin Heremi sõnul võib droon eksida ka inimliku või tehnilise vea tõttu drooni seadistustes.</p>`, src: ['err1202'] },
   { n: 2, title: 'Asukoht lennu ajal', html: `<p>${NAV_POSITION}</p><p>Transpordiameti lennutegevuse osakonna juhataja selgitas sama lennukite kohta: inertsiaalsüsteemides tekivad aja jooksul vead, mida tavaliselt parandatakse satelliitnavigatsiooni andmetega. Ukraina droonitootja Fire Point teatas 2026. aasta märtsis, et katsetab navigeerimisviisi, mis võrdleb kaamerapilti kaardiga ega vaja satelliitnavigatsiooni.</p>`, src: ['errNewsGNSS', 'armyFP'] },
@@ -35,17 +33,6 @@ export const CHAIN = [
   { n: 5, title: 'Õhutõrje', html: '<p>Kaitseminister Martin Heremi sõnul võib Venemaa õhutõrje mõjutada drooni elektrooniliselt või kineetiliselt. Kineetiline mõju tähendab tabamust. Simulatsioonis hävitab tabamus drooni enamasti kohe. Mõnikord saab droon ainult kahjustada ja kaldub kursilt kõrvale. See, kuidas kahjustatud droon käitub, on oletus.</p>', src: ['err1202'] },
   { n: 6, title: 'Eesti lähedal', html: '<p>Kaitseväe hinnangul võib segajast eemale jõudnud droon hakata uuesti otsima oma varasemat sihtmärki või võtta ettearvamatu suuna. Eesti ja liitlased avastavad drooni, hoiatavad elanikke ja võivad drooni teatud tingimustel alla tulistada.</p><p class="ui"><button type="button" class="btn" data-map="piiriala">Radar ja kahur</button> Miks radar drooni ei näe ja miks selle pihta ei tulistata.</p>', src: ['kv0412', 'mil1905'] }
 ];
-
-/** Labels inside the drawing of the chain. */
-export const CHAIN_LABELS = {
-  liveTitle: 'Näidislennud kaardil',
-  liveHint: 'Iga näidislennu vaates saab kaardil jälgida üht olukorda, mis võib teel ette tulla. Mis samal ajal droonis toimub, on näha vaates «Drooni sees».',
-  inside: 'Drooni sees',
-  ukraina: 'Ukraina', venemaa: 'Venemaa ja Valgevene', eesti: 'Eesti', laht: 'Soome laht',
-  start: 'Start', route: 'teekonnapunktid', sats: 'Satelliidid', ins: 'inertsiaalandur', noLink: 'side üldjuhul puudub',
-  jam: 'segamine', ad: 'õhutõrje', target: 'Sihtmärk', stray: 'eksinud droon',
-  note: 'Skeem, mitte kaart. Eesti asub teekonna lõpuosa kõrval: Ust-Luga sadam on Eesti piirist umbes 30 kilomeetri kaugusel.'
-};
 
 /** The five states of the inside view. id: a demo flight in scenarios.js; the label is taken from the menu. */
 export const STATES = [
