@@ -1844,6 +1844,136 @@ export const SOURCES = {
     "t": "SIPRI, 14.10.2026: Military spending in Russia’s draft federal budget for 2027 to 2029 (inglise keeles)",
     "u": "https://www.sipri.org/commentary/topical-backgrounder/2026/military-spending-russias-draft-federal-budget-2027-2029"
   },
+  "dr9459": {
+    "s": "Kuberner Drozdenko, 23.03.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 23.03.2026: tulekahju Primorski sadamas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9459"
+  },
+  "dr9483": {
+    "s": "Kuberner Drozdenko, 25.03.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 25.03.2026: tulekahju Ust-Luga sadamas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9483"
+  },
+  "dr9506": {
+    "s": "Kuberner Drozdenko, 27.03.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 27.03.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9506"
+  },
+  "dr9517": {
+    "s": "Kuberner Drozdenko, 29.03.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 29.03.2026: kahjustused Ust-Luga sadamas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9517"
+  },
+  "dr9539": {
+    "s": "Kuberner Drozdenko, 31.03.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 31.03.2026: kahjustused Ust-Luga sadamas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9539"
+  },
+  "dr9594": {
+    "s": "Kuberner Drozdenko, 05.04.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 05.04.2026: Primorski sadama kütusemahuti (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9594"
+  },
+  "dr9617": {
+    "s": "Kuberner Drozdenko, 07.04.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 07.04.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9617"
+  },
+  "dr9739": {
+    "s": "Kuberner Drozdenko, 17.04.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 17.04.2026: droonirusud Viiburi rajoonis (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/9739"
+  },
+  "dr10044": {
+    "s": "Kuberner Drozdenko, 03.05.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 03.05.2026: rünnak Primorski sadamale (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/10044"
+  },
+  "dr10271": {
+    "s": "Kuberner Drozdenko, 19.05.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 19.05.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/10271"
+  },
+  "dr10513": {
+    "s": "Kuberner Drozdenko, 03.06.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 03.06.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/10513"
+  },
+  "dr10969": {
+    "s": "Kuberner Drozdenko, 06.07.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 06.07.2026: Ust-Luga ja Võssotski sadam (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/10969"
+  },
+  "dr11055": {
+    "s": "Kuberner Drozdenko, 10.07.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 10.07.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/11055"
+  },
+  "dr11159": {
+    "s": "Kuberner Drozdenko, 18.07.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 18.07.2026: droonid oblasti kohal (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/11159"
+  },
+  "dr11601": {
+    "s": "Kuberner Drozdenko, 14.08.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 14.08.2026: tulekahju Ust-Luga sadamas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/11601"
+  },
+  "dr11937": {
+    "s": "Kuberner Drozdenko, 01.09.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 01.09.2026: kahjustused Ust-Luga sadama piirkonnas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/11937"
+  },
+  "dr13189": {
+    "s": "Kuberner Drozdenko, 11.11.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 11.11.2026: rünnak Ust-Luga sadama piirkonnale (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/13189"
+  },
+  "dr13701": {
+    "s": "Kuberner Drozdenko, 11.12.2026",
+    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 11.12.2026: tulekahju Ust-Luga sadama piirkonnas (vene keeles)",
+    "u": "https://t.me/drozdenko_au_lo/13701"
+  },
+  "gs37008": {
+    "s": "Ukraina kindralstaap, 7.04.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 7.04.2026: Ust-Luga naftaterminal",
+    "u": "https://t.me/GeneralStaffZSU/37008"
+  },
+  "gs39468": {
+    "s": "Ukraina kindralstaap, 3.06.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 3.06.2026: Peterburi naftaterminal",
+    "u": "https://t.me/GeneralStaffZSU/39468"
+  },
+  "gs40974": {
+    "s": "Ukraina kindralstaap, 10.07.2026",
+    "t": "Ukraina relvajõudude kindralstaap, Telegram, 10.07.2026: Novatek-Ust-Luga tehas",
+    "u": "https://t.me/GeneralStaffZSU/40974"
+  },
+  "brovdi1704": {
+    "s": "Robert Brovdi, 17.04.2026",
+    "t": "Ukraina droonivägede ülem Robert Brovdi, Telegram, 17.04.2026 (ukraina keeles)",
+    "u": "https://t.me/robert_magyar/2221"
+  },
+  "ins2703": {
+    "s": "The Insider, 27.03.2026",
+    "t": "The Insider, 27.03.2026: Ust-Luga ja Primorski sadamat rünnati taas (vene keeles)",
+    "u": "https://theins.ru/news/285868"
+  },
+  "err3103ul": {
+    "s": "ERR, 31.03.2026",
+    "t": "ERR, 31.03.2026: Kaitsevägi teatas drooniohust piiri ääres, laiendas seda Harjumaani",
+    "u": "https://www.err.ee/1609982190/kaitsevagi-teatas-drooniohust-piiri-aares-laiendas-seda-harjumaani"
+  },
+  "errMichal2503": {
+    "s": "ERR, 25.03.2026",
+    "t": "ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni",
+    "u": "https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni"
+  },
+  "up0704": {
+    "s": "Ukrajinska Pravda, 07.04.2026",
+    "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
+    "u": "https://www.pravda.com.ua/eng/news/2026/04/07/8029076"
+  },
   "yleCost": {
     "s": "ERR, 24.09.2025",
     "t": "ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini",

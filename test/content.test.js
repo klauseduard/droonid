@@ -185,7 +185,7 @@ test('scripts avoid what Safari 15 cannot run: regular-expression lookbehind and
 test('every record that a click looks up by id has an id of its own', async () => {
   // The panel finds a record with find(x => x.id === …), so a repeated id opens the first record for both marks.
   const lists = [['abroad', 'ABROAD'], ['incidents', 'INCIDENTS'], ['places', 'PLACES'], ['models', 'MODELS'], ['glossary', 'GLOSSARY'],
-    ['defence', 'SHOOTDOWNS'], ['defence', 'LAYERS'], ['ukraine', 'PORT_STRIKES'], ['ruattacks', 'ATTACKS'], ['uastrikes', 'UA_STRIKES']];
+    ['defence', 'SHOOTDOWNS'], ['defence', 'LAYERS'], ['ruattacks', 'ATTACKS'], ['uastrikes', 'UA_STRIKES']];
   for (const [file, name] of lists) {
     const list = (await import(`../src/content/${file}.js`))[name];
     assert.ok(Array.isArray(list) && list.length, `${file}.js exports the list ${name}`);
@@ -284,4 +284,24 @@ test('labels for a phone fit its width', async () => {
   const { UKRAINE } = await import('../src/content/ukraine.js');
   for (const c of CLAIMS) assert.ok(c.short && c.short.length <= 34, `${c.id}: ${c.short}`);
   assert.ok(UKRAINE.oil.runsNarrow.every((x) => x.length <= 36));
+});
+
+test('the calendar of port strikes agrees with the incidents and with the numbers in its text', async () => {
+  const { CALENDAR, OBLAST_DAYS, OTHER_DAYS, PORT_NIGHTS, PORT_UNTIL } = await import('../src/content/portnights.js');
+  const { INCIDENTS } = await import('../src/content/incidents.js');
+  const { UKRAINE } = await import('../src/content/ukraine.js');
+  const nights = PORT_NIGHTS.map((n) => n.date), ee = INCIDENTS.map((n) => n.date).filter((d) => d >= '2026-03');
+  assert.deepEqual(nights, [...new Set(nights)].sort());
+  assert.ok(nights.at(-1) <= PORT_UNTIL);
+  assert.deepEqual(OBLAST_DAYS.filter((d) => nights.includes(d)), [], 'a day stands in both lists');
+  for (const n of [...PORT_NIGHTS, ...Object.values(OTHER_DAYS)]) assert.deepEqual(n.src.filter((k) => !SOURCES[k]), []);
+  for (const n of PORT_NIGHTS) assert.ok(CALENDAR.ports[n.where], n.date);
+  // an incident without a port strike has its own words, and drones were reported over the oblast on that day too
+  const alone = ee.filter((d) => !nights.includes(d));
+  assert.deepEqual(Object.keys(OTHER_DAYS).sort(), alone);
+  assert.ok(alone.every((d) => OBLAST_DAYS.includes(d)));
+  assert.equal(PORT_NIGHTS.filter((n) => n.claim && !ee.includes(n.date)).length, 2);   // «millest kahe kohta on ainult Ukraina teade»
+  // the sentence above the calendar counts the same days
+  assert.deepEqual([ee.length, ee.length - alone.length, nights.length - (ee.length - alone.length)], [9, 6, 9]);
+  assert.match(UKRAINE.hint.loogid, /üheksal päeval\. Kuuel neist.*Üheksal rünnakupäeval, millest kahe kohta/);
 });

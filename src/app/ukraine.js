@@ -9,10 +9,12 @@
 //
 // Invariant: every bar is one published monthly figure of MONTHLY; nothing is interpolated or estimated.
 
-import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../content/ukraine.js';
+import { DESTROYED, MONTHLY, MONTH_NOTES, UKRAINE } from '../content/ukraine.js';
+import { CALENDAR, OBLAST_DAYS, PORT_NIGHTS, PORT_UNTIL } from '../content/portnights.js';
+import { INCIDENTS } from '../content/incidents.js';
 import { BUDGET_SHARE, OIL } from '../content/oil.js';
 import { setHtml } from './html.js';
-import { NW, isNarrow, rowsTimeline } from './narrow.js';
+import { NW, isNarrow } from './narrow.js';
 
 export function createUkraine(stage, bar, ui, topic, start) {
   const modes = UKRAINE.modes.filter((x) => x.topic === topic);
@@ -70,25 +72,32 @@ export function createUkraine(stage, bar, ui, topic, start) {
     return h + '</svg>';
   }
 
-  /** The port strikes on a time axis from August 2025 to December 2026. */
+  /** A calendar of 2026: a row for each month, a column for each day. In a day's cell the port strike stands above and
+   *  the incident in Estonia below, so that equal dates meet and unequal ones are seen to stand apart. On one long axis
+   *  the nights of late March would lie a few pixels from each other. */
   function drawStrikes() {
-    if (isNarrow()) return rowsTimeline(PORT_STRIKES.map((x, i) => ({ id: x.id, mark: '<circle class="shot ua" r="8"/>', when: x.when, head: x.place })), { label: UKRAINE.strikesLabel, pickable: (id, l, inner, x, y) => pickable(id, l, inner, x, y), rowH: 38, cls: 'shots' });
-    const W = 1000, H = 250, x0 = 60, x1 = 960, AX = 125;
-    const t0 = Date.parse('2025-08-01T00:00:00Z'), t1 = Date.parse('2027-01-01T00:00:00Z');
-    const X = (iso) => x0 + (x1 - x0) * (Date.parse(iso + 'T00:00:00Z') - t0) / (t1 - t0);
-    let h = `<svg class="cmp shots" viewBox="0 0 ${W} ${H}" role="group" aria-label="${UKRAINE.strikesLabel}"><path class="axis" d="M${x0} ${AX}H${x1}"/>`;
-    for (let y = 2025, m = 8; y < 2027; m === 12 ? (y++, m = 1) : m++) {
-      const x = X(`${y}-${String(m).padStart(2, '0')}-01`);
-      h += `<path class="tick" d="M${x} ${AX - 4}V${AX + 4}"/>` + (m === 1 || (y === 2025 && m === 8) ? `<text class="dim" x="${x + 3}" y="${AX + 30}">${y}</text>` : '');
-    }
-    PORT_STRIKES.forEach((s, i) => {
-      const up = i % 2 === 0;
-      const inner = `<path class="stem" d="M0 ${up ? -12 : 12}V${up ? -40 : 34}"/><circle class="shot ua" r="9"/>`
-        + `<text class="nm" y="${up ? -64 : 52}" text-anchor="middle">${s.when}</text>`
-        + `<text class="dim" y="${up ? -48 : 68}" text-anchor="middle">${s.place}</text>`;
-      h += pickable(s.id, `${s.when} ${s.place}`, inner, X(s.date), AX);
+    const nw = isNarrow(), W = nw ? NW : 1000, x0 = nw ? 42 : 110, x1 = W - (nw ? 2 : 20), step = (x1 - x0) / 31, rowH = nw ? 42 : 50, top = 26, T = CALENDAR, r = nw ? 4.4 : 8;
+    const H = top + T.months.length * rowH + 6, days = new Map(), over = new Set([...OBLAST_DAYS, ...PORT_NIGHTS.map((n) => n.date)]);
+    for (const n of PORT_NIGHTS) days.set(n.date, { ...days.get(n.date), port: n });
+    for (const n of INCIDENTS) if (n.date >= '2026-03') days.set(n.date, { ...days.get(n.date), ee: n });
+    const X = (d) => x0 + step * (d - 0.5);
+    let h = `<svg class="cmp cal-ports${nw ? ' nw' : ''}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${T.label}">`;
+    for (const d of [1, 5, 10, 15, 20, 25, 31]) h += `<text class="dim" x="${X(d)}" y="14" text-anchor="middle">${d}</text>`;
+    T.months.forEach((name, i) => {
+      const y = top + i * rowH, m = i + 3, iso = (d) => `2026-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, len = new Date(Date.UTC(2026, m, 0)).getUTCDate();
+      h += `<text class="nm" x="${nw ? 0 : x0 - 14}" y="${y + rowH / 2 + 4}" text-anchor="${nw ? 'start' : 'end'}">${nw ? T.short[i] : name}</text>`;
+      for (let d = 1; d <= len; d++) h += `<rect class="day${over.has(iso(d)) ? ' over' : iso(d) > PORT_UNTIL ? ' later' : ''}" x="${x0 + step * (d - 1) + 0.5}" y="${y + 1}" width="${step - 1}" height="${rowH - 6}"/>`;
+      for (let d = 1; d <= len; d++) {
+        const c = days.get(iso(d)); if (!c) continue;
+        const cy = (rowH - 4) / 2, both = c.port && c.ee, inner = (both ? `<rect class="same" x="${-step / 2 - 1.5}" y="${-0.5}" width="${step + 3}" height="${rowH - 3}" rx="3"/>` : '')
+          + (c.port ? `<rect class="port${c.port.claim ? ' claim' : ''}" x="${-r}" y="${cy / 2 + 1 - r}" width="${2 * r}" height="${2 * r}"/>` : '') + (c.ee ? `<circle class="ee-day" cy="${cy * 1.5}" r="${r}"/>` : '')
+          + `<rect class="hit" x="${-Math.max(step, 22) / 2}" y="0" width="${Math.max(step, 22)}" height="${rowH - 4}"/>`;
+        h += pickable('d' + iso(d), `${d}. ${name}: ${[c.port && T.portHead(T.ports[c.port.where]), c.ee && T.eeHead(c.ee.name)].filter(Boolean).join('; ')}`, inner, X(d), y);
+      }
     });
-    return h + '</svg>';
+    const k = (cls, inner) => `<li><svg viewBox="0 0 22 22" aria-hidden="true">${inner}</svg>${T.key[cls]}</li>`;
+    return h + '</svg></div><ul class="cal-key">' + k('port', '<rect class="port" x="4" y="4" width="14" height="14"/>') + k('claim', '<rect class="port claim" x="4" y="4" width="14" height="14"/>') + k('ee', '<circle class="ee-day" cx="11" cy="11" r="7.5"/>')
+      + k('same', '<rect class="same" x="4" y="1.5" width="14" height="19" rx="3"/>') + k('oblast', '<rect class="day over" x="2" y="2" width="18" height="18"/>') + '</ul><div>';
   }
 
   /** Russia's oil refining as a line, and below it the confirmed strikes on refineries as bars, on one axis of months. */
