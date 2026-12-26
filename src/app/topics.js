@@ -20,6 +20,7 @@ import { COMPARE, MODELS, modelSources } from '../content/models.js';
 import { DEFENCE, LAYERS, SHOOTDOWNS, BUDGETS, defenceSources } from '../content/defence.js';
 import { createDefence } from './defence.js';
 import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE, ukraineSources } from '../content/ukraine.js';
+import { OIL } from '../content/oil.js';
 import { createUkraine } from './ukraine.js';
 import { CLASS_PHOTO, MODEL_PHOTO, LAYER_PHOTO } from '../content/photos.js';
 import { photoFigure } from './photos.js';
@@ -270,6 +271,14 @@ export function createTopics(stage, track, panel, handlers) {
         panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes.find((x) => x.id === 'tyybid').label}`, title: live.monthLabel(d.month),
           html: UKRAINE.typeCard(d) + (d.post ? `<p class="note">${UKRAINE.typePost(d)} <a href="${d.post}" target="_blank" rel="noopener">${d.post.replace('https://', '')}</a></p>` : '') + navButtons(i + 1, DESTROYED.length), src: ['kpszsuMonthly'] });
         bindPane({ step: (n) => pick(n === 'all' ? null : 't' + DESTROYED[Number(n) - 1].month) });
+        return;
+      }
+      const r = OIL.find((x) => 'o' + x.month === sel);
+      if (r) {
+        const i = OIL.indexOf(r), c = UKRAINE.oil.card, say = r.runs == null ? c.gap : r.first ? c.first : r.hits === 0 ? c.none : r.hits === 1 ? c.one : c.many;
+        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes.find((x) => x.id === 'nafta').label}`, title: live.monthLabel(r.month),
+          html: say.replace('{v}', r.runs == null ? '' : r.runs.toFixed(1).replace('.', ',')).replace('{n}', r.hits) + navButtons(i + 1, OIL.length), src: ['ieaRuns', 'ieaRefin', ...(r.first ? ['reutersIEA1211'] : [])] });
+        bindPane({ step: (n) => pick(n === 'all' ? null : 'o' + OIL[Number(n) - 1].month) });
         return;
       }
       const s = PORT_STRIKES.find((x) => x.id === sel);
