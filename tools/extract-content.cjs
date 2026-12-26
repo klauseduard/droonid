@@ -45,22 +45,11 @@ const AAKRE_NOTE = '<b>24.08.2025 Aakre.</b> 24. augustil 2025 varahommikul kukk
       src: ['errArold0305'] },
     { id: 'i0901', date: '2026-09-01', label: '01.09', name: 'Kagu-Eesti', pins: [{ p: [27.45, 57.8], kind: 'pass', land: true }],
       note: '<b>01.09 Kagu-Eesti.</b> Kaitseväe kolonel Uku Aroldi sõnul on droone liikunud paralleelselt Eesti ja Läti idapiiriga ning tulnud ka Eestisse, mistõttu käivitati häire. Kaitseväe teatel püsis droon piiriala lähedal. ERR Uudistele öelnud elanike sõnul jõudis see Põlvani; kaitsevägi seda ei kinnitanud.',
-      src: ['errArold0109', 'errNewsPolva0109'] },
-    // two days that no authority confirmed as entries at the time; they follow from official counts (checked 26.12.2026).
-    // The minister (ERR, 2.12.2026): drones entered on 12 days, and on three occasions no alert was given (27 March, 18
-    // July, Aakre). So nine entry days had an alert, and the Defence Forces gave exactly nine (Postimees, 4.12.2026): 25
-    // and 31 March, 3 and 19 May, 3 June, 1 September, 11, 21 and 27 November. Not a proof: the minister also said that
-    // alerts were given when drones in the end did not come. inferred: the texts and marks call these two likely.
-    { id: 'i1121', date: '2026-11-21', label: '21.11', name: 'Virumaa', inferred: true, pins: [{ p: [27.12, 59.24], kind: 'pass', land: true }],
-      note: '<b>21.11 Virumaa.</b> Kaitsevägi andis kell 4.42 Lääne- ja Ida-Virumaale ohuteavituse võimaliku drooniohu kohta. Oht möödus kell 6.49. Õhus olid Türgi hävitajad. <span class="x-tag">Taust</span> Kaitsevägi ei teatanud, et droon oleks sel hommikul Eesti õhuruumi sisenenud. On siiski tõenäoline, et droon jõudis Eesti õhuruumi. Kaitseministri sõnul sisenesid droonid Eesti õhuruumi 12 päeval ja kolmel korral jäi teavitus andmata. Jääb üheksa päeva, ja üheksa korda on kaitsevägi ohuteavituse andnud, ka sel hommikul. Kindel see ei ole: ministri sõnul on teavitus antud ka siis, kui droonid lõpuks siia ei jõudnud.',
-      src: ['err2111', 'err1202', 'kv0412'] },
-    { id: 'i1127', date: '2026-11-27', label: '27.11', name: 'Kagu- ja Lõuna-Eesti', inferred: true, pins: [{ p: [26.62, 57.93], kind: 'pass', land: true }],
-      note: '<b>27.11 Kagu- ja Lõuna-Eesti.</b> Kaitsevägi andis kell 6.41 kuuele maakonnale ohuteavituse võimaliku õhuohu kohta. Oht möödus kell 7.24. Kaitseväe sõnul liikusid mehitamata õhusõidukid Eesti piiride lähistel ja piirkonda saadeti liitlaste hävitajad. <span class="x-tag">Taust</span> Kaitsevägi ei teatanud, et droon oleks sel hommikul Eesti õhuruumi sisenenud. On siiski tõenäoline, et droon jõudis Eesti õhuruumi: kaitseministri sõnul läbisid droonid seda 27. märtsist 27. novembrini. Kindel see ei ole: ministri sõnul on teavitus antud ka siis, kui droonid lõpuks siia ei jõudnud.',
-      src: ['err2711', 'err1202', 'kv0412'] }
+      src: ['errArold0109', 'errNewsPolva0109'] }
   );
   // places that a source names only as a lake, a bay or a corner of the country: their marks have a dashed outline (the
   // author's decision, 25.12.2026); every new incident without a village or a site belongs here
-  const APPROX = { i0327: 0, i0331: 0, i0503: 0, i0718: 0, i0901: 0, i1121: 0, i1127: 0 };   // the index of the pin
+  const APPROX = { i0327: 0, i0331: 0, i0503: 0, i0718: 0, i0901: 0 };   // the index of the pin
   for (const [id, k] of Object.entries(APPROX)) {
     const e = inc.find((x) => x.id === id);
     if (!e || !e.pins[k]) throw new Error('no pin for an approximate place: ' + id);
@@ -961,10 +950,6 @@ SRC.brovdi1704 = { s: 'Robert Brovdi, 17.04.2026', t: 'Ukraina droonivägede ül
 SRC.ins2703 = { s: 'The Insider, 27.03.2026', t: 'The Insider, 27.03.2026: Ust-Luga ja Primorski sadamat rünnati taas (vene keeles)', u: 'https://theins.ru/news/285868' };
 SRC.err3103ul = { s: 'ERR, 31.03.2026', t: 'ERR, 31.03.2026: Kaitsevägi teatas drooniohust piiri ääres, laiendas seda Harjumaani', u: 'https://www.err.ee/1609982190/kaitsevagi-teatas-drooniohust-piiri-aares-laiendas-seda-harjumaani' };
 SRC.errMichal2503 = { s: 'ERR, 25.03.2026', t: 'ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni', u: 'https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni' };
-SRC.err2111 = { s: 'ERR, 21.11.2026', t: 'ERR, 21.11.2026: Kaitsevägi andis võimaliku drooniohu hoiatuse Lääne- ja Ida-Virumaale', u: 'https://www.err.ee/1610202559/kaitsevagi-andis-voimaliku-drooniohu-hoiatuse-laane-ja-ida-virumaale' };
-SRC.err2711 = { s: 'ERR, 27.11.2026', t: 'ERR, 27.11.2026: Kaitsevägi andis varahommikul Kagu- ja Lõuna-Eestile õhuohu hoiatuse', u: 'https://www.err.ee/1610208661/kaitsevagi-andis-varahommikul-kagu-ja-louna-eestile-ohuohu-hoiatuse' };
-SRC.dr13335 = { s: 'Kuberner Drozdenko, 21.11.2026', t: 'Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 21.11.2026: droonid oblasti kohal (vene keeles)', u: 'https://t.me/drozdenko_au_lo/13335' };
-SRC.dr13444 = { s: 'Kuberner Drozdenko, 27.11.2026', t: 'Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 27.11.2026: droonid oblasti kohal (vene keeles)', u: 'https://t.me/drozdenko_au_lo/13444' };
 SRC.up0704 = { s: 'Ukrajinska Pravda, 07.04.2026', t: 'Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)', u: 'https://www.pravda.com.ua/eng/news/2026/04/07/8029076' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };

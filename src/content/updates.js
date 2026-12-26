@@ -18,7 +18,6 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
-    { date: '26.12.2026', t: 'Droonid jõudsid tõenäoliselt Eesti õhuruumi ka 21. ja 27. novembril', go: 'incident:i1127', first: true },
     { date: '26.12.2026', t: 'Kalender: rünnakud Ust-Lugale ja Primorskile ning juhtumid Eestis', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Lennu kulg: vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab', go: 'teema:kulg', first: true },
@@ -26,7 +25,7 @@ export const UPDATES = {
     { date: '26.12.2026', t: 'Nafta ja riigieelarve: löökide mõju Venemaa naftatöötlemisele ja löökide põhjused', go: 'mode:nafta/nafta' },
     { date: '26.12.2026', t: 'Mere- ja maismaadroonid: liigid, juhtimine ja miks meredroon võõrasse randa satub', go: 'mode:tyybid/klassid/cls-7' },
     { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett H-101', go: 'abroad:c06', first: true },
-    { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus' },
+    { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },
     { date: '25.12.2026', t: 'Parandus: piirkondade kaugused joonisel «Kui sageli ja kui kaugel»', go: 'kaart:ukraina', see: 'Kui sageli ja kui kaugel' },
     { date: '25.12.2026', t: 'Sõjakaart: Venemaa rünnakud rindelõikude kaupa Ukraina kindralstaabi teadete järgi', go: 'kaart:ukraina', see: 'Punane ring tähistab rindelõiku' },
     { date: '25.12.2026', t: 'Sõjakaart: lisatud Krimm ning märgid rindejoone äärsete ja okupeeritud alade kohta', go: 'kaart:ukraina', see: 'Küsimärgiga katkendring on okupeeritud aladel' },

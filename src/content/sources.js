@@ -1969,26 +1969,6 @@ export const SOURCES = {
     "t": "ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni",
     "u": "https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni"
   },
-  "err2111": {
-    "s": "ERR, 21.11.2026",
-    "t": "ERR, 21.11.2026: Kaitsevägi andis võimaliku drooniohu hoiatuse Lääne- ja Ida-Virumaale",
-    "u": "https://www.err.ee/1610202559/kaitsevagi-andis-voimaliku-drooniohu-hoiatuse-laane-ja-ida-virumaale"
-  },
-  "err2711": {
-    "s": "ERR, 27.11.2026",
-    "t": "ERR, 27.11.2026: Kaitsevägi andis varahommikul Kagu- ja Lõuna-Eestile õhuohu hoiatuse",
-    "u": "https://www.err.ee/1610208661/kaitsevagi-andis-varahommikul-kagu-ja-louna-eestile-ohuohu-hoiatuse"
-  },
-  "dr13335": {
-    "s": "Kuberner Drozdenko, 21.11.2026",
-    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 21.11.2026: droonid oblasti kohal (vene keeles)",
-    "u": "https://t.me/drozdenko_au_lo/13335"
-  },
-  "dr13444": {
-    "s": "Kuberner Drozdenko, 27.11.2026",
-    "t": "Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 27.11.2026: droonid oblasti kohal (vene keeles)",
-    "u": "https://t.me/drozdenko_au_lo/13444"
-  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",

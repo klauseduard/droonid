@@ -90,13 +90,13 @@ export function createUkraine(stage, bar, ui, topic, start) {
       for (let d = 1; d <= len; d++) {
         const c = days.get(iso(d)); if (!c) continue;
         const cy = (rowH - 4) / 2, both = c.port && c.ee, inner = (both ? `<rect class="same" x="${-step / 2 - 1.5}" y="${-0.5}" width="${step + 3}" height="${rowH - 3}" rx="3"/>` : '')
-          + (c.port ? `<rect class="port${c.port.claim ? ' claim' : ''}" x="${-r}" y="${cy / 2 + 1 - r}" width="${2 * r}" height="${2 * r}"/>` : '') + (c.ee ? `<circle class="ee-day${c.ee.inferred ? ' inferred' : ''}" cy="${cy * 1.5}" r="${r}"/>` : '')
+          + (c.port ? `<rect class="port${c.port.claim ? ' claim' : ''}" x="${-r}" y="${cy / 2 + 1 - r}" width="${2 * r}" height="${2 * r}"/>` : '') + (c.ee ? `<circle class="ee-day" cy="${cy * 1.5}" r="${r}"/>` : '')
           + `<rect class="hit" x="${-Math.max(step, 22) / 2}" y="0" width="${Math.max(step, 22)}" height="${rowH - 4}"/>`;
         h += pickable('d' + iso(d), `${d}. ${name}: ${[c.port && T.portHead(T.ports[c.port.where]), c.ee && T.eeHead(c.ee.name)].filter(Boolean).join('; ')}`, inner, X(d), y);
       }
     });
     const k = (cls, inner) => `<li><svg viewBox="0 0 22 22" aria-hidden="true">${inner}</svg>${T.key[cls]}</li>`;
-    return h + '</svg></div><ul class="cal-key">' + k('port', '<rect class="port" x="4" y="4" width="14" height="14"/>') + k('claim', '<rect class="port claim" x="4" y="4" width="14" height="14"/>') + k('ee', '<circle class="ee-day" cx="11" cy="11" r="7.5"/>') + k('inferred', '<circle class="ee-day inferred" cx="11" cy="11" r="7"/>')
+    return h + '</svg></div><ul class="cal-key">' + k('port', '<rect class="port" x="4" y="4" width="14" height="14"/>') + k('claim', '<rect class="port claim" x="4" y="4" width="14" height="14"/>') + k('ee', '<circle class="ee-day" cx="11" cy="11" r="7.5"/>')
       + k('same', '<rect class="same" x="4" y="1.5" width="14" height="19" rx="3"/>') + k('oblast', '<rect class="day over" x="2" y="2" width="18" height="18"/>') + '</ul><div>';
   }
 

@@ -1045,6 +1045,5 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 /* the calendar of port strikes and incidents in Estonia */
 .cal-ports .day{fill:color-mix(in srgb,var(--ink) 4%,var(--plate))} .cal-ports .day.over,.cal-key .day.over{fill:color-mix(in srgb,var(--violet) 20%,var(--plate))} .cal-ports .day.later{fill:none;stroke:var(--line);stroke-width:.6}
 .cal-ports .port,.cal-key .port{fill:var(--amber);stroke:var(--amber);stroke-width:1.8} .cal-ports .port.claim,.cal-key .port.claim{fill:var(--plate)} .cal-ports .ee-day,.cal-key .ee-day{fill:var(--teal)}
-.cal-ports .ee-day.inferred,.cal-key .ee-day.inferred{fill:var(--plate);stroke:var(--teal);stroke-width:2}
 .cal-ports .same,.cal-key .same{fill:none;stroke:var(--ink);stroke-width:2} .cal-ports .mdl{cursor:pointer} .cal-ports .mdl.sel .hit{stroke:var(--pick);stroke-width:3} .cal-ports .hit{fill:transparent}
 .cal-key{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 4px;padding:0;font:13.5px/1.4 var(--font-display)} .cal-key li{display:flex;align-items:center;gap:7px} .cal-key svg{width:20px;height:20px;flex:none}

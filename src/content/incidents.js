@@ -234,53 +234,5 @@ export const INCIDENTS = [
       "err1202",
       "err1111"
     ]
-  },
-  {
-    "id": "i1121",
-    "date": "2026-11-21",
-    "label": "21.11",
-    "name": "Virumaa",
-    "inferred": true,
-    "pins": [
-      {
-        "p": [
-          27.12,
-          59.24
-        ],
-        "kind": "pass",
-        "land": true,
-        "approx": true
-      }
-    ],
-    "note": "<b>21.11 Virumaa.</b> Kaitsevägi andis kell 4.42 Lääne- ja Ida-Virumaale ohuteavituse võimaliku drooniohu kohta. Oht möödus kell 6.49. Õhus olid Türgi hävitajad. <span class=\"x-tag\">Taust</span> Kaitsevägi ei teatanud, et droon oleks sel hommikul Eesti õhuruumi sisenenud. On siiski tõenäoline, et droon jõudis Eesti õhuruumi. Kaitseministri sõnul sisenesid droonid Eesti õhuruumi 12 päeval ja kolmel korral jäi teavitus andmata. Jääb üheksa päeva, ja üheksa korda on kaitsevägi ohuteavituse andnud, ka sel hommikul. Kindel see ei ole: ministri sõnul on teavitus antud ka siis, kui droonid lõpuks siia ei jõudnud.",
-    "src": [
-      "err2111",
-      "err1202",
-      "kv0412"
-    ]
-  },
-  {
-    "id": "i1127",
-    "date": "2026-11-27",
-    "label": "27.11",
-    "name": "Kagu- ja Lõuna-Eesti",
-    "inferred": true,
-    "pins": [
-      {
-        "p": [
-          26.62,
-          57.93
-        ],
-        "kind": "pass",
-        "land": true,
-        "approx": true
-      }
-    ],
-    "note": "<b>27.11 Kagu- ja Lõuna-Eesti.</b> Kaitsevägi andis kell 6.41 kuuele maakonnale ohuteavituse võimaliku õhuohu kohta. Oht möödus kell 7.24. Kaitseväe sõnul liikusid mehitamata õhusõidukid Eesti piiride lähistel ja piirkonda saadeti liitlaste hävitajad. <span class=\"x-tag\">Taust</span> Kaitsevägi ei teatanud, et droon oleks sel hommikul Eesti õhuruumi sisenenud. On siiski tõenäoline, et droon jõudis Eesti õhuruumi: kaitseministri sõnul läbisid droonid seda 27. märtsist 27. novembrini. Kindel see ei ole: ministri sõnul on teavitus antud ka siis, kui droonid lõpuks siia ei jõudnud.",
-    "src": [
-      "err2711",
-      "err1202",
-      "kv0412"
-    ]
   }
 ];
