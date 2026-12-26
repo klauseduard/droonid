@@ -19,7 +19,7 @@ export const UPDATES = {
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
     { date: '26.12.2026', t: 'Kalender: rünnakud Venemaa naftasadamatele ja juhtumid Eestis', go: 'mode:nafta/loogid' },
-    { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'place:laht/ustluga' },
+    { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Lennu kulg: vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab', go: 'teema:kulg', first: true },
     { date: '26.12.2026', t: 'Parandus: näidislennul «Segamine» ei pöördu droon enam tagasi sihtmärgi poole, sest allikates seda ei ole', go: 'lend:segamine' },
     { date: '26.12.2026', t: 'Nafta ja riigieelarve: löökide mõju Venemaa naftatöötlemisele ja löökide põhjused', go: 'mode:nafta/nafta' },
