@@ -80,12 +80,13 @@ export const DESTROYED = [
 ];
 
 export const UKRAINE = {
-  label: 'Ukraina',
+  // two topics of the menu share this data and drawing code: each mode names the topic to which it belongs
+  topics: { ukraina: 'Droonisõda arvudes', nafta: 'Nafta ja sõda' },
   modes: [
-    { id: 'rynnakud', label: 'Venemaa droonirünnakud' },
-    { id: 'loogid', label: 'Löögid Venemaa naftasadamatele' },
-    { id: 'tyybid', label: 'Hävitatud droonid tüüpide kaupa' },
-    { id: 'nafta', label: 'Nafta ja riigieelarve' }
+    { id: 'rynnakud', topic: 'ukraina', label: 'Venemaa droonirünnakud' },
+    { id: 'loogid', topic: 'nafta', label: 'Löögid Venemaa naftasadamatele' },
+    { id: 'tyybid', topic: 'ukraina', label: 'Hävitatud droonid tüüpide kaupa' },
+    { id: 'nafta', topic: 'nafta', label: 'Nafta ja riigieelarve' }
   ],
   hint: {
     nafta: 'Ülemisel joonisel on Venemaal kuude kaupa töödeldud nafta ja kinnitatud löögid naftatöötlemistehastele 2024. aasta jaanuarist 2026. aasta novembrini. Allpool on nafta- ja gaasitulu osa Venemaa eelarvetuludest ning sõjaliste kulude osa eelarvekuludest. Klõpsa ülemisel joonisel kuul, et näha selle kuu arve.',
@@ -144,7 +145,7 @@ export const UKRAINE = {
   },
   // the mark on the map «Regioon»
   place: { id: 'ukraina', p: [32.0, 50.7], icon: 'poi', title: 'Ukraina',
-    html: '<p>Sõjas Ukraina vastu kasutab Venemaa kaugdroone. AFP kirjutas 2025. aasta oktoobris, et alates 10. maist oli Venemaa saatnud droone Ukraina kohale igal ööl. Washingtonis asuva uurimiskeskuse Institute for Science and International Security arvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Vaade «Ukraina»</button></p>',
+    html: '<p>Sõjas Ukraina vastu kasutab Venemaa kaugdroone. AFP kirjutas 2025. aasta oktoobris, et alates 10. maist oli Venemaa saatnud droone Ukraina kohale igal ööl. Washingtonis asuva uurimiskeskuse Institute for Science and International Security arvutuse järgi oli Ukraina õhuväe aruannetes 2025. aastal 54 538 Shahed-tüüpi drooni ja peibutist. Ukraina vastab löökidega Venemaa naftasektorile, ka Soome lahe sadamatele.</p><p class="ui"><button type="button" class="btn" data-topic="ukraina">Droonisõda arvudes</button> <button type="button" class="btn" data-topic="nafta">Nafta ja sõda</button></p>',
     src: ['unRes', 'afpSep25', 'isisSep26'] }
 };
 

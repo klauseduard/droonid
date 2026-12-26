@@ -25,13 +25,15 @@ export const FLIGHT_BG = ['lt2609', 'lt2507'];
 /** «Teemad»: views that draw on the stage and show their text in the panel when the reader clicks something. */
 export const TOPICS = [
   { id: 'kulg', label: 'Lennu kulg', hint: 'mis võib juhtuda teel stardist sihtmärgini' },
+  // why drones fly towards the Gulf of Finland belongs to the core; until 26.12.2026 it stood in the topic «Ukraina»
+  { id: 'nafta', label: 'Nafta ja sõda', hint: 'miks droonid Soome lahe poole lendavad ja kas löögid mõjuvad' },
   { id: 'suudistused', label: 'Süüdistused', hint: 'Venemaa väide ja vastused' },
   { id: 'torje', label: 'Tõrje', hint: 'Eesti vahendid, allatulistamised ja kulud' },
   // an invented landscape with a stage of its own; until 25.12.2026 it stood among the maps as «Piiriala»
   { id: 'piiriala', label: 'Radar ja kahur', hint: 'miks droon jääb märkamata ja kuhu ei tohi tulistada' },
   { id: 'tyybid', label: 'Droonitüübid', hint: 'ülesanded, suurused ja võrdlus' },
   { id: 'sees', label: 'Drooni sees', hint: 'navigatsioon, segamine ja võltsimine', bg: true },
-  { id: 'ukraina', label: 'Ukraina', hint: 'Venemaa sõda ja droonirünnakud, Ukraina vastulöögid', bg: true }
+  { id: 'ukraina', label: 'Droonisõda arvudes', hint: 'Venemaa droonirünnakud ja hävitatud droonid kuude kaupa', bg: true }
 ];
 
 export const MENU_LABEL = { kaart: 'Kaardid', lend: 'Lennud', teema: 'Teemad' };

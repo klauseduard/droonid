@@ -9,7 +9,7 @@ import { DEMOS } from '../src/sim/scenarios.js';
 test('the header has three menus: maps, flights and topics', () => {
   assert.deepEqual(Object.keys(MENU_LABEL), ['kaart', 'lend', 'teema']);
   assert.deepEqual(MAPS.map((m) => m.id), ['eesti', 'laht', 'regioon', 'euroopa', 'ukraina']);
-  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'suudistused', 'torje', 'piiriala', 'tyybid', 'sees', 'ukraina']);
+  assert.deepEqual(TOPICS.map((t) => t.id), ['kulg', 'nafta', 'suudistused', 'torje', 'piiriala', 'tyybid', 'sees', 'ukraina']);
   // the core comes first: no item of the background stands before an item of the core
   for (const list of [MAPS, TOPICS]) assert.ok(list.findIndex((x) => x.bg) > 0 && list.slice(list.findIndex((x) => x.bg)).every((x) => x.bg), 'background items must come last');
   // every flight has a group heading, a view of the map and a camera; the maps are not flights
@@ -191,7 +191,7 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
   const dates = UPDATES.items.map((x) => iso(x.date));
   assert.deepEqual(dates, [...dates].sort().reverse());
   assert.equal(UPDATES.items.filter((x) => x.first).length, 3);
-  const modes = { tyybid: COMPARE.modes, torje: DEFENCE.modes, ukraina: UKRAINE.modes };
+  const modes = { tyybid: COMPARE.modes, torje: DEFENCE.modes, ukraina: UKRAINE.modes.filter((x) => x.topic === 'ukraina'), nafta: UKRAINE.modes.filter((x) => x.topic === 'nafta') };
   for (const x of UPDATES.items) {
     if (!x.go) { assert.ok(!x.first, x.t); continue; }
     const [kind, id] = x.go.split(':'), part = id.split('/');

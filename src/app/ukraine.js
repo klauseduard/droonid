@@ -1,4 +1,4 @@
-// «Ukraina»: two modes, chosen in the bar:
+// The topics «Droonisõda arvudes» (rynnakud, tyybid) and «Nafta ja sõda» (loogid, nafta), whose modes are chosen in the bar:
 //   rynnakud  Russia's drones over Ukraine month by month, January 2024 to October 2026; a click on a bar opens the
 //             month, with what else the sources say about it
 //   loogid    Ukraine's strikes on the Russian oil ports on the Gulf of Finland on a time axis; a click opens what each
@@ -13,9 +13,10 @@ import { DESTROYED, MONTHLY, MONTH_NOTES, PORT_STRIKES, UKRAINE } from '../conte
 import { BUDGET_SHARE, OIL } from '../content/oil.js';
 import { setHtml } from './html.js';
 
-export function createUkraine(stage, bar, ui, start = 'rynnakud') {
-  let mode = start, sel = null;
-  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.label}">${UKRAINE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
+export function createUkraine(stage, bar, ui, topic, start) {
+  const modes = UKRAINE.modes.filter((x) => x.topic === topic);
+  let mode = start || modes[0].id, sel = null;
+  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="${UKRAINE.topics[topic]}">${modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}</div>`);
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; draw(); ui.mode(mode); });
 
   const pickable = (id, label, inner, x, y) => `<g class="mdl${id === sel ? ' sel' : ''}" data-pick="${id}" tabindex="0" role="button" aria-label="${label}" transform="translate(${x} ${y})">${inner}</g>`;

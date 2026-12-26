@@ -250,17 +250,17 @@ export function createTopics(stage, track, panel, handlers) {
   };
 
   // ---------- «Ukraina» ----------
-  const ukraina = {
+  const warTopic = (topic) => ({
     stage() {
-      uaMode = openAt || 'rynnakud'; openAt = null;
-      live = createUkraine(stage, track, { pick: (id) => pick(id), mode: (m) => { uaMode = m; pick(null); } }, uaMode);
+      uaMode = openAt || UKRAINE.modes.find((x) => x.topic === topic).id; openAt = null;
+      live = createUkraine(stage, track, { pick: (id) => pick(id), mode: (m) => { uaMode = m; pick(null); } }, topic, uaMode);
     },
     bar() {},   // the Ukraine view writes its own bar
     panel() {
       const m = MONTHLY.find((x) => x.id === sel);
       if (m) {
         const i = MONTHLY.indexOf(m), note = MONTH_NOTES[m.month];
-        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes[0].label}`, title: live.monthLabel(m.month),
+        panel.show({ eyebrow: `${UKRAINE.topics[topic]} · ${UKRAINE.modes.find((x) => x.id === 'rynnakud').label}`, title: live.monthLabel(m.month),
           html: UKRAINE.monthCard(m.n) + (note ? note.html : '') + navButtons(i + 1, MONTHLY.length), src: [...(note ? note.src : []), ...UKRAINE_MONTH_SRC(m.month)] });
         bindPane({ step: (n) => pick(n === 'all' ? null : MONTHLY[Number(n) - 1].id) });
         return;
@@ -268,7 +268,7 @@ export function createTopics(stage, track, panel, handlers) {
       const d = DESTROYED.find((x) => 't' + x.month === sel);
       if (d) {
         const i = DESTROYED.indexOf(d);
-        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes.find((x) => x.id === 'tyybid').label}`, title: live.monthLabel(d.month),
+        panel.show({ eyebrow: `${UKRAINE.topics[topic]} · ${UKRAINE.modes.find((x) => x.id === 'tyybid').label}`, title: live.monthLabel(d.month),
           html: UKRAINE.typeCard(d) + (d.post ? `<p class="note">${UKRAINE.typePost(d)} <a href="${d.post}" target="_blank" rel="noopener">${d.post.replace('https://', '')}</a></p>` : '') + navButtons(i + 1, DESTROYED.length), src: ['kpszsuMonthly'] });
         bindPane({ step: (n) => pick(n === 'all' ? null : 't' + DESTROYED[Number(n) - 1].month) });
         return;
@@ -276,7 +276,7 @@ export function createTopics(stage, track, panel, handlers) {
       const r = OIL.find((x) => 'o' + x.month === sel);
       if (r) {
         const i = OIL.indexOf(r), c = UKRAINE.oil.card, say = r.runs == null ? c.gap : r.first ? c.first : r.hits === 0 ? c.none : r.hits === 1 ? c.one : c.many;
-        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes.find((x) => x.id === 'nafta').label}`, title: live.monthLabel(r.month),
+        panel.show({ eyebrow: `${UKRAINE.topics[topic]} · ${UKRAINE.modes.find((x) => x.id === 'nafta').label}`, title: live.monthLabel(r.month),
           html: say.replace('{v}', r.runs == null ? '' : r.runs.toFixed(1).replace('.', ',')).replace('{n}', r.hits) + navButtons(i + 1, OIL.length), src: ['ieaRuns', 'ieaRefin', ...(r.first ? ['reutersIEA1211'] : [])] });
         bindPane({ step: (n) => pick(n === 'all' ? null : 'o' + OIL[Number(n) - 1].month) });
         return;
@@ -284,19 +284,20 @@ export function createTopics(stage, track, panel, handlers) {
       const s = PORT_STRIKES.find((x) => x.id === sel);
       if (s) {
         const i = PORT_STRIKES.indexOf(s);
-        panel.show({ eyebrow: `${UKRAINE.label} · ${UKRAINE.modes[1].label}`, title: `${s.when}: ${s.place}`,
+        panel.show({ eyebrow: `${UKRAINE.topics[topic]} · ${UKRAINE.modes.find((x) => x.id === 'loogid').label}`, title: `${s.when}: ${s.place}`,
           html: s.html + navButtons(i + 1, PORT_STRIKES.length), src: s.src });
         bindPane({ step: (n) => pick(n === 'all' ? null : PORT_STRIKES[Number(n) - 1].id) });
         return;
       }
       const o = UKRAINE.overview[uaMode];
-      panel.show({ eyebrow: `${MENU_BG} · ${UKRAINE.label}`, title: o.title, html: bridge('ukrainaTopic') + o.html, src: o.src });
+      panel.show({ eyebrow: `${topic === 'ukraina' ? MENU_BG : 'Teema'} · ${UKRAINE.topics[topic]}`, title: o.title, html: (topic === 'ukraina' ? bridge('ukrainaTopic') : '') + o.html, src: o.src });
       bindPane({});
     },
     select() { if (live && live.select) live.select(sel); }
-  };
+  });
+  const ukraina = warTopic('ukraina'), nafta = warTopic('nafta');
 
-  const TOPIC = { ukraina, kulg, sees, tyybid, torje, suudistused };
+  const TOPIC = { ukraina, nafta, kulg, sees, tyybid, torje, suudistused };
 
   /** Previous, next and back to the overview; n counts from 1. */
   function navButtons(n, count) {
