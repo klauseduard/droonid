@@ -28,11 +28,13 @@ export const PORT_NIGHTS = [
   { date: '2026-12-11', where: 'u', text: 'Kuberner Drozdenko teatas, et tabamuse tõttu puhkes Ust-Luga sadama piirkonnas tulekahju ja oblasti kohal tulistati alla 69 drooni. Ukraina kindralstaabi teatel rünnati samal ööl ka Novatek-Ust-Luga gaasikondensaadi töötlemistehast.', src: ['dr13701', 'errSoda1753'] }
 ];
 
-/** What is known of the other three days with an incident in Estonia. */
+/** What is known of the other five days with an incident in Estonia. */
 export const OTHER_DAYS = {
   '2026-05-19': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Kuberner Drozdenko teatas, et päeval tulistati Leningradi oblasti kohal alla droone.', src: ['dr10271'] },
   '2026-06-03': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Ukraina kindralstaabi teatel rünnati sel ööl Peterburi naftaterminali. Kuberner Drozdenko teatas, et Leningradi oblasti kohal tulistati alla 59 drooni.', src: ['gs39468', 'dr10513'] },
-  '2026-07-18': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Kuberner Drozdenko teatas, et Leningradi oblasti kohal tulistati alla kaheksa drooni.', src: ['dr11159'] }
+  '2026-07-18': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Kuberner Drozdenko teatas, et Leningradi oblasti kohal tulistati alla kaheksa drooni.', src: ['dr11159'] },
+  '2026-11-21': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Kuberner Drozdenko teatas, et Leningradi oblasti kohal tulistati alla 73 drooni. Samal päeval sai Soome lahel kahjustada Vene kaubalaev Sparta II.', src: ['dr13335', 'kiSparta'] },
+  '2026-11-27': { text: 'Ust-Luga ega Primorski ründamise kohta ei leitud ühtegi teadet. Eesti kaitseväe sõnul ründas Ukraina sel ööl Peterburi. Kuberner Drozdenko teatas, et Leningradi oblasti kohal tulistati alla 45 drooni.', src: ['err2711', 'dr13444'] }
 };
 
 /** Days on which the governor reported drones over Leningrad oblast and no source found names the two ports. */
@@ -43,7 +45,7 @@ export const CALENDAR = {
   months: ['märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
   short: ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'],
   label: 'Kalender: rünnakud Ust-Luga ja Primorski sadamale ning juhtumid Eestis 2026. aasta märtsist detsembrini',
-  key: { oblast: 'droonid Leningradi oblasti kohal', port: 'rünnak Ust-Lugale või Primorskile', claim: 'rünnakust teatas ainult Ukraina', ee: 'juhtum Eestis', same: 'rünnak ja juhtum samal päeval' },
+  key: { oblast: 'droonid Leningradi oblasti kohal', port: 'rünnak Ust-Lugale või Primorskile', claim: 'rünnakust teatas ainult Ukraina', ee: 'juhtum Eestis', inferred: 'juhtum järeldub loendusest', same: 'rünnak ja juhtum samal päeval' },
   ports: { u: 'Ust-Luga sadamale', p: 'Primorski sadamale', up: 'Ust-Luga ja Primorski sadamale' },
   portHead: (where) => `Rünnak ${where}`, eeHead: (name) => `Juhtum Eestis: ${name}`, noPort: 'Leningradi oblast', noEe: 'Selle päeva kohta ei ole loendis ühtegi juhtumit Eestis.',
   open: 'Juhtum kaardil'

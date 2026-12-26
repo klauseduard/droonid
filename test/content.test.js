@@ -302,6 +302,6 @@ test('the calendar of port strikes agrees with the incidents and with the number
   assert.ok(alone.every((d) => OBLAST_DAYS.includes(d)));
   assert.equal(PORT_NIGHTS.filter((n) => n.claim && !ee.includes(n.date)).length, 2);   // «millest kahe kohta on ainult Ukraina teade»
   // the sentence above the calendar counts the same days
-  assert.deepEqual([ee.length, ee.length - alone.length, nights.length - (ee.length - alone.length)], [9, 6, 9]);
-  assert.match(UKRAINE.hint.loogid, /üheksal päeval\. Kuuel neist.*Üheksal rünnakupäeval, millest kahe kohta/);
+  assert.deepEqual([ee.length, ee.length - alone.length, nights.length - (ee.length - alone.length)], [11, 6, 9]);
+  assert.match(UKRAINE.hint.loogid, /11 päeval\. Kuuel neist.*Üheksal rünnakupäeval, millest kahe kohta/);
 });
