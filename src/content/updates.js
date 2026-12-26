@@ -18,7 +18,7 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
-    { date: '26.12.2026', t: 'Droonid jõudsid kaitseministri loenduse järgi Eesti õhuruumi ka 21. ja 27. novembril', go: 'incident:i1127', first: true },
+    { date: '26.12.2026', t: 'Droonid jõudsid tõenäoliselt Eesti õhuruumi ka 21. ja 27. novembril', go: 'incident:i1127', first: true },
     { date: '26.12.2026', t: 'Kalender: rünnakud Ust-Lugale ja Primorskile ning juhtumid Eestis', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Lennu kulg: vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab', go: 'teema:kulg', first: true },

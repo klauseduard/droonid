@@ -45,7 +45,7 @@ export const CALENDAR = {
   months: ['märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'],
   short: ['märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'],
   label: 'Kalender: rünnakud Ust-Luga ja Primorski sadamale ning juhtumid Eestis 2026. aasta märtsist detsembrini',
-  key: { oblast: 'droonid Leningradi oblasti kohal', port: 'rünnak Ust-Lugale või Primorskile', claim: 'rünnakust teatas ainult Ukraina', ee: 'juhtum Eestis', inferred: 'juhtum järeldub loendusest', same: 'rünnak ja juhtum samal päeval' },
+  key: { oblast: 'droonid Leningradi oblasti kohal', port: 'rünnak Ust-Lugale või Primorskile', claim: 'rünnakust teatas ainult Ukraina', ee: 'juhtum Eestis', inferred: 'tõenäoline juhtum Eestis', same: 'rünnak ja juhtum samal päeval' },
   ports: { u: 'Ust-Luga sadamale', p: 'Primorski sadamale', up: 'Ust-Luga ja Primorski sadamale' },
   portHead: (where) => `Rünnak ${where}`, eeHead: (name) => `Juhtum Eestis: ${name}`, noPort: 'Leningradi oblast', noEe: 'Selle päeva kohta ei ole loendis ühtegi juhtumit Eestis.',
   open: 'Juhtum kaardil'
