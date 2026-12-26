@@ -37,6 +37,11 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 .kicker-link:hover{text-decoration-color:currentColor}
 /* the lede shows only on a phone's first view (see the narrow layout) */
 .lede{display:none;margin:6px 0 0;font:15px/1.45 var(--font-body);color:var(--ink);max-width:40em}
+/* the row for a reader who comes with a worry, in the colour of the alerts: in the header on a phone, in the panel elsewhere */
+.alert-row{display:none;flex-wrap:wrap;gap:2px 16px;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--alert);background:var(--plate);font:600 15px/1.45 var(--font-display) !important}
+.alert-row.in-panel{display:flex;margin:0 0 14px}
+.alert-row a,.alert-row button{font:inherit;color:var(--alert);background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--alert) 45%,transparent);text-underline-offset:3px}
+.alert-row a:hover,.alert-row button:hover{text-decoration-color:currentColor}
 /* the first view's list of the reader's questions: each a button that opens a view, with a tag for what opens */
 .recent{margin:12px 0 0;padding:8px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .recent p{margin:4px 0 2px}
@@ -88,7 +93,10 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 .toc-list .menu-group{font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px;padding-left:8px}
 .toc-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:4px 8px;font:15px/1.35 var(--font-body);color:var(--ink);cursor:pointer}
 .toc-item b{font-weight:500} .toc-item span{grid-column:1;font-size:13px;color:var(--muted)}
-.toc-item:hover,.toc-item:focus-visible{background:var(--plate);outline:none}
+.toc-item:hover,.toc-item:focus-visible{background:var(--plate)}
+.toc-item:focus-visible{outline-offset:-2px}
+/* the button that closes a long window stays in its corner while the list scrolls */
+.intro-x{position:sticky;top:8px;float:right;z-index:1;width:36px;height:36px;margin:-6px -8px 0 8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--plate);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .toc-item[aria-current="true"]{background:var(--plate);box-shadow:inset 3px 0 0 var(--accent)}
 .toc-seen{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;color:var(--teal-text)}
 .back-btn{font-size:13px}
@@ -319,7 +327,7 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .scroll-hint{display:none;font:12.5px/1.4 var(--font-display);color:var(--muted);margin:0 0 4px}
 .scroll-hint.on{display:block}
 .track>.sliders{min-width:0}
-.track>svg.cal.narrow{min-width:0}
+.track>svg.cal.narrow,.track>.fit{min-width:0}
 .track svg.narrow text{font-size:15px}
 .track svg.narrow .ev text{font-size:18px}
 .track svg{display:block;width:100%;height:auto;overflow:visible}
@@ -372,12 +380,15 @@ select{font:600 14px var(--font-display);color:var(--ink);background:var(--plate
 .stats b{display:block;font:800 26px/1 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:12.5px;line-height:1.3;color:var(--muted);margin-top:3px}
 .log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.log li{border-top:1px solid var(--line)}
+.log button,.log li:not([data-t]){display:grid;grid-template-columns:48px 1fr;gap:8px;width:100%;padding:7px 0;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .log li:hover{background:var(--plate)}
-.log li.future{opacity:.38}
+
 .log li.now{background:color-mix(in srgb,var(--pick) 12%,var(--paper))}
 .log time{font:12.5px var(--font-mono);color:var(--muted);padding-top:1px;font-variant-numeric:tabular-nums}
 .log .ee{color:var(--teal);font-weight:600} .log .ru{color:var(--amber)} .log .al{color:var(--alert);font-weight:600}
+/* what is still to come is grey, not faint: the text must stay readable without playing the flight */
+.log li.future span{color:var(--muted);font-weight:400}
 .cards{display:grid;gap:10px;margin:0 0 14px}
 .card .steps{padding-left:18px;margin:6px 0 8px}
 .card .steps li{margin:0 0 5px}
@@ -565,7 +576,7 @@ svg.cmp .mdl:hover .nm,svg.cmp .mdl:focus-visible .nm{fill:var(--accent)}
 svg.cmp .mdl.sel .nm{fill:var(--pick)} svg.cmp .mdl.sel .sil path,svg.cmp .mdl.sel .sil rect{stroke:var(--pick);stroke-width:2}
 svg.cmp .scalebar rect{stroke:var(--ink);stroke-width:1} svg.cmp .scalebar .sf{fill:var(--ink)} svg.cmp .scalebar .se{fill:var(--plate)}
 svg.cmp .unknown{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
-svg.cmp .bar.ua{fill:var(--violet)} svg.cmp .bar.ru{fill:var(--amber)} svg.cmp .bar.def{fill:var(--teal)}
+svg.cmp .bar.ua{fill:var(--violet)} svg.cmp .bar.ru{fill:var(--amber)} svg.cmp .bar.def,svg.cmp .bar.ee{fill:var(--teal)}
 svg.cmp .tick{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
 svg.cmp .bar.est{opacity:.55}
 /* «Nafta ja riigieelarve»: refining as a line, strikes as bars, and two shares of the budget */
@@ -576,9 +587,6 @@ svg.cmp .bar.part{fill:var(--plate);stroke-width:1.8;stroke-dasharray:4 3} svg.c
 svg.cmp .range{stroke:var(--paper);stroke-width:2;stroke-dasharray:2 2}
 svg.cmp .val{font-size:12.5px;paint-order:stroke;stroke:var(--plate);stroke-width:3px;stroke-linejoin:round} svg.cmp .none{font-size:12.5px;fill:var(--muted);font-style:italic}
 svg.cmp .ref{stroke:var(--alert);stroke-width:1.6;stroke-dasharray:5 4} svg.cmp .reft{font:600 12px var(--font-display);fill:var(--alert)}
-svg.cmp.race .lane,svg.cmp.race .track{stroke:var(--line);stroke-width:1}
-svg.cmp.race .dot.ua{fill:var(--violet)} svg.cmp.race .dot.ru{fill:var(--amber)} svg.cmp.race .dot.def{fill:var(--teal)}
-svg.cmp.race .clock{font:600 13px var(--font-mono)}
 .pane .tasks{list-style:none;margin:8px 0;padding:0}
 .pane .tasks li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:14.5px/1.4 var(--font-display)}
 .pane .tasks svg{width:84px;height:auto}
@@ -700,6 +708,11 @@ svg.chain .num circle{fill:var(--ink)} svg.chain .num text{fill:var(--paper);fon
   /* the first view: a lede under the title and a lower map, so that the text and the questions begin close below */
   .app.landing{grid-template-rows:auto minmax(280px,45vh) auto auto}
   .app.landing .lede{display:block}
+  .app.landing #alert-row{display:flex}
+  .alert-row.in-panel{display:none}
+  /* the clock breaks into two lines beside the button «Tingmärgid» instead of running under it */
+  .clock{max-width:calc(100% - 152px);line-height:1.3}
+  .notice{top:66px}
   .panel{border-left:0;border-top:1px solid var(--line)}
   .pane{overflow:visible;padding-left:var(--gutter-l)}
   .tabs{padding-left:calc(var(--gutter-l) - 9px)}
@@ -801,7 +814,7 @@ body.lb-open{overflow:hidden}
   .clock{top:8px;font-size:12px;padding:2px 6px}
   .legend{top:8px;right:8px}
   .legend summary{padding:4px 8px;font-size:12.5px}
-  .notice{top:38px;left:8px;max-width:calc(100% - 16px);padding:6px 9px;font-size:13px;line-height:1.35}
+  .notice{top:58px;left:8px;max-width:calc(100% - 16px);padding:6px 9px;font-size:13px;line-height:1.35}
   .notice .btn{font-size:12.5px;padding:3px 8px}
 }
 /* The notice on every visit. The backdrop is a plain rgba colour, because Safari before 16.2 ignores color-mix(). */
@@ -879,8 +892,9 @@ svg.tl-detail .brush{fill:var(--ink);fill-opacity:.08;stroke:var(--muted);stroke
 .prof-table td:nth-child(2),.prof-table td:nth-child(3){font-family:var(--font-mono);white-space:nowrap}
 .prof-table th.ru{color:var(--amber)}
 .prof-table th.ua{color:var(--violet)}
-.cmp.types .bar.ru-jet,.prof-sw .bar.ru-jet{fill:var(--amber);opacity:1;stroke:var(--paper);stroke-width:.6;filter:brightness(.62)}
-.cmp.types .bar.ru-s8,.prof-sw .bar.ru-s8{fill:var(--violet);opacity:.55}
+.cmp.types .bar.ru-jet,.prof-sw .bar.ru-jet{fill:color-mix(in srgb,var(--amber) 50%,var(--ink));opacity:1;stroke:var(--paper);stroke-width:.6}
+/* a Russian drone is never violet, the colour of Ukraine's */
+.cmp.types .bar.ru-s8,.prof-sw .bar.ru-s8{fill:var(--muted)}
 .cmp.types .gap,.prof-sw .gap{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
 .prof-sw .bar.ru{fill:var(--amber)}
 .cmp.types .share{font:600 12px var(--font-mono);fill:var(--ink)}

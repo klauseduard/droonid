@@ -1,7 +1,7 @@
 // «Droonitüübid»: the drone classes and the models side by side. Eight modes, chosen in the bar:
 //   klassid   the six classes of drones by task, as cards; a click opens the class and its models in the panel
 //   mudelid   the silhouettes at one scale, Ukrainian and Russian apart; a click opens a model's card in the panel
-//   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take; a race plays it
+//   kiirus    speed against the fighter's smallest speed, and the time that 860 km and 30 km take
 //   mootor    the piston engine and the jet engine: speed, heat and sound (src/app/engines.js); nothing in it is picked
 //   kaugus    range against the 860 km from Ukraine to Ust-Luga
 //   juht      who steers a drone, and how far a command reaches (src/app/control.js); its rows are picked as «ctl-…»
@@ -58,14 +58,12 @@ function silhouette(m, s) {
  * start: the mode to open with. Returns { stop, select(id), mode }.
  */
 export function createCompare(stage, bar, ui, start = 'klassid') {
-  let mode = start, sel = null, raf = 0, control = null, engines = null;
+  let mode = start, sel = null, control = null, engines = null;
   const models = MODELS;
   const shown = (key) => models.filter((m) => m[key] && m[key].v != null);
 
-  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="Võrdlus">${COMPARE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}`
-    + `<button type="button" class="btn pri" id="cmp-play" hidden>${COMPARE.race.play}</button></div>`);
+  setHtml(bar, `<div class="cmp-bar" role="group" aria-label="Võrdlus">${COMPARE.modes.map((x) => `<button type="button" class="btn" data-mode="${x.id}" aria-pressed="${x.id === mode}">${x.label}</button>`).join('')}` + '</div>');
   for (const b of bar.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { mode = b.dataset.mode; draw(); ui.mode(mode); });
-  bar.querySelector('#cmp-play').addEventListener('click', race);
 
   const origin = (m) => `<tspan class="o ${m.origin}">${COMPARE.origin[m.origin]}</tspan>`;
   const pickable = (m, inner, x, y) => `<g class="mdl${m.id === sel ? ' sel' : ''}" data-model="${m.id}" tabindex="0" role="button" aria-label="${m.name}" transform="translate(${x} ${y})">${inner}</g>`;
@@ -143,45 +141,16 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
   /** Speed: bars, the fighter's smallest speed, and the time for 860 km and 30 km after each bar. */
   function drawSpeed() {
     const minKmh = PARAMS.fighterMinKmh.value;
-    return drawBars('speed', 'km/h', minKmh, COMPARE.fighterMin(minKmh), (m) => `  ·  860 km: ${hhmm(COMPARE.toTarget / m.speed.v)}  ·  30 km: ${hhmm(COMPARE.toBorder / m.speed.v)}`)
-      + `<div class="race" id="cmp-race"></div>`;
-  }
-
-  /** The race: every model flies 860 km at its speed; one second of playback is one hour of flight. */
-  function race() {
-    const el = stage.querySelector('#cmp-race');
-    if (!el) return;
-    const list = shown('speed').filter((m) => m.origin !== 'def');   // an interceptor does not fly to Ust-Luga
-    if (raf) cancelAnimationFrame(raf);
-    const t0 = performance.now(), H = list.length * 26 + 40;
-    const draw1 = (hours) => {
-      let h = `<svg class="cmp race" viewBox="0 0 1000 ${H}" role="img" aria-label="${COMPARE.race.label}"><text class="dim" x="250" y="14">${COMPARE.race.start}</text><text class="dim" x="900" y="14" text-anchor="end">${COMPARE.race.end}</text><path class="track" d="M250 20V${H - 10}M900 20V${H - 10}"/>`;
-      list.forEach((m, i) => {
-        const y = 34 + i * 26, done = Math.min(1, hours * m.speed.v / COMPARE.toTarget), x = 250 + 650 * done;
-        h += `<text class="nm" x="238" y="${y + 4}" text-anchor="end">${m.name}</text><path class="lane" d="M250 ${y}H900"/><circle class="dot ${m.origin}" cx="${x}" cy="${y}" r="6"/>`
-          + (done >= 1 ? `<text class="val" x="910" y="${y + 4}">${hhmm(COMPARE.toTarget / m.speed.v)}</text>` : '');
-      });
-      setHtml(el, h + `<text class="clock" x="575" y="${H - 2}" text-anchor="middle">${COMPARE.race.clock(hhmm(hours))}</text></svg>`);
-    };
-    const slowest = Math.max(...list.map((m) => COMPARE.toTarget / m.speed.v));
-    if (reduced) { draw1(slowest); return; }
-    const tick = (now) => {
-      const hours = Math.min(slowest, (now - t0) / 1000);
-      draw1(hours);
-      raf = hours < slowest ? requestAnimationFrame(tick) : 0;
-    };
-    raf = requestAnimationFrame(tick);
+    return drawBars('speed', 'km/h', minKmh, COMPARE.fighterMin(minKmh), (m) => `  ·  860 km: ${hhmm(COMPARE.toTarget / m.speed.v)}  ·  30 km: ${hhmm(COMPARE.toBorder / m.speed.v)}`);
   }
 
   /** The row of the mode «juht» that a selection names, if it names one. */
   const rowOf = (id) => (id && id.startsWith('ctl-') ? id.slice(4) : null);
 
   function draw() {
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (control) { control.stop(); control = null; }
     if (engines) { engines.stop(); engines = null; }
     for (const b of bar.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
-    bar.querySelector('#cmp-play').hidden = mode !== 'kiirus';
     if (mode === 'juht') {
       control = createControl(stage, (row) => ui.model(row && 'ctl-' + row));
       control.select(rowOf(sel));
@@ -201,12 +170,11 @@ export function createCompare(stage, bar, ui, start = 'klassid') {
       g.addEventListener('click', go);
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     }
-    if (mode === 'kiirus') race();
   }
 
   draw();
   return {
-    stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (control) control.stop(); if (engines) engines.stop(); },
+    stop() { if (control) control.stop(); if (engines) engines.stop(); },
     start() {},
     select(id) { sel = id; if (control) { control.select(rowOf(id)); return; } for (const g of stage.querySelectorAll('[data-model]')) g.classList.toggle('sel', g.dataset.model === id); },
     get mode() { return mode; }

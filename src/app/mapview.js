@@ -474,10 +474,16 @@ export function createMapView(container, geo, handlers = {}) {
     if (handlers.onInfobox) handlers.onInfobox();   // one box at a time
     const src = (info.src || []).map((k) => (SOURCES[k].u ? `<a href="${esc(SOURCES[k].u)}" rel="noopener">${esc(sourceShort(k))}</a>` : esc(sourceShort(k)))).join(' · ');
     const img = info.portrait ? `<figure class="info-fig"><img src="${portrait}" alt="" width="60" height="75"><figcaption>${esc(info.caption)}</figcaption></figure>` : '';
+    if (handlers.onPlaceCard && matchMedia('(max-width: 860px)').matches) {
+      popup.remove();
+      handlers.onPlaceCard({ title: info.title, html: `${img}${info.html}${src ? `<p class="src">Allikad: ${src}</p>` : ''}` });
+      return;
+    }
     popup.setLngLat(at).setHTML(`<div class="info"><h3>${esc(info.title)}</h3>${img}${info.html}${src ? `<p class="src">Allikad: ${src}</p>` : ''}</div>`).addTo(map);
     const box = popup.getElement() && popup.getElement().querySelector('.info');
     if (box) linkTerms(box);
   }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && popup.isOpen()) popup.remove(); });
   map.on('click', (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['incidents', 'abroad'].filter((id) => map.getLayer(id)) }).length) return;
     const place = map.queryRenderedFeatures(e.point, { layers: ['places'] })[0];
