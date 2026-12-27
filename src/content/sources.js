@@ -1969,6 +1969,21 @@ export const SOURCES = {
     "t": "ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni",
     "u": "https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni"
   },
+  "polsat2612": {
+    "s": "Polsat News, 26.12.2026",
+    "t": "Polsat News, 26.12.2026: Vene droon rikkus Poola õhuruumi (poola keeles)",
+    "u": "https://www.polsatnews.pl/wiadomosc/2026-12-26/naruszenie-polskiej-przestrzeni-powietrznej-trwaja-poszukiwania-drona/"
+  },
+  "rpPL2612": {
+    "s": "Rzeczpospolita, 26.12.2026",
+    "t": "Rzeczpospolita, 26.12.2026: Poola õhuruumi rikkus tõenäoliselt Vene droon (poola keeles)",
+    "u": "https://www.rp.pl/konflikty-zbrojne/art45684321-przestrzen-powietrzna-polski-naruszona-kosiniak-kamysz-znaleziono-dron"
+  },
+  "yleHakk2612": {
+    "s": "Yle, 26.12.2026",
+    "t": "Yle, 26.12.2026: Puolustusministeri Häkkänen: Merkkejä tahattomuudesta on (soome keeles)",
+    "u": "https://yle.fi/a/74-20263911/64-3-316587"
+  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",

@@ -1076,6 +1076,24 @@ export const ABROAD = [
     ]
   },
   {
+    "id": "a44",
+    "when": "26.12.2026",
+    "date": "2026-12-26",
+    "country": "PL",
+    "place": "Miętkie-Kolonia, Hrubieszówi lähedal",
+    "p": [
+      23.92,
+      50.69
+    ],
+    "origin": "ru",
+    "result": "crash",
+    "text": "Poola relvajõudude teatel sisenes Vene droon kell 19.24 Poola õhuruumi ja kukkus alla. Esialgsetel andmetel sattus droon Poola õhuruumi kõige tõenäolisemalt Ukraina elektroonilise sõjapidamise mõjul. Kaitseminister Władysław Kosiniak-Kamyszi sõnul oli droon Poola õhuruumis umbes kaks ja pool minutit ning kukkus hoonetest kaugele.",
+    "src": [
+      "polsat2612",
+      "rpPL2612"
+    ]
+  },
+  {
     "id": "a42",
     "when": "27.11.2026",
     "date": "2026-11-27",
