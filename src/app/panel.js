@@ -49,7 +49,7 @@ export function createPanel(handlers) {
     + '<li><button type="button" data-incident="i0327"><b>27. märts, Peipsi järv.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
     + '<li><button type="button" data-incident="i0718"><b>18. juuli, Narva laht.</b> Droonid rikkusid lühiajaliselt õhupiiri. Teavitust ei antud.</button></li>'
     + `</ul><h3>${ALERT_BACKGROUND.title}</h3>${ALERT_BACKGROUND.html}<h3>${ALERT_SMS_TITLE}</h3>${sms}`
-    + '<h3>Teavitused 20. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
+    + '<h3>Teavitused 27. detsembri 2026 seisuga</h3>' + ALERT_RECORD + srcLine(ALERT_SRC)
     + `<h3>${NEIGHBOURS.title}</h3>` + NEIGHBOURS.lead
     + NEIGHBOURS.countries.map((c) => `<details class="more nb" id="nb-${c.id}"><summary>${c.name}</summary><div>${c.html}${srcLine(c.src)}</div></details>`).join(''));
   $('pane-ohuteavitus').addEventListener('click', (ev) => {

@@ -7,7 +7,7 @@
 // not always name the target, so nights may be missing, above all from April to July.
 
 /** The last day that the search covered. */
-export const PORT_UNTIL = '2026-12-20';
+export const PORT_UNTIL = '2026-12-26';
 
 /** where: 'u' Ust-Luga, 'p' Primorsk. claim: only one Ukrainian source says it. */
 export const PORT_NIGHTS = [
