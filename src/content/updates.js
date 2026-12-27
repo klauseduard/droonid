@@ -18,7 +18,6 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
-    { date: '27.12.2026', t: 'Vene droon kukkus Poolas Hrubieszówi lähedal põllule', go: 'abroad:a44' },
     { date: '26.12.2026', t: 'Kalender: rünnakud Ust-Lugale ja Primorskile ning juhtumid Eestis', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Lennu kulg: vali, mis drooniga teel juhtub, ja vaata, kuhu ta lendab', go: 'teema:kulg', first: true },
