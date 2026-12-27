@@ -28,6 +28,7 @@ export const GLOSSARY = [
   { id: 'tiibrakett', match: ['tiibraket'], title: 'Tiibrakett',
     html: '<p>Tiibrakett lendab nagu lennuk: tiivad hoiavad seda õhus ja reaktiivmootor annab tõukejõu. Rakett võib lennata madalal maapinna kohal ning järgib ette antud teekonda. Sõltuvalt mudelist lastakse see välja lennukilt, laevalt või maapinnalt.</p>'
       + '<p>CSIS-i andmetel lastakse Venemaa rakett H-101 välja pommituslennukilt ning Kalibr laevalt või allveelaevalt. Ukraina raketid Flamingo ja Neptun lastakse välja maapinnalt.</p>'
+      + '<p>Tiibrakett juhib end ise ja pilooti sellel ei ole. Mõnda uuemat raketti saab operaator lennu lõpus kaamerapildi järgi suunata või ründe katkestada.</p>'
       + '<p>Ka kaugmaa ründedroon järgib ette antud teekonda, kuid lendab enamasti propelleri jõul. Tiibrakett on kiirem ja kannab raskemat lõhkepead.</p>',
     topic: 'torje', src: ['accRaketid', 'csisKh101', 'csisKalibr', 'csisFlamingo', 'csisNeptun'] },
   { id: 'ballistiline', match: ['ballistili[a-z]* raket'], title: 'Ballistiline rakett',
