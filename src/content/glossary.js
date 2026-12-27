@@ -24,6 +24,16 @@ export const GLOSSARY = [
   { id: 'peibutus', match: ['peibutusdroon', 'peibutis'], title: 'Peibutusdroon', html: type('Peibutusdroon'), topic: 'tyybid', src: TYPES_SRC },
   { id: 'luure', match: ['luuredroon'], title: 'Luuredroon', html: type('Luuredroon'), topic: 'tyybid', src: TYPES_SRC },
   { id: 'puudur', match: ['püüdurdroon'], title: 'Püüdurdroon', html: type('Püüdurdroon'), topic: 'tyybid', src: TYPES_SRC },
+  // the author's wish, 27.12.2026: what a missile is launched from, in one place instead of in every text
+  { id: 'tiibrakett', match: ['tiibraket'], title: 'Tiibrakett',
+    html: '<p>Tiibrakett lendab nagu lennuk: tiivad hoiavad seda õhus ja reaktiivmootor annab tõukejõu. Rakett võib lennata madalal maapinna kohal ning järgib ette antud teekonda. Sõltuvalt mudelist lastakse see välja lennukilt, laevalt või maapinnalt.</p>'
+      + '<p>CSIS-i andmetel lastakse Venemaa rakett H-101 välja pommituslennukilt ning Kalibr laevalt või allveelaevalt. Ukraina raketid Flamingo ja Neptun lastakse välja maapinnalt.</p>'
+      + '<p>Ka kaugmaa ründedroon järgib ette antud teekonda, kuid lendab enamasti propelleri jõul. Tiibrakett on kiirem ja kannab raskemat lõhkepead.</p>',
+    topic: 'torje', src: ['accRaketid', 'csisKh101', 'csisKalibr', 'csisFlamingo', 'csisNeptun'] },
+  { id: 'ballistiline', match: ['ballistili[a-z]* raket'], title: 'Ballistiline rakett',
+    html: '<p>Ballistilist raketti kiirendab mootor ainult lennu alguses. Edasi lendab rakett ilma mootori jõuta kõrges kaares ja langeb suure kiirusega sihtmärgile. Tiibrakett seevastu lendab kogu tee mootori jõul.</p>'
+      + '<p>Venemaa ballistiline rakett Iskander-M lastakse CSIS-i andmetel välja stardiseadmelt, mis saab maanteel liikuda.</p>',
+    topic: 'torje', src: ['accRaketid', 'csisIskander'] },
   { id: 'bap', match: ['Balti õhuturb', 'Balti õhuturve', 'Balti õhukaitsemissioon', 'NATO õhuturb'], title: 'Balti õhuturve',
     html: '<p>Eestil, Lätil ja Leedul endal hävitajaid ei ole. Seepärast kaitsevad nende õhuruumi NATO liitlaste hävitajad. Missioon algas 2004. aastal samal päeval, kui Balti riigid NATO-ga ühinesid. Liitlased vahetuvad tavaliselt iga nelja kuu järel. Hävitajad paiknevad Leedus Šiauliai lennubaasis ja 2014. aastast ka Eestis Ämaris ning on valmis õhku tõusma ööpäev läbi. Kaitseväe sõnul on see rahuaegne õhukaitseoperatsioon, mida võib võrrelda piirivalvega.</p>'
       + '<p>NATO Ankara tippkohtumise otsusel muutus õhuturve 1. augustil 2026 õhukaitsemissiooniks. Varem jälgiti õhuruumi ja reageeriti rikkumistele; nüüd saab vajaduse korral kasutada NATO integreeritud õhukaitsesüsteemi kõiki võimeid.</p>',

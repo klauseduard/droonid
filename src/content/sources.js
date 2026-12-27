@@ -1969,6 +1969,31 @@ export const SOURCES = {
     "t": "ERR, 25.03.2026: Eesti piiri rikkus mitu Ukraina drooni",
     "u": "https://www.err.ee/1609977171/eesti-piiri-rikkus-mitu-ukraina-drooni"
   },
+  "csisKalibr": {
+    "s": "CSIS: Kalibr",
+    "t": "CSIS Missile Threat: 3M-54 Kalibr (SS-N-30A)",
+    "u": "https://missilethreat.csis.org/missile/ss-n-30a/"
+  },
+  "csisIskander": {
+    "s": "CSIS: Iskander",
+    "t": "CSIS Missile Threat: 9K720 Iskander (SS-26)",
+    "u": "https://missilethreat.csis.org/missile/ss-26-2/"
+  },
+  "csisFlamingo": {
+    "s": "CSIS: Flamingo",
+    "t": "CSIS Missile Threat: FP-5 Flamingo",
+    "u": "https://missilethreat.csis.org/missile/fp-5-flamingo/"
+  },
+  "csisNeptun": {
+    "s": "CSIS: Neptun",
+    "t": "CSIS Missile Threat: R-360 Neptune",
+    "u": "https://missilethreat.csis.org/missile/neptune/"
+  },
+  "accRaketid": {
+    "s": "Center for Arms Control and Non-Proliferation, 27.04.2017",
+    "t": "Center for Arms Control and Non-Proliferation, 27.04.2017: Fact Sheet: Ballistic vs. Cruise Missiles",
+    "u": "https://armscontrolcenter.org/fact-sheet-ballistic-vs-cruise-missiles/"
+  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
@@ -2335,7 +2360,7 @@ export const SOURCES = {
     "u": "https://global.espreso.tv/russia-ukraine-war-iskander-m-launch-to-hit-takes-about-300-seconds-missile-isnt-detected-immediately-military-expert"
   },
   "csisKh101": {
-    "s": "CSIS Missile Threat",
+    "s": "CSIS: H-101",
     "t": "CSIS Missile Threat: Kh-101 / Kh-102",
     "u": "https://missilethreat.csis.org/missile/kh-101-kh-102/"
   },
