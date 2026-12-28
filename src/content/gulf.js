@@ -51,7 +51,7 @@ export const GULF_GROUPS = {
 };
 
 /** The shootdown of 23 December 2026 lies north of this map; a button opens the map of Europe, where it is marked. */
-export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla lennuvahendi. Soome ametivõimude uurimise järgi oli see väga tõenäoliselt tiibrakett H-101 (inglise keeles Kh-101). Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist. Pyhäjärvi jääb siinsest kaardist põhja poole. Juhtum on märgitud Euroopa kaardile.</p>'
+export const GULF_NORTH = '<p>23. detsembril 2026 tulistas Soome hävitaja Pyhäjärvi omavalitsuses alla Venemaa tiibraketi H-101 (inglise keeles Kh-101). Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist. Pyhäjärvi jääb siinsest kaardist põhja poole. Juhtum on märgitud Euroopa kaardile.</p>'
   + '<p class="ui"><button type="button" class="btn" data-map="euroopa">Ava Euroopa kaart</button></p>';
 
 /** Finland's position, and the claims about it that the sources do not support. */
@@ -71,7 +71,7 @@ export const GULF_FINLAND = `<h3>Soome seisukoht</h3>
 <li><b>«Soome nõudis, et Ukraina lõpetaks rünnakud Soome lähedal.»</b> Ülevaate koostamisel sellist nõuet ei leitud. Välisminister ütles märtsis, et Soome ei esita Ukrainale nõudmisi selle kohta, milliseid sihtmärke Ukraina Venemaal ründab. President Stubbi detsembrikuine sõnum oli soov, mitte nõue, ja puudutas Vene laevu merel, mitte sihtmärke Venemaal.</li>
 <li><b>«Soome avas õhuruumi» või «droonid stardivad Soomest».</b> Soome kaitsepolitsei nimetas aprillis valeks väidet, et Soome on andnud loa oma territooriumilt droone teele saata.</li>
 <li><b>«Venemaa suunab droone Soome sihilikult.»</b> President ütles 26. mail, et ei pea seda usutavaks. Uurijad nimetasid eksimise põhjustena segamist ja ilma; tahtlikkust nad ei tuvastanud.</li>
-<li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi. 23. detsembril 2026 tulistas Soome hävitaja sisemaa kohal alla Venemaa suunast tulnud lennuvahendi. See oli aga Venemaa rakett, mitte droon.</li>
+<li><b>«Soome ei saa droone alla tulistada.»</b> Täpsem on öelda, et rahuajal ei tõrjuta droone piiril ega teise riigi õhuruumis ja ohtu hinnatakse iga kord eraldi. 23. detsembril 2026 tulistas Soome hävitaja sisemaa kohal alla Venemaa raketi, kuid see ei olnud droon.</li>
 <li><b>«15. mail lendas Uusimaa kohal Ukraina droon.»</b> Sel ööl anti Uusimaal ohuteade, kuid ametkondade teatel ühtegi eksinud drooni Soome ei jõudnud.</li>
 </ol>`;
 

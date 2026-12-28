@@ -25,7 +25,7 @@ export const UPDATES = {
     { date: '26.12.2026', t: 'Parandus: näidislennul «Segamine» ei pöördu droon enam tagasi sihtmärgi poole, sest allikates seda ei ole', go: 'lend:segamine' },
     { date: '26.12.2026', t: 'Nafta ja riigieelarve: löökide mõju Venemaa naftatöötlemisele ja löökide põhjused', go: 'mode:nafta/nafta' },
     { date: '26.12.2026', t: 'Mere- ja maismaadroonid: liigid, juhtimine ja miks meredroon võõrasse randa satub', go: 'mode:tyybid/klassid/cls-7' },
-    { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli väga tõenäoliselt Vene tiibrakett H-101', go: 'abroad:c06' },
+    { date: '25.12.2026', t: 'Soomes alla tulistatud lennuvahend oli Vene tiibrakett H-101', go: 'abroad:c06' },
     { date: '25.12.2026', t: 'Ohuteavitus: kuidas varjuda ja kust saada ajakohast teavet', go: 'pane:ohuteavitus', first: true },
     { date: '25.12.2026', t: 'Parandus: piirkondade kaugused joonisel «Kui sageli ja kui kaugel»', go: 'kaart:ukraina', see: 'Kui sageli ja kui kaugel' },
     { date: '25.12.2026', t: 'Sõjakaart: Venemaa rünnakud rindelõikude kaupa Ukraina kindralstaabi teadete järgi', go: 'kaart:ukraina', see: 'Punane ring tähistab rindelõiku' },

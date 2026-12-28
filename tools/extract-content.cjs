@@ -575,7 +575,7 @@ abroad.push(
     text: 'Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.', src: ['yle1111'] },
   // the type and the origin by the authorities' investigation of 25.12.2026: «very probably»
   { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], kind: 'missile', origin: 'ru', result: 'shot',
-    text: 'Soome hävitaja F/A-18 Hornet tulistas alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome ametivõimude uurimise järgi oli see väga tõenäoliselt tiibrakett H-101 (inglise keeles Kh-101). Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.', src: ['fiTpk2812', 'fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
+    text: 'Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.', src: ['fiTpk2812', 'fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)

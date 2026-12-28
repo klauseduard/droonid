@@ -14,7 +14,10 @@ given date.
 1. Run `npm run upkeep` to see what is due.
 2. Check each due part against its sources, and correct the page where the facts
    changed. New Estonian text goes through the editor and needs the author's
-   approval.
+   approval. When what is known of a case has changed, write its text anew from
+   today's knowledge instead of adding a sentence to the old one. Then search the
+   whole page for the old state: settled doubts («tõenäoliselt»), vague words
+   («lennuvahend»), views that were overtaken, and dates such as «seni».
 3. In the table, set **Last checked** to the day of the check, and write in
    **Notes** what changed, or «no change».
 4. When every part with a check interval of 7 days has been checked, set
