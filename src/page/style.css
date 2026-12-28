@@ -454,6 +454,7 @@ details.more>div{margin-top:8px}
 .float-body p{margin:0 0 8px}
 .float-body .src{font:12px/1.5 var(--font-mono);color:var(--muted)}
 @media (max-width:860px){.float{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:50vh;z-index:40}.float-head{cursor:default}}
+.pane .comment{border-left:3px solid var(--violet);background:var(--plate);padding:10px 14px;margin:12px 0} .pane .comment p{font-family:var(--font-display);font-size:15px;line-height:1.45;margin:0} .pane .comment b{display:block;font:600 11.5px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--violet);margin:0 0 4px}
 .picked{border:1px solid var(--pick);border-radius:var(--radius-md);background:var(--plate);padding:10px 12px;margin:0 0 14px}
 .picked p{font-family:var(--font-display);font-size:15px;line-height:1.45;margin:0}
 .picked p+p{margin-top:6px}

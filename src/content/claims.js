@@ -192,7 +192,7 @@ export const CLAIMS = [
     "when": "28.12",
     "date": "2026-12-28",
     "actor": "ru",
-    "text": "Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei. Kinnitatud ei ole, kas 23. detsembri oletus, et rakett lasti välja Eestist, käis sama raketi kohta.",
+    "text": "Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei.",
     "src": [
       "fiTpk2812"
     ],

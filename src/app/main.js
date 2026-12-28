@@ -964,6 +964,10 @@ function openUpdate(address) {
   else if (kind === 'mode') topics.openMode(...part);
   else if (kind === 'incident') { go('kaart', 'eesti'); if (state.incident !== id) selectIncident(id); }
   else if (kind === 'place') { go('kaart', part[0]); mapView.openPlace(part[1]); }
+  else if (kind === 'attack') {
+    // the frame holds the start of the ribbon, Estonia and the place of the shoot-down in Finland, from which the reader comes
+    go('kaart', 'regioon'); mapView.openAttack(id); mapView.fly({ box: [22, 55.5, 42, 65], pitch: 0 });
+  }
   else if (kind === 'abroad') {
     const a = state.abroad;
     a.show = { ua: true, ru: true, unk: true }; a.area = 'euroopa'; a.range = null; a.selected = null;

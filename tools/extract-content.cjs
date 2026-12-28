@@ -283,7 +283,7 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
     src: ['mkLadoga', 'drozdenko2312'] });
   // an answer from Russia's own side; whether the missile over Lake Ladoga was the one that reached Finland is not confirmed
   claims.push({ id: 'v16', when: '28.12', date: '2026-12-28', actor: 'ru',
-    text: 'Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei. Kinnitatud ei ole, kas 23. detsembri oletus, et rakett lasti välja Eestist, käis sama raketi kohta.',
+    text: 'Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei.',
     src: ['fiTpk2812'] });
   // a few words for the timeline on a phone, where each entry has a row of its own
   const CLAIM_SHORT = { v01: 'Droone kukub Balti riikides', v02: 'Väike kanal süüdistab NATO riike', v03: 'Suur kanal väidab: õhuruum avati', v04: 'Riigitelevisioon kordab väidet', v05: 'Eesti eitab loa andmist', v06: 'Väidab, et Balti riike hoiatati', v07: 'Läti: Venemaalt ei tulnud midagi', v08: 'Balti riigid: väide on alusetu', v09: 'Süüdistab naabreid kaasosaluses', v10: 'Vabandab ja eitab loa küsimist', v11: 'Eesti noot valeväidete vastu', v11b: 'Kaheksa riiki lükkab väited tagasi', v12: 'Väidab: Eesti annab varjatult loa', v13: 'Kaitseminister: luba ei ole antud', v14: 'Kaitsevägi: droonid siit ei stardi', v15: 'Oletus: rakett lasti välja Eestist', v16: 'Putin: rakett oli Venemaa oma' };

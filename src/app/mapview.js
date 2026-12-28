@@ -639,6 +639,8 @@ export function createMapView(container, geo, handlers = {}) {
     setRun, renderFrame,
     /** Open the infobox of a place and bring the place into view. */
     openPlace(id) { const pl = placeInfo(id); if (pl) { this.reveal(pl.p); infobox(pl, pl.p); } },
+    /** Open the infobox of a launch direction of Russia, at the start of its ribbon. */
+    openAttack(id) { const a = ATTACKS.find((x) => x.id === id); if (a) infobox(a, a.path[0]); },
     /** l: { name, p } or null. */
     setListener(l) {
       listenerLabel.el.hidden = !l;
