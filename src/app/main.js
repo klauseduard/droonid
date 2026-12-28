@@ -25,7 +25,7 @@ import { ABROAD_MORE } from '../content/abroad-more.js';
 import { createTopics, topicSourceKeys } from './topics.js';
 import { STEPS } from '../content/flight.js';
 import { TOUR } from '../content/mechanism.js';
-import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS } from '../content/menus.js';
+import { FLIGHT_BG, FLIGHT_GROUPS, MAPS, MENU_BG, MENU_LABEL, TOPICS, WHERE } from '../content/menus.js';
 import { setHtml } from './html.js';
 import { onNarrow } from './narrow.js';
 import { createRange } from './abroadrange.js';
@@ -718,6 +718,7 @@ function showView(view, keepCamera) {
   if (topic) {
     topics.show(state.topic);
     drawBar();
+    syncHere();
     return;
   }
   if (scene) {
@@ -1058,7 +1059,18 @@ function closeMenus() {
   for (const b of document.querySelectorAll('.menu-btn')) { b.setAttribute('aria-expanded', 'false'); $(b.getAttribute('aria-controls')).hidden = true; }
 }
 /** Mark the menu and the item of the place where the page is. */
+/** The header names the view the reader is in, and where its events lie; on the map «Eesti» the page's title does. */
+function syncHere() {
+  const [menu, id] = where(), away = !(menu === 'kaart' && id === 'eesti'), key = `${menu}:${id}`, mode = menu === 'teema' && topics && topics.live && topics.live.mode;
+  $('app').classList.toggle('away', away); $('here').hidden = !away;
+  if (!away) return;
+  const sc = menu === 'lend' && SCENARIOS.find((x) => x.id === id), item = sc || (menu === 'kaart' ? MAPS : TOPICS).find((x) => x.id === id);
+  $('here-name').textContent = item ? item.label : '';
+  $('here-where').textContent = WHERE[`${key}/${mode}`] || WHERE[key] || (sc ? sc.group : '');
+}
+
 function syncMenus() {
+  syncHere();   // before the map measures its frame: the header may change its height
   const [menu, id] = where();
   for (const m of Object.keys(MENU_LABEL)) {
     const on = m === menu, el = document.querySelector(`.menu[data-menu="${m}"]`);
@@ -1193,6 +1205,7 @@ function start() {
     return;
   }
   buildLegend();
+  $('track').addEventListener('click', () => syncHere());   // a mode of a topic has a line of its own
   $('play').addEventListener('click', () => setPlaying(!state.playing));
   $('sound').addEventListener('click', () => {
     theSound();

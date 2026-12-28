@@ -305,3 +305,14 @@ test('the calendar of port strikes agrees with the incidents and with the number
   assert.deepEqual([ee.length, ee.length - alone.length, nights.length - (ee.length - alone.length)], [9, 6, 9]);
   assert.match(UKRAINE.hint.loogid, /üheksal päeval\. Kuuel neist.*Üheksal rünnakupäeval, millest kahe kohta/);
 });
+
+test('every view outside the map «Eesti» says in the header where its events lie', async () => {
+  const { WHERE } = await import('../src/content/menus.js');
+  const { DEFENCE } = await import('../src/content/defence.js');
+  const { UKRAINE } = await import('../src/content/ukraine.js');
+  const keys = [...MAPS.filter((m) => m.id !== 'eesti').map((m) => 'kaart:' + m.id), ...TOPICS.filter((t) => !['torje', 'nafta'].includes(t.id)).map((t) => 'teema:' + t.id),
+    ...DEFENCE.modes.map((m) => 'teema:torje/' + m.id), ...UKRAINE.modes.filter((m) => m.topic === 'nafta').map((m) => 'teema:nafta/' + m.id)];
+  assert.deepEqual(keys.filter((k) => !WHERE[k]), []);
+  // no line is left over from a view that is gone
+  assert.deepEqual(Object.keys(WHERE).filter((k) => !keys.includes(k) && !SCENARIOS.some((x) => 'lend:' + x.id === k)), []);
+});
