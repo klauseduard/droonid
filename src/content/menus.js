@@ -37,3 +37,28 @@ export const TOPICS = [
 ];
 
 export const MENU_LABEL = { kaart: 'Kaardid', lend: 'Lennud', teema: 'Teemad' };
+
+/**
+ * The line under the name of a view in the header: what stands there and where it is. The page's title names Estonia's
+ * airspace, and many views lie elsewhere (the author's remark, 28.12.2026). Key: menu:view, or menu:view/mode. The map
+ * «Eesti» has none: there the page's title is right. A flight without a line of its own says which kind it is.
+ */
+export const WHERE = {
+  'kaart:laht': 'Sihtmärgid Venemaal ja juhtumid Lõuna-Soomes',
+  'kaart:regioon': 'Droonide teekond Ukrainast Soome laheni',
+  'kaart:euroopa': 'Juhtumid riikides, mis ise ei sõdi',
+  'kaart:ukraina': 'Õhurünnakud Ukrainas ja Venemaal',
+  'teema:kulg': 'Väljamõeldud lend Ust-Luga poole',
+  'teema:nafta/loogid': 'Rünnakud kahele Vene sadamale ja juhtumid Eestis',
+  'teema:nafta/nafta': 'Venemaa naftatööstus ja riigieelarve',
+  'teema:suudistused': 'Venemaa väited ja vastused neile',
+  'teema:torje/kihid': 'Millega tõrjutakse droone Eestis',
+  'teema:torje/alla': 'Allatulistamised Balti riikides, Poolas ja Soomes',
+  'teema:torje/eelarve': 'Eesti ja teiste riikide sõjalised kulud',
+  'teema:torje/lend': 'Kuidas raketid ja droonid lendavad',
+  'teema:piiriala': 'Väljamõeldud maastik Eesti ja Venemaa piiril',
+  'teema:tyybid': 'Ukraina ja Venemaa droonid',
+  'teema:sees': 'Kuidas droon teab, kus ta on',
+  'teema:ukraina': 'Sõda Ukrainas ja Venemaal',
+  'lend:lt2609': 'Rekonstruktsioon: Leedu', 'lend:lt2507': 'Rekonstruktsioon: Leedu'
+};

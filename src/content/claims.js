@@ -186,6 +186,17 @@ export const CLAIMS = [
       "drozdenko2312"
     ],
     "short": "Oletus: rakett lasti välja Eestist"
+  },
+  {
+    "id": "v16",
+    "when": "28.12",
+    "date": "2026-12-28",
+    "actor": "ru",
+    "text": "Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei.",
+    "src": [
+      "fiTpk2812"
+    ],
+    "short": "Putin: rakett oli Venemaa oma"
   }
 ];
 

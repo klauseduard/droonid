@@ -281,8 +281,12 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
     text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
     src: ['mkLadoga', 'drozdenko2312'] });
+  // an answer from Russia's own side; whether the missile over Lake Ladoga was the one that reached Finland is not confirmed
+  claims.push({ id: 'v16', when: '28.12', date: '2026-12-28', actor: 'ru',
+    text: 'Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei.',
+    src: ['fiTpk2812'] });
   // a few words for the timeline on a phone, where each entry has a row of its own
-  const CLAIM_SHORT = { v01: 'Droone kukub Balti riikides', v02: 'Väike kanal süüdistab NATO riike', v03: 'Suur kanal väidab: õhuruum avati', v04: 'Riigitelevisioon kordab väidet', v05: 'Eesti eitab loa andmist', v06: 'Väidab, et Balti riike hoiatati', v07: 'Läti: Venemaalt ei tulnud midagi', v08: 'Balti riigid: väide on alusetu', v09: 'Süüdistab naabreid kaasosaluses', v10: 'Vabandab ja eitab loa küsimist', v11: 'Eesti noot valeväidete vastu', v11b: 'Kaheksa riiki lükkab väited tagasi', v12: 'Väidab: Eesti annab varjatult loa', v13: 'Kaitseminister: luba ei ole antud', v14: 'Kaitsevägi: droonid siit ei stardi', v15: 'Oletus: rakett lasti välja Eestist' };
+  const CLAIM_SHORT = { v01: 'Droone kukub Balti riikides', v02: 'Väike kanal süüdistab NATO riike', v03: 'Suur kanal väidab: õhuruum avati', v04: 'Riigitelevisioon kordab väidet', v05: 'Eesti eitab loa andmist', v06: 'Väidab, et Balti riike hoiatati', v07: 'Läti: Venemaalt ei tulnud midagi', v08: 'Balti riigid: väide on alusetu', v09: 'Süüdistab naabreid kaasosaluses', v10: 'Vabandab ja eitab loa küsimist', v11: 'Eesti noot valeväidete vastu', v11b: 'Kaheksa riiki lükkab väited tagasi', v12: 'Väidab: Eesti annab varjatult loa', v13: 'Kaitseminister: luba ei ole antud', v14: 'Kaitsevägi: droonid siit ei stardi', v15: 'Oletus: rakett lasti välja Eestist', v16: 'Putin: rakett oli Venemaa oma' };
   for (const c of claims) { c.short = CLAIM_SHORT[c.id]; if (!c.short) throw new Error('no short label for the accusation ' + c.id); }
   // The model's own comment on the distance in v09. test/distances.test.js recomputes the four numbers from data/geo.json.
   const v09 = claims.find((c) => c.id === 'v09');
@@ -570,8 +574,8 @@ abroad.push(
   { id: 'd05', when: '11.11.2026', date: '2026-11-11', country: 'FI', place: 'Soome lahe idaosa', p: [27.45, 60.2], origin: 'unk', result: 'pass', what: 'võimalik õhuruumi rikkumine',
     text: 'Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.', src: ['yle1111'] },
   // the type and the origin by the authorities' investigation of 25.12.2026: «very probably»
-  { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], kind: 'missile', origin: 'ru', result: 'shot', label: 'väga tõenäoliselt Vene rakett',
-    text: 'Soome hävitaja F/A-18 Hornet tulistas alla lennuvahendi, mis oli tulnud Venemaa suunast üle idapiiri. Soome valitsus teatas 25. detsembril, et ametivõimude uurimise järgi oli see väga tõenäoliselt Venemaa tiibrakett H-101 (inglise keeles Kh-101). Valitsuse sõnul ei ole seni alust arvata, et see suunati Soome tahtlikult, kuid president Alexander Stubbi sõnul ei saa milleski kindel olla.', src: ['fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
+  { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], kind: 'missile', origin: 'ru', result: 'shot',
+    text: 'Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.', src: ['fiTpk2812', 'fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)
@@ -955,6 +959,9 @@ SRC.csisIskander = { s: 'CSIS: Iskander', t: 'CSIS Missile Threat: 9K720 Iskande
 SRC.csisFlamingo = { s: 'CSIS: Flamingo', t: 'CSIS Missile Threat: FP-5 Flamingo', u: 'https://missilethreat.csis.org/missile/fp-5-flamingo/' };
 SRC.csisNeptun = { s: 'CSIS: Neptun', t: 'CSIS Missile Threat: R-360 Neptune', u: 'https://missilethreat.csis.org/missile/neptune/' };
 SRC.accRaketid = { s: 'Center for Arms Control and Non-Proliferation, 27.04.2017', t: 'Center for Arms Control and Non-Proliferation, 27.04.2017: Fact Sheet: Ballistic vs. Cruise Missiles', u: 'https://armscontrolcenter.org/fact-sheet-ballistic-vs-cruise-missiles/' };
+SRC.fiTpk2812 = { s: 'Soome presidendi kantselei, 28.12.2026', t: 'Soome presidendi kantselei, 28.12.2026: Presidentti Stubb kävi puhelinkeskustelun presidentti Putinin kanssa (soome keeles)', u: 'https://www.sttinfo.fi/tiedote/72619293/presidentti-stubb-kavi-puhelinkeskustelun-presidentti-putinin-kanssa?lang=fi' };
+SRC.errElektr2812 = { s: 'ERR, 28.12.2026', t: 'ERR, 28.12.2026: Uurijad leidsid Soomes alla tulistatud raketi vrakist elektroonikat', u: 'https://www.err.ee/1610234362/uurijad-leidsid-soomes-alla-tulistatud-raketi-vrakist-elektroonikat' };
+SRC.uaNews2312 = { s: 'UA.NEWS, 23.12.2026', t: 'UA.NEWS, 23.12.2026: Ukraina õhuväe teade 22.–23. detsembri rünnaku kohta (ukraina keeles)', u: 'https://ua.news/ua/war-vs-rf/ppo-zneshkodila-37-raket-i-201-dron-rf-pid-chas-udaru-22-23-grudnia' };
 SRC.up0704 = { s: 'Ukrajinska Pravda, 07.04.2026', t: 'Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)', u: 'https://www.pravda.com.ua/eng/news/2026/04/07/8029076' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };

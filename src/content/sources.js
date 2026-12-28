@@ -1994,6 +1994,21 @@ export const SOURCES = {
     "t": "Center for Arms Control and Non-Proliferation, 27.04.2017: Fact Sheet: Ballistic vs. Cruise Missiles",
     "u": "https://armscontrolcenter.org/fact-sheet-ballistic-vs-cruise-missiles/"
   },
+  "fiTpk2812": {
+    "s": "Soome presidendi kantselei, 28.12.2026",
+    "t": "Soome presidendi kantselei, 28.12.2026: Presidentti Stubb kävi puhelinkeskustelun presidentti Putinin kanssa (soome keeles)",
+    "u": "https://www.sttinfo.fi/tiedote/72619293/presidentti-stubb-kavi-puhelinkeskustelun-presidentti-putinin-kanssa?lang=fi"
+  },
+  "errElektr2812": {
+    "s": "ERR, 28.12.2026",
+    "t": "ERR, 28.12.2026: Uurijad leidsid Soomes alla tulistatud raketi vrakist elektroonikat",
+    "u": "https://www.err.ee/1610234362/uurijad-leidsid-soomes-alla-tulistatud-raketi-vrakist-elektroonikat"
+  },
+  "uaNews2312": {
+    "s": "UA.NEWS, 23.12.2026",
+    "t": "UA.NEWS, 23.12.2026: Ukraina õhuväe teade 22.–23. detsembri rünnaku kohta (ukraina keeles)",
+    "u": "https://ua.news/ua/war-vs-rf/ppo-zneshkodila-37-raket-i-201-dron-rf-pid-chas-udaru-22-23-grudnia"
+  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
