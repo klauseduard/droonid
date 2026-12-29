@@ -2009,6 +2009,11 @@ export const SOURCES = {
     "t": "Yle, 29.12.2026: Asiantuntija rauhoittelee tulkintoja Putinin puheista (soome keeles)",
     "u": "https://yle.fi/a/74-20264332"
   },
+  "yleDossier2912": {
+    "s": "Yle, 29.12.2026 (uurimus)",
+    "t": "Yle, 29.12.2026: Se oli vahinko, Putin vakuutteli – mutta oliko se oikeasti? Yle tutki, mitä Venäjällä tapahtui (soome keeles)",
+    "u": "https://yle.fi/a/74-20264200"
+  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
