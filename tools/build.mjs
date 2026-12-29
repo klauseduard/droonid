@@ -5,6 +5,7 @@
 //                                  document skeleton), libraries from the two CDNs that the artifact's policy allows
 //   site/index.html                the same page as a full document with every file local, for any static server;
 //                                  a visitor's browser then contacts no other host
+//   dist/pages/                    what GitHub Pages serves: a page that leads to the public address
 //
 // The app is bundled into one classic script. MapLibre GL JS and three.js stay outside the bundle and define globals.
 // MapLibre is pinned to 5.24.1, the last release line with a single-file build whose worker starts from a blob:
@@ -113,6 +114,27 @@ for (const host of ['fonts.googleapis.com', 'cdnjs.cloudflare.com', 'cdn.jsdeliv
 fs.writeFileSync(path.join(SITE, 'index.html'),
   '<!DOCTYPE html>\n<html lang="et">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
   + local.replace(/^<title>/m, '<title>').replace('\n<div class="app"', '\n</head>\n<body>\n<div class="app"') + '\n</body>\n</html>\n');
+
+// --- the old address ---
+// GitHub Pages cannot answer with a redirect of its own, so this small page leads on at once. The script keeps the part
+// after «#», which names the view; the refresh works without scripts. The preview tags stay for links shared earlier.
+const moved = `<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${attr(SHARE.SHARE_TITLE)}</title>
+<script>location.replace(${JSON.stringify(SHARE.PUBLIC_URL)} + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=${SHARE.PUBLIC_URL}"></noscript>
+${shareTags}
+</head>
+<body>
+<p>Leht asub aadressil <a href="${SHARE.PUBLIC_URL}">${SHARE.PUBLIC_URL.replace(/^https:\/\/|\/$/g, '')}</a>.</p>
+</body>
+</html>
+`;
+fs.mkdirSync(path.join(ROOT, 'dist/pages'), { recursive: true });
+for (const f of ['index.html', '404.html']) fs.writeFileSync(path.join(ROOT, 'dist/pages', f), moved);
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB';
 console.log(`built dist/droonide-lennumudel.html (${kb(artifact)}) and site/index.html; app bundle ${kb(js)}, on the site ${kb(siteJs)} and ${photos.length} photos beside it, styles ${kb(css)}`);

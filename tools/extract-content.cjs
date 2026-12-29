@@ -281,7 +281,7 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
     text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
     src: ['mkLadoga', 'drozdenko2312'] });
-  // an answer from Russia's own side: Putin's words refute the supposition of v15
+  // Yle, 29.12.2026: by some reports a second missile was destroyed over Lake Ladoga, so this does not settle v15
   claims.push({ id: 'v16', when: '28.12', date: '2026-12-28', actor: 'ru',
     text: 'Venemaa president Vladimir Putin tunnistab Soome presidendile Alexander Stubbile ja ajakirjanikele, et Soome jõudnud rakett oli Venemaa oma. Tema sõnul sattus see sinna tehnilise rikke tõttu.',
     src: ['fiTpk2812', 'kremlin2812'] });
