@@ -1,6 +1,6 @@
 // The figure of a photo from src/content/photos.js: the image, its caption, and a credit line with the licence and a
 // link to the file's page on Wikimedia Commons; further photos of the same subject as small pictures under it. The
-// images are bundled as data URLs (tools/build.mjs). A click on a photo opens it larger in a lightbox, from the 1280 px
+// imports give addresses of files on the site and data URLs in the single-file version (tools/build.mjs). A click on a photo opens it larger in a lightbox, from the 1280 px
 // copy that the site serves under img/large/; where that copy is missing, as in the single-file version, the lightbox
 // shows the bundled 640 px image.
 
@@ -44,10 +44,10 @@ export function photoFigure(key) {
   const [first, ...rest] = keys, p = PHOTOS[first];
   const more = rest.length
     ? `<div class="photo-more"><span>${PHOTO_UI.more}</span>${rest.map((k) => `<button type="button" class="photo-thumb" data-photo="${k}" aria-label="${PHOTO_UI.open}: ${PHOTOS[k].alt}">`
-      + `<img src="${SRC[k]}" alt="" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" decoding="async"></button>`).join('')}</div>`
+      + `<img src="${SRC[k]}" alt="" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" loading="lazy" decoding="async"></button>`).join('')}</div>`
     : '';
   return `<figure class="photo"><button type="button" class="photo-open" data-photo="${first}" aria-label="${PHOTO_UI.open}">`
-    + `<img src="${SRC[first]}" alt="${p.alt}" width="${p.w}" height="${p.h}" decoding="async"></button>`
+    + `<img src="${SRC[first]}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></button>`
     + `<figcaption>${p.caption} ${credit(p)}</figcaption>${more}</figure>`;
 }
 

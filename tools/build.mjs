@@ -27,12 +27,20 @@ const CDN = {
 };
 const LOCAL = { maplibre: 'vendor/maplibre-gl.js', three: 'vendor/three.min.js', orbit: 'vendor/OrbitControls.js' };
 
-const bundle = await esbuild.build({
-  entryPoints: [path.join(ROOT, 'src/app/main.js')], bundle: true, format: 'iife', write: false,
-  target: ['es2020'], legalComments: 'none', loader: { '.jpg': 'dataurl' }, minify: process.argv.includes('--minify'), charset: 'utf8'
-});
-const js = bundle.outputFiles[0].text;
-if (js.includes('</script')) throw new Error('the bundle contains a closing script tag');
+/** The app as one script. The artifact is a single file, so its photos are data URLs. On the site they are files that a
+ *  browser asks for when a photo comes into view: a reader who only opens the map does not wait for them. */
+const PHOTO_DIR = 'img/small/';
+const asFiles = { name: 'photos-as-files', setup(b) { b.onLoad({ filter: /\.jpg$/ }, (a) => ({ contents: `export default ${JSON.stringify(PHOTO_DIR + path.basename(a.path))}`, loader: 'js' })); } };
+async function app(photosAsFiles) {
+  const out = await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src/app/main.js')], bundle: true, format: 'iife', write: false,
+    target: ['es2020'], legalComments: 'none', loader: { '.jpg': 'dataurl' }, plugins: photosAsFiles ? [asFiles] : [], minify: process.argv.includes('--minify'), charset: 'utf8'
+  });
+  const text = out.outputFiles[0].text;
+  if (text.includes('</script')) throw new Error('the bundle contains a closing script tag');
+  return text;
+}
+const [js, siteJs] = await Promise.all([app(false), app(true)]);
 
 // MapLibre's stylesheet cannot come from a CDN under the artifact's policy, so it is inlined. Its control icons are
 // data URIs inside the stylesheet, so no further request follows.
@@ -50,17 +58,17 @@ const css = read('node_modules/maplibre-gl/dist/maplibre-gl.css') + '\n' + color
 if (/\(\?<[!=]/.test(read('src/app/glossary.js'))) throw new Error('glossary.js uses a regular-expression lookbehind, which Safari before 16.4 cannot parse');
 const template = read('src/page/page.html');
 
-function page(libs, fonts) {
+function page(libs, fonts, script) {
   const scripts = [libs.maplibre, libs.three, libs.orbit].map((u) => `<script src="${u}"></script>`).join('\n');
   // function replacements: the inserted text contains "$" sequences that String.replace would otherwise interpret
-  const html = template.replace('<!--FONTS-->', () => fonts).replace('/*STYLE*/', () => css).replace('<!--LIBS-->', () => scripts).replace('/*SCRIPT*/', () => js);
+  const html = template.replace('<!--FONTS-->', () => fonts).replace('/*STYLE*/', () => css).replace('<!--LIBS-->', () => scripts).replace('/*SCRIPT*/', () => script);
   for (const mark of ['<!--FONTS-->', '/*STYLE*/', '<!--LIBS-->', '/*SCRIPT*/']) if (html.includes(mark)) throw new Error('placeholder left in the page: ' + mark);
   return html;
 }
 
 // --- the artifact ---
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-const artifact = page(CDN, `<link href="${FONT_URL}" rel="stylesheet">`);
+const artifact = page(CDN, `<link href="${FONT_URL}" rel="stylesheet">`, js);
 fs.writeFileSync(path.join(ROOT, 'dist/droonide-lennumudel.html'), artifact);
 
 // --- the self-hosted site ---
@@ -73,6 +81,11 @@ fs.cpSync(path.join(ROOT, 'vendor-dl/licenses'), path.join(SITE, 'licenses'), { 
 fs.copyFileSync(path.join(ROOT, 'vendor-dl/fonts.local.css'), path.join(SITE, 'fonts.css'));
 // the 1280 px copies of the photos, which the lightbox loads only when a reader opens a photo
 fs.cpSync(path.join(ROOT, 'src/content/img/large'), path.join(SITE, 'img/large'), { recursive: true });
+// the 640 px photos of the panel
+const photos = [...new Set([...siteJs.matchAll(/"img\/small\/([\w.-]+\.jpg)"/g)].map((m) => m[1]))];
+fs.mkdirSync(path.join(SITE, PHOTO_DIR), { recursive: true });
+for (const f of photos) fs.copyFileSync(path.join(ROOT, 'src/content/img', f), path.join(SITE, PHOTO_DIR, f));
+if (!photos.length || siteJs.includes('data:image/jpeg')) throw new Error('the site still carries its photos inside the page');
 // The link preview and the canonical address belong to the public page only; see src/content/share.js.
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const shareTags = [
@@ -90,7 +103,7 @@ const shareTags = [
   `<meta property="og:image:alt" content="${attr(SHARE.SHARE_IMAGE_ALT)}">`,
   '<meta name="twitter:card" content="summary_large_image">'
 ].join('\n');
-const local = page(LOCAL, '<link href="fonts.css" rel="stylesheet">').replace('</title>', () => '</title>\n' + shareTags);
+const local = page(LOCAL, '<link href="fonts.css" rel="stylesheet">', siteJs).replace('</title>', () => '</title>\n' + shareTags);
 if (!local.includes('og:image')) throw new Error('the link preview tags were not inserted');
 if (fs.existsSync(path.join(ROOT, 'share', SHARE.SHARE_IMAGE))) fs.copyFileSync(path.join(ROOT, 'share', SHARE.SHARE_IMAGE), path.join(SITE, SHARE.SHARE_IMAGE));
 else console.warn('warning: share/' + SHARE.SHARE_IMAGE + ' is missing; the link preview will have no image');
@@ -102,4 +115,4 @@ fs.writeFileSync(path.join(SITE, 'index.html'),
   + local.replace(/^<title>/m, '<title>').replace('\n<div class="app"', '\n</head>\n<body>\n<div class="app"') + '\n</body>\n</html>\n');
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB';
-console.log(`built dist/droonide-lennumudel.html (${kb(artifact)}) and site/index.html; app bundle ${kb(js)}, styles ${kb(css)}`);
+console.log(`built dist/droonide-lennumudel.html (${kb(artifact)}) and site/index.html; app bundle ${kb(js)}, on the site ${kb(siteJs)} and ${photos.length} photos beside it, styles ${kb(css)}`);
