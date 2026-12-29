@@ -281,7 +281,8 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
     text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
     src: ['mkLadoga', 'drozdenko2312'] });
-  // Yle, 29.12.2026: by some reports a second missile was destroyed over Lake Ladoga, so this does not settle v15
+  // Yle, 29.12.2026, writes of a second missile over Lake Ladoga, but the two sources it links to (Militarnyi, Fontanka)
+  // speak of one; the page therefore says neither that there was a second one nor that Putin's words settle v15
   claims.push({ id: 'v16', when: '28.12', date: '2026-12-28', actor: 'ru',
     text: 'Venemaa president Vladimir Putin tunnistab Soome presidendile Alexander Stubbile ja ajakirjanikele, et Soome jõudnud rakett oli Venemaa oma. Tema sõnul sattus see sinna tehnilise rikke tõttu.',
     src: ['fiTpk2812', 'kremlin2812'] });
@@ -962,6 +963,7 @@ SRC.errPutin2812 = { s: 'ERR, 28.12.2026', t: 'ERR, 28.12.2026: Putin helistas S
 SRC.errIsw2912 = { s: 'ERR, 29.12.2026', t: 'ERR, 29.12.2026: ISW: Putin tegi Soomele varjatud tuumaähvarduse', u: 'https://www.err.ee/1610236228/isw-putin-tegi-soomele-varjatud-tuumaahvarduse' };
 SRC.errRaik2912 = { s: 'ERR, 29.12.2026', t: 'ERR, 29.12.2026: Raik: Putini sõnu pole põhjust usaldada', u: 'https://www.err.ee/1610235526/raik-putini-sonu-pole-pohjust-usaldada' };
 SRC.yleAunes2912 = { s: 'Yle, 29.12.2026', t: 'Yle, 29.12.2026: Asiantuntija rauhoittelee tulkintoja Putinin puheista (soome keeles)', u: 'https://yle.fi/a/74-20264332' };
+SRC.yleDossier2912 = { s: 'Yle, 29.12.2026 (uurimus)', t: 'Yle, 29.12.2026: Se oli vahinko, Putin vakuutteli – mutta oliko se oikeasti? Yle tutki, mitä Venäjällä tapahtui (soome keeles)', u: 'https://yle.fi/a/74-20264200' };
 SRC.up0704 = { s: 'Ukrajinska Pravda, 07.04.2026', t: 'Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)', u: 'https://www.pravda.com.ua/eng/news/2026/04/07/8029076' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
