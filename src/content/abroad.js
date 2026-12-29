@@ -1303,9 +1303,10 @@ export const ABROAD = [
     "kind": "missile",
     "origin": "ru",
     "result": "shot",
-    "text": "Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.",
+    "text": "Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Venemaa president Vladimir Putin tunnistas 28. detsembril Soome presidendile Alexander Stubbile ja seejärel ka ajakirjanikele, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.",
     "src": [
       "fiTpk2812",
+      "kremlin2812",
       "fiTpUtva2512",
       "errStubb2512",
       "lapinKansa2512",

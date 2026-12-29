@@ -784,11 +784,6 @@ export const SOURCES = {
     "t": "STT ajalehes Demokraatti, 23.12.2026: Ilmavoimat: Alasammuttu lentolaite tuli Venäjän puolelta (soome keeles)",
     "u": "https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta"
   },
-  "kalevaHornet": {
-    "s": "Kaleva, 23.12.2026",
-    "t": "Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)",
-    "u": "https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105"
-  },
   "lrtNov11": {
     "s": "LRT, 11.11.2026",
     "t": "LRT, 11.11.2026: „Neramiausia naktis“: naikintuvai droną bandė numušti du kartus, tačiau nepavyko (leedu keeles)",
@@ -1379,11 +1374,6 @@ export const SOURCES = {
     "t": "Yle, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde on löytynyt (soome keeles)",
     "u": "https://yle.fi/a/74-20263956"
   },
-  "ilkka2412": {
-    "s": "Ilkka-Pohjalainen, 24.12.2026",
-    "t": "Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)",
-    "u": "https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437"
-  },
   "fiTpUtva2512": {
     "s": "Soome valitsus, 25.12.2026",
     "t": "Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)",
@@ -1458,16 +1448,6 @@ export const SOURCES = {
     "s": "Yle, 25.12.2026 (Häkkänen)",
     "t": "Yle, 25.12.2026: Puolustusministeri Antti Häkkänen Pyhäjärven ohjuksesta: Kyse on Venäjästä, ja se tekee tästä vakavaa (soome keeles)",
     "u": "https://yle.fi/a/74-20264013"
-  },
-  "yleSotil2512": {
-    "s": "Yle, 25.12.2026 (sõjaväeallikad)",
-    "t": "Yle, 25.12.2026: Oliko jouluyllätys Venäjän juoni vai vahinko? Näin sotilaslähteet arvioivat Pyhäjärven ohjusta Ylelle (soome keeles)",
-    "u": "https://yle.fi/a/74-20264002"
-  },
-  "errToetus2512": {
-    "s": "ERR, 25.12.2026 (ühisavaldus)",
-    "t": "ERR, 25.12.2026: Põhja- ja Baltimaad: julgeolekuriskide suurenemise eest vastutab Venemaa",
-    "u": "https://www.err.ee/1610233675/pohja-ja-baltimaad-julgeolekuriskide-suurenemise-eest-vastutab-venemaa"
   },
   "drozdenko2312": {
     "s": "Drozdenko, 23.12.2026",
@@ -1999,15 +1979,35 @@ export const SOURCES = {
     "t": "Soome presidendi kantselei, 28.12.2026: Presidentti Stubb kävi puhelinkeskustelun presidentti Putinin kanssa (soome keeles)",
     "u": "https://www.sttinfo.fi/tiedote/72619293/presidentti-stubb-kavi-puhelinkeskustelun-presidentti-putinin-kanssa?lang=fi"
   },
-  "errElektr2812": {
-    "s": "ERR, 28.12.2026",
-    "t": "ERR, 28.12.2026: Uurijad leidsid Soomes alla tulistatud raketi vrakist elektroonikat",
-    "u": "https://www.err.ee/1610234362/uurijad-leidsid-soomes-alla-tulistatud-raketi-vrakist-elektroonikat"
-  },
   "uaNews2312": {
     "s": "UA.NEWS, 23.12.2026",
     "t": "UA.NEWS, 23.12.2026: Ukraina õhuväe teade 22.–23. detsembri rünnaku kohta (ukraina keeles)",
     "u": "https://ua.news/ua/war-vs-rf/ppo-zneshkodila-37-raket-i-201-dron-rf-pid-chas-udaru-22-23-grudnia"
+  },
+  "kremlin2812": {
+    "s": "Kreml, 28.12.2026",
+    "t": "Venemaa presidendi veebisait, 28.12.2026: Putini vastused ajakirjanike küsimustele, stenogramm (vene keeles)",
+    "u": "http://kremlin.ru/events/president/news/81690"
+  },
+  "errPutin2812": {
+    "s": "ERR, 28.12.2026",
+    "t": "ERR, 28.12.2026: Putin helistas Stubbile: rakett sattus Soome tehnilise rikke tõttu",
+    "u": "https://www.err.ee/1610235145/putin-helistas-stubbile-rakett-sattus-soome-tehnilise-rikke-tottu"
+  },
+  "errIsw2912": {
+    "s": "ERR, 29.12.2026",
+    "t": "ERR, 29.12.2026: ISW: Putin tegi Soomele varjatud tuumaähvarduse",
+    "u": "https://www.err.ee/1610236228/isw-putin-tegi-soomele-varjatud-tuumaahvarduse"
+  },
+  "errRaik2912": {
+    "s": "ERR, 29.12.2026",
+    "t": "ERR, 29.12.2026: Raik: Putini sõnu pole põhjust usaldada",
+    "u": "https://www.err.ee/1610235526/raik-putini-sonu-pole-pohjust-usaldada"
+  },
+  "yleAunes2912": {
+    "s": "Yle, 29.12.2026",
+    "t": "Yle, 29.12.2026: Asiantuntija rauhoittelee tulkintoja Putinin puheista (soome keeles)",
+    "u": "https://yle.fi/a/74-20264332"
   },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",

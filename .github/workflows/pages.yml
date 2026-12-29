@@ -29,11 +29,12 @@ jobs:
       - run: npm ci
       - name: Test
         run: npm test
-      - name: Build site/ from src/
+      # Pages serves only the page that leads to the public address (dist/pages); building the whole site checks it too
+      - name: Build
         run: node tools/build.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: dist/pages
       - id: deployment
         uses: actions/deploy-pages@v5

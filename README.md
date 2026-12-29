@@ -193,11 +193,12 @@ npm run upkeep
 
 ## Publication
 
-A push to `main` runs the tests, builds `site/` and publishes it on GitHub
-Pages at https://klauseduard.github.io/droonid/
-(`.github/workflows/pages.yml`). The public release is
-https://klauseduard.ee/droonid/ on the author's server, deployed by
-hand from the same build; the procedure is kept outside the repository.
+The page is published at https://klauseduard.ee/droonid/ on the author's
+server, deployed by hand from `site/`; the procedure is kept outside the
+repository. A push to `main` runs the tests and the build
+(`.github/workflows/pages.yml`). GitHub Pages serves only a small page
+(`dist/pages/`) that leads readers of the old address,
+https://klauseduard.github.io/droonid/, to the new one.
 
 ## Map data
 
