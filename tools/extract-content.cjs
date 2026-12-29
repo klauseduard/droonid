@@ -281,10 +281,10 @@ export const ALERT_SRC = ['kv0412', 'err1202', 'pm3103', 'err3103', 'errHoiatus'
   claims.push({ id: 'v15', when: '23.12', date: '2026-12-23', actor: 'ru',
     text: 'Pärast teadet, et Laadoga järve kohal tulistati alla rakett, vahendab Vene ajaleht sõjaväelenduri oletust, et rakett võidi välja lasta Eestis asuvalt sõjaväe harjutusväljalt. Tõendeid ta ei esita. Oletust kordab mitu veebiväljaannet.',
     src: ['mkLadoga', 'drozdenko2312'] });
-  // an answer from Russia's own side; whether the missile over Lake Ladoga was the one that reached Finland is not confirmed
+  // an answer from Russia's own side: Putin's words refute the supposition of v15
   claims.push({ id: 'v16', when: '28.12', date: '2026-12-28', actor: 'ru',
-    text: 'Venemaa president Vladimir Putin tunnistab telefonikõnes Soome presidendile Alexander Stubbile, et Soome jõudnud rakett oli Venemaa oma ja sattus sinna tehnilise rikke tõttu. Kõnest teatab Soome presidendi kantselei.',
-    src: ['fiTpk2812'] });
+    text: 'Venemaa president Vladimir Putin tunnistab Soome presidendile Alexander Stubbile ja ajakirjanikele, et Soome jõudnud rakett oli Venemaa oma. Tema sõnul sattus see sinna tehnilise rikke tõttu.',
+    src: ['fiTpk2812', 'kremlin2812'] });
   // a few words for the timeline on a phone, where each entry has a row of its own
   const CLAIM_SHORT = { v01: 'Droone kukub Balti riikides', v02: 'Väike kanal süüdistab NATO riike', v03: 'Suur kanal väidab: õhuruum avati', v04: 'Riigitelevisioon kordab väidet', v05: 'Eesti eitab loa andmist', v06: 'Väidab, et Balti riike hoiatati', v07: 'Läti: Venemaalt ei tulnud midagi', v08: 'Balti riigid: väide on alusetu', v09: 'Süüdistab naabreid kaasosaluses', v10: 'Vabandab ja eitab loa küsimist', v11: 'Eesti noot valeväidete vastu', v11b: 'Kaheksa riiki lükkab väited tagasi', v12: 'Väidab: Eesti annab varjatult loa', v13: 'Kaitseminister: luba ei ole antud', v14: 'Kaitsevägi: droonid siit ei stardi', v15: 'Oletus: rakett lasti välja Eestist', v16: 'Putin: rakett oli Venemaa oma' };
   for (const c of claims) { c.short = CLAIM_SHORT[c.id]; if (!c.short) throw new Error('no short label for the accusation ' + c.id); }
@@ -575,7 +575,7 @@ abroad.push(
     text: 'Soome kaitseministeerium kahtlustas, et droon oli öösel veidi pärast kella kaht umbes viis minutit Soome õhuruumis. Kust droon pärines, ministeerium ei öelnud.', src: ['yle1111'] },
   // the type and the origin by the authorities' investigation of 25.12.2026: «very probably»
   { id: 'c06', when: '23.12.2026', date: '2026-12-23', country: 'FI', place: 'Havukkamäki, Pyhäjärvi', p: [25.94, 63.49], kind: 'missile', origin: 'ru', result: 'shot',
-    text: 'Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Soome presidendi kantselei teatel tunnistas Venemaa president Vladimir Putin 28. detsembril telefonikõnes president Alexander Stubbile, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.', src: ['fiTpk2812', 'fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
+    text: 'Soome hävitaja F/A-18 Hornet tulistas alla Venemaa tiibraketi H-101 (inglise keeles Kh-101), mis oli tulnud üle idapiiri. Venemaa president Vladimir Putin tunnistas 28. detsembril Soome presidendile Alexander Stubbile ja seejärel ka ajakirjanikele, et rakett oli Venemaa oma. Putini sõnul sattus see Soome tehnilise rikke tõttu. Stubb nõudis Venemaalt täielikku selgitust ja ütles, et Soome jätkab uurimist.', src: ['fiTpk2812', 'kremlin2812', 'fiTpUtva2512', 'errStubb2512', 'lapinKansa2512', 'yleHornet', 'fiIlmav', 'sttHornet'] }
 );
 {
   // the interior ministry's first assessment, not the minister's finding (Diken and AFP, 19.12.2025)
@@ -703,7 +703,6 @@ SRC.fiIlmav = { s: 'Soome õhuvägi, 23.12.2026', t: 'Soome õhuvägi (Ilmavoima
 SRC.fiDefmin = { s: 'Soome kaitseministeerium, 23.12.2026', t: 'Soome kaitseministeerium, 23.12.2026: Epäilty alueloukkaus, jonka Puolustusvoimat on torjunut Suomen ilmatilassa (soome keeles)', u: 'https://defmin.fi/-/epailty-alueloukkaus-jonka-puolustusvoimat-on-torjunut-suomen-ilmatilassa' };
 SRC.yleHornet = { s: 'Yle, 23.12.2026', t: 'Yle, 23.12.2026: Ilmavoimien komentaja alas ammutusta droonista tai ohjuksesta: tuli Suomen itärajan yli (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
 SRC.sttHornet = { s: 'STT (Demokraatti), 23.12.2026', t: 'STT ajalehes Demokraatti, 23.12.2026: Ilmavoimat: Alasammuttu lentolaite tuli Venäjän puolelta (soome keeles)', u: 'https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta' };
-SRC.kalevaHornet = { s: 'Kaleva, 23.12.2026', t: 'Kaleva, 23.12.2026: Hornetit seurasivat miehittämätöntä kohdetta 25 minuuttia ennen ampumista (soome keeles)', u: 'https://kaleva.fi/ilmavoimat-miehittamaton-kohde-eteni-suoraviivaise/13825105' };
 SRC.lrtNov11 = { s: 'LRT, 11.11.2026', t: 'LRT, 11.11.2026: „Neramiausia naktis“: naikintuvai droną bandė numušti du kartus, tačiau nepavyko (leedu keeles)', u: 'https://www.lrt.lt/naujienos/lietuvoje/2/3111046/neramiausia-naktis-naikintuvai-drona-bande-numusti-du-kartus-taciau-nepavyko' };
 SRC.alkasNov11 = { s: 'Alkas.lt, 11.11.2026', t: 'Alkas.lt, 11.11.2026: Lietuvą perskrido dronas: naikintuvams jo numušti nepavyko (leedu keeles)', u: 'https://alkas.lt/2026/11/11/lietuva-perskrido-dronas-nato-naikintuvams-numusti-nepavyko-2026-11-11/' };
 SRC.siaureNov11 = { s: 'Šiaurės Rytai, 13.11.2026', t: 'Šiaurės Rytai, 13.11.2026: NATO naikintuvas droną bandė numušti Vabalninko apylinkėse (leedu keeles)', u: 'https://siaure.lt/nato-naikintuvas-drona-bande-numusti-vabalninko-apylinkese/' };
@@ -835,7 +834,6 @@ SRC.upStar2510 = { s: 'Ukrajinska Pravda, 25.10.2026', t: 'Ukrajinska Pravda, 25
 SRC.nwStar24 = { s: 'Newsweek, 26.09.2024', t: 'Newsweek, 26.09.2024: Ukraine Discovers Starlink on Downed Russian Shahed Drone: Report (inglise keeles; SpaceXi avaldus, et Starlink Venemaal ei tööta)', u: 'https://www.newsweek.com/ukraine-starlink-russia-shahed-135-drone-elon-musk-spacex-1959563' };
 // The object of 23.12.2026 was found (24.12.2026).
 SRC.yleLeid2412 = { s: 'Yle, 24.12.2026', t: 'Yle, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde on löytynyt (soome keeles)', u: 'https://yle.fi/a/74-20263956' };
-SRC.ilkka2412 = { s: 'Ilkka-Pohjalainen, 24.12.2026', t: 'Ilkka-Pohjalainen, 24.12.2026: Poliisi: Pyhäjärvellä alas ammuttu kohde löytynyt (soome keeles)', u: 'https://www.ilkkapohjalainen.fi/poliisi-pyhajarvella-alas-ammuttu-kohde-loytynyt/13825437' };
 // The object of 23.12.2026: very probably a Russian Kh-101 (the government of Finland, 25.12.2026).
 SRC.fiTpUtva2512 = { s: 'Soome valitsus, 25.12.2026', t: 'Soome valitsus, 25.12.2026: TP-UTVA:ssa esillä 23.12.2026 tapahtunut alueloukkaus (soome keeles)', u: 'https://valtioneuvosto.fi/-/tp-utva-ssa-esilla-23.12.2026-tapahtunut-alueloukkaus' };
 SRC.yleStubb2512 = { s: 'Yle, 25.12.2026', t: 'Yle, 25.12.2026: Pyhäjärvellä ammuttiin alas venäläinen risteilyohjus (soome keeles)', u: 'https://yle.fi/a/74-20263911' };
@@ -852,8 +850,6 @@ SRC.unNov26 = { s: 'ÜRO, november 2026', t: 'ÜRO inimõiguste seiremissioon Uk
 SRC.yleRaiv2512 = { s: 'Yle, 25.12.2026 (lõhkamine)', t: 'Yle, 25.12.2026: Pyhäjärvellä alas ammuttu venäläisohjus raivattu onnistuneesti (soome keeles)', u: 'https://yle.fi/a/74-20264016' };
 SRC.yleRaja2512 = { s: 'Yle, 25.12.2026 (uurimine)', t: 'Yle, 25.12.2026: Rajavartiolaitos julkaisi kuvan alas ammutusta venäläisestä risteilyohjuksesta (soome keeles)', u: 'https://yle.fi/a/74-20264007' };
 SRC.yleHakk2512 = { s: 'Yle, 25.12.2026 (Häkkänen)', t: 'Yle, 25.12.2026: Puolustusministeri Antti Häkkänen Pyhäjärven ohjuksesta: Kyse on Venäjästä, ja se tekee tästä vakavaa (soome keeles)', u: 'https://yle.fi/a/74-20264013' };
-SRC.yleSotil2512 = { s: 'Yle, 25.12.2026 (sõjaväeallikad)', t: 'Yle, 25.12.2026: Oliko jouluyllätys Venäjän juoni vai vahinko? Näin sotilaslähteet arvioivat Pyhäjärven ohjusta Ylelle (soome keeles)', u: 'https://yle.fi/a/74-20264002' };
-SRC.errToetus2512 = { s: 'ERR, 25.12.2026 (ühisavaldus)', t: 'ERR, 25.12.2026: Põhja- ja Baltimaad: julgeolekuriskide suurenemise eest vastutab Venemaa', u: 'https://www.err.ee/1610233675/pohja-ja-baltimaad-julgeolekuriskide-suurenemise-eest-vastutab-venemaa' };
 SRC.drozdenko2312 = { s: 'Drozdenko, 23.12.2026', t: 'Leningradi oblasti kuberner Aleksandr Drozdenko, Telegram, 23.12.2026: raketihäire lõppemisest (vene keeles)', u: 'https://t.me/drozdenko_au_lo/13863' };
 SRC.spb2312 = { s: 'spbnews78.ru, 23.12.2026', t: 'spbnews78.ru, 23.12.2026: Над Ладожским озером под Санкт-Петербургом впервые сбили ракету (vene keeles)', u: 'https://spbnews78.ru/society/2026/12/23/413149.html' };
 SRC.meduzaLadoga = { s: 'Meduza, 25.12.2026', t: 'Meduza, 25.12.2026: В ВВС Финляндии заявили, что впервые со времен Второй мировой войны сбили вражеский объект (vene keeles)', u: 'https://meduza.io/news/2026/12/25/v-vvs-finlyandii-zayavili-chto-vpervye-so-vremen-vtoroy-mirovoy-voyny-sbili-vrazheskiy-ob-ekt-eto-okazalas-rossiyskaya-raketa' };
@@ -960,8 +956,12 @@ SRC.csisFlamingo = { s: 'CSIS: Flamingo', t: 'CSIS Missile Threat: FP-5 Flamingo
 SRC.csisNeptun = { s: 'CSIS: Neptun', t: 'CSIS Missile Threat: R-360 Neptune', u: 'https://missilethreat.csis.org/missile/neptune/' };
 SRC.accRaketid = { s: 'Center for Arms Control and Non-Proliferation, 27.04.2017', t: 'Center for Arms Control and Non-Proliferation, 27.04.2017: Fact Sheet: Ballistic vs. Cruise Missiles', u: 'https://armscontrolcenter.org/fact-sheet-ballistic-vs-cruise-missiles/' };
 SRC.fiTpk2812 = { s: 'Soome presidendi kantselei, 28.12.2026', t: 'Soome presidendi kantselei, 28.12.2026: Presidentti Stubb kävi puhelinkeskustelun presidentti Putinin kanssa (soome keeles)', u: 'https://www.sttinfo.fi/tiedote/72619293/presidentti-stubb-kavi-puhelinkeskustelun-presidentti-putinin-kanssa?lang=fi' };
-SRC.errElektr2812 = { s: 'ERR, 28.12.2026', t: 'ERR, 28.12.2026: Uurijad leidsid Soomes alla tulistatud raketi vrakist elektroonikat', u: 'https://www.err.ee/1610234362/uurijad-leidsid-soomes-alla-tulistatud-raketi-vrakist-elektroonikat' };
 SRC.uaNews2312 = { s: 'UA.NEWS, 23.12.2026', t: 'UA.NEWS, 23.12.2026: Ukraina õhuväe teade 22.–23. detsembri rünnaku kohta (ukraina keeles)', u: 'https://ua.news/ua/war-vs-rf/ppo-zneshkodila-37-raket-i-201-dron-rf-pid-chas-udaru-22-23-grudnia' };
+SRC.kremlin2812 = { s: 'Kreml, 28.12.2026', t: 'Venemaa presidendi veebisait, 28.12.2026: Putini vastused ajakirjanike küsimustele, stenogramm (vene keeles)', u: 'http://kremlin.ru/events/president/news/81690' };
+SRC.errPutin2812 = { s: 'ERR, 28.12.2026', t: 'ERR, 28.12.2026: Putin helistas Stubbile: rakett sattus Soome tehnilise rikke tõttu', u: 'https://www.err.ee/1610235145/putin-helistas-stubbile-rakett-sattus-soome-tehnilise-rikke-tottu' };
+SRC.errIsw2912 = { s: 'ERR, 29.12.2026', t: 'ERR, 29.12.2026: ISW: Putin tegi Soomele varjatud tuumaähvarduse', u: 'https://www.err.ee/1610236228/isw-putin-tegi-soomele-varjatud-tuumaahvarduse' };
+SRC.errRaik2912 = { s: 'ERR, 29.12.2026', t: 'ERR, 29.12.2026: Raik: Putini sõnu pole põhjust usaldada', u: 'https://www.err.ee/1610235526/raik-putini-sonu-pole-pohjust-usaldada' };
+SRC.yleAunes2912 = { s: 'Yle, 29.12.2026', t: 'Yle, 29.12.2026: Asiantuntija rauhoittelee tulkintoja Putinin puheista (soome keeles)', u: 'https://yle.fi/a/74-20264332' };
 SRC.up0704 = { s: 'Ukrajinska Pravda, 07.04.2026', t: 'Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)', u: 'https://www.pravda.com.ua/eng/news/2026/04/07/8029076' };
 SRC.yleCost = { s: 'ERR, 24.09.2025', t: 'ERR, 24.09.2025: Yle: droonide tõrjumine võib maksta mõnest eurost kuni mitme miljonini', u: 'https://www.err.ee/1609810248/yle-droonide-torjumine-voib-maksta-monest-eurost-kuni-mitme-miljonini' };
 SRC.michal0330 = { s: 'ERR, 30.03.2026', t: 'ERR, 30.03.2026: Michal: Eesti õhukaitse muutub mitmekihiliseks', u: 'https://www.err.ee/1609981731/michal-eesti-ohukaitse-muutub-mitmekihiliseks' };
