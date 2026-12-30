@@ -85,7 +85,11 @@ export const GULF_TARGETS_INTRO = `<p>Droonid, mis Eestisse eksivad, on teel Ven
 export const GULF_COUNT = `<h3>Kui palju droone</h3>
 <p>Kaitseminister Martin Herem kirjutas detsembris, et Eesti lähedal asuvaid sihtmärke on rünnatud tuhandete droonidega. Välja saadetud droonide koguarvu kohta andmeid ei leitud. Yle andmetel väitis Leningradi oblasti kuberner Drozdenko, et 2026. aasta algusest on oblasti kohal alla tulistatud 1761 drooni. Ta nimetas ka üksikute ööde arve, näiteks 150 drooni ööl vastu 11. novembrit. Mitu drooni sihtmärki tabas, seda ta ei öelnud. Need on Venemaa väited alla tulistatud droonide kohta, mitte välja saadetud droonide arv. Eesti toonane kaitseminister Hanno Pevkur hindas 25. märtsi rünnakus kasutatud droonide arvuks umbes sada.</p>`;
 
-export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'err1202', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512', 'creaApr26', 'gs1611', 'zel1210'];
+/** Pieces of drones that the sea brings ashore. Not an incident: a find does not show that a drone entered the airspace. */
+export const GULF_SHORE = `<h3>Droonide tükid rannas</h3>
+<p>2026. aasta detsembri lõpus uhtus meri Ida-Virumaal randa hulgaliselt droonide tükke. ERR-i andmetel on need eeldatavalt Ukraina ründedroonide osad. Demineerijad käisid 21.–27. detsembril Saka ja Vaivina ranna vahel viis korda tükke korjamas. Ida päästekeskuse teatel olid need kõik ohutud. Kus ja millal droonid merre kukkusid, allikad ei ütle. Meri võib tüki randa kanda ka siis, kui droon ei ole Eesti õhuruumis olnud. Leiud ei näita seega, kas ja mitu drooni õhuruumi jõudis. Rususid ära puutu, mine eemale ja helista 112.</p>`;
+
+export const GULF_TARGETS_SRC = ['errKiviselg', 'valitsus2503', 'err1202', 'bairdUL', 'errNews2503', 'reutersPrimorsk', 'errKoridorid', 'errNews1111', 'yleDrozdenko1512', 'creaApr26', 'gs1611', 'zel1210', 'errRand2912', 'pohjarand2912'];
 
 /** The timeline under the map «Soome laht»: what the map shows beside the incidents in Estonia. place: a mark of
  *  GULF_PLACES; abroad: an incident of the map of Europe. Two drones of one day share a mark. */
