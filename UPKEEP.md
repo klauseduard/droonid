@@ -46,7 +46,7 @@ with the period stated.
 <!-- upkeep-table -->
 | Part | Where on the page | Sources | Every | Last checked | Notes |
 |---|---|---|---|---|---|
-| Incidents in Estonia | Kaardid › Eesti: markers, timeline, incident notes | minister's post, Defence Forces, ERR, prosecutor's office | 7 | 2026-12-27 | 27.12: no new incident 20.–27.12 (ERR feed, mil.ee). Only incidents that an authority confirmed belong here (the author, 26.12). |
+| Incidents in Estonia | Kaardid › Eesti: markers, timeline, incident notes | minister's post, Defence Forces, ERR, prosecutor's office | 7 | 2026-12-27 | 27.12: no new incident 20.–27.12 (ERR feed, mil.ee). Only incidents that an authority confirmed belong here (the author, 26.12). 30.12: pieces washed ashore in Ida-Virumaa are on the map of the Gulf, not here. To check: whether the Internal Security Service has identified the munition that exploded at Valaste on 9.12; no link to a drone is confirmed, so the page does not mention it. |
 | Alerts | tab Ohuteavitus | Defence Forces, minister, ERR, kriis.ee | 7 | 2026-12-27 | 27.12: no new alert; count of nine kept; heading and guide dated 27 December. |
 | Russia's claims and the answers | Teemad › Süüdistused | Russian MFA and officials, Estonian, Latvian and Lithuanian officials, media | 7 | 2026-12-27 | 27.12: no new claim about Baltic or Finnish airspace found in the Telegram channels of the MFA and Zakharova. |
 | Gulf of Finland and Finland | Kaardid › Soome laht | Finnish authorities, Reuters, media | 7 | 2026-12-27 | 27.12: no strike on the ports 12.–26.12 (governor, General Staff, SBU); Häkkänen on the missile (Yle 26.12) says nothing new. Not added: the suspected violation by an aircraft near Porvoo (manned aircraft are outside the scope). |

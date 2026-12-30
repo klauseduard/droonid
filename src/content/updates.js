@@ -18,6 +18,7 @@ export const UPDATES = {
   title: 'Täiendused ja parandused',
   intro: 'Olulisemad täiendused ja parandused. Kuupäev näitab, millal need ülevaatesse lisati.',
   items: [
+    { date: '30.12.2026', t: 'Meri uhub Ida-Virumaa randadesse droonide tükke', go: 'kaart:laht', see: 'Droonide tükid rannas' },
     { date: '28.12.2026', t: 'Putin tunnistas, et Soomes alla tulistatud rakett oli Venemaa oma', go: 'abroad:c06', first: true },
     { date: '26.12.2026', t: 'Kalender: rünnakud Ust-Lugale ja Primorskile ning juhtumid Eestis', go: 'mode:nafta/loogid' },
     { date: '26.12.2026', t: 'Parandus: Ust-Luga ja Primorski ründamise kuupäevad', go: 'mode:nafta/loogid' },

@@ -2014,6 +2014,16 @@ export const SOURCES = {
     "t": "Yle, 29.12.2026: Se oli vahinko, Putin vakuutteli – mutta oliko se oikeasti? Yle tutki, mitä Venäjällä tapahtui (soome keeles)",
     "u": "https://yle.fi/a/74-20264200"
   },
+  "errRand2912": {
+    "s": "ERR, 29.12.2026",
+    "t": "ERR, 29.12.2026: Meri on viimastel päevadel randa uhtunud hulgaliselt droonitükke",
+    "u": "https://www.err.ee/1610236453/meri-on-viimastel-paevadel-randa-uhtunud-hulgaliselt-droonitukke"
+  },
+  "pohjarand2912": {
+    "s": "Põhjarannik, 29.12.2026",
+    "t": "Põhjarannik, 29.12.2026: Ida-Viru rannad kubisevad Ukraina droonide tükkidest",
+    "u": "https://pohjarannik.postimees.ee/8608668/ida-viru-rannad-kubisevad-ukraina-droonide-tukkidest"
+  },
   "up0704": {
     "s": "Ukrajinska Pravda, 07.04.2026",
     "t": "Ukrajinska Pravda, 07.04.2026: Ust-Luga ja Leningradi oblast (inglise keeles)",
