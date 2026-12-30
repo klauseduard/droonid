@@ -205,7 +205,8 @@ test('«Viimati lisatud»: newest first, three on the first view, the latest inc
   const { CONTROL } = await import('../src/content/control.js');
   const { AIRWAR_TEXT } = await import('../src/content/airwar.js');
   const { FRONT_TEXT } = await import('../src/content/front.js');
-  const texts = JSON.stringify([CONTROL, AIRWAR_TEXT, FRONT_TEXT]);
+  const { GULF_COUNT, GULF_SHORE, GULF_TARGETS_INTRO } = await import('../src/content/gulf.js');
+  const texts = JSON.stringify([CONTROL, AIRWAR_TEXT, FRONT_TEXT, GULF_TARGETS_INTRO, GULF_COUNT, GULF_SHORE]);
   const { SCENARIOS: flights } = await import('../src/content/text.js');
   const iso = (d) => d.split('.').reverse().join('-');
   const has = (list, id) => list.some((x) => x.id === id);
